@@ -1,6 +1,6 @@
 # Unimplemented gRPC APIs
 
-Last audited: 2026-10-05
+Last audited: 2026-11-22
 
 This inventory uses the generated API declarations in
 `internal/proto/papi/papi_grpc.pb.go` as the source of truth. It compares them
@@ -29,15 +29,15 @@ zero-target-score battles must not be treated as automatic score-live clears.
 
 | Category | Services | RPCs |
 | --- | ---: | ---: |
-| Generated API surface | 67 | 425 |
-| Registered services | 44 | 277 |
-| Concrete handlers | 44 | 239 |
+| Generated API surface | 68 | 427 |
+| Registered services | 45 | 279 |
+| Concrete handlers | 45 | 242 |
 | Entirely unregistered services | 23 | 148 |
-| Missing methods on registered services | 14 | 38 |
-| Total unimplemented RPCs | 37 | 186 |
+| Missing methods on registered services | 13 | 37 |
+| Total unimplemented RPCs | 36 | 185 |
 
 The “Total unimplemented RPCs” service count is the 23 entirely unregistered
-services plus 14 registered services that are only partially implemented.
+services plus 13 registered services that are only partially implemented.
 
 ## Entirely unregistered services
 
@@ -253,8 +253,6 @@ result into the client’s “return to title” response.
   - `/api.Migration/LinkTwitter`
   - `/api.Migration/MigrateTwitter`
   - `/api.Migration/Unlink`
-- `Notice` (1 of 3):
-  - `/api.Notice/Get`
 - `Photo` (5 of 26):
   - `/api.Photo/Report`
   - `/api.Photo/ListSpecialShooting`
@@ -280,6 +278,6 @@ result into the client’s “return to title” response.
 
 For comparison, every generated RPC currently has a concrete handler for these
 registered services: `Accessory`, `Activity`, `Birthday`, `Company`, `Costume`, `Deck`, `Diary`,
-`Dokan`, `Friend`, `Gift`, `Guild`, `Hair`, `Health`, `Hierarchy`, `Item`, `LoginBonus`,
-`Love`, `Market`, `Message`, `Mission`, `PhotoPanorama`, `Profile`, `Salary`, `Showcase`,
+`Dokan`, `Dream`, `Exercise`, `Friend`, `Gift`, `Guild`, `Hair`, `Health`, `Hierarchy`, `Item`, `LoginBonus`,
+`Love`, `Market`, `Message`, `Mission`, `Notice`, `PhotoPanorama`, `Profile`, `Quest`, `Refund`, `Salary`, `Showcase`,
 `Staff`, `System`, and `Telephone`.

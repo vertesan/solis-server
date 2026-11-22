@@ -45,6 +45,7 @@ import (
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/photo_panorama"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/profile"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/quest"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/refund"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/salary"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/shop"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/showcase"
@@ -141,6 +142,7 @@ func initServer(base *zap.SugaredLogger) (*grpc.Server, error) {
 	papi.RegisterCardServer(server, &card.CardServer{})
 	papi.RegisterDeckServer(server, &deck.DeckServer{})
 	papi.RegisterQuestServer(server, &quest.QuestServer{})
+	papi.RegisterRefundServer(server, &refund.RefundServer{})
 	papi.RegisterDreamServer(server, &dream.DreamServer{})
 	papi.RegisterExerciseServer(server, &exercise.ExerciseServer{})
 	papi.RegisterDivisionServer(server, &division.DivisionServer{})

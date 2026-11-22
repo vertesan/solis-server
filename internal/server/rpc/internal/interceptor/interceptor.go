@@ -43,11 +43,12 @@ var (
 	errInternal             = status.Errorf(codes.Internal, "internal error")
 
 	noNeedTokenSet = map[string]struct{}{
-		"/api.Auth/Login":                {},
-		"/api.System/Check":              {},
-		"/api.Health/Check":              {},
-		"/api.Migration/MigratePassword": {},
-		"/api.Migration/Execute":         {},
+		papi.Auth_Login_FullMethodName:                {},
+		papi.System_Check_FullMethodName:              {},
+		papi.Health_Check_FullMethodName:              {},
+		papi.Refund_GetTerm_FullMethodName:            {},
+		papi.Migration_MigratePassword_FullMethodName: {},
+		papi.Migration_Execute_FullMethodName:         {},
 	}
 )
 
@@ -273,7 +274,8 @@ func abstractErrorMsg(err error) error {
 }
 
 func verifyMetadata(md metadata.MD, info *grpc.UnaryServerInfo) error {
-	if info.FullMethod == "/api.System/Check" || info.FullMethod == "/api.Health/Check" {
+	switch info.FullMethod {
+	case papi.System_Check_FullMethodName, papi.Health_Check_FullMethodName, papi.Refund_GetTerm_FullMethodName:
 		return nil
 	}
 	// verify x-app-version
@@ -306,7 +308,7 @@ func verifyMetadata(md metadata.MD, info *grpc.UnaryServerInfo) error {
 	}
 
 	// verify x-master-version
-	if info.FullMethod == "/api.Master/Get" {
+	if info.FullMethod == papi.Master_Get_FullMethodName {
 		return nil
 	}
 	masterVersion := md.Get("x-master-version")

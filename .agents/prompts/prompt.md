@@ -2574,6 +2574,10 @@ A user credential is located at `secrets/user.json`, pick the fields you need to
 
 ---
 
+Sad news, the official team finally announced the EoS at 2027-03-31, the client also introduced a new service `Refund`, the captured traffic is located at `traffic/mixed/refund`, please implement the 2 rpcs in this service, but change the timestamp to a far distant future date so the client can work as usual.
+
+---
+
 
 
 ---

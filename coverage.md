@@ -1,9 +1,9 @@
 # gRPC API coverage
 
-Last checked: 2026-10-23.
+Last checked: 2026-11-22.
 
-**240/425 APIs implemented; 185 unimplemented.** Of 67 services,
-31 have all handlers, 13 have some, and 23 are unregistered.
+**242/427 APIs implemented; 185 unimplemented.** Of 68 services,
+32 have all handlers, 13 have some, and 23 are unregistered.
 
 Paths follow `/api.<Service>/<Method>`. Service links show the declared APIs;
 counts link to implementations. In each row, all methods except those listed
@@ -68,20 +68,21 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Pvp](internal/proto/papi/papi_grpc.pb.go#L14967) | 0/5 | **All** |
 | [Quest](internal/proto/papi/papi_grpc.pb.go#L15341) | [15/15](internal/server/rpc/servers/quest) | — |
 | [Race](internal/proto/papi/papi_grpc.pb.go#L15939) | 0/12 | **All** |
-| [Roulette](internal/proto/papi/papi_grpc.pb.go#L16351) | 0/3 | **All** |
-| [Salary](internal/proto/papi/papi_grpc.pb.go#L16517) | [2/2](internal/server/rpc/servers/salary) | — |
-| [Satellite](internal/proto/papi/papi_grpc.pb.go#L16645) | 0/1 | **All** |
-| [Shelf](internal/proto/papi/papi_grpc.pb.go#L16855) | 0/10 | **All** |
-| [Shop](internal/proto/papi/papi_grpc.pb.go#L17335) | [4/13](internal/server/rpc/servers/shop) | `GetConditionRewardPackageItem`, `RegisterPurchaseTransaction`, `CancelPurchaseTransaction`, `PurchaseStone`, `RecoverPurchaseStone`, `CheckPurchaseStone`, `RegisterBirthday`, `ReceiveConditionReward`, `TryOn` |
-| [Showcase](internal/proto/papi/papi_grpc.pb.go#L17929) | [16/16](internal/server/rpc/servers/showcase) | — |
-| [Staff](internal/proto/papi/papi_grpc.pb.go#L18445) | [3/3](internal/server/rpc/servers/staff) | — |
-| [Story](internal/proto/papi/papi_grpc.pb.go#L18683) | [7/8](internal/server/rpc/servers/story) | `ReadAnniversaryStory` |
-| [System](internal/proto/papi/papi_grpc.pb.go#L18991) | [3/3](internal/server/rpc/servers/system) | — |
-| [Telephone](internal/proto/papi/papi_grpc.pb.go#L19169) | [3/3](internal/server/rpc/servers/telephone) | — |
-| [Tour](internal/proto/papi/papi_grpc.pb.go#L19467) | 0/13 | **All** |
-| [Tutorial](internal/proto/papi/papi_grpc.pb.go#L19965) | 0/8 | **All** |
-| [User](internal/proto/papi/papi_grpc.pb.go#L20261) | [1/2](internal/server/rpc/servers/user) | `ProvideExternalReward` |
-| [Warning](internal/proto/papi/papi_grpc.pb.go#L20389) | 0/1 | **All** |
+| [Refund](internal/proto/papi/papi_grpc.pb.go#L16339) | [2/2](internal/server/rpc/servers/refund) | — |
+| [Roulette](internal/proto/papi/papi_grpc.pb.go#L16491) | 0/3 | **All** |
+| [Salary](internal/proto/papi/papi_grpc.pb.go#L16657) | [2/2](internal/server/rpc/servers/salary) | — |
+| [Satellite](internal/proto/papi/papi_grpc.pb.go#L16785) | 0/1 | **All** |
+| [Shelf](internal/proto/papi/papi_grpc.pb.go#L16995) | 0/10 | **All** |
+| [Shop](internal/proto/papi/papi_grpc.pb.go#L17475) | [4/13](internal/server/rpc/servers/shop) | `GetConditionRewardPackageItem`, `RegisterPurchaseTransaction`, `CancelPurchaseTransaction`, `PurchaseStone`, `RecoverPurchaseStone`, `CheckPurchaseStone`, `RegisterBirthday`, `ReceiveConditionReward`, `TryOn` |
+| [Showcase](internal/proto/papi/papi_grpc.pb.go#L18069) | [16/16](internal/server/rpc/servers/showcase) | — |
+| [Staff](internal/proto/papi/papi_grpc.pb.go#L18585) | [3/3](internal/server/rpc/servers/staff) | — |
+| [Story](internal/proto/papi/papi_grpc.pb.go#L18823) | [7/8](internal/server/rpc/servers/story) | `ReadAnniversaryStory` |
+| [System](internal/proto/papi/papi_grpc.pb.go#L19131) | [3/3](internal/server/rpc/servers/system) | — |
+| [Telephone](internal/proto/papi/papi_grpc.pb.go#L19309) | [3/3](internal/server/rpc/servers/telephone) | — |
+| [Tour](internal/proto/papi/papi_grpc.pb.go#L19607) | 0/13 | **All** |
+| [Tutorial](internal/proto/papi/papi_grpc.pb.go#L20105) | 0/8 | **All** |
+| [User](internal/proto/papi/papi_grpc.pb.go#L20401) | [1/2](internal/server/rpc/servers/user) | `ProvideExternalReward` |
+| [Warning](internal/proto/papi/papi_grpc.pb.go#L20529) | 0/1 | **All** |
 
 
 Audited against [service registrations](internal/server/rpc/rpc.go), generated
