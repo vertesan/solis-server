@@ -9,7 +9,7 @@ import (
 
 	"github.com/vertesan/solis-server/internal/db/internal/depot"
 	"github.com/vertesan/solis-server/internal/db/internal/migration"
-	"github.com/vertesan/solis-server/internal/db/internal/update"
+	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"github.com/vertesan/solis-server/internal/utils/config"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -20,7 +20,7 @@ import (
 	"go.uber.org/zap"
 )
 
-func Initialize(beforeUpdate ...func(context.Context) error) (retErr error) {
+func Initialize(owner *masterdata.Ownership) (retErr error) {
 	if retErr = Connect(); retErr != nil {
 		return fmt.Errorf("failed to connect to database: %w", retErr)
 	}
@@ -30,18 +30,14 @@ func Initialize(beforeUpdate ...func(context.Context) error) (retErr error) {
 		}
 	}()
 
-	if retErr = migration.MigrationCheck(); retErr != nil {
-		return fmt.Errorf("failed to run MigrationCheck: %w", retErr)
-	}
 	// Publication recovery must run before an official update can replace the
 	// manifests whose superseded files still need cleanup.
-	for _, recover := range beforeUpdate {
-		if retErr = recover(context.Background()); retErr != nil {
-			return fmt.Errorf("failed recovering master publication: %w", retErr)
-		}
+	ctx := context.Background()
+	if retErr = owner.Recover(ctx); retErr != nil {
+		return fmt.Errorf("failed recovering master publication: %w", retErr)
 	}
-	if retErr = update.DataUpdateCheck(); retErr != nil {
-		return fmt.Errorf("failed to run DataUpdateCheck: %w", retErr)
+	if retErr = migration.MigrationCheck(ctx, owner); retErr != nil {
+		return fmt.Errorf("failed to initialize game data: %w", retErr)
 	}
 
 	return nil

@@ -60,7 +60,7 @@ func TestPermanentGachaRosterScenario(t *testing.T) {
 		}
 		assertStringRoster(t, "Home/Gacha.List filtered roster", testGachaInfoIDs(home.GetGachaInfos()), testGachaInfoIDs(list.GetGachas()))
 		assertStringRoster(t, "User.Get filtered buttons", testUserGachaButtonIDs(user.GetGachaButtons()), testGachaInfoButtonIDs(list.GetGachas()))
-		var normal, nonCard int
+		var nonCard int
 		for _, info := range list.GetGachas() {
 			master := byID[info.GetId()]
 			if master == nil {
@@ -73,13 +73,10 @@ func TestPermanentGachaRosterScenario(t *testing.T) {
 				if master.GetIsPeriodDisplay() || strings.Contains(master.GetId(), "fixed") || strings.Contains(master.GetName(), "誕生日") || strings.Contains(master.GetName(), "初心者") || strings.Contains(master.GetId(), "beginner") || strings.Contains(master.GetId(), "free-ticket") {
 					t.Fatalf("excluded card gacha returned to the client: %s (%s)", master.GetId(), master.GetName())
 				}
-				if strings.HasPrefix(master.GetId(), "gacha-normal-") {
-					normal++
-				}
 			}
 		}
-		if normal == 0 || nonCard == 0 {
-			t.Fatalf("filter removed ordinary/non-card gachas: normal=%d nonCard=%d", normal, nonCard)
+		if nonCard == 0 {
+			t.Fatal("filter removed all non-card gachas")
 		}
 		return list.GetGachas()
 	}

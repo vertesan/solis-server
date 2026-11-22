@@ -6,16 +6,18 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
+	"github.com/vertesan/solis-server/internal/makino/masterdata"
 
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.uber.org/zap"
 )
 
 // Check if this is the first startup, and potential future database migration
-func MigrationCheck() error {
+func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 	var migrationFlag int32
-	migration, err := opsolis.FindMigration(context.Background())
+	migration, err := opsolis.FindMigration(ctx)
 	if err != nil {
 		if !errors.Is(err, mongo.ErrNoDocuments) {
 			return err
@@ -26,15 +28,17 @@ func MigrationCheck() error {
 
 	if migrationFlag < 1 {
 		zap.L().Info("looks like this is the first startup, initializing database...")
-		if err := level1Migration(); err != nil {
+		if err := level1Migration(ctx, owner); err != nil {
 			return fmt.Errorf("failed database migration level 1: %w", err)
 		}
 		zap.L().Info("database initialization completed")
+	} else if err := update.DataUpdateCheck(); err != nil {
+		return err
 	}
 
 	// Existing level-1 installations receive only missing managed catalogs,
 	// never a replay of the initial shop/notice data or an additional level.
-	seedCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	seedCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	err = ensureManagedCatalogs(seedCtx)
 	cancel()
 	if err != nil {
@@ -44,7 +48,6 @@ func MigrationCheck() error {
 	// Index definitions evolve independently from one-time seed data. Ensure
 	// them on every startup so existing installations receive new user-state
 	// identity constraints without replaying destructive initialization.
-	ctx := context.Background()
 	if err := ensureUserAuthIndexes(ctx); err != nil {
 		return err
 	}

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
@@ -72,7 +73,7 @@ func LoadGachaMasterCatalog(ctx context.Context) (*GachaMasterCatalog, error) {
 	}
 	if rotation.UseMasterCatalog {
 		for _, gacha := range gachas {
-			if IsGachaEnabled(gacha) {
+			if gacha.GetId() != smodel.PermanentSelectGachaID && IsGachaEnabled(gacha) {
 				catalog.Ordered = append(catalog.Ordered, gacha)
 				catalog.enabledGachaIds[gacha.GetId()] = struct{}{}
 			}
@@ -81,6 +82,10 @@ func LoadGachaMasterCatalog(ctx context.Context) (*GachaMasterCatalog, error) {
 	for _, id := range rotation.GachaIds {
 		gacha := catalog.Gachas[id]
 		if gacha == nil {
+			// A master reset or official update may remove the one-time seed.
+			if id == smodel.PermanentSelectGachaID {
+				continue
+			}
 			return nil, status.Errorf(codes.FailedPrecondition, "configured gacha %q is missing from master data", id)
 		}
 		if _, enabled := catalog.enabledGachaIds[id]; !enabled {

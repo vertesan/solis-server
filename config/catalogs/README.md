@@ -124,6 +124,12 @@ not individual items. Keep `originalProductIds` unchanged for existing bundles.
 
 ## Select ongoing gachas
 
+On first startup, level-1 migration publishes the `solis-gacha-select` banner
+and its draw buttons, then adds it to `gachaIds`. Players can choose five pickups
+from the initial-rarity ★5 cards in the installed master. Remove the ID from
+`gachaIds` to hide it, even with `useMasterCatalog: true`. Once migration 1 is
+complete, restarts preserve that choice and any removal of the master entry.
+
 ```yaml
 useMasterCatalog: false
 ignoreOfficialDates: true

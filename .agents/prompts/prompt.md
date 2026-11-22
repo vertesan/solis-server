@@ -2578,9 +2578,18 @@ Sad news, the official team finally announced the EoS at 2027-03-31, the client 
 
 ---
 
-
+To ensure that at least one gacha is always active, add a step to modify the master database for migration level 1.
+The general procedure is as follows: use a fixed `gachaId` - one that is reserved and will not be used by the official team - and check if it already exists in the current master database. If it exists, skip this step; if not, create a new document into master database, generate an encrypted master database file, and copy it to `resources/db` so that the client can download it. Finally, add this `gachaId` to `solis.gachaCatalog.gachaIds`.
+The newly added gacha is a "セレクトガチャ" (refer to existing official "セレクトガチャ" entries in the current database) that never expires. It features all cards with an initial rarity of 5 stars (☆5) as potential selections. Users can choose 5 cards from this pool to serve as "pickup" cards (`Gacha/SelectCard`) and may change their selections at any time. For the necessary assets such as banners please reuse appropriate existing resources.
 
 ---
+
+Implement remaining rpcs for `Master` service. For `GetInquiryTemplate` and `Rule` just return empty string.
+
+---
+
+
+
 
 - rankup card not rankuped
 - home page showcase gallary max notification, invite code entering notification, event notification, 

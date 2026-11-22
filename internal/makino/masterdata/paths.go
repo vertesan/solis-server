@@ -8,7 +8,19 @@ import (
 	"regexp"
 
 	"github.com/google/uuid"
+	"github.com/vertesan/solis-server/internal/utils/config"
 )
+
+func newStagingDirectory(id string) (string, error) {
+	directory, err := StagingDirectory(config.GetDBDir(), id)
+	if err != nil {
+		return "", err
+	}
+	if err := os.MkdirAll(filepath.Dir(directory), 0700); err != nil {
+		return "", err
+	}
+	return directory, os.Mkdir(directory, 0700)
+}
 
 var encryptedFileName = regexp.MustCompile(`^[a-f0-9]{64}$`)
 

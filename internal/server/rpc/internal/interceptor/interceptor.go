@@ -313,7 +313,7 @@ func verifyMetadata(md metadata.MD, info *grpc.UnaryServerInfo) error {
 	}
 
 	// verify x-master-version
-	if info.FullMethod == papi.Master_Get_FullMethodName {
+	if info.FullMethod == papi.Master_Get_FullMethodName || info.FullMethod == papi.Master_GetVersion_FullMethodName {
 		return nil
 	}
 	masterVersion := md.Get("x-master-version")

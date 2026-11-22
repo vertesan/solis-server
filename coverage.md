@@ -2,8 +2,8 @@
 
 Last checked: 2026-11-22.
 
-**242/427 APIs implemented; 185 unimplemented.** Of 68 services,
-32 have all handlers, 13 have some, and 23 are unregistered.
+**246/427 APIs implemented; 181 unimplemented.** Of 68 services,
+33 have all handlers, 12 have some, and 23 are unregistered.
 
 Paths follow `/api.<Service>/<Method>`. Service links show the declared APIs;
 counts link to implementations. In each row, all methods except those listed
@@ -56,7 +56,7 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Love](internal/proto/papi/papi_grpc.pb.go#L9643) | [17/17](internal/server/rpc/servers/love) | — |
 | [Marathon](internal/proto/papi/papi_grpc.pb.go#L10401) | 0/21 | **All** |
 | [Market](internal/proto/papi/papi_grpc.pb.go#L11047) | [3/3](internal/server/rpc/servers/market) | — |
-| [Master](internal/proto/papi/papi_grpc.pb.go#L11249) | [1/5](internal/server/rpc/servers/master) | `Rule`, `GetInquiryTemplate`, `GetHelpCategory`, `GetVersion` |
+| [Master](internal/proto/papi/papi_grpc.pb.go#L11249) | [5/5](internal/server/rpc/servers/master) | — |
 | [Message](internal/proto/papi/papi_grpc.pb.go#L11515) | [6/6](internal/server/rpc/servers/message) | — |
 | [Migration](internal/proto/papi/papi_grpc.pb.go#L11879) | [4/12](internal/server/rpc/servers/migration) | `LinkApple`, `MigrateApple`, `LinkGoogle`, `MigrateGoogle`, `RequestTwitterOAuthToken`, `LinkTwitter`, `MigrateTwitter`, `Unlink` |
 | [Mission](internal/proto/papi/papi_grpc.pb.go#L12303) | [4/4](internal/server/rpc/servers/mission) | — |

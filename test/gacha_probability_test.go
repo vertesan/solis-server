@@ -2,9 +2,11 @@ package test
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 
+	"github.com/vertesan/solis-server/internal/db/model/solis/sname"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
@@ -18,6 +20,21 @@ import (
 // whose featured cards exhaust a rarity's budget and leave other cards at zero.
 func TestGachaProbabilityCatalogScenario(t *testing.T) {
 	setupTestUser(t)
+	// This scenario exercises ordinary diamond-gacha odds even after its
+	// official end date. The permanent select banner uses pickup weights.
+	const ordinaryID = "gacha-normal-26-0718"
+	backupMakinoCatalogCollections(t, sname.GachaCatalog)
+	rotation, err := opsolis.FindGachaCatalog(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Contains(rotation.GachaIds, ordinaryID) {
+		rotation.GachaIds = append(rotation.GachaIds, ordinaryID)
+	}
+	rotation.IgnoreOfficialDates = true
+	if err := opsolis.UpsertGachaCatalog(t.Context(), rotation); err != nil {
+		t.Fatal(err)
+	}
 	promoteTestUser(t)
 	client := papi.NewGachaClient(testConfig.GrpcConn)
 	list := profileCall(t, client.List, &papi.Empty{})
@@ -115,7 +132,9 @@ func TestGachaProbabilityCatalogScenario(t *testing.T) {
 					t.Fatalf("normal gacha %q does not advertise equal rarity-%d card odds (%d): %v", info.GetId(), rarity, individual, entry)
 				}
 			}
-			normal, normalProbability = info, response
+			if info.Id == ordinaryID {
+				normal, normalProbability = info, response
+			}
 		}
 	}
 	if checked == 0 || normal == nil {

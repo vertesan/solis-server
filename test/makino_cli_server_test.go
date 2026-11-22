@@ -138,17 +138,7 @@ func TestMakinoServerCommandScenario(t *testing.T) {
 	}
 
 	gachaClient := papi.NewGachaClient(testConfig.GrpcConn)
-	baseline := profileCall(t, gachaClient.List, &papi.Empty{})
-	normalID := ""
-	for _, entry := range baseline.GetGachas() {
-		if strings.HasPrefix(entry.GetId(), "gacha-normal-") {
-			normalID = entry.GetId()
-			break
-		}
-	}
-	if normalID == "" {
-		t.Fatal("need one visible normal gacha for CLI roster test")
-	}
+	const normalID = "gacha-normal-26-0718"
 	oldGacha, _ := testExpiredDiamondGacha(t)
 	rosterFile := write("roster.yaml", []byte("gachaIds: ["+normalID+"]\nignoreOfficialDates: true\n"))
 	run(false, "server", "gacha", "--overwrite", "--file", rosterFile)

@@ -38,7 +38,7 @@ func ApplyGacha(ctx context.Context, kind, mode string, documents [][]byte) erro
 			if err != nil {
 				return nil, err
 			}
-			if err := validateExplicitGachaRoster(ctx, rotation, &rules); err != nil {
+			if err := validateExplicitGachaRoster(ctx, rotation, &rules, nil); err != nil {
 				return nil, err
 			}
 			return nil, opsolis.UpsertGachaRules(ctx, &rules)
@@ -84,7 +84,7 @@ func ApplyGacha(ctx context.Context, kind, mode string, documents [][]byte) erro
 			if err != nil {
 				return nil, err
 			}
-			if err := validateExplicitGachaRoster(ctx, result, rules); err != nil {
+			if err := validateExplicitGachaRoster(ctx, result, rules, input.GachaIds); err != nil {
 				return nil, err
 			}
 		}

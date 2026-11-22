@@ -28,7 +28,7 @@ func StartServers(base *zap.Logger) (retErr error) {
 	defer func() { retErr = errors.Join(retErr, ownership.Close()) }()
 
 	// init database connection
-	err = db.Initialize(masterdata.Default.Recover)
+	err = db.Initialize(ownership)
 	if err != nil {
 		return fmt.Errorf("failed initializing db: %w", err)
 	}

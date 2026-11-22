@@ -46,15 +46,11 @@ func TestMakinoGachaRotationScenario(t *testing.T) {
 	setRotation(&smodel.GachaCatalog{UseMasterCatalog: true, IgnoreOfficialDates: true})
 	baseline := profileCall(t, client.List, &papi.Empty{})
 	baselineIDs := make(map[string]bool)
-	normalID := ""
 	for _, entry := range baseline.GetGachas() {
 		baselineIDs[entry.GetId()] = true
-		if strings.HasPrefix(entry.GetId(), "gacha-normal-") {
-			normalID = entry.GetId()
-		}
 	}
-	if normalID == "" {
-		t.Fatal("master rotation has no visible normal gacha")
+	if baselineIDs[smodel.PermanentSelectGachaID] {
+		t.Fatal("automatic rotation restored the removed select gacha")
 	}
 	oldGacha, button := testExpiredDiamondGacha(t)
 	rotation := &smodel.GachaCatalog{GachaIds: []string{oldGacha.GetId()}}
@@ -129,7 +125,7 @@ func TestMakinoGachaRotationScenario(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(storedRules, &modifiedRules) {
 		t.Fatalf("gacha rules BSON roundtrip, including integer rarity keys: err=%v", err)
 	}
-	probability := profileCall(t, client.Probability, &papi.GachaProbabilityRequest{GachaId: normalID})
+	probability := profileCall(t, client.Probability, &papi.GachaProbabilityRequest{GachaId: oldGacha.Id})
 	for _, tier := range probability.GetRarityProbabilityInfos() {
 		if int64(tier.GetProbability()) != modifiedRules.StandardCardRarityProbabilities[tier.GetRarity()] {
 			t.Fatalf("probability retained old rules after DB update: %v", tier)

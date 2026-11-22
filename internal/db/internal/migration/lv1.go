@@ -2,31 +2,49 @@ package migration
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/vertesan/solis-server/internal/db/internal/depot"
+	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // server first startup database initialization
-func level1Migration() error {
+func level1Migration(ctx context.Context, owner *masterdata.Ownership) error {
+	if err := seedLevel1Catalogs(ctx); err != nil {
+		return err
+	}
+	// Master publication needs the committed server profile and official packs.
+	if err := update.DataUpdateCheck(); err != nil {
+		return err
+	}
+	if err := seedSelectGacha(ctx, owner); err != nil {
+		return fmt.Errorf("seed select gacha: %w", err)
+	}
+	return opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 1})
+}
+
+func seedLevel1Catalogs(ctx context.Context) error {
 	data, err := loadLevel1Data()
 	if err != nil {
 		return fmt.Errorf("failed to load level 1 migration data: %w", err)
 	}
 
-	return transaction.WithTransaction(context.Background(), func(ctx context.Context) (any, error) {
-		// serverProfile
-		if err := opsolis.DeleteServerProfile(ctx); err != nil {
-			return nil, err
-		}
-		if err := opsolis.InsertServerProfile(ctx, data.serverProfile); err != nil {
+	return transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
+		// A retry can already have published master versions under this profile.
+		if _, err := opsolis.FindServerProfile(ctx); errors.Is(err, mongo.ErrNoDocuments) {
+			if err := opsolis.InsertServerProfile(ctx, data.serverProfile); err != nil {
+				return nil, err
+			}
+		} else if err != nil {
 			return nil, err
 		}
 
@@ -74,10 +92,6 @@ func level1Migration() error {
 			return nil, err
 		}
 
-		// update migration flag
-		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 1}); err != nil {
-			return nil, err
-		}
 		return nil, nil
 	})
 }

@@ -31,13 +31,13 @@ zero-target-score battles must not be treated as automatic score-live clears.
 | --- | ---: | ---: |
 | Generated API surface | 68 | 427 |
 | Registered services | 45 | 279 |
-| Concrete handlers | 45 | 242 |
+| Concrete handlers | 45 | 246 |
 | Entirely unregistered services | 23 | 148 |
-| Missing methods on registered services | 13 | 37 |
-| Total unimplemented RPCs | 36 | 185 |
+| Missing methods on registered services | 12 | 33 |
+| Total unimplemented RPCs | 35 | 181 |
 
 The “Total unimplemented RPCs” service count is the 23 entirely unregistered
-services plus 13 registered services that are only partially implemented.
+services plus 12 registered services that are only partially implemented.
 
 ## Entirely unregistered services
 
@@ -239,11 +239,6 @@ result into the client’s “return to title” response.
   - `/api.Gacha/Exchange`
 - `Home` (1 of 5):
   - `/api.Home/SetReview`
-- `Master` (4 of 5):
-  - `/api.Master/Rule`
-  - `/api.Master/GetInquiryTemplate`
-  - `/api.Master/GetHelpCategory`
-  - `/api.Master/GetVersion`
 - `Migration` (8 of 12):
   - `/api.Migration/LinkApple`
   - `/api.Migration/MigrateApple`

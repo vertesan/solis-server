@@ -1,0 +1,8 @@
+name: セレクトガチャ
+description: 好きな★5アイドルを5人選んでピックアップ！選択はいつでも変更できます。
+assetSource: gacha-select-01-26-0606
+buttons:
+  - id: btn-01-solis-gacha-select
+    source: btn-01-gacha-normal-26-0718
+  - id: btn-10-solis-gacha-select
+    source: btn-10-gacha-normal-26-0718

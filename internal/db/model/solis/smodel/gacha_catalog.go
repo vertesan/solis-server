@@ -2,6 +2,9 @@ package smodel
 
 import "fmt"
 
+// PermanentSelectGachaID is owned by Solis, outside the official gacha-* namespace.
+const PermanentSelectGachaID = "solis-gacha-select"
+
 // GachaCatalog selects the ongoing rotation without altering official master
 // data. Explicit rosters may reopen past events while retaining prerequisites.
 type GachaCatalog struct {

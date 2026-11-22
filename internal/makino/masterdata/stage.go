@@ -230,14 +230,8 @@ func PrepareImport(ctx context.Context, options ImportOptions) (_ *ImportRequest
 		return nil, err
 	}
 	request := &ImportRequest{ID: uuid.NewString(), ExpectedVersion: version, AllowEmpty: options.AllowEmpty}
-	directory, err := StagingDirectory(config.GetDBDir(), request.ID)
+	directory, err := newStagingDirectory(request.ID)
 	if err != nil {
-		return nil, err
-	}
-	if err := os.MkdirAll(filepath.Dir(directory), 0700); err != nil {
-		return nil, err
-	}
-	if err := os.Mkdir(directory, 0700); err != nil {
 		return nil, err
 	}
 	defer func() {
@@ -352,6 +346,10 @@ func stageTable(ctx context.Context, directory string, pack *ptransaction.Master
 	if next == previous {
 		return nil, os.Remove(temporary)
 	}
+	return finishStagedPack(ctx, directory, temporary, pack)
+}
+
+func finishStagedPack(ctx context.Context, directory, temporary string, pack *ptransaction.MasterTagPack) (*StagedPack, error) {
 	count, err := ValidatePack(ctx, temporary, pack.CryptoKey, pack.Type)
 	if err != nil {
 		return nil, err
