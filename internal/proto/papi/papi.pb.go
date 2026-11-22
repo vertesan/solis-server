@@ -70952,6 +70952,118 @@ func (x *RacePhotoInfo) GetAbilities() []*RacePhotoAbilityInfo {
 	return nil
 }
 
+type RefundGetTermResponse struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	EndDatetime              int64                  `protobuf:"varint,1,opt,name=endDatetime,proto3" json:"endDatetime"`
+	StartDatetime            int64                  `protobuf:"varint,2,opt,name=startDatetime,proto3" json:"startDatetime"`
+	ShopInvalidStartDatetime int64                  `protobuf:"varint,3,opt,name=shopInvalidStartDatetime,proto3" json:"shopInvalidStartDatetime"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *RefundGetTermResponse) Reset() {
+	*x = RefundGetTermResponse{}
+	mi := &file_papi_proto_msgTypes[1020]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefundGetTermResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefundGetTermResponse) ProtoMessage() {}
+
+func (x *RefundGetTermResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_papi_proto_msgTypes[1020]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefundGetTermResponse.ProtoReflect.Descriptor instead.
+func (*RefundGetTermResponse) Descriptor() ([]byte, []int) {
+	return file_papi_proto_rawDescGZIP(), []int{1020}
+}
+
+func (x *RefundGetTermResponse) GetEndDatetime() int64 {
+	if x != nil {
+		return x.EndDatetime
+	}
+	return 0
+}
+
+func (x *RefundGetTermResponse) GetStartDatetime() int64 {
+	if x != nil {
+		return x.StartDatetime
+	}
+	return 0
+}
+
+func (x *RefundGetTermResponse) GetShopInvalidStartDatetime() int64 {
+	if x != nil {
+		return x.ShopInvalidStartDatetime
+	}
+	return 0
+}
+
+type RefundGetPaidStoneResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TotalPaidStone   string                 `protobuf:"bytes,1,opt,name=totalPaidStone,proto3" json:"totalPaidStone"`
+	RefundRequestUrl string                 `protobuf:"bytes,2,opt,name=refundRequestUrl,proto3" json:"refundRequestUrl"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RefundGetPaidStoneResponse) Reset() {
+	*x = RefundGetPaidStoneResponse{}
+	mi := &file_papi_proto_msgTypes[1021]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefundGetPaidStoneResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefundGetPaidStoneResponse) ProtoMessage() {}
+
+func (x *RefundGetPaidStoneResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_papi_proto_msgTypes[1021]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefundGetPaidStoneResponse.ProtoReflect.Descriptor instead.
+func (*RefundGetPaidStoneResponse) Descriptor() ([]byte, []int) {
+	return file_papi_proto_rawDescGZIP(), []int{1021}
+}
+
+func (x *RefundGetPaidStoneResponse) GetTotalPaidStone() string {
+	if x != nil {
+		return x.TotalPaidStone
+	}
+	return ""
+}
+
+func (x *RefundGetPaidStoneResponse) GetRefundRequestUrl() string {
+	if x != nil {
+		return x.RefundRequestUrl
+	}
+	return ""
+}
+
 type RouletteTopResponse struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	Id                   string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id"`
@@ -70968,7 +71080,7 @@ type RouletteTopResponse struct {
 
 func (x *RouletteTopResponse) Reset() {
 	*x = RouletteTopResponse{}
-	mi := &file_papi_proto_msgTypes[1020]
+	mi := &file_papi_proto_msgTypes[1022]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -70980,7 +71092,7 @@ func (x *RouletteTopResponse) String() string {
 func (*RouletteTopResponse) ProtoMessage() {}
 
 func (x *RouletteTopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1020]
+	mi := &file_papi_proto_msgTypes[1022]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -70993,7 +71105,7 @@ func (x *RouletteTopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteTopResponse.ProtoReflect.Descriptor instead.
 func (*RouletteTopResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1020}
+	return file_papi_proto_rawDescGZIP(), []int{1022}
 }
 
 func (x *RouletteTopResponse) GetId() string {
@@ -71061,7 +71173,7 @@ type RouletteCheckRequest struct {
 
 func (x *RouletteCheckRequest) Reset() {
 	*x = RouletteCheckRequest{}
-	mi := &file_papi_proto_msgTypes[1021]
+	mi := &file_papi_proto_msgTypes[1023]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71073,7 +71185,7 @@ func (x *RouletteCheckRequest) String() string {
 func (*RouletteCheckRequest) ProtoMessage() {}
 
 func (x *RouletteCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1021]
+	mi := &file_papi_proto_msgTypes[1023]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71086,7 +71198,7 @@ func (x *RouletteCheckRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteCheckRequest.ProtoReflect.Descriptor instead.
 func (*RouletteCheckRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1021}
+	return file_papi_proto_rawDescGZIP(), []int{1023}
 }
 
 func (x *RouletteCheckRequest) GetRouletteId() string {
@@ -71105,7 +71217,7 @@ type RouletteCheckResponse struct {
 
 func (x *RouletteCheckResponse) Reset() {
 	*x = RouletteCheckResponse{}
-	mi := &file_papi_proto_msgTypes[1022]
+	mi := &file_papi_proto_msgTypes[1024]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71117,7 +71229,7 @@ func (x *RouletteCheckResponse) String() string {
 func (*RouletteCheckResponse) ProtoMessage() {}
 
 func (x *RouletteCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1022]
+	mi := &file_papi_proto_msgTypes[1024]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71130,7 +71242,7 @@ func (x *RouletteCheckResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteCheckResponse.ProtoReflect.Descriptor instead.
 func (*RouletteCheckResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1022}
+	return file_papi_proto_rawDescGZIP(), []int{1024}
 }
 
 func (x *RouletteCheckResponse) GetCommonResponse() *CommonResponse {
@@ -71149,7 +71261,7 @@ type RouletteDrawRequest struct {
 
 func (x *RouletteDrawRequest) Reset() {
 	*x = RouletteDrawRequest{}
-	mi := &file_papi_proto_msgTypes[1023]
+	mi := &file_papi_proto_msgTypes[1025]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71161,7 +71273,7 @@ func (x *RouletteDrawRequest) String() string {
 func (*RouletteDrawRequest) ProtoMessage() {}
 
 func (x *RouletteDrawRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1023]
+	mi := &file_papi_proto_msgTypes[1025]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71174,7 +71286,7 @@ func (x *RouletteDrawRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteDrawRequest.ProtoReflect.Descriptor instead.
 func (*RouletteDrawRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1023}
+	return file_papi_proto_rawDescGZIP(), []int{1025}
 }
 
 func (x *RouletteDrawRequest) GetRouletteId() string {
@@ -71198,7 +71310,7 @@ type RouletteDrawResponse struct {
 
 func (x *RouletteDrawResponse) Reset() {
 	*x = RouletteDrawResponse{}
-	mi := &file_papi_proto_msgTypes[1024]
+	mi := &file_papi_proto_msgTypes[1026]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71210,7 +71322,7 @@ func (x *RouletteDrawResponse) String() string {
 func (*RouletteDrawResponse) ProtoMessage() {}
 
 func (x *RouletteDrawResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1024]
+	mi := &file_papi_proto_msgTypes[1026]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71223,7 +71335,7 @@ func (x *RouletteDrawResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteDrawResponse.ProtoReflect.Descriptor instead.
 func (*RouletteDrawResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1024}
+	return file_papi_proto_rawDescGZIP(), []int{1026}
 }
 
 func (x *RouletteDrawResponse) GetRewardResults() []*ptransaction.RewardResult {
@@ -71279,7 +71391,7 @@ type RouletteReward struct {
 
 func (x *RouletteReward) Reset() {
 	*x = RouletteReward{}
-	mi := &file_papi_proto_msgTypes[1025]
+	mi := &file_papi_proto_msgTypes[1027]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71291,7 +71403,7 @@ func (x *RouletteReward) String() string {
 func (*RouletteReward) ProtoMessage() {}
 
 func (x *RouletteReward) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1025]
+	mi := &file_papi_proto_msgTypes[1027]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71304,7 +71416,7 @@ func (x *RouletteReward) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteReward.ProtoReflect.Descriptor instead.
 func (*RouletteReward) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1025}
+	return file_papi_proto_rawDescGZIP(), []int{1027}
 }
 
 func (x *RouletteReward) GetReward() *ptransaction.Reward {
@@ -71350,7 +71462,7 @@ type RouletteEffectInfo struct {
 
 func (x *RouletteEffectInfo) Reset() {
 	*x = RouletteEffectInfo{}
-	mi := &file_papi_proto_msgTypes[1026]
+	mi := &file_papi_proto_msgTypes[1028]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71362,7 +71474,7 @@ func (x *RouletteEffectInfo) String() string {
 func (*RouletteEffectInfo) ProtoMessage() {}
 
 func (x *RouletteEffectInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1026]
+	mi := &file_papi_proto_msgTypes[1028]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71375,7 +71487,7 @@ func (x *RouletteEffectInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RouletteEffectInfo.ProtoReflect.Descriptor instead.
 func (*RouletteEffectInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1026}
+	return file_papi_proto_rawDescGZIP(), []int{1028}
 }
 
 func (x *RouletteEffectInfo) GetSpecialEffectType() penum.RouletteSpecialEffectType {
@@ -71485,7 +71597,7 @@ type SalaryGetPayslipRequest struct {
 
 func (x *SalaryGetPayslipRequest) Reset() {
 	*x = SalaryGetPayslipRequest{}
-	mi := &file_papi_proto_msgTypes[1027]
+	mi := &file_papi_proto_msgTypes[1029]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71497,7 +71609,7 @@ func (x *SalaryGetPayslipRequest) String() string {
 func (*SalaryGetPayslipRequest) ProtoMessage() {}
 
 func (x *SalaryGetPayslipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1027]
+	mi := &file_papi_proto_msgTypes[1029]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71510,7 +71622,7 @@ func (x *SalaryGetPayslipRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalaryGetPayslipRequest.ProtoReflect.Descriptor instead.
 func (*SalaryGetPayslipRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1027}
+	return file_papi_proto_rawDescGZIP(), []int{1029}
 }
 
 func (x *SalaryGetPayslipRequest) GetYearMonths() []int32 {
@@ -71530,7 +71642,7 @@ type SalaryGetPayslipResponse struct {
 
 func (x *SalaryGetPayslipResponse) Reset() {
 	*x = SalaryGetPayslipResponse{}
-	mi := &file_papi_proto_msgTypes[1028]
+	mi := &file_papi_proto_msgTypes[1030]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71542,7 +71654,7 @@ func (x *SalaryGetPayslipResponse) String() string {
 func (*SalaryGetPayslipResponse) ProtoMessage() {}
 
 func (x *SalaryGetPayslipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1028]
+	mi := &file_papi_proto_msgTypes[1030]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71555,7 +71667,7 @@ func (x *SalaryGetPayslipResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalaryGetPayslipResponse.ProtoReflect.Descriptor instead.
 func (*SalaryGetPayslipResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1028}
+	return file_papi_proto_rawDescGZIP(), []int{1030}
 }
 
 func (x *SalaryGetPayslipResponse) GetPayslips() []*ptransaction.Payslip {
@@ -71582,7 +71694,7 @@ type SalaryPayRequest struct {
 
 func (x *SalaryPayRequest) Reset() {
 	*x = SalaryPayRequest{}
-	mi := &file_papi_proto_msgTypes[1029]
+	mi := &file_papi_proto_msgTypes[1031]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71594,7 +71706,7 @@ func (x *SalaryPayRequest) String() string {
 func (*SalaryPayRequest) ProtoMessage() {}
 
 func (x *SalaryPayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1029]
+	mi := &file_papi_proto_msgTypes[1031]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71607,7 +71719,7 @@ func (x *SalaryPayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalaryPayRequest.ProtoReflect.Descriptor instead.
 func (*SalaryPayRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1029}
+	return file_papi_proto_rawDescGZIP(), []int{1031}
 }
 
 func (x *SalaryPayRequest) GetYear() int32 {
@@ -71634,7 +71746,7 @@ type SalaryPayResponse struct {
 
 func (x *SalaryPayResponse) Reset() {
 	*x = SalaryPayResponse{}
-	mi := &file_papi_proto_msgTypes[1030]
+	mi := &file_papi_proto_msgTypes[1032]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71646,7 +71758,7 @@ func (x *SalaryPayResponse) String() string {
 func (*SalaryPayResponse) ProtoMessage() {}
 
 func (x *SalaryPayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1030]
+	mi := &file_papi_proto_msgTypes[1032]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71659,7 +71771,7 @@ func (x *SalaryPayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalaryPayResponse.ProtoReflect.Descriptor instead.
 func (*SalaryPayResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1030}
+	return file_papi_proto_rawDescGZIP(), []int{1032}
 }
 
 func (x *SalaryPayResponse) GetPayslip() *ptransaction.Payslip {
@@ -71685,7 +71797,7 @@ type SatelliteInitCodeRequest struct {
 
 func (x *SatelliteInitCodeRequest) Reset() {
 	*x = SatelliteInitCodeRequest{}
-	mi := &file_papi_proto_msgTypes[1031]
+	mi := &file_papi_proto_msgTypes[1033]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71697,7 +71809,7 @@ func (x *SatelliteInitCodeRequest) String() string {
 func (*SatelliteInitCodeRequest) ProtoMessage() {}
 
 func (x *SatelliteInitCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1031]
+	mi := &file_papi_proto_msgTypes[1033]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71710,7 +71822,7 @@ func (x *SatelliteInitCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SatelliteInitCodeRequest.ProtoReflect.Descriptor instead.
 func (*SatelliteInitCodeRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1031}
+	return file_papi_proto_rawDescGZIP(), []int{1033}
 }
 
 func (x *SatelliteInitCodeRequest) GetSatelliteId() string {
@@ -71730,7 +71842,7 @@ type SatelliteInitCodeResponse struct {
 
 func (x *SatelliteInitCodeResponse) Reset() {
 	*x = SatelliteInitCodeResponse{}
-	mi := &file_papi_proto_msgTypes[1032]
+	mi := &file_papi_proto_msgTypes[1034]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71742,7 +71854,7 @@ func (x *SatelliteInitCodeResponse) String() string {
 func (*SatelliteInitCodeResponse) ProtoMessage() {}
 
 func (x *SatelliteInitCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1032]
+	mi := &file_papi_proto_msgTypes[1034]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71755,7 +71867,7 @@ func (x *SatelliteInitCodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SatelliteInitCodeResponse.ProtoReflect.Descriptor instead.
 func (*SatelliteInitCodeResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1032}
+	return file_papi_proto_rawDescGZIP(), []int{1034}
 }
 
 func (x *SatelliteInitCodeResponse) GetCode() string {
@@ -71782,7 +71894,7 @@ type ShelfTopResponse struct {
 
 func (x *ShelfTopResponse) Reset() {
 	*x = ShelfTopResponse{}
-	mi := &file_papi_proto_msgTypes[1033]
+	mi := &file_papi_proto_msgTypes[1035]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71794,7 +71906,7 @@ func (x *ShelfTopResponse) String() string {
 func (*ShelfTopResponse) ProtoMessage() {}
 
 func (x *ShelfTopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1033]
+	mi := &file_papi_proto_msgTypes[1035]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71807,7 +71919,7 @@ func (x *ShelfTopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfTopResponse.ProtoReflect.Descriptor instead.
 func (*ShelfTopResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1033}
+	return file_papi_proto_rawDescGZIP(), []int{1035}
 }
 
 func (x *ShelfTopResponse) GetShelfInfo() *ShelfInfo {
@@ -71833,7 +71945,7 @@ type ShelfAlbumTopRequest struct {
 
 func (x *ShelfAlbumTopRequest) Reset() {
 	*x = ShelfAlbumTopRequest{}
-	mi := &file_papi_proto_msgTypes[1034]
+	mi := &file_papi_proto_msgTypes[1036]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71845,7 +71957,7 @@ func (x *ShelfAlbumTopRequest) String() string {
 func (*ShelfAlbumTopRequest) ProtoMessage() {}
 
 func (x *ShelfAlbumTopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1034]
+	mi := &file_papi_proto_msgTypes[1036]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71858,7 +71970,7 @@ func (x *ShelfAlbumTopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfAlbumTopRequest.ProtoReflect.Descriptor instead.
 func (*ShelfAlbumTopRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1034}
+	return file_papi_proto_rawDescGZIP(), []int{1036}
 }
 
 func (x *ShelfAlbumTopRequest) GetShelfAlbumId() string {
@@ -71881,7 +71993,7 @@ type ShelfAlbumTopResponse struct {
 
 func (x *ShelfAlbumTopResponse) Reset() {
 	*x = ShelfAlbumTopResponse{}
-	mi := &file_papi_proto_msgTypes[1035]
+	mi := &file_papi_proto_msgTypes[1037]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71893,7 +72005,7 @@ func (x *ShelfAlbumTopResponse) String() string {
 func (*ShelfAlbumTopResponse) ProtoMessage() {}
 
 func (x *ShelfAlbumTopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1035]
+	mi := &file_papi_proto_msgTypes[1037]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71906,7 +72018,7 @@ func (x *ShelfAlbumTopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfAlbumTopResponse.ProtoReflect.Descriptor instead.
 func (*ShelfAlbumTopResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1035}
+	return file_papi_proto_rawDescGZIP(), []int{1037}
 }
 
 func (x *ShelfAlbumTopResponse) GetTemplateInfos() []*ShelfTemplateInfo {
@@ -71954,7 +72066,7 @@ type ShelfCheckShootingRequest struct {
 
 func (x *ShelfCheckShootingRequest) Reset() {
 	*x = ShelfCheckShootingRequest{}
-	mi := &file_papi_proto_msgTypes[1036]
+	mi := &file_papi_proto_msgTypes[1038]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -71966,7 +72078,7 @@ func (x *ShelfCheckShootingRequest) String() string {
 func (*ShelfCheckShootingRequest) ProtoMessage() {}
 
 func (x *ShelfCheckShootingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1036]
+	mi := &file_papi_proto_msgTypes[1038]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -71979,7 +72091,7 @@ func (x *ShelfCheckShootingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfCheckShootingRequest.ProtoReflect.Descriptor instead.
 func (*ShelfCheckShootingRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1036}
+	return file_papi_proto_rawDescGZIP(), []int{1038}
 }
 
 func (x *ShelfCheckShootingRequest) GetShelfAlbumId() string {
@@ -72005,7 +72117,7 @@ type ShelfCheckShootingResponse struct {
 
 func (x *ShelfCheckShootingResponse) Reset() {
 	*x = ShelfCheckShootingResponse{}
-	mi := &file_papi_proto_msgTypes[1037]
+	mi := &file_papi_proto_msgTypes[1039]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72017,7 +72129,7 @@ func (x *ShelfCheckShootingResponse) String() string {
 func (*ShelfCheckShootingResponse) ProtoMessage() {}
 
 func (x *ShelfCheckShootingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1037]
+	mi := &file_papi_proto_msgTypes[1039]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72030,7 +72142,7 @@ func (x *ShelfCheckShootingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfCheckShootingResponse.ProtoReflect.Descriptor instead.
 func (*ShelfCheckShootingResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1037}
+	return file_papi_proto_rawDescGZIP(), []int{1039}
 }
 
 func (x *ShelfCheckShootingResponse) GetCommonResponse() *CommonResponse {
@@ -72051,7 +72163,7 @@ type ShelfSavePhotoRequest struct {
 
 func (x *ShelfSavePhotoRequest) Reset() {
 	*x = ShelfSavePhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1038]
+	mi := &file_papi_proto_msgTypes[1040]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72063,7 +72175,7 @@ func (x *ShelfSavePhotoRequest) String() string {
 func (*ShelfSavePhotoRequest) ProtoMessage() {}
 
 func (x *ShelfSavePhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1038]
+	mi := &file_papi_proto_msgTypes[1040]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72076,7 +72188,7 @@ func (x *ShelfSavePhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSavePhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShelfSavePhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1038}
+	return file_papi_proto_rawDescGZIP(), []int{1040}
 }
 
 func (x *ShelfSavePhotoRequest) GetShelfAlbumId() string {
@@ -72109,7 +72221,7 @@ type ShelfSavePhotoResponse struct {
 
 func (x *ShelfSavePhotoResponse) Reset() {
 	*x = ShelfSavePhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1039]
+	mi := &file_papi_proto_msgTypes[1041]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72121,7 +72233,7 @@ func (x *ShelfSavePhotoResponse) String() string {
 func (*ShelfSavePhotoResponse) ProtoMessage() {}
 
 func (x *ShelfSavePhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1039]
+	mi := &file_papi_proto_msgTypes[1041]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72134,7 +72246,7 @@ func (x *ShelfSavePhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSavePhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShelfSavePhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1039}
+	return file_papi_proto_rawDescGZIP(), []int{1041}
 }
 
 func (x *ShelfSavePhotoResponse) GetCommonResponse() *CommonResponse {
@@ -72156,7 +72268,7 @@ type ShelfSetPhotoRequest struct {
 
 func (x *ShelfSetPhotoRequest) Reset() {
 	*x = ShelfSetPhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1040]
+	mi := &file_papi_proto_msgTypes[1042]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72168,7 +72280,7 @@ func (x *ShelfSetPhotoRequest) String() string {
 func (*ShelfSetPhotoRequest) ProtoMessage() {}
 
 func (x *ShelfSetPhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1040]
+	mi := &file_papi_proto_msgTypes[1042]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72181,7 +72293,7 @@ func (x *ShelfSetPhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSetPhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShelfSetPhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1040}
+	return file_papi_proto_rawDescGZIP(), []int{1042}
 }
 
 func (x *ShelfSetPhotoRequest) GetShelfAlbumId() string {
@@ -72221,7 +72333,7 @@ type ShelfSetPhotoResponse struct {
 
 func (x *ShelfSetPhotoResponse) Reset() {
 	*x = ShelfSetPhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1041]
+	mi := &file_papi_proto_msgTypes[1043]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72233,7 +72345,7 @@ func (x *ShelfSetPhotoResponse) String() string {
 func (*ShelfSetPhotoResponse) ProtoMessage() {}
 
 func (x *ShelfSetPhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1041]
+	mi := &file_papi_proto_msgTypes[1043]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72246,7 +72358,7 @@ func (x *ShelfSetPhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSetPhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShelfSetPhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1041}
+	return file_papi_proto_rawDescGZIP(), []int{1043}
 }
 
 func (x *ShelfSetPhotoResponse) GetCommonResponse() *CommonResponse {
@@ -72266,7 +72378,7 @@ type ShelfCreatePhotoRequest struct {
 
 func (x *ShelfCreatePhotoRequest) Reset() {
 	*x = ShelfCreatePhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1042]
+	mi := &file_papi_proto_msgTypes[1044]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72278,7 +72390,7 @@ func (x *ShelfCreatePhotoRequest) String() string {
 func (*ShelfCreatePhotoRequest) ProtoMessage() {}
 
 func (x *ShelfCreatePhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1042]
+	mi := &file_papi_proto_msgTypes[1044]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72291,7 +72403,7 @@ func (x *ShelfCreatePhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfCreatePhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShelfCreatePhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1042}
+	return file_papi_proto_rawDescGZIP(), []int{1044}
 }
 
 func (x *ShelfCreatePhotoRequest) GetShelfAlbumId() string {
@@ -72319,7 +72431,7 @@ type ShelfCreatePhotoResponse struct {
 
 func (x *ShelfCreatePhotoResponse) Reset() {
 	*x = ShelfCreatePhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1043]
+	mi := &file_papi_proto_msgTypes[1045]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72331,7 +72443,7 @@ func (x *ShelfCreatePhotoResponse) String() string {
 func (*ShelfCreatePhotoResponse) ProtoMessage() {}
 
 func (x *ShelfCreatePhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1043]
+	mi := &file_papi_proto_msgTypes[1045]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72344,7 +72456,7 @@ func (x *ShelfCreatePhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfCreatePhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShelfCreatePhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1043}
+	return file_papi_proto_rawDescGZIP(), []int{1045}
 }
 
 func (x *ShelfCreatePhotoResponse) GetPhoto() *ptransaction.UserPhoto {
@@ -72378,7 +72490,7 @@ type ShelfCreateAlbumPhotoRequest struct {
 
 func (x *ShelfCreateAlbumPhotoRequest) Reset() {
 	*x = ShelfCreateAlbumPhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1044]
+	mi := &file_papi_proto_msgTypes[1046]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72390,7 +72502,7 @@ func (x *ShelfCreateAlbumPhotoRequest) String() string {
 func (*ShelfCreateAlbumPhotoRequest) ProtoMessage() {}
 
 func (x *ShelfCreateAlbumPhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1044]
+	mi := &file_papi_proto_msgTypes[1046]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72403,7 +72515,7 @@ func (x *ShelfCreateAlbumPhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfCreateAlbumPhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShelfCreateAlbumPhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1044}
+	return file_papi_proto_rawDescGZIP(), []int{1046}
 }
 
 func (x *ShelfCreateAlbumPhotoRequest) GetShelfAlbumId() string {
@@ -72431,7 +72543,7 @@ type ShelfCreateAlbumPhotoResponse struct {
 
 func (x *ShelfCreateAlbumPhotoResponse) Reset() {
 	*x = ShelfCreateAlbumPhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1045]
+	mi := &file_papi_proto_msgTypes[1047]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72443,7 +72555,7 @@ func (x *ShelfCreateAlbumPhotoResponse) String() string {
 func (*ShelfCreateAlbumPhotoResponse) ProtoMessage() {}
 
 func (x *ShelfCreateAlbumPhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1045]
+	mi := &file_papi_proto_msgTypes[1047]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72456,7 +72568,7 @@ func (x *ShelfCreateAlbumPhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfCreateAlbumPhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShelfCreateAlbumPhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1045}
+	return file_papi_proto_rawDescGZIP(), []int{1047}
 }
 
 func (x *ShelfCreateAlbumPhotoResponse) GetPhoto() *ptransaction.UserPhoto {
@@ -72490,7 +72602,7 @@ type ShelfDeletePhotoRequest struct {
 
 func (x *ShelfDeletePhotoRequest) Reset() {
 	*x = ShelfDeletePhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1046]
+	mi := &file_papi_proto_msgTypes[1048]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72502,7 +72614,7 @@ func (x *ShelfDeletePhotoRequest) String() string {
 func (*ShelfDeletePhotoRequest) ProtoMessage() {}
 
 func (x *ShelfDeletePhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1046]
+	mi := &file_papi_proto_msgTypes[1048]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72515,7 +72627,7 @@ func (x *ShelfDeletePhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfDeletePhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShelfDeletePhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1046}
+	return file_papi_proto_rawDescGZIP(), []int{1048}
 }
 
 func (x *ShelfDeletePhotoRequest) GetShelfAlbumId() string {
@@ -72541,7 +72653,7 @@ type ShelfDeletePhotoResponse struct {
 
 func (x *ShelfDeletePhotoResponse) Reset() {
 	*x = ShelfDeletePhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1047]
+	mi := &file_papi_proto_msgTypes[1049]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72553,7 +72665,7 @@ func (x *ShelfDeletePhotoResponse) String() string {
 func (*ShelfDeletePhotoResponse) ProtoMessage() {}
 
 func (x *ShelfDeletePhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1047]
+	mi := &file_papi_proto_msgTypes[1049]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72566,7 +72678,7 @@ func (x *ShelfDeletePhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfDeletePhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShelfDeletePhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1047}
+	return file_papi_proto_rawDescGZIP(), []int{1049}
 }
 
 func (x *ShelfDeletePhotoResponse) GetCommonResponse() *CommonResponse {
@@ -72586,7 +72698,7 @@ type ShelfSwitchTemplateRequest struct {
 
 func (x *ShelfSwitchTemplateRequest) Reset() {
 	*x = ShelfSwitchTemplateRequest{}
-	mi := &file_papi_proto_msgTypes[1048]
+	mi := &file_papi_proto_msgTypes[1050]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72598,7 +72710,7 @@ func (x *ShelfSwitchTemplateRequest) String() string {
 func (*ShelfSwitchTemplateRequest) ProtoMessage() {}
 
 func (x *ShelfSwitchTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1048]
+	mi := &file_papi_proto_msgTypes[1050]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72611,7 +72723,7 @@ func (x *ShelfSwitchTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSwitchTemplateRequest.ProtoReflect.Descriptor instead.
 func (*ShelfSwitchTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1048}
+	return file_papi_proto_rawDescGZIP(), []int{1050}
 }
 
 func (x *ShelfSwitchTemplateRequest) GetShelfAlbumId() string {
@@ -72637,7 +72749,7 @@ type ShelfSwitchTemplateResponse struct {
 
 func (x *ShelfSwitchTemplateResponse) Reset() {
 	*x = ShelfSwitchTemplateResponse{}
-	mi := &file_papi_proto_msgTypes[1049]
+	mi := &file_papi_proto_msgTypes[1051]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72649,7 +72761,7 @@ func (x *ShelfSwitchTemplateResponse) String() string {
 func (*ShelfSwitchTemplateResponse) ProtoMessage() {}
 
 func (x *ShelfSwitchTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1049]
+	mi := &file_papi_proto_msgTypes[1051]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72662,7 +72774,7 @@ func (x *ShelfSwitchTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSwitchTemplateResponse.ProtoReflect.Descriptor instead.
 func (*ShelfSwitchTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1049}
+	return file_papi_proto_rawDescGZIP(), []int{1051}
 }
 
 func (x *ShelfSwitchTemplateResponse) GetCommonResponse() *CommonResponse {
@@ -72682,7 +72794,7 @@ type ShelfUnsetPhotoRequest struct {
 
 func (x *ShelfUnsetPhotoRequest) Reset() {
 	*x = ShelfUnsetPhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1050]
+	mi := &file_papi_proto_msgTypes[1052]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72694,7 +72806,7 @@ func (x *ShelfUnsetPhotoRequest) String() string {
 func (*ShelfUnsetPhotoRequest) ProtoMessage() {}
 
 func (x *ShelfUnsetPhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1050]
+	mi := &file_papi_proto_msgTypes[1052]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72707,7 +72819,7 @@ func (x *ShelfUnsetPhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfUnsetPhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShelfUnsetPhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1050}
+	return file_papi_proto_rawDescGZIP(), []int{1052}
 }
 
 func (x *ShelfUnsetPhotoRequest) GetShelfAlbumId() string {
@@ -72733,7 +72845,7 @@ type ShelfUnsetPhotoResponse struct {
 
 func (x *ShelfUnsetPhotoResponse) Reset() {
 	*x = ShelfUnsetPhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1051]
+	mi := &file_papi_proto_msgTypes[1053]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72745,7 +72857,7 @@ func (x *ShelfUnsetPhotoResponse) String() string {
 func (*ShelfUnsetPhotoResponse) ProtoMessage() {}
 
 func (x *ShelfUnsetPhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1051]
+	mi := &file_papi_proto_msgTypes[1053]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72758,7 +72870,7 @@ func (x *ShelfUnsetPhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfUnsetPhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShelfUnsetPhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1051}
+	return file_papi_proto_rawDescGZIP(), []int{1053}
 }
 
 func (x *ShelfUnsetPhotoResponse) GetCommonResponse() *CommonResponse {
@@ -72780,7 +72892,7 @@ type ShelfTemplateInfo struct {
 
 func (x *ShelfTemplateInfo) Reset() {
 	*x = ShelfTemplateInfo{}
-	mi := &file_papi_proto_msgTypes[1052]
+	mi := &file_papi_proto_msgTypes[1054]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72792,7 +72904,7 @@ func (x *ShelfTemplateInfo) String() string {
 func (*ShelfTemplateInfo) ProtoMessage() {}
 
 func (x *ShelfTemplateInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1052]
+	mi := &file_papi_proto_msgTypes[1054]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72805,7 +72917,7 @@ func (x *ShelfTemplateInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfTemplateInfo.ProtoReflect.Descriptor instead.
 func (*ShelfTemplateInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1052}
+	return file_papi_proto_rawDescGZIP(), []int{1054}
 }
 
 func (x *ShelfTemplateInfo) GetTemplateId() string {
@@ -72848,7 +72960,7 @@ type ShelfAlbumSlotInfo struct {
 
 func (x *ShelfAlbumSlotInfo) Reset() {
 	*x = ShelfAlbumSlotInfo{}
-	mi := &file_papi_proto_msgTypes[1053]
+	mi := &file_papi_proto_msgTypes[1055]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72860,7 +72972,7 @@ func (x *ShelfAlbumSlotInfo) String() string {
 func (*ShelfAlbumSlotInfo) ProtoMessage() {}
 
 func (x *ShelfAlbumSlotInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1053]
+	mi := &file_papi_proto_msgTypes[1055]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72873,7 +72985,7 @@ func (x *ShelfAlbumSlotInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfAlbumSlotInfo.ProtoReflect.Descriptor instead.
 func (*ShelfAlbumSlotInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1053}
+	return file_papi_proto_rawDescGZIP(), []int{1055}
 }
 
 func (x *ShelfAlbumSlotInfo) GetSlotNumber() int32 {
@@ -72915,7 +73027,7 @@ type ShelfSavePhotoParam struct {
 
 func (x *ShelfSavePhotoParam) Reset() {
 	*x = ShelfSavePhotoParam{}
-	mi := &file_papi_proto_msgTypes[1054]
+	mi := &file_papi_proto_msgTypes[1056]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72927,7 +73039,7 @@ func (x *ShelfSavePhotoParam) String() string {
 func (*ShelfSavePhotoParam) ProtoMessage() {}
 
 func (x *ShelfSavePhotoParam) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1054]
+	mi := &file_papi_proto_msgTypes[1056]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72940,7 +73052,7 @@ func (x *ShelfSavePhotoParam) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShelfSavePhotoParam.ProtoReflect.Descriptor instead.
 func (*ShelfSavePhotoParam) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1054}
+	return file_papi_proto_rawDescGZIP(), []int{1056}
 }
 
 func (x *ShelfSavePhotoParam) GetAssetId() string {
@@ -72977,7 +73089,7 @@ type ShopListResponse struct {
 
 func (x *ShopListResponse) Reset() {
 	*x = ShopListResponse{}
-	mi := &file_papi_proto_msgTypes[1055]
+	mi := &file_papi_proto_msgTypes[1057]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72989,7 +73101,7 @@ func (x *ShopListResponse) String() string {
 func (*ShopListResponse) ProtoMessage() {}
 
 func (x *ShopListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1055]
+	mi := &file_papi_proto_msgTypes[1057]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73002,7 +73114,7 @@ func (x *ShopListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopListResponse.ProtoReflect.Descriptor instead.
 func (*ShopListResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1055}
+	return file_papi_proto_rawDescGZIP(), []int{1057}
 }
 
 func (x *ShopListResponse) GetShops() []*ShopInfo {
@@ -73049,7 +73161,7 @@ type ShopListItemRequest struct {
 
 func (x *ShopListItemRequest) Reset() {
 	*x = ShopListItemRequest{}
-	mi := &file_papi_proto_msgTypes[1056]
+	mi := &file_papi_proto_msgTypes[1058]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73061,7 +73173,7 @@ func (x *ShopListItemRequest) String() string {
 func (*ShopListItemRequest) ProtoMessage() {}
 
 func (x *ShopListItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1056]
+	mi := &file_papi_proto_msgTypes[1058]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73074,7 +73186,7 @@ func (x *ShopListItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopListItemRequest.ProtoReflect.Descriptor instead.
 func (*ShopListItemRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1056}
+	return file_papi_proto_rawDescGZIP(), []int{1058}
 }
 
 func (x *ShopListItemRequest) GetShopId() string {
@@ -73094,7 +73206,7 @@ type ShopListItemResponse struct {
 
 func (x *ShopListItemResponse) Reset() {
 	*x = ShopListItemResponse{}
-	mi := &file_papi_proto_msgTypes[1057]
+	mi := &file_papi_proto_msgTypes[1059]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73106,7 +73218,7 @@ func (x *ShopListItemResponse) String() string {
 func (*ShopListItemResponse) ProtoMessage() {}
 
 func (x *ShopListItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1057]
+	mi := &file_papi_proto_msgTypes[1059]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73119,7 +73231,7 @@ func (x *ShopListItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopListItemResponse.ProtoReflect.Descriptor instead.
 func (*ShopListItemResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1057}
+	return file_papi_proto_rawDescGZIP(), []int{1059}
 }
 
 func (x *ShopListItemResponse) GetShopItems() []*ShopItem {
@@ -73145,7 +73257,7 @@ type ShopGetLoginBonusPackageItemRequest struct {
 
 func (x *ShopGetLoginBonusPackageItemRequest) Reset() {
 	*x = ShopGetLoginBonusPackageItemRequest{}
-	mi := &file_papi_proto_msgTypes[1058]
+	mi := &file_papi_proto_msgTypes[1060]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73157,7 +73269,7 @@ func (x *ShopGetLoginBonusPackageItemRequest) String() string {
 func (*ShopGetLoginBonusPackageItemRequest) ProtoMessage() {}
 
 func (x *ShopGetLoginBonusPackageItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1058]
+	mi := &file_papi_proto_msgTypes[1060]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73170,7 +73282,7 @@ func (x *ShopGetLoginBonusPackageItemRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ShopGetLoginBonusPackageItemRequest.ProtoReflect.Descriptor instead.
 func (*ShopGetLoginBonusPackageItemRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1058}
+	return file_papi_proto_rawDescGZIP(), []int{1060}
 }
 
 func (x *ShopGetLoginBonusPackageItemRequest) GetShopId() string {
@@ -73190,7 +73302,7 @@ type ShopGetLoginBonusPackageItemResponse struct {
 
 func (x *ShopGetLoginBonusPackageItemResponse) Reset() {
 	*x = ShopGetLoginBonusPackageItemResponse{}
-	mi := &file_papi_proto_msgTypes[1059]
+	mi := &file_papi_proto_msgTypes[1061]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73202,7 +73314,7 @@ func (x *ShopGetLoginBonusPackageItemResponse) String() string {
 func (*ShopGetLoginBonusPackageItemResponse) ProtoMessage() {}
 
 func (x *ShopGetLoginBonusPackageItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1059]
+	mi := &file_papi_proto_msgTypes[1061]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73215,7 +73327,7 @@ func (x *ShopGetLoginBonusPackageItemResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ShopGetLoginBonusPackageItemResponse.ProtoReflect.Descriptor instead.
 func (*ShopGetLoginBonusPackageItemResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1059}
+	return file_papi_proto_rawDescGZIP(), []int{1061}
 }
 
 func (x *ShopGetLoginBonusPackageItemResponse) GetLoginBonusPackageItem() *LoginBonusPackageItem {
@@ -73241,7 +73353,7 @@ type ShopGetConditionRewardPackageItemRequest struct {
 
 func (x *ShopGetConditionRewardPackageItemRequest) Reset() {
 	*x = ShopGetConditionRewardPackageItemRequest{}
-	mi := &file_papi_proto_msgTypes[1060]
+	mi := &file_papi_proto_msgTypes[1062]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73253,7 +73365,7 @@ func (x *ShopGetConditionRewardPackageItemRequest) String() string {
 func (*ShopGetConditionRewardPackageItemRequest) ProtoMessage() {}
 
 func (x *ShopGetConditionRewardPackageItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1060]
+	mi := &file_papi_proto_msgTypes[1062]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73266,7 +73378,7 @@ func (x *ShopGetConditionRewardPackageItemRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ShopGetConditionRewardPackageItemRequest.ProtoReflect.Descriptor instead.
 func (*ShopGetConditionRewardPackageItemRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1060}
+	return file_papi_proto_rawDescGZIP(), []int{1062}
 }
 
 func (x *ShopGetConditionRewardPackageItemRequest) GetShopId() string {
@@ -73286,7 +73398,7 @@ type ShopGetConditionRewardPackageItemResponse struct {
 
 func (x *ShopGetConditionRewardPackageItemResponse) Reset() {
 	*x = ShopGetConditionRewardPackageItemResponse{}
-	mi := &file_papi_proto_msgTypes[1061]
+	mi := &file_papi_proto_msgTypes[1063]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73298,7 +73410,7 @@ func (x *ShopGetConditionRewardPackageItemResponse) String() string {
 func (*ShopGetConditionRewardPackageItemResponse) ProtoMessage() {}
 
 func (x *ShopGetConditionRewardPackageItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1061]
+	mi := &file_papi_proto_msgTypes[1063]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73311,7 +73423,7 @@ func (x *ShopGetConditionRewardPackageItemResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use ShopGetConditionRewardPackageItemResponse.ProtoReflect.Descriptor instead.
 func (*ShopGetConditionRewardPackageItemResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1061}
+	return file_papi_proto_rawDescGZIP(), []int{1063}
 }
 
 func (x *ShopGetConditionRewardPackageItemResponse) GetConditionRewardPackageItem() *ConditionRewardPackageItem {
@@ -73337,7 +73449,7 @@ type ShopPurchaseRequest struct {
 
 func (x *ShopPurchaseRequest) Reset() {
 	*x = ShopPurchaseRequest{}
-	mi := &file_papi_proto_msgTypes[1062]
+	mi := &file_papi_proto_msgTypes[1064]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73349,7 +73461,7 @@ func (x *ShopPurchaseRequest) String() string {
 func (*ShopPurchaseRequest) ProtoMessage() {}
 
 func (x *ShopPurchaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1062]
+	mi := &file_papi_proto_msgTypes[1064]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73362,7 +73474,7 @@ func (x *ShopPurchaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopPurchaseRequest.ProtoReflect.Descriptor instead.
 func (*ShopPurchaseRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1062}
+	return file_papi_proto_rawDescGZIP(), []int{1064}
 }
 
 func (x *ShopPurchaseRequest) GetShopItemId() string {
@@ -73382,7 +73494,7 @@ type ShopPurchaseResponse struct {
 
 func (x *ShopPurchaseResponse) Reset() {
 	*x = ShopPurchaseResponse{}
-	mi := &file_papi_proto_msgTypes[1063]
+	mi := &file_papi_proto_msgTypes[1065]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73394,7 +73506,7 @@ func (x *ShopPurchaseResponse) String() string {
 func (*ShopPurchaseResponse) ProtoMessage() {}
 
 func (x *ShopPurchaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1063]
+	mi := &file_papi_proto_msgTypes[1065]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73407,7 +73519,7 @@ func (x *ShopPurchaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopPurchaseResponse.ProtoReflect.Descriptor instead.
 func (*ShopPurchaseResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1063}
+	return file_papi_proto_rawDescGZIP(), []int{1065}
 }
 
 func (x *ShopPurchaseResponse) GetRewards() []*ptransaction.RewardResult {
@@ -73433,7 +73545,7 @@ type ShopRegisterPurchaseTransactionRequest struct {
 
 func (x *ShopRegisterPurchaseTransactionRequest) Reset() {
 	*x = ShopRegisterPurchaseTransactionRequest{}
-	mi := &file_papi_proto_msgTypes[1064]
+	mi := &file_papi_proto_msgTypes[1066]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73445,7 +73557,7 @@ func (x *ShopRegisterPurchaseTransactionRequest) String() string {
 func (*ShopRegisterPurchaseTransactionRequest) ProtoMessage() {}
 
 func (x *ShopRegisterPurchaseTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1064]
+	mi := &file_papi_proto_msgTypes[1066]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73458,7 +73570,7 @@ func (x *ShopRegisterPurchaseTransactionRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ShopRegisterPurchaseTransactionRequest.ProtoReflect.Descriptor instead.
 func (*ShopRegisterPurchaseTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1064}
+	return file_papi_proto_rawDescGZIP(), []int{1066}
 }
 
 func (x *ShopRegisterPurchaseTransactionRequest) GetShopItemId() string {
@@ -73478,7 +73590,7 @@ type ShopRegisterPurchaseTransactionResponse struct {
 
 func (x *ShopRegisterPurchaseTransactionResponse) Reset() {
 	*x = ShopRegisterPurchaseTransactionResponse{}
-	mi := &file_papi_proto_msgTypes[1065]
+	mi := &file_papi_proto_msgTypes[1067]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73490,7 +73602,7 @@ func (x *ShopRegisterPurchaseTransactionResponse) String() string {
 func (*ShopRegisterPurchaseTransactionResponse) ProtoMessage() {}
 
 func (x *ShopRegisterPurchaseTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1065]
+	mi := &file_papi_proto_msgTypes[1067]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73503,7 +73615,7 @@ func (x *ShopRegisterPurchaseTransactionResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ShopRegisterPurchaseTransactionResponse.ProtoReflect.Descriptor instead.
 func (*ShopRegisterPurchaseTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1065}
+	return file_papi_proto_rawDescGZIP(), []int{1067}
 }
 
 func (x *ShopRegisterPurchaseTransactionResponse) GetTransactionId() string {
@@ -73530,7 +73642,7 @@ type ShopCancelPurchaseTransactionRequest struct {
 
 func (x *ShopCancelPurchaseTransactionRequest) Reset() {
 	*x = ShopCancelPurchaseTransactionRequest{}
-	mi := &file_papi_proto_msgTypes[1066]
+	mi := &file_papi_proto_msgTypes[1068]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73542,7 +73654,7 @@ func (x *ShopCancelPurchaseTransactionRequest) String() string {
 func (*ShopCancelPurchaseTransactionRequest) ProtoMessage() {}
 
 func (x *ShopCancelPurchaseTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1066]
+	mi := &file_papi_proto_msgTypes[1068]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73555,7 +73667,7 @@ func (x *ShopCancelPurchaseTransactionRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ShopCancelPurchaseTransactionRequest.ProtoReflect.Descriptor instead.
 func (*ShopCancelPurchaseTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1066}
+	return file_papi_proto_rawDescGZIP(), []int{1068}
 }
 
 func (x *ShopCancelPurchaseTransactionRequest) GetShopItemId() string {
@@ -73581,7 +73693,7 @@ type ShopCancelPurchaseTransactionResponse struct {
 
 func (x *ShopCancelPurchaseTransactionResponse) Reset() {
 	*x = ShopCancelPurchaseTransactionResponse{}
-	mi := &file_papi_proto_msgTypes[1067]
+	mi := &file_papi_proto_msgTypes[1069]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73593,7 +73705,7 @@ func (x *ShopCancelPurchaseTransactionResponse) String() string {
 func (*ShopCancelPurchaseTransactionResponse) ProtoMessage() {}
 
 func (x *ShopCancelPurchaseTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1067]
+	mi := &file_papi_proto_msgTypes[1069]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73606,7 +73718,7 @@ func (x *ShopCancelPurchaseTransactionResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ShopCancelPurchaseTransactionResponse.ProtoReflect.Descriptor instead.
 func (*ShopCancelPurchaseTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1067}
+	return file_papi_proto_rawDescGZIP(), []int{1069}
 }
 
 func (x *ShopCancelPurchaseTransactionResponse) GetCommonResponse() *CommonResponse {
@@ -73630,7 +73742,7 @@ type ShopPurchaseStoneRequest struct {
 
 func (x *ShopPurchaseStoneRequest) Reset() {
 	*x = ShopPurchaseStoneRequest{}
-	mi := &file_papi_proto_msgTypes[1068]
+	mi := &file_papi_proto_msgTypes[1070]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73642,7 +73754,7 @@ func (x *ShopPurchaseStoneRequest) String() string {
 func (*ShopPurchaseStoneRequest) ProtoMessage() {}
 
 func (x *ShopPurchaseStoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1068]
+	mi := &file_papi_proto_msgTypes[1070]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73655,7 +73767,7 @@ func (x *ShopPurchaseStoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopPurchaseStoneRequest.ProtoReflect.Descriptor instead.
 func (*ShopPurchaseStoneRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1068}
+	return file_papi_proto_rawDescGZIP(), []int{1070}
 }
 
 func (x *ShopPurchaseStoneRequest) GetProductId() string {
@@ -73711,7 +73823,7 @@ type ShopPurchaseStoneResponse struct {
 
 func (x *ShopPurchaseStoneResponse) Reset() {
 	*x = ShopPurchaseStoneResponse{}
-	mi := &file_papi_proto_msgTypes[1069]
+	mi := &file_papi_proto_msgTypes[1071]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73723,7 +73835,7 @@ func (x *ShopPurchaseStoneResponse) String() string {
 func (*ShopPurchaseStoneResponse) ProtoMessage() {}
 
 func (x *ShopPurchaseStoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1069]
+	mi := &file_papi_proto_msgTypes[1071]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73736,7 +73848,7 @@ func (x *ShopPurchaseStoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopPurchaseStoneResponse.ProtoReflect.Descriptor instead.
 func (*ShopPurchaseStoneResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1069}
+	return file_papi_proto_rawDescGZIP(), []int{1071}
 }
 
 func (x *ShopPurchaseStoneResponse) GetRewards() []*ptransaction.RewardResult {
@@ -73773,7 +73885,7 @@ type ShopRecoverPurchaseStoneRequest struct {
 
 func (x *ShopRecoverPurchaseStoneRequest) Reset() {
 	*x = ShopRecoverPurchaseStoneRequest{}
-	mi := &file_papi_proto_msgTypes[1070]
+	mi := &file_papi_proto_msgTypes[1072]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73785,7 +73897,7 @@ func (x *ShopRecoverPurchaseStoneRequest) String() string {
 func (*ShopRecoverPurchaseStoneRequest) ProtoMessage() {}
 
 func (x *ShopRecoverPurchaseStoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1070]
+	mi := &file_papi_proto_msgTypes[1072]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73798,7 +73910,7 @@ func (x *ShopRecoverPurchaseStoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRecoverPurchaseStoneRequest.ProtoReflect.Descriptor instead.
 func (*ShopRecoverPurchaseStoneRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1070}
+	return file_papi_proto_rawDescGZIP(), []int{1072}
 }
 
 func (x *ShopRecoverPurchaseStoneRequest) GetProductId() string {
@@ -73847,7 +73959,7 @@ type ShopRecoverPurchaseStoneResponse struct {
 
 func (x *ShopRecoverPurchaseStoneResponse) Reset() {
 	*x = ShopRecoverPurchaseStoneResponse{}
-	mi := &file_papi_proto_msgTypes[1071]
+	mi := &file_papi_proto_msgTypes[1073]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73859,7 +73971,7 @@ func (x *ShopRecoverPurchaseStoneResponse) String() string {
 func (*ShopRecoverPurchaseStoneResponse) ProtoMessage() {}
 
 func (x *ShopRecoverPurchaseStoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1071]
+	mi := &file_papi_proto_msgTypes[1073]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73872,7 +73984,7 @@ func (x *ShopRecoverPurchaseStoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRecoverPurchaseStoneResponse.ProtoReflect.Descriptor instead.
 func (*ShopRecoverPurchaseStoneResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1071}
+	return file_papi_proto_rawDescGZIP(), []int{1073}
 }
 
 func (x *ShopRecoverPurchaseStoneResponse) GetRewards() []*ptransaction.RewardResult {
@@ -73905,7 +74017,7 @@ type ShopCheckPurchaseStoneRequest struct {
 
 func (x *ShopCheckPurchaseStoneRequest) Reset() {
 	*x = ShopCheckPurchaseStoneRequest{}
-	mi := &file_papi_proto_msgTypes[1072]
+	mi := &file_papi_proto_msgTypes[1074]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73917,7 +74029,7 @@ func (x *ShopCheckPurchaseStoneRequest) String() string {
 func (*ShopCheckPurchaseStoneRequest) ProtoMessage() {}
 
 func (x *ShopCheckPurchaseStoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1072]
+	mi := &file_papi_proto_msgTypes[1074]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73930,7 +74042,7 @@ func (x *ShopCheckPurchaseStoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopCheckPurchaseStoneRequest.ProtoReflect.Descriptor instead.
 func (*ShopCheckPurchaseStoneRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1072}
+	return file_papi_proto_rawDescGZIP(), []int{1074}
 }
 
 func (x *ShopCheckPurchaseStoneRequest) GetShopItemId() string {
@@ -73953,7 +74065,7 @@ type ShopCheckPurchaseStoneResponse struct {
 
 func (x *ShopCheckPurchaseStoneResponse) Reset() {
 	*x = ShopCheckPurchaseStoneResponse{}
-	mi := &file_papi_proto_msgTypes[1073]
+	mi := &file_papi_proto_msgTypes[1075]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -73965,7 +74077,7 @@ func (x *ShopCheckPurchaseStoneResponse) String() string {
 func (*ShopCheckPurchaseStoneResponse) ProtoMessage() {}
 
 func (x *ShopCheckPurchaseStoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1073]
+	mi := &file_papi_proto_msgTypes[1075]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -73978,7 +74090,7 @@ func (x *ShopCheckPurchaseStoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopCheckPurchaseStoneResponse.ProtoReflect.Descriptor instead.
 func (*ShopCheckPurchaseStoneResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1073}
+	return file_papi_proto_rawDescGZIP(), []int{1075}
 }
 
 func (x *ShopCheckPurchaseStoneResponse) GetBirthdayNotRegistered() bool {
@@ -74026,7 +74138,7 @@ type ShopRegisterBirthdayRequest struct {
 
 func (x *ShopRegisterBirthdayRequest) Reset() {
 	*x = ShopRegisterBirthdayRequest{}
-	mi := &file_papi_proto_msgTypes[1074]
+	mi := &file_papi_proto_msgTypes[1076]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74038,7 +74150,7 @@ func (x *ShopRegisterBirthdayRequest) String() string {
 func (*ShopRegisterBirthdayRequest) ProtoMessage() {}
 
 func (x *ShopRegisterBirthdayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1074]
+	mi := &file_papi_proto_msgTypes[1076]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74051,7 +74163,7 @@ func (x *ShopRegisterBirthdayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRegisterBirthdayRequest.ProtoReflect.Descriptor instead.
 func (*ShopRegisterBirthdayRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1074}
+	return file_papi_proto_rawDescGZIP(), []int{1076}
 }
 
 func (x *ShopRegisterBirthdayRequest) GetYear() int32 {
@@ -74077,7 +74189,7 @@ type ShopRegisterBirthdayResponse struct {
 
 func (x *ShopRegisterBirthdayResponse) Reset() {
 	*x = ShopRegisterBirthdayResponse{}
-	mi := &file_papi_proto_msgTypes[1075]
+	mi := &file_papi_proto_msgTypes[1077]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74089,7 +74201,7 @@ func (x *ShopRegisterBirthdayResponse) String() string {
 func (*ShopRegisterBirthdayResponse) ProtoMessage() {}
 
 func (x *ShopRegisterBirthdayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1075]
+	mi := &file_papi_proto_msgTypes[1077]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74102,7 +74214,7 @@ func (x *ShopRegisterBirthdayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopRegisterBirthdayResponse.ProtoReflect.Descriptor instead.
 func (*ShopRegisterBirthdayResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1075}
+	return file_papi_proto_rawDescGZIP(), []int{1077}
 }
 
 func (x *ShopRegisterBirthdayResponse) GetCommonResponse() *CommonResponse {
@@ -74122,7 +74234,7 @@ type ShopReceiveConditionRewardRequest struct {
 
 func (x *ShopReceiveConditionRewardRequest) Reset() {
 	*x = ShopReceiveConditionRewardRequest{}
-	mi := &file_papi_proto_msgTypes[1076]
+	mi := &file_papi_proto_msgTypes[1078]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74134,7 +74246,7 @@ func (x *ShopReceiveConditionRewardRequest) String() string {
 func (*ShopReceiveConditionRewardRequest) ProtoMessage() {}
 
 func (x *ShopReceiveConditionRewardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1076]
+	mi := &file_papi_proto_msgTypes[1078]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74147,7 +74259,7 @@ func (x *ShopReceiveConditionRewardRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ShopReceiveConditionRewardRequest.ProtoReflect.Descriptor instead.
 func (*ShopReceiveConditionRewardRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1076}
+	return file_papi_proto_rawDescGZIP(), []int{1078}
 }
 
 func (x *ShopReceiveConditionRewardRequest) GetShopId() string {
@@ -74174,7 +74286,7 @@ type ShopReceiveConditionRewardResponse struct {
 
 func (x *ShopReceiveConditionRewardResponse) Reset() {
 	*x = ShopReceiveConditionRewardResponse{}
-	mi := &file_papi_proto_msgTypes[1077]
+	mi := &file_papi_proto_msgTypes[1079]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74186,7 +74298,7 @@ func (x *ShopReceiveConditionRewardResponse) String() string {
 func (*ShopReceiveConditionRewardResponse) ProtoMessage() {}
 
 func (x *ShopReceiveConditionRewardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1077]
+	mi := &file_papi_proto_msgTypes[1079]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74199,7 +74311,7 @@ func (x *ShopReceiveConditionRewardResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ShopReceiveConditionRewardResponse.ProtoReflect.Descriptor instead.
 func (*ShopReceiveConditionRewardResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1077}
+	return file_papi_proto_rawDescGZIP(), []int{1079}
 }
 
 func (x *ShopReceiveConditionRewardResponse) GetRewards() []*ptransaction.RewardResult {
@@ -74227,7 +74339,7 @@ type ShopTryOnRequest struct {
 
 func (x *ShopTryOnRequest) Reset() {
 	*x = ShopTryOnRequest{}
-	mi := &file_papi_proto_msgTypes[1078]
+	mi := &file_papi_proto_msgTypes[1080]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74239,7 +74351,7 @@ func (x *ShopTryOnRequest) String() string {
 func (*ShopTryOnRequest) ProtoMessage() {}
 
 func (x *ShopTryOnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1078]
+	mi := &file_papi_proto_msgTypes[1080]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74252,7 +74364,7 @@ func (x *ShopTryOnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopTryOnRequest.ProtoReflect.Descriptor instead.
 func (*ShopTryOnRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1078}
+	return file_papi_proto_rawDescGZIP(), []int{1080}
 }
 
 func (x *ShopTryOnRequest) GetShopItemId() string {
@@ -74285,7 +74397,7 @@ type ShopTryOnResponse struct {
 
 func (x *ShopTryOnResponse) Reset() {
 	*x = ShopTryOnResponse{}
-	mi := &file_papi_proto_msgTypes[1079]
+	mi := &file_papi_proto_msgTypes[1081]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74297,7 +74409,7 @@ func (x *ShopTryOnResponse) String() string {
 func (*ShopTryOnResponse) ProtoMessage() {}
 
 func (x *ShopTryOnResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1079]
+	mi := &file_papi_proto_msgTypes[1081]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74310,7 +74422,7 @@ func (x *ShopTryOnResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopTryOnResponse.ProtoReflect.Descriptor instead.
 func (*ShopTryOnResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1079}
+	return file_papi_proto_rawDescGZIP(), []int{1081}
 }
 
 func (x *ShopTryOnResponse) GetCommonResponse() *CommonResponse {
@@ -74330,7 +74442,7 @@ type ShopBannerInfo struct {
 
 func (x *ShopBannerInfo) Reset() {
 	*x = ShopBannerInfo{}
-	mi := &file_papi_proto_msgTypes[1080]
+	mi := &file_papi_proto_msgTypes[1082]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74342,7 +74454,7 @@ func (x *ShopBannerInfo) String() string {
 func (*ShopBannerInfo) ProtoMessage() {}
 
 func (x *ShopBannerInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1080]
+	mi := &file_papi_proto_msgTypes[1082]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74355,7 +74467,7 @@ func (x *ShopBannerInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopBannerInfo.ProtoReflect.Descriptor instead.
 func (*ShopBannerInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1080}
+	return file_papi_proto_rawDescGZIP(), []int{1082}
 }
 
 func (x *ShopBannerInfo) GetAssetId() string {
@@ -74384,7 +74496,7 @@ type ShowcaseSaveRequest struct {
 
 func (x *ShowcaseSaveRequest) Reset() {
 	*x = ShowcaseSaveRequest{}
-	mi := &file_papi_proto_msgTypes[1081]
+	mi := &file_papi_proto_msgTypes[1083]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74396,7 +74508,7 @@ func (x *ShowcaseSaveRequest) String() string {
 func (*ShowcaseSaveRequest) ProtoMessage() {}
 
 func (x *ShowcaseSaveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1081]
+	mi := &file_papi_proto_msgTypes[1083]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74409,7 +74521,7 @@ func (x *ShowcaseSaveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSaveRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseSaveRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1081}
+	return file_papi_proto_rawDescGZIP(), []int{1083}
 }
 
 func (x *ShowcaseSaveRequest) GetNumber() int32 {
@@ -74449,7 +74561,7 @@ type ShowcaseSaveResponse struct {
 
 func (x *ShowcaseSaveResponse) Reset() {
 	*x = ShowcaseSaveResponse{}
-	mi := &file_papi_proto_msgTypes[1082]
+	mi := &file_papi_proto_msgTypes[1084]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74461,7 +74573,7 @@ func (x *ShowcaseSaveResponse) String() string {
 func (*ShowcaseSaveResponse) ProtoMessage() {}
 
 func (x *ShowcaseSaveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1082]
+	mi := &file_papi_proto_msgTypes[1084]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74474,7 +74586,7 @@ func (x *ShowcaseSaveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSaveResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseSaveResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1082}
+	return file_papi_proto_rawDescGZIP(), []int{1084}
 }
 
 func (x *ShowcaseSaveResponse) GetCommonResponse() *CommonResponse {
@@ -74497,7 +74609,7 @@ type ShowcaseSaveDetailRequest struct {
 
 func (x *ShowcaseSaveDetailRequest) Reset() {
 	*x = ShowcaseSaveDetailRequest{}
-	mi := &file_papi_proto_msgTypes[1083]
+	mi := &file_papi_proto_msgTypes[1085]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74509,7 +74621,7 @@ func (x *ShowcaseSaveDetailRequest) String() string {
 func (*ShowcaseSaveDetailRequest) ProtoMessage() {}
 
 func (x *ShowcaseSaveDetailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1083]
+	mi := &file_papi_proto_msgTypes[1085]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74522,7 +74634,7 @@ func (x *ShowcaseSaveDetailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSaveDetailRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseSaveDetailRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1083}
+	return file_papi_proto_rawDescGZIP(), []int{1085}
 }
 
 func (x *ShowcaseSaveDetailRequest) GetNumber() int32 {
@@ -74569,7 +74681,7 @@ type ShowcaseSaveDetailResponse struct {
 
 func (x *ShowcaseSaveDetailResponse) Reset() {
 	*x = ShowcaseSaveDetailResponse{}
-	mi := &file_papi_proto_msgTypes[1084]
+	mi := &file_papi_proto_msgTypes[1086]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74581,7 +74693,7 @@ func (x *ShowcaseSaveDetailResponse) String() string {
 func (*ShowcaseSaveDetailResponse) ProtoMessage() {}
 
 func (x *ShowcaseSaveDetailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1084]
+	mi := &file_papi_proto_msgTypes[1086]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74594,7 +74706,7 @@ func (x *ShowcaseSaveDetailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSaveDetailResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseSaveDetailResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1084}
+	return file_papi_proto_rawDescGZIP(), []int{1086}
 }
 
 func (x *ShowcaseSaveDetailResponse) GetCommonResponse() *CommonResponse {
@@ -74615,7 +74727,7 @@ type ShowcaseSaveMysetRequest struct {
 
 func (x *ShowcaseSaveMysetRequest) Reset() {
 	*x = ShowcaseSaveMysetRequest{}
-	mi := &file_papi_proto_msgTypes[1085]
+	mi := &file_papi_proto_msgTypes[1087]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74627,7 +74739,7 @@ func (x *ShowcaseSaveMysetRequest) String() string {
 func (*ShowcaseSaveMysetRequest) ProtoMessage() {}
 
 func (x *ShowcaseSaveMysetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1085]
+	mi := &file_papi_proto_msgTypes[1087]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74640,7 +74752,7 @@ func (x *ShowcaseSaveMysetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSaveMysetRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseSaveMysetRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1085}
+	return file_papi_proto_rawDescGZIP(), []int{1087}
 }
 
 func (x *ShowcaseSaveMysetRequest) GetNumber() int32 {
@@ -74673,7 +74785,7 @@ type ShowcaseSaveMysetResponse struct {
 
 func (x *ShowcaseSaveMysetResponse) Reset() {
 	*x = ShowcaseSaveMysetResponse{}
-	mi := &file_papi_proto_msgTypes[1086]
+	mi := &file_papi_proto_msgTypes[1088]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74685,7 +74797,7 @@ func (x *ShowcaseSaveMysetResponse) String() string {
 func (*ShowcaseSaveMysetResponse) ProtoMessage() {}
 
 func (x *ShowcaseSaveMysetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1086]
+	mi := &file_papi_proto_msgTypes[1088]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74698,7 +74810,7 @@ func (x *ShowcaseSaveMysetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSaveMysetResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseSaveMysetResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1086}
+	return file_papi_proto_rawDescGZIP(), []int{1088}
 }
 
 func (x *ShowcaseSaveMysetResponse) GetCommonResponse() *CommonResponse {
@@ -74717,7 +74829,7 @@ type ShowcaseDeleteMysetRequest struct {
 
 func (x *ShowcaseDeleteMysetRequest) Reset() {
 	*x = ShowcaseDeleteMysetRequest{}
-	mi := &file_papi_proto_msgTypes[1087]
+	mi := &file_papi_proto_msgTypes[1089]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74729,7 +74841,7 @@ func (x *ShowcaseDeleteMysetRequest) String() string {
 func (*ShowcaseDeleteMysetRequest) ProtoMessage() {}
 
 func (x *ShowcaseDeleteMysetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1087]
+	mi := &file_papi_proto_msgTypes[1089]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74742,7 +74854,7 @@ func (x *ShowcaseDeleteMysetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseDeleteMysetRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseDeleteMysetRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1087}
+	return file_papi_proto_rawDescGZIP(), []int{1089}
 }
 
 func (x *ShowcaseDeleteMysetRequest) GetNumber() int32 {
@@ -74761,7 +74873,7 @@ type ShowcaseDeleteMysetResponse struct {
 
 func (x *ShowcaseDeleteMysetResponse) Reset() {
 	*x = ShowcaseDeleteMysetResponse{}
-	mi := &file_papi_proto_msgTypes[1088]
+	mi := &file_papi_proto_msgTypes[1090]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74773,7 +74885,7 @@ func (x *ShowcaseDeleteMysetResponse) String() string {
 func (*ShowcaseDeleteMysetResponse) ProtoMessage() {}
 
 func (x *ShowcaseDeleteMysetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1088]
+	mi := &file_papi_proto_msgTypes[1090]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74786,7 +74898,7 @@ func (x *ShowcaseDeleteMysetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseDeleteMysetResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseDeleteMysetResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1088}
+	return file_papi_proto_rawDescGZIP(), []int{1090}
 }
 
 func (x *ShowcaseDeleteMysetResponse) GetCommonResponse() *CommonResponse {
@@ -74805,7 +74917,7 @@ type ShowcaseApplyMysetRequest struct {
 
 func (x *ShowcaseApplyMysetRequest) Reset() {
 	*x = ShowcaseApplyMysetRequest{}
-	mi := &file_papi_proto_msgTypes[1089]
+	mi := &file_papi_proto_msgTypes[1091]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74817,7 +74929,7 @@ func (x *ShowcaseApplyMysetRequest) String() string {
 func (*ShowcaseApplyMysetRequest) ProtoMessage() {}
 
 func (x *ShowcaseApplyMysetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1089]
+	mi := &file_papi_proto_msgTypes[1091]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74830,7 +74942,7 @@ func (x *ShowcaseApplyMysetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseApplyMysetRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseApplyMysetRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1089}
+	return file_papi_proto_rawDescGZIP(), []int{1091}
 }
 
 func (x *ShowcaseApplyMysetRequest) GetNumber() int32 {
@@ -74850,7 +74962,7 @@ type ShowcaseRenameMysetRequest struct {
 
 func (x *ShowcaseRenameMysetRequest) Reset() {
 	*x = ShowcaseRenameMysetRequest{}
-	mi := &file_papi_proto_msgTypes[1090]
+	mi := &file_papi_proto_msgTypes[1092]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74862,7 +74974,7 @@ func (x *ShowcaseRenameMysetRequest) String() string {
 func (*ShowcaseRenameMysetRequest) ProtoMessage() {}
 
 func (x *ShowcaseRenameMysetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1090]
+	mi := &file_papi_proto_msgTypes[1092]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74875,7 +74987,7 @@ func (x *ShowcaseRenameMysetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseRenameMysetRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseRenameMysetRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1090}
+	return file_papi_proto_rawDescGZIP(), []int{1092}
 }
 
 func (x *ShowcaseRenameMysetRequest) GetNumber() int32 {
@@ -74901,7 +75013,7 @@ type ShowcaseRenameMysetResponse struct {
 
 func (x *ShowcaseRenameMysetResponse) Reset() {
 	*x = ShowcaseRenameMysetResponse{}
-	mi := &file_papi_proto_msgTypes[1091]
+	mi := &file_papi_proto_msgTypes[1093]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74913,7 +75025,7 @@ func (x *ShowcaseRenameMysetResponse) String() string {
 func (*ShowcaseRenameMysetResponse) ProtoMessage() {}
 
 func (x *ShowcaseRenameMysetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1091]
+	mi := &file_papi_proto_msgTypes[1093]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74926,7 +75038,7 @@ func (x *ShowcaseRenameMysetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseRenameMysetResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseRenameMysetResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1091}
+	return file_papi_proto_rawDescGZIP(), []int{1093}
 }
 
 func (x *ShowcaseRenameMysetResponse) GetCommonResponse() *CommonResponse {
@@ -74945,7 +75057,7 @@ type ShowcaseCheckThumbnailShootingRequest struct {
 
 func (x *ShowcaseCheckThumbnailShootingRequest) Reset() {
 	*x = ShowcaseCheckThumbnailShootingRequest{}
-	mi := &file_papi_proto_msgTypes[1092]
+	mi := &file_papi_proto_msgTypes[1094]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74957,7 +75069,7 @@ func (x *ShowcaseCheckThumbnailShootingRequest) String() string {
 func (*ShowcaseCheckThumbnailShootingRequest) ProtoMessage() {}
 
 func (x *ShowcaseCheckThumbnailShootingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1092]
+	mi := &file_papi_proto_msgTypes[1094]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -74970,7 +75082,7 @@ func (x *ShowcaseCheckThumbnailShootingRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ShowcaseCheckThumbnailShootingRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseCheckThumbnailShootingRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1092}
+	return file_papi_proto_rawDescGZIP(), []int{1094}
 }
 
 func (x *ShowcaseCheckThumbnailShootingRequest) GetNumber() int32 {
@@ -74989,7 +75101,7 @@ type ShowcaseCheckThumbnailShootingResponse struct {
 
 func (x *ShowcaseCheckThumbnailShootingResponse) Reset() {
 	*x = ShowcaseCheckThumbnailShootingResponse{}
-	mi := &file_papi_proto_msgTypes[1093]
+	mi := &file_papi_proto_msgTypes[1095]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75001,7 +75113,7 @@ func (x *ShowcaseCheckThumbnailShootingResponse) String() string {
 func (*ShowcaseCheckThumbnailShootingResponse) ProtoMessage() {}
 
 func (x *ShowcaseCheckThumbnailShootingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1093]
+	mi := &file_papi_proto_msgTypes[1095]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75014,7 +75126,7 @@ func (x *ShowcaseCheckThumbnailShootingResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ShowcaseCheckThumbnailShootingResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseCheckThumbnailShootingResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1093}
+	return file_papi_proto_rawDescGZIP(), []int{1095}
 }
 
 func (x *ShowcaseCheckThumbnailShootingResponse) GetCommonResponse() *CommonResponse {
@@ -75034,7 +75146,7 @@ type ShowcaseLikeRequest struct {
 
 func (x *ShowcaseLikeRequest) Reset() {
 	*x = ShowcaseLikeRequest{}
-	mi := &file_papi_proto_msgTypes[1094]
+	mi := &file_papi_proto_msgTypes[1096]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75046,7 +75158,7 @@ func (x *ShowcaseLikeRequest) String() string {
 func (*ShowcaseLikeRequest) ProtoMessage() {}
 
 func (x *ShowcaseLikeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1094]
+	mi := &file_papi_proto_msgTypes[1096]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75059,7 +75171,7 @@ func (x *ShowcaseLikeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseLikeRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseLikeRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1094}
+	return file_papi_proto_rawDescGZIP(), []int{1096}
 }
 
 func (x *ShowcaseLikeRequest) GetUserId() string {
@@ -75087,7 +75199,7 @@ type ShowcaseLikeResponse struct {
 
 func (x *ShowcaseLikeResponse) Reset() {
 	*x = ShowcaseLikeResponse{}
-	mi := &file_papi_proto_msgTypes[1095]
+	mi := &file_papi_proto_msgTypes[1097]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75099,7 +75211,7 @@ func (x *ShowcaseLikeResponse) String() string {
 func (*ShowcaseLikeResponse) ProtoMessage() {}
 
 func (x *ShowcaseLikeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1095]
+	mi := &file_papi_proto_msgTypes[1097]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75112,7 +75224,7 @@ func (x *ShowcaseLikeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseLikeResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseLikeResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1095}
+	return file_papi_proto_rawDescGZIP(), []int{1097}
 }
 
 func (x *ShowcaseLikeResponse) GetRewards() []*ptransaction.Reward {
@@ -75145,7 +75257,7 @@ type ShowcaseGetRequest struct {
 
 func (x *ShowcaseGetRequest) Reset() {
 	*x = ShowcaseGetRequest{}
-	mi := &file_papi_proto_msgTypes[1096]
+	mi := &file_papi_proto_msgTypes[1098]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75157,7 +75269,7 @@ func (x *ShowcaseGetRequest) String() string {
 func (*ShowcaseGetRequest) ProtoMessage() {}
 
 func (x *ShowcaseGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1096]
+	mi := &file_papi_proto_msgTypes[1098]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75170,7 +75282,7 @@ func (x *ShowcaseGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseGetRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseGetRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1096}
+	return file_papi_proto_rawDescGZIP(), []int{1098}
 }
 
 func (x *ShowcaseGetRequest) GetUserId() string {
@@ -75190,7 +75302,7 @@ type ShowcaseGetResponse struct {
 
 func (x *ShowcaseGetResponse) Reset() {
 	*x = ShowcaseGetResponse{}
-	mi := &file_papi_proto_msgTypes[1097]
+	mi := &file_papi_proto_msgTypes[1099]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75202,7 +75314,7 @@ func (x *ShowcaseGetResponse) String() string {
 func (*ShowcaseGetResponse) ProtoMessage() {}
 
 func (x *ShowcaseGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1097]
+	mi := &file_papi_proto_msgTypes[1099]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75215,7 +75327,7 @@ func (x *ShowcaseGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseGetResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseGetResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1097}
+	return file_papi_proto_rawDescGZIP(), []int{1099}
 }
 
 func (x *ShowcaseGetResponse) GetShowcaseInfos() []*ShowcaseInfo {
@@ -75243,7 +75355,7 @@ type ShowcaseGalleryTopResponse struct {
 
 func (x *ShowcaseGalleryTopResponse) Reset() {
 	*x = ShowcaseGalleryTopResponse{}
-	mi := &file_papi_proto_msgTypes[1098]
+	mi := &file_papi_proto_msgTypes[1100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75255,7 +75367,7 @@ func (x *ShowcaseGalleryTopResponse) String() string {
 func (*ShowcaseGalleryTopResponse) ProtoMessage() {}
 
 func (x *ShowcaseGalleryTopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1098]
+	mi := &file_papi_proto_msgTypes[1100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75268,7 +75380,7 @@ func (x *ShowcaseGalleryTopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseGalleryTopResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseGalleryTopResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1098}
+	return file_papi_proto_rawDescGZIP(), []int{1100}
 }
 
 func (x *ShowcaseGalleryTopResponse) GetShowcaseInfos() []*ShowcaseInfo {
@@ -75303,7 +75415,7 @@ type ShowcaseSearchFriendRecommendListResponse struct {
 
 func (x *ShowcaseSearchFriendRecommendListResponse) Reset() {
 	*x = ShowcaseSearchFriendRecommendListResponse{}
-	mi := &file_papi_proto_msgTypes[1099]
+	mi := &file_papi_proto_msgTypes[1101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75315,7 +75427,7 @@ func (x *ShowcaseSearchFriendRecommendListResponse) String() string {
 func (*ShowcaseSearchFriendRecommendListResponse) ProtoMessage() {}
 
 func (x *ShowcaseSearchFriendRecommendListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1099]
+	mi := &file_papi_proto_msgTypes[1101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75328,7 +75440,7 @@ func (x *ShowcaseSearchFriendRecommendListResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use ShowcaseSearchFriendRecommendListResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseSearchFriendRecommendListResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1099}
+	return file_papi_proto_rawDescGZIP(), []int{1101}
 }
 
 func (x *ShowcaseSearchFriendRecommendListResponse) GetShowcaseInfos() []*ShowcaseInfo {
@@ -75362,7 +75474,7 @@ type ShowcaseSearchHashtagListRequest struct {
 
 func (x *ShowcaseSearchHashtagListRequest) Reset() {
 	*x = ShowcaseSearchHashtagListRequest{}
-	mi := &file_papi_proto_msgTypes[1100]
+	mi := &file_papi_proto_msgTypes[1102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75374,7 +75486,7 @@ func (x *ShowcaseSearchHashtagListRequest) String() string {
 func (*ShowcaseSearchHashtagListRequest) ProtoMessage() {}
 
 func (x *ShowcaseSearchHashtagListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1100]
+	mi := &file_papi_proto_msgTypes[1102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75387,7 +75499,7 @@ func (x *ShowcaseSearchHashtagListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseSearchHashtagListRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseSearchHashtagListRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1100}
+	return file_papi_proto_rawDescGZIP(), []int{1102}
 }
 
 func (x *ShowcaseSearchHashtagListRequest) GetHashtagId() string {
@@ -75417,7 +75529,7 @@ type ShowcaseSearchHashtagListResponse struct {
 
 func (x *ShowcaseSearchHashtagListResponse) Reset() {
 	*x = ShowcaseSearchHashtagListResponse{}
-	mi := &file_papi_proto_msgTypes[1101]
+	mi := &file_papi_proto_msgTypes[1103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75429,7 +75541,7 @@ func (x *ShowcaseSearchHashtagListResponse) String() string {
 func (*ShowcaseSearchHashtagListResponse) ProtoMessage() {}
 
 func (x *ShowcaseSearchHashtagListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1101]
+	mi := &file_papi_proto_msgTypes[1103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75442,7 +75554,7 @@ func (x *ShowcaseSearchHashtagListResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ShowcaseSearchHashtagListResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseSearchHashtagListResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1101}
+	return file_papi_proto_rawDescGZIP(), []int{1103}
 }
 
 func (x *ShowcaseSearchHashtagListResponse) GetShowcaseInfos() []*ShowcaseInfo {
@@ -75490,7 +75602,7 @@ type ShowcaseDisplayRequest struct {
 
 func (x *ShowcaseDisplayRequest) Reset() {
 	*x = ShowcaseDisplayRequest{}
-	mi := &file_papi_proto_msgTypes[1102]
+	mi := &file_papi_proto_msgTypes[1104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75502,7 +75614,7 @@ func (x *ShowcaseDisplayRequest) String() string {
 func (*ShowcaseDisplayRequest) ProtoMessage() {}
 
 func (x *ShowcaseDisplayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1102]
+	mi := &file_papi_proto_msgTypes[1104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75515,7 +75627,7 @@ func (x *ShowcaseDisplayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseDisplayRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseDisplayRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1102}
+	return file_papi_proto_rawDescGZIP(), []int{1104}
 }
 
 func (x *ShowcaseDisplayRequest) GetUserId() string {
@@ -75544,7 +75656,7 @@ type ShowcaseDisplayResponse struct {
 
 func (x *ShowcaseDisplayResponse) Reset() {
 	*x = ShowcaseDisplayResponse{}
-	mi := &file_papi_proto_msgTypes[1103]
+	mi := &file_papi_proto_msgTypes[1105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75556,7 +75668,7 @@ func (x *ShowcaseDisplayResponse) String() string {
 func (*ShowcaseDisplayResponse) ProtoMessage() {}
 
 func (x *ShowcaseDisplayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1103]
+	mi := &file_papi_proto_msgTypes[1105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75569,7 +75681,7 @@ func (x *ShowcaseDisplayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseDisplayResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseDisplayResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1103}
+	return file_papi_proto_rawDescGZIP(), []int{1105}
 }
 
 func (x *ShowcaseDisplayResponse) GetShowcaseInfo() *ShowcaseInfo {
@@ -75609,7 +75721,7 @@ type ShowcaseCheckShootingRequest struct {
 
 func (x *ShowcaseCheckShootingRequest) Reset() {
 	*x = ShowcaseCheckShootingRequest{}
-	mi := &file_papi_proto_msgTypes[1104]
+	mi := &file_papi_proto_msgTypes[1106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75621,7 +75733,7 @@ func (x *ShowcaseCheckShootingRequest) String() string {
 func (*ShowcaseCheckShootingRequest) ProtoMessage() {}
 
 func (x *ShowcaseCheckShootingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1104]
+	mi := &file_papi_proto_msgTypes[1106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75634,7 +75746,7 @@ func (x *ShowcaseCheckShootingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseCheckShootingRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseCheckShootingRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1104}
+	return file_papi_proto_rawDescGZIP(), []int{1106}
 }
 
 func (x *ShowcaseCheckShootingRequest) GetNumber() int32 {
@@ -75653,7 +75765,7 @@ type ShowcaseCheckShootingResponse struct {
 
 func (x *ShowcaseCheckShootingResponse) Reset() {
 	*x = ShowcaseCheckShootingResponse{}
-	mi := &file_papi_proto_msgTypes[1105]
+	mi := &file_papi_proto_msgTypes[1107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75665,7 +75777,7 @@ func (x *ShowcaseCheckShootingResponse) String() string {
 func (*ShowcaseCheckShootingResponse) ProtoMessage() {}
 
 func (x *ShowcaseCheckShootingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1105]
+	mi := &file_papi_proto_msgTypes[1107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75678,7 +75790,7 @@ func (x *ShowcaseCheckShootingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseCheckShootingResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseCheckShootingResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1105}
+	return file_papi_proto_rawDescGZIP(), []int{1107}
 }
 
 func (x *ShowcaseCheckShootingResponse) GetCommonResponse() *CommonResponse {
@@ -75699,7 +75811,7 @@ type ShowcaseCreatePhotoRequest struct {
 
 func (x *ShowcaseCreatePhotoRequest) Reset() {
 	*x = ShowcaseCreatePhotoRequest{}
-	mi := &file_papi_proto_msgTypes[1106]
+	mi := &file_papi_proto_msgTypes[1108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75711,7 +75823,7 @@ func (x *ShowcaseCreatePhotoRequest) String() string {
 func (*ShowcaseCreatePhotoRequest) ProtoMessage() {}
 
 func (x *ShowcaseCreatePhotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1106]
+	mi := &file_papi_proto_msgTypes[1108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75724,7 +75836,7 @@ func (x *ShowcaseCreatePhotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseCreatePhotoRequest.ProtoReflect.Descriptor instead.
 func (*ShowcaseCreatePhotoRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1106}
+	return file_papi_proto_rawDescGZIP(), []int{1108}
 }
 
 func (x *ShowcaseCreatePhotoRequest) GetNumber() int32 {
@@ -75759,7 +75871,7 @@ type ShowcaseCreatePhotoResponse struct {
 
 func (x *ShowcaseCreatePhotoResponse) Reset() {
 	*x = ShowcaseCreatePhotoResponse{}
-	mi := &file_papi_proto_msgTypes[1107]
+	mi := &file_papi_proto_msgTypes[1109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75771,7 +75883,7 @@ func (x *ShowcaseCreatePhotoResponse) String() string {
 func (*ShowcaseCreatePhotoResponse) ProtoMessage() {}
 
 func (x *ShowcaseCreatePhotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1107]
+	mi := &file_papi_proto_msgTypes[1109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75784,7 +75896,7 @@ func (x *ShowcaseCreatePhotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseCreatePhotoResponse.ProtoReflect.Descriptor instead.
 func (*ShowcaseCreatePhotoResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1107}
+	return file_papi_proto_rawDescGZIP(), []int{1109}
 }
 
 func (x *ShowcaseCreatePhotoResponse) GetPhotos() []*ptransaction.UserPhoto {
@@ -75818,7 +75930,7 @@ type ShowcaseToyInfo struct {
 
 func (x *ShowcaseToyInfo) Reset() {
 	*x = ShowcaseToyInfo{}
-	mi := &file_papi_proto_msgTypes[1108]
+	mi := &file_papi_proto_msgTypes[1110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75830,7 +75942,7 @@ func (x *ShowcaseToyInfo) String() string {
 func (*ShowcaseToyInfo) ProtoMessage() {}
 
 func (x *ShowcaseToyInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1108]
+	mi := &file_papi_proto_msgTypes[1110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75843,7 +75955,7 @@ func (x *ShowcaseToyInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseToyInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseToyInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1108}
+	return file_papi_proto_rawDescGZIP(), []int{1110}
 }
 
 func (x *ShowcaseToyInfo) GetId() string {
@@ -75870,7 +75982,7 @@ type ShowcaseMysetInfo struct {
 
 func (x *ShowcaseMysetInfo) Reset() {
 	*x = ShowcaseMysetInfo{}
-	mi := &file_papi_proto_msgTypes[1109]
+	mi := &file_papi_proto_msgTypes[1111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75882,7 +75994,7 @@ func (x *ShowcaseMysetInfo) String() string {
 func (*ShowcaseMysetInfo) ProtoMessage() {}
 
 func (x *ShowcaseMysetInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1109]
+	mi := &file_papi_proto_msgTypes[1111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75895,7 +76007,7 @@ func (x *ShowcaseMysetInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseMysetInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseMysetInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1109}
+	return file_papi_proto_rawDescGZIP(), []int{1111}
 }
 
 func (x *ShowcaseMysetInfo) GetNumber() int32 {
@@ -75924,7 +76036,7 @@ type ShowcaseInfo struct {
 
 func (x *ShowcaseInfo) Reset() {
 	*x = ShowcaseInfo{}
-	mi := &file_papi_proto_msgTypes[1110]
+	mi := &file_papi_proto_msgTypes[1112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -75936,7 +76048,7 @@ func (x *ShowcaseInfo) String() string {
 func (*ShowcaseInfo) ProtoMessage() {}
 
 func (x *ShowcaseInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1110]
+	mi := &file_papi_proto_msgTypes[1112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75949,7 +76061,7 @@ func (x *ShowcaseInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1110}
+	return file_papi_proto_rawDescGZIP(), []int{1112}
 }
 
 func (x *ShowcaseInfo) GetShowcase() *ptransaction.UserShowcase {
@@ -75991,7 +76103,7 @@ type ShowcaseTermInfo struct {
 
 func (x *ShowcaseTermInfo) Reset() {
 	*x = ShowcaseTermInfo{}
-	mi := &file_papi_proto_msgTypes[1111]
+	mi := &file_papi_proto_msgTypes[1113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76003,7 +76115,7 @@ func (x *ShowcaseTermInfo) String() string {
 func (*ShowcaseTermInfo) ProtoMessage() {}
 
 func (x *ShowcaseTermInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1111]
+	mi := &file_papi_proto_msgTypes[1113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76016,7 +76128,7 @@ func (x *ShowcaseTermInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseTermInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseTermInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1111}
+	return file_papi_proto_rawDescGZIP(), []int{1113}
 }
 
 func (x *ShowcaseTermInfo) GetMonth() int32 {
@@ -76051,7 +76163,7 @@ type ShowcaseCreatePhotoParam struct {
 
 func (x *ShowcaseCreatePhotoParam) Reset() {
 	*x = ShowcaseCreatePhotoParam{}
-	mi := &file_papi_proto_msgTypes[1112]
+	mi := &file_papi_proto_msgTypes[1114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76063,7 +76175,7 @@ func (x *ShowcaseCreatePhotoParam) String() string {
 func (*ShowcaseCreatePhotoParam) ProtoMessage() {}
 
 func (x *ShowcaseCreatePhotoParam) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1112]
+	mi := &file_papi_proto_msgTypes[1114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76076,7 +76188,7 @@ func (x *ShowcaseCreatePhotoParam) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseCreatePhotoParam.ProtoReflect.Descriptor instead.
 func (*ShowcaseCreatePhotoParam) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1112}
+	return file_papi_proto_rawDescGZIP(), []int{1114}
 }
 
 func (x *ShowcaseCreatePhotoParam) GetAssetId() string {
@@ -76110,7 +76222,7 @@ type ShowcaseLayoutInfo struct {
 
 func (x *ShowcaseLayoutInfo) Reset() {
 	*x = ShowcaseLayoutInfo{}
-	mi := &file_papi_proto_msgTypes[1113]
+	mi := &file_papi_proto_msgTypes[1115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76122,7 +76234,7 @@ func (x *ShowcaseLayoutInfo) String() string {
 func (*ShowcaseLayoutInfo) ProtoMessage() {}
 
 func (x *ShowcaseLayoutInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1113]
+	mi := &file_papi_proto_msgTypes[1115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76135,7 +76247,7 @@ func (x *ShowcaseLayoutInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseLayoutInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseLayoutInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1113}
+	return file_papi_proto_rawDescGZIP(), []int{1115}
 }
 
 func (x *ShowcaseLayoutInfo) GetShowcaseToyAssetInfos() []*ShowcaseToyAssetInfo {
@@ -76163,7 +76275,7 @@ type ShowcaseToyAssetInfo struct {
 
 func (x *ShowcaseToyAssetInfo) Reset() {
 	*x = ShowcaseToyAssetInfo{}
-	mi := &file_papi_proto_msgTypes[1114]
+	mi := &file_papi_proto_msgTypes[1116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76175,7 +76287,7 @@ func (x *ShowcaseToyAssetInfo) String() string {
 func (*ShowcaseToyAssetInfo) ProtoMessage() {}
 
 func (x *ShowcaseToyAssetInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1114]
+	mi := &file_papi_proto_msgTypes[1116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76188,7 +76300,7 @@ func (x *ShowcaseToyAssetInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseToyAssetInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseToyAssetInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1114}
+	return file_papi_proto_rawDescGZIP(), []int{1116}
 }
 
 func (x *ShowcaseToyAssetInfo) GetUniqueNumber() int32 {
@@ -76227,7 +76339,7 @@ type ShowcaseToyArrangementInfo struct {
 
 func (x *ShowcaseToyArrangementInfo) Reset() {
 	*x = ShowcaseToyArrangementInfo{}
-	mi := &file_papi_proto_msgTypes[1115]
+	mi := &file_papi_proto_msgTypes[1117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76239,7 +76351,7 @@ func (x *ShowcaseToyArrangementInfo) String() string {
 func (*ShowcaseToyArrangementInfo) ProtoMessage() {}
 
 func (x *ShowcaseToyArrangementInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1115]
+	mi := &file_papi_proto_msgTypes[1117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76252,7 +76364,7 @@ func (x *ShowcaseToyArrangementInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShowcaseToyArrangementInfo.ProtoReflect.Descriptor instead.
 func (*ShowcaseToyArrangementInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1115}
+	return file_papi_proto_rawDescGZIP(), []int{1117}
 }
 
 func (x *ShowcaseToyArrangementInfo) GetUniqueNumber() int32 {
@@ -76314,7 +76426,7 @@ type StaffTrainRequest struct {
 
 func (x *StaffTrainRequest) Reset() {
 	*x = StaffTrainRequest{}
-	mi := &file_papi_proto_msgTypes[1116]
+	mi := &file_papi_proto_msgTypes[1118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76326,7 +76438,7 @@ func (x *StaffTrainRequest) String() string {
 func (*StaffTrainRequest) ProtoMessage() {}
 
 func (x *StaffTrainRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1116]
+	mi := &file_papi_proto_msgTypes[1118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76339,7 +76451,7 @@ func (x *StaffTrainRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffTrainRequest.ProtoReflect.Descriptor instead.
 func (*StaffTrainRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1116}
+	return file_papi_proto_rawDescGZIP(), []int{1118}
 }
 
 func (x *StaffTrainRequest) GetParameterType() penum.ParameterType {
@@ -76365,7 +76477,7 @@ type StaffTrainResponse struct {
 
 func (x *StaffTrainResponse) Reset() {
 	*x = StaffTrainResponse{}
-	mi := &file_papi_proto_msgTypes[1117]
+	mi := &file_papi_proto_msgTypes[1119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76377,7 +76489,7 @@ func (x *StaffTrainResponse) String() string {
 func (*StaffTrainResponse) ProtoMessage() {}
 
 func (x *StaffTrainResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1117]
+	mi := &file_papi_proto_msgTypes[1119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76390,7 +76502,7 @@ func (x *StaffTrainResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffTrainResponse.ProtoReflect.Descriptor instead.
 func (*StaffTrainResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1117}
+	return file_papi_proto_rawDescGZIP(), []int{1119}
 }
 
 func (x *StaffTrainResponse) GetCommonResponse() *CommonResponse {
@@ -76409,7 +76521,7 @@ type StaffLevelLimitBreakRequest struct {
 
 func (x *StaffLevelLimitBreakRequest) Reset() {
 	*x = StaffLevelLimitBreakRequest{}
-	mi := &file_papi_proto_msgTypes[1118]
+	mi := &file_papi_proto_msgTypes[1120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76421,7 +76533,7 @@ func (x *StaffLevelLimitBreakRequest) String() string {
 func (*StaffLevelLimitBreakRequest) ProtoMessage() {}
 
 func (x *StaffLevelLimitBreakRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1118]
+	mi := &file_papi_proto_msgTypes[1120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76434,7 +76546,7 @@ func (x *StaffLevelLimitBreakRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffLevelLimitBreakRequest.ProtoReflect.Descriptor instead.
 func (*StaffLevelLimitBreakRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1118}
+	return file_papi_proto_rawDescGZIP(), []int{1120}
 }
 
 func (x *StaffLevelLimitBreakRequest) GetParameterType() penum.ParameterType {
@@ -76453,7 +76565,7 @@ type StaffLevelLimitBreakResponse struct {
 
 func (x *StaffLevelLimitBreakResponse) Reset() {
 	*x = StaffLevelLimitBreakResponse{}
-	mi := &file_papi_proto_msgTypes[1119]
+	mi := &file_papi_proto_msgTypes[1121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76465,7 +76577,7 @@ func (x *StaffLevelLimitBreakResponse) String() string {
 func (*StaffLevelLimitBreakResponse) ProtoMessage() {}
 
 func (x *StaffLevelLimitBreakResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1119]
+	mi := &file_papi_proto_msgTypes[1121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76478,7 +76590,7 @@ func (x *StaffLevelLimitBreakResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffLevelLimitBreakResponse.ProtoReflect.Descriptor instead.
 func (*StaffLevelLimitBreakResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1119}
+	return file_papi_proto_rawDescGZIP(), []int{1121}
 }
 
 func (x *StaffLevelLimitBreakResponse) GetCommonResponse() *CommonResponse {
@@ -76498,7 +76610,7 @@ type StaffResetResponse struct {
 
 func (x *StaffResetResponse) Reset() {
 	*x = StaffResetResponse{}
-	mi := &file_papi_proto_msgTypes[1120]
+	mi := &file_papi_proto_msgTypes[1122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76510,7 +76622,7 @@ func (x *StaffResetResponse) String() string {
 func (*StaffResetResponse) ProtoMessage() {}
 
 func (x *StaffResetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1120]
+	mi := &file_papi_proto_msgTypes[1122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76523,7 +76635,7 @@ func (x *StaffResetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffResetResponse.ProtoReflect.Descriptor instead.
 func (*StaffResetResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1120}
+	return file_papi_proto_rawDescGZIP(), []int{1122}
 }
 
 func (x *StaffResetResponse) GetRewardResults() []*ptransaction.RewardResult {
@@ -76550,7 +76662,7 @@ type StoryReadRequest struct {
 
 func (x *StoryReadRequest) Reset() {
 	*x = StoryReadRequest{}
-	mi := &file_papi_proto_msgTypes[1121]
+	mi := &file_papi_proto_msgTypes[1123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76562,7 +76674,7 @@ func (x *StoryReadRequest) String() string {
 func (*StoryReadRequest) ProtoMessage() {}
 
 func (x *StoryReadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1121]
+	mi := &file_papi_proto_msgTypes[1123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76575,7 +76687,7 @@ func (x *StoryReadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadRequest.ProtoReflect.Descriptor instead.
 func (*StoryReadRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1121}
+	return file_papi_proto_rawDescGZIP(), []int{1123}
 }
 
 func (x *StoryReadRequest) GetStoryId() string {
@@ -76602,7 +76714,7 @@ type StoryReadResponse struct {
 
 func (x *StoryReadResponse) Reset() {
 	*x = StoryReadResponse{}
-	mi := &file_papi_proto_msgTypes[1122]
+	mi := &file_papi_proto_msgTypes[1124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76614,7 +76726,7 @@ func (x *StoryReadResponse) String() string {
 func (*StoryReadResponse) ProtoMessage() {}
 
 func (x *StoryReadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1122]
+	mi := &file_papi_proto_msgTypes[1124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76627,7 +76739,7 @@ func (x *StoryReadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadResponse.ProtoReflect.Descriptor instead.
 func (*StoryReadResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1122}
+	return file_papi_proto_rawDescGZIP(), []int{1124}
 }
 
 func (x *StoryReadResponse) GetRewards() []*ptransaction.RewardResult {
@@ -76656,7 +76768,7 @@ type StoryReleaseEpisodeRequest struct {
 
 func (x *StoryReleaseEpisodeRequest) Reset() {
 	*x = StoryReleaseEpisodeRequest{}
-	mi := &file_papi_proto_msgTypes[1123]
+	mi := &file_papi_proto_msgTypes[1125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76668,7 +76780,7 @@ func (x *StoryReleaseEpisodeRequest) String() string {
 func (*StoryReleaseEpisodeRequest) ProtoMessage() {}
 
 func (x *StoryReleaseEpisodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1123]
+	mi := &file_papi_proto_msgTypes[1125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76681,7 +76793,7 @@ func (x *StoryReleaseEpisodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReleaseEpisodeRequest.ProtoReflect.Descriptor instead.
 func (*StoryReleaseEpisodeRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1123}
+	return file_papi_proto_rawDescGZIP(), []int{1125}
 }
 
 func (x *StoryReleaseEpisodeRequest) GetStoryPartId() string {
@@ -76721,7 +76833,7 @@ type StoryReleaseEpisodeResponse struct {
 
 func (x *StoryReleaseEpisodeResponse) Reset() {
 	*x = StoryReleaseEpisodeResponse{}
-	mi := &file_papi_proto_msgTypes[1124]
+	mi := &file_papi_proto_msgTypes[1126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76733,7 +76845,7 @@ func (x *StoryReleaseEpisodeResponse) String() string {
 func (*StoryReleaseEpisodeResponse) ProtoMessage() {}
 
 func (x *StoryReleaseEpisodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1124]
+	mi := &file_papi_proto_msgTypes[1126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76746,7 +76858,7 @@ func (x *StoryReleaseEpisodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReleaseEpisodeResponse.ProtoReflect.Descriptor instead.
 func (*StoryReleaseEpisodeResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1124}
+	return file_papi_proto_rawDescGZIP(), []int{1126}
 }
 
 func (x *StoryReleaseEpisodeResponse) GetCommonResponse() *CommonResponse {
@@ -76766,7 +76878,7 @@ type StoryListEventResponse struct {
 
 func (x *StoryListEventResponse) Reset() {
 	*x = StoryListEventResponse{}
-	mi := &file_papi_proto_msgTypes[1125]
+	mi := &file_papi_proto_msgTypes[1127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76778,7 +76890,7 @@ func (x *StoryListEventResponse) String() string {
 func (*StoryListEventResponse) ProtoMessage() {}
 
 func (x *StoryListEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1125]
+	mi := &file_papi_proto_msgTypes[1127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76791,7 +76903,7 @@ func (x *StoryListEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryListEventResponse.ProtoReflect.Descriptor instead.
 func (*StoryListEventResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1125}
+	return file_papi_proto_rawDescGZIP(), []int{1127}
 }
 
 func (x *StoryListEventResponse) GetInfos() []*EventStoryInfo {
@@ -76819,7 +76931,7 @@ type StoryReadEventRequest struct {
 
 func (x *StoryReadEventRequest) Reset() {
 	*x = StoryReadEventRequest{}
-	mi := &file_papi_proto_msgTypes[1126]
+	mi := &file_papi_proto_msgTypes[1128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76831,7 +76943,7 @@ func (x *StoryReadEventRequest) String() string {
 func (*StoryReadEventRequest) ProtoMessage() {}
 
 func (x *StoryReadEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1126]
+	mi := &file_papi_proto_msgTypes[1128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76844,7 +76956,7 @@ func (x *StoryReadEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadEventRequest.ProtoReflect.Descriptor instead.
 func (*StoryReadEventRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1126}
+	return file_papi_proto_rawDescGZIP(), []int{1128}
 }
 
 func (x *StoryReadEventRequest) GetEventStoryId() string {
@@ -76878,7 +76990,7 @@ type StoryReadEventResponse struct {
 
 func (x *StoryReadEventResponse) Reset() {
 	*x = StoryReadEventResponse{}
-	mi := &file_papi_proto_msgTypes[1127]
+	mi := &file_papi_proto_msgTypes[1129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76890,7 +77002,7 @@ func (x *StoryReadEventResponse) String() string {
 func (*StoryReadEventResponse) ProtoMessage() {}
 
 func (x *StoryReadEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1127]
+	mi := &file_papi_proto_msgTypes[1129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76903,7 +77015,7 @@ func (x *StoryReadEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadEventResponse.ProtoReflect.Descriptor instead.
 func (*StoryReadEventResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1127}
+	return file_papi_proto_rawDescGZIP(), []int{1129}
 }
 
 func (x *StoryReadEventResponse) GetRewards() []*ptransaction.RewardResult {
@@ -76930,7 +77042,7 @@ type StoryListExtraResponse struct {
 
 func (x *StoryListExtraResponse) Reset() {
 	*x = StoryListExtraResponse{}
-	mi := &file_papi_proto_msgTypes[1128]
+	mi := &file_papi_proto_msgTypes[1130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76942,7 +77054,7 @@ func (x *StoryListExtraResponse) String() string {
 func (*StoryListExtraResponse) ProtoMessage() {}
 
 func (x *StoryListExtraResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1128]
+	mi := &file_papi_proto_msgTypes[1130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -76955,7 +77067,7 @@ func (x *StoryListExtraResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryListExtraResponse.ProtoReflect.Descriptor instead.
 func (*StoryListExtraResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1128}
+	return file_papi_proto_rawDescGZIP(), []int{1130}
 }
 
 func (x *StoryListExtraResponse) GetInfos() []*ExtraStoryPartInfo {
@@ -76983,7 +77095,7 @@ type StoryReadExtraRequest struct {
 
 func (x *StoryReadExtraRequest) Reset() {
 	*x = StoryReadExtraRequest{}
-	mi := &file_papi_proto_msgTypes[1129]
+	mi := &file_papi_proto_msgTypes[1131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76995,7 +77107,7 @@ func (x *StoryReadExtraRequest) String() string {
 func (*StoryReadExtraRequest) ProtoMessage() {}
 
 func (x *StoryReadExtraRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1129]
+	mi := &file_papi_proto_msgTypes[1131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77008,7 +77120,7 @@ func (x *StoryReadExtraRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadExtraRequest.ProtoReflect.Descriptor instead.
 func (*StoryReadExtraRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1129}
+	return file_papi_proto_rawDescGZIP(), []int{1131}
 }
 
 func (x *StoryReadExtraRequest) GetExtraStoryId() string {
@@ -77042,7 +77154,7 @@ type StoryReadExtraResponse struct {
 
 func (x *StoryReadExtraResponse) Reset() {
 	*x = StoryReadExtraResponse{}
-	mi := &file_papi_proto_msgTypes[1130]
+	mi := &file_papi_proto_msgTypes[1132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77054,7 +77166,7 @@ func (x *StoryReadExtraResponse) String() string {
 func (*StoryReadExtraResponse) ProtoMessage() {}
 
 func (x *StoryReadExtraResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1130]
+	mi := &file_papi_proto_msgTypes[1132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77067,7 +77179,7 @@ func (x *StoryReadExtraResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadExtraResponse.ProtoReflect.Descriptor instead.
 func (*StoryReadExtraResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1130}
+	return file_papi_proto_rawDescGZIP(), []int{1132}
 }
 
 func (x *StoryReadExtraResponse) GetRewards() []*ptransaction.RewardResult {
@@ -77094,7 +77206,7 @@ type StoryReadAnniversaryStoryRequest struct {
 
 func (x *StoryReadAnniversaryStoryRequest) Reset() {
 	*x = StoryReadAnniversaryStoryRequest{}
-	mi := &file_papi_proto_msgTypes[1131]
+	mi := &file_papi_proto_msgTypes[1133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77106,7 +77218,7 @@ func (x *StoryReadAnniversaryStoryRequest) String() string {
 func (*StoryReadAnniversaryStoryRequest) ProtoMessage() {}
 
 func (x *StoryReadAnniversaryStoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1131]
+	mi := &file_papi_proto_msgTypes[1133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77119,7 +77231,7 @@ func (x *StoryReadAnniversaryStoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoryReadAnniversaryStoryRequest.ProtoReflect.Descriptor instead.
 func (*StoryReadAnniversaryStoryRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1131}
+	return file_papi_proto_rawDescGZIP(), []int{1133}
 }
 
 func (x *StoryReadAnniversaryStoryRequest) GetAnniversaryId() string {
@@ -77147,7 +77259,7 @@ type StoryReadCharacterCompanyEnjoyStoryRequest struct {
 
 func (x *StoryReadCharacterCompanyEnjoyStoryRequest) Reset() {
 	*x = StoryReadCharacterCompanyEnjoyStoryRequest{}
-	mi := &file_papi_proto_msgTypes[1132]
+	mi := &file_papi_proto_msgTypes[1134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77159,7 +77271,7 @@ func (x *StoryReadCharacterCompanyEnjoyStoryRequest) String() string {
 func (*StoryReadCharacterCompanyEnjoyStoryRequest) ProtoMessage() {}
 
 func (x *StoryReadCharacterCompanyEnjoyStoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1132]
+	mi := &file_papi_proto_msgTypes[1134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77172,7 +77284,7 @@ func (x *StoryReadCharacterCompanyEnjoyStoryRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use StoryReadCharacterCompanyEnjoyStoryRequest.ProtoReflect.Descriptor instead.
 func (*StoryReadCharacterCompanyEnjoyStoryRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1132}
+	return file_papi_proto_rawDescGZIP(), []int{1134}
 }
 
 func (x *StoryReadCharacterCompanyEnjoyStoryRequest) GetCharacterId() string {
@@ -77206,7 +77318,7 @@ type StoryReadCharacterCompanyEnjoyStoryResponse struct {
 
 func (x *StoryReadCharacterCompanyEnjoyStoryResponse) Reset() {
 	*x = StoryReadCharacterCompanyEnjoyStoryResponse{}
-	mi := &file_papi_proto_msgTypes[1133]
+	mi := &file_papi_proto_msgTypes[1135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77218,7 +77330,7 @@ func (x *StoryReadCharacterCompanyEnjoyStoryResponse) String() string {
 func (*StoryReadCharacterCompanyEnjoyStoryResponse) ProtoMessage() {}
 
 func (x *StoryReadCharacterCompanyEnjoyStoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1133]
+	mi := &file_papi_proto_msgTypes[1135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77231,7 +77343,7 @@ func (x *StoryReadCharacterCompanyEnjoyStoryResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use StoryReadCharacterCompanyEnjoyStoryResponse.ProtoReflect.Descriptor instead.
 func (*StoryReadCharacterCompanyEnjoyStoryResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1133}
+	return file_papi_proto_rawDescGZIP(), []int{1135}
 }
 
 func (x *StoryReadCharacterCompanyEnjoyStoryResponse) GetRewards() []*ptransaction.RewardResult {
@@ -77257,7 +77369,7 @@ type SystemCheckRequest struct {
 
 func (x *SystemCheckRequest) Reset() {
 	*x = SystemCheckRequest{}
-	mi := &file_papi_proto_msgTypes[1134]
+	mi := &file_papi_proto_msgTypes[1136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77269,7 +77381,7 @@ func (x *SystemCheckRequest) String() string {
 func (*SystemCheckRequest) ProtoMessage() {}
 
 func (x *SystemCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1134]
+	mi := &file_papi_proto_msgTypes[1136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77282,7 +77394,7 @@ func (x *SystemCheckRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemCheckRequest.ProtoReflect.Descriptor instead.
 func (*SystemCheckRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1134}
+	return file_papi_proto_rawDescGZIP(), []int{1136}
 }
 
 func (x *SystemCheckRequest) GetFirebaseIDToken() string {
@@ -77307,7 +77419,7 @@ type SystemCheckResponse struct {
 
 func (x *SystemCheckResponse) Reset() {
 	*x = SystemCheckResponse{}
-	mi := &file_papi_proto_msgTypes[1135]
+	mi := &file_papi_proto_msgTypes[1137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77319,7 +77431,7 @@ func (x *SystemCheckResponse) String() string {
 func (*SystemCheckResponse) ProtoMessage() {}
 
 func (x *SystemCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1135]
+	mi := &file_papi_proto_msgTypes[1137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77332,7 +77444,7 @@ func (x *SystemCheckResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemCheckResponse.ProtoReflect.Descriptor instead.
 func (*SystemCheckResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1135}
+	return file_papi_proto_rawDescGZIP(), []int{1137}
 }
 
 func (x *SystemCheckResponse) GetMaintenanceInfo() *MaintenanceInfo {
@@ -77401,7 +77513,7 @@ type MaintenanceInfo struct {
 
 func (x *MaintenanceInfo) Reset() {
 	*x = MaintenanceInfo{}
-	mi := &file_papi_proto_msgTypes[1136]
+	mi := &file_papi_proto_msgTypes[1138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77413,7 +77525,7 @@ func (x *MaintenanceInfo) String() string {
 func (*MaintenanceInfo) ProtoMessage() {}
 
 func (x *MaintenanceInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1136]
+	mi := &file_papi_proto_msgTypes[1138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77426,7 +77538,7 @@ func (x *MaintenanceInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintenanceInfo.ProtoReflect.Descriptor instead.
 func (*MaintenanceInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1136}
+	return file_papi_proto_rawDescGZIP(), []int{1138}
 }
 
 func (x *MaintenanceInfo) GetInMaintenance() bool {
@@ -77502,7 +77614,7 @@ type ReviewInfo struct {
 
 func (x *ReviewInfo) Reset() {
 	*x = ReviewInfo{}
-	mi := &file_papi_proto_msgTypes[1137]
+	mi := &file_papi_proto_msgTypes[1139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77514,7 +77626,7 @@ func (x *ReviewInfo) String() string {
 func (*ReviewInfo) ProtoMessage() {}
 
 func (x *ReviewInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1137]
+	mi := &file_papi_proto_msgTypes[1139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77527,7 +77639,7 @@ func (x *ReviewInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewInfo.ProtoReflect.Descriptor instead.
 func (*ReviewInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1137}
+	return file_papi_proto_rawDescGZIP(), []int{1139}
 }
 
 func (x *ReviewInfo) GetInReview() bool {
@@ -77553,7 +77665,7 @@ type TelephoneReceiveRequest struct {
 
 func (x *TelephoneReceiveRequest) Reset() {
 	*x = TelephoneReceiveRequest{}
-	mi := &file_papi_proto_msgTypes[1138]
+	mi := &file_papi_proto_msgTypes[1140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77565,7 +77677,7 @@ func (x *TelephoneReceiveRequest) String() string {
 func (*TelephoneReceiveRequest) ProtoMessage() {}
 
 func (x *TelephoneReceiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1138]
+	mi := &file_papi_proto_msgTypes[1140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77578,7 +77690,7 @@ func (x *TelephoneReceiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TelephoneReceiveRequest.ProtoReflect.Descriptor instead.
 func (*TelephoneReceiveRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1138}
+	return file_papi_proto_rawDescGZIP(), []int{1140}
 }
 
 func (x *TelephoneReceiveRequest) GetTelephoneIds() []string {
@@ -77597,7 +77709,7 @@ type TelephoneReceiveResponse struct {
 
 func (x *TelephoneReceiveResponse) Reset() {
 	*x = TelephoneReceiveResponse{}
-	mi := &file_papi_proto_msgTypes[1139]
+	mi := &file_papi_proto_msgTypes[1141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77609,7 +77721,7 @@ func (x *TelephoneReceiveResponse) String() string {
 func (*TelephoneReceiveResponse) ProtoMessage() {}
 
 func (x *TelephoneReceiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1139]
+	mi := &file_papi_proto_msgTypes[1141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77622,7 +77734,7 @@ func (x *TelephoneReceiveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TelephoneReceiveResponse.ProtoReflect.Descriptor instead.
 func (*TelephoneReceiveResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1139}
+	return file_papi_proto_rawDescGZIP(), []int{1141}
 }
 
 func (x *TelephoneReceiveResponse) GetCommonResponse() *CommonResponse {
@@ -77641,7 +77753,7 @@ type TelephoneFinishesRequest struct {
 
 func (x *TelephoneFinishesRequest) Reset() {
 	*x = TelephoneFinishesRequest{}
-	mi := &file_papi_proto_msgTypes[1140]
+	mi := &file_papi_proto_msgTypes[1142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77653,7 +77765,7 @@ func (x *TelephoneFinishesRequest) String() string {
 func (*TelephoneFinishesRequest) ProtoMessage() {}
 
 func (x *TelephoneFinishesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1140]
+	mi := &file_papi_proto_msgTypes[1142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77666,7 +77778,7 @@ func (x *TelephoneFinishesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TelephoneFinishesRequest.ProtoReflect.Descriptor instead.
 func (*TelephoneFinishesRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1140}
+	return file_papi_proto_rawDescGZIP(), []int{1142}
 }
 
 func (x *TelephoneFinishesRequest) GetTelephoneIds() []string {
@@ -77686,7 +77798,7 @@ type TelephoneFinishesResponse struct {
 
 func (x *TelephoneFinishesResponse) Reset() {
 	*x = TelephoneFinishesResponse{}
-	mi := &file_papi_proto_msgTypes[1141]
+	mi := &file_papi_proto_msgTypes[1143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77698,7 +77810,7 @@ func (x *TelephoneFinishesResponse) String() string {
 func (*TelephoneFinishesResponse) ProtoMessage() {}
 
 func (x *TelephoneFinishesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1141]
+	mi := &file_papi_proto_msgTypes[1143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77711,7 +77823,7 @@ func (x *TelephoneFinishesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TelephoneFinishesResponse.ProtoReflect.Descriptor instead.
 func (*TelephoneFinishesResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1141}
+	return file_papi_proto_rawDescGZIP(), []int{1143}
 }
 
 func (x *TelephoneFinishesResponse) GetIsReliabilityUp() bool {
@@ -77737,7 +77849,7 @@ type TelephoneCallHistoryRequest struct {
 
 func (x *TelephoneCallHistoryRequest) Reset() {
 	*x = TelephoneCallHistoryRequest{}
-	mi := &file_papi_proto_msgTypes[1142]
+	mi := &file_papi_proto_msgTypes[1144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77749,7 +77861,7 @@ func (x *TelephoneCallHistoryRequest) String() string {
 func (*TelephoneCallHistoryRequest) ProtoMessage() {}
 
 func (x *TelephoneCallHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1142]
+	mi := &file_papi_proto_msgTypes[1144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77762,7 +77874,7 @@ func (x *TelephoneCallHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TelephoneCallHistoryRequest.ProtoReflect.Descriptor instead.
 func (*TelephoneCallHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1142}
+	return file_papi_proto_rawDescGZIP(), []int{1144}
 }
 
 func (x *TelephoneCallHistoryRequest) GetTelephoneId() string {
@@ -77781,7 +77893,7 @@ type TelephoneCallHistoryResponse struct {
 
 func (x *TelephoneCallHistoryResponse) Reset() {
 	*x = TelephoneCallHistoryResponse{}
-	mi := &file_papi_proto_msgTypes[1143]
+	mi := &file_papi_proto_msgTypes[1145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77793,7 +77905,7 @@ func (x *TelephoneCallHistoryResponse) String() string {
 func (*TelephoneCallHistoryResponse) ProtoMessage() {}
 
 func (x *TelephoneCallHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1143]
+	mi := &file_papi_proto_msgTypes[1145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77806,7 +77918,7 @@ func (x *TelephoneCallHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TelephoneCallHistoryResponse.ProtoReflect.Descriptor instead.
 func (*TelephoneCallHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1143}
+	return file_papi_proto_rawDescGZIP(), []int{1145}
 }
 
 func (x *TelephoneCallHistoryResponse) GetCommonResponse() *CommonResponse {
@@ -77825,7 +77937,7 @@ type TourTopRequest struct {
 
 func (x *TourTopRequest) Reset() {
 	*x = TourTopRequest{}
-	mi := &file_papi_proto_msgTypes[1144]
+	mi := &file_papi_proto_msgTypes[1146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77837,7 +77949,7 @@ func (x *TourTopRequest) String() string {
 func (*TourTopRequest) ProtoMessage() {}
 
 func (x *TourTopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1144]
+	mi := &file_papi_proto_msgTypes[1146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77850,7 +77962,7 @@ func (x *TourTopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourTopRequest.ProtoReflect.Descriptor instead.
 func (*TourTopRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1144}
+	return file_papi_proto_rawDescGZIP(), []int{1146}
 }
 
 func (x *TourTopRequest) GetTourId() string {
@@ -77872,7 +77984,7 @@ type TourTopResponse struct {
 
 func (x *TourTopResponse) Reset() {
 	*x = TourTopResponse{}
-	mi := &file_papi_proto_msgTypes[1145]
+	mi := &file_papi_proto_msgTypes[1147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77884,7 +77996,7 @@ func (x *TourTopResponse) String() string {
 func (*TourTopResponse) ProtoMessage() {}
 
 func (x *TourTopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1145]
+	mi := &file_papi_proto_msgTypes[1147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77897,7 +78009,7 @@ func (x *TourTopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourTopResponse.ProtoReflect.Descriptor instead.
 func (*TourTopResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1145}
+	return file_papi_proto_rawDescGZIP(), []int{1147}
 }
 
 func (x *TourTopResponse) GetTourInfo() *TourInfo {
@@ -77937,7 +78049,7 @@ type TourRankingRequest struct {
 
 func (x *TourRankingRequest) Reset() {
 	*x = TourRankingRequest{}
-	mi := &file_papi_proto_msgTypes[1146]
+	mi := &file_papi_proto_msgTypes[1148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77949,7 +78061,7 @@ func (x *TourRankingRequest) String() string {
 func (*TourRankingRequest) ProtoMessage() {}
 
 func (x *TourRankingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1146]
+	mi := &file_papi_proto_msgTypes[1148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -77962,7 +78074,7 @@ func (x *TourRankingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourRankingRequest.ProtoReflect.Descriptor instead.
 func (*TourRankingRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1146}
+	return file_papi_proto_rawDescGZIP(), []int{1148}
 }
 
 func (x *TourRankingRequest) GetTourId() string {
@@ -77984,7 +78096,7 @@ type TourRankingResponse struct {
 
 func (x *TourRankingResponse) Reset() {
 	*x = TourRankingResponse{}
-	mi := &file_papi_proto_msgTypes[1147]
+	mi := &file_papi_proto_msgTypes[1149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -77996,7 +78108,7 @@ func (x *TourRankingResponse) String() string {
 func (*TourRankingResponse) ProtoMessage() {}
 
 func (x *TourRankingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1147]
+	mi := &file_papi_proto_msgTypes[1149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78009,7 +78121,7 @@ func (x *TourRankingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourRankingResponse.ProtoReflect.Descriptor instead.
 func (*TourRankingResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1147}
+	return file_papi_proto_rawDescGZIP(), []int{1149}
 }
 
 func (x *TourRankingResponse) GetRankingInfos() []*TourRankingInfo {
@@ -78051,7 +78163,7 @@ type TourAreaTopRequest struct {
 
 func (x *TourAreaTopRequest) Reset() {
 	*x = TourAreaTopRequest{}
-	mi := &file_papi_proto_msgTypes[1148]
+	mi := &file_papi_proto_msgTypes[1150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78063,7 +78175,7 @@ func (x *TourAreaTopRequest) String() string {
 func (*TourAreaTopRequest) ProtoMessage() {}
 
 func (x *TourAreaTopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1148]
+	mi := &file_papi_proto_msgTypes[1150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78076,7 +78188,7 @@ func (x *TourAreaTopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaTopRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaTopRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1148}
+	return file_papi_proto_rawDescGZIP(), []int{1150}
 }
 
 func (x *TourAreaTopRequest) GetTourId() string {
@@ -78110,7 +78222,7 @@ type TourAreaTopResponse struct {
 
 func (x *TourAreaTopResponse) Reset() {
 	*x = TourAreaTopResponse{}
-	mi := &file_papi_proto_msgTypes[1149]
+	mi := &file_papi_proto_msgTypes[1151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78122,7 +78234,7 @@ func (x *TourAreaTopResponse) String() string {
 func (*TourAreaTopResponse) ProtoMessage() {}
 
 func (x *TourAreaTopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1149]
+	mi := &file_papi_proto_msgTypes[1151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78135,7 +78247,7 @@ func (x *TourAreaTopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaTopResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaTopResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1149}
+	return file_papi_proto_rawDescGZIP(), []int{1151}
 }
 
 func (x *TourAreaTopResponse) GetAreaInfo() *TourAreaInfo {
@@ -78163,7 +78275,7 @@ type TourAreaActivityRequest struct {
 
 func (x *TourAreaActivityRequest) Reset() {
 	*x = TourAreaActivityRequest{}
-	mi := &file_papi_proto_msgTypes[1150]
+	mi := &file_papi_proto_msgTypes[1152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78175,7 +78287,7 @@ func (x *TourAreaActivityRequest) String() string {
 func (*TourAreaActivityRequest) ProtoMessage() {}
 
 func (x *TourAreaActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1150]
+	mi := &file_papi_proto_msgTypes[1152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78188,7 +78300,7 @@ func (x *TourAreaActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaActivityRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaActivityRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1150}
+	return file_papi_proto_rawDescGZIP(), []int{1152}
 }
 
 func (x *TourAreaActivityRequest) GetTourId() string {
@@ -78222,7 +78334,7 @@ type TourAreaActivityResponse struct {
 
 func (x *TourAreaActivityResponse) Reset() {
 	*x = TourAreaActivityResponse{}
-	mi := &file_papi_proto_msgTypes[1151]
+	mi := &file_papi_proto_msgTypes[1153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78234,7 +78346,7 @@ func (x *TourAreaActivityResponse) String() string {
 func (*TourAreaActivityResponse) ProtoMessage() {}
 
 func (x *TourAreaActivityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1151]
+	mi := &file_papi_proto_msgTypes[1153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78247,7 +78359,7 @@ func (x *TourAreaActivityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaActivityResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaActivityResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1151}
+	return file_papi_proto_rawDescGZIP(), []int{1153}
 }
 
 func (x *TourAreaActivityResponse) GetAreaInfo() *TourAreaInfo {
@@ -78275,7 +78387,7 @@ type TourAreaRefreshRequest struct {
 
 func (x *TourAreaRefreshRequest) Reset() {
 	*x = TourAreaRefreshRequest{}
-	mi := &file_papi_proto_msgTypes[1152]
+	mi := &file_papi_proto_msgTypes[1154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78287,7 +78399,7 @@ func (x *TourAreaRefreshRequest) String() string {
 func (*TourAreaRefreshRequest) ProtoMessage() {}
 
 func (x *TourAreaRefreshRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1152]
+	mi := &file_papi_proto_msgTypes[1154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78300,7 +78412,7 @@ func (x *TourAreaRefreshRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaRefreshRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaRefreshRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1152}
+	return file_papi_proto_rawDescGZIP(), []int{1154}
 }
 
 func (x *TourAreaRefreshRequest) GetTourId() string {
@@ -78334,7 +78446,7 @@ type TourAreaRefreshResponse struct {
 
 func (x *TourAreaRefreshResponse) Reset() {
 	*x = TourAreaRefreshResponse{}
-	mi := &file_papi_proto_msgTypes[1153]
+	mi := &file_papi_proto_msgTypes[1155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78346,7 +78458,7 @@ func (x *TourAreaRefreshResponse) String() string {
 func (*TourAreaRefreshResponse) ProtoMessage() {}
 
 func (x *TourAreaRefreshResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1153]
+	mi := &file_papi_proto_msgTypes[1155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78359,7 +78471,7 @@ func (x *TourAreaRefreshResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaRefreshResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaRefreshResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1153}
+	return file_papi_proto_rawDescGZIP(), []int{1155}
 }
 
 func (x *TourAreaRefreshResponse) GetAreaInfo() *TourAreaInfo {
@@ -78389,7 +78501,7 @@ type TourAreaScoutRequest struct {
 
 func (x *TourAreaScoutRequest) Reset() {
 	*x = TourAreaScoutRequest{}
-	mi := &file_papi_proto_msgTypes[1154]
+	mi := &file_papi_proto_msgTypes[1156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78401,7 +78513,7 @@ func (x *TourAreaScoutRequest) String() string {
 func (*TourAreaScoutRequest) ProtoMessage() {}
 
 func (x *TourAreaScoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1154]
+	mi := &file_papi_proto_msgTypes[1156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78414,7 +78526,7 @@ func (x *TourAreaScoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaScoutRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaScoutRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1154}
+	return file_papi_proto_rawDescGZIP(), []int{1156}
 }
 
 func (x *TourAreaScoutRequest) GetTourId() string {
@@ -78462,7 +78574,7 @@ type TourAreaScoutResponse struct {
 
 func (x *TourAreaScoutResponse) Reset() {
 	*x = TourAreaScoutResponse{}
-	mi := &file_papi_proto_msgTypes[1155]
+	mi := &file_papi_proto_msgTypes[1157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78474,7 +78586,7 @@ func (x *TourAreaScoutResponse) String() string {
 func (*TourAreaScoutResponse) ProtoMessage() {}
 
 func (x *TourAreaScoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1155]
+	mi := &file_papi_proto_msgTypes[1157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78487,7 +78599,7 @@ func (x *TourAreaScoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaScoutResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaScoutResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1155}
+	return file_papi_proto_rawDescGZIP(), []int{1157}
 }
 
 func (x *TourAreaScoutResponse) GetAreaInfo() *TourAreaInfo {
@@ -78516,7 +78628,7 @@ type TourAreaLiveRequest struct {
 
 func (x *TourAreaLiveRequest) Reset() {
 	*x = TourAreaLiveRequest{}
-	mi := &file_papi_proto_msgTypes[1156]
+	mi := &file_papi_proto_msgTypes[1158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78528,7 +78640,7 @@ func (x *TourAreaLiveRequest) String() string {
 func (*TourAreaLiveRequest) ProtoMessage() {}
 
 func (x *TourAreaLiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1156]
+	mi := &file_papi_proto_msgTypes[1158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78541,7 +78653,7 @@ func (x *TourAreaLiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaLiveRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaLiveRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1156}
+	return file_papi_proto_rawDescGZIP(), []int{1158}
 }
 
 func (x *TourAreaLiveRequest) GetTourId() string {
@@ -78584,7 +78696,7 @@ type TourAreaLiveResponse struct {
 
 func (x *TourAreaLiveResponse) Reset() {
 	*x = TourAreaLiveResponse{}
-	mi := &file_papi_proto_msgTypes[1157]
+	mi := &file_papi_proto_msgTypes[1159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78596,7 +78708,7 @@ func (x *TourAreaLiveResponse) String() string {
 func (*TourAreaLiveResponse) ProtoMessage() {}
 
 func (x *TourAreaLiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1157]
+	mi := &file_papi_proto_msgTypes[1159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78609,7 +78721,7 @@ func (x *TourAreaLiveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaLiveResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaLiveResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1157}
+	return file_papi_proto_rawDescGZIP(), []int{1159}
 }
 
 func (x *TourAreaLiveResponse) GetAreaInfo() *TourAreaInfo {
@@ -78652,7 +78764,7 @@ type TourAreaLiveBonusRequest struct {
 
 func (x *TourAreaLiveBonusRequest) Reset() {
 	*x = TourAreaLiveBonusRequest{}
-	mi := &file_papi_proto_msgTypes[1158]
+	mi := &file_papi_proto_msgTypes[1160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78664,7 +78776,7 @@ func (x *TourAreaLiveBonusRequest) String() string {
 func (*TourAreaLiveBonusRequest) ProtoMessage() {}
 
 func (x *TourAreaLiveBonusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1158]
+	mi := &file_papi_proto_msgTypes[1160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78677,7 +78789,7 @@ func (x *TourAreaLiveBonusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaLiveBonusRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaLiveBonusRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1158}
+	return file_papi_proto_rawDescGZIP(), []int{1160}
 }
 
 func (x *TourAreaLiveBonusRequest) GetTourId() string {
@@ -78718,7 +78830,7 @@ type TourAreaLiveBonusResponse struct {
 
 func (x *TourAreaLiveBonusResponse) Reset() {
 	*x = TourAreaLiveBonusResponse{}
-	mi := &file_papi_proto_msgTypes[1159]
+	mi := &file_papi_proto_msgTypes[1161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78730,7 +78842,7 @@ func (x *TourAreaLiveBonusResponse) String() string {
 func (*TourAreaLiveBonusResponse) ProtoMessage() {}
 
 func (x *TourAreaLiveBonusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1159]
+	mi := &file_papi_proto_msgTypes[1161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78743,7 +78855,7 @@ func (x *TourAreaLiveBonusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaLiveBonusResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaLiveBonusResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1159}
+	return file_papi_proto_rawDescGZIP(), []int{1161}
 }
 
 func (x *TourAreaLiveBonusResponse) GetAreaInfo() *TourAreaInfo {
@@ -78772,7 +78884,7 @@ type TourAreaPvpRequest struct {
 
 func (x *TourAreaPvpRequest) Reset() {
 	*x = TourAreaPvpRequest{}
-	mi := &file_papi_proto_msgTypes[1160]
+	mi := &file_papi_proto_msgTypes[1162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78784,7 +78896,7 @@ func (x *TourAreaPvpRequest) String() string {
 func (*TourAreaPvpRequest) ProtoMessage() {}
 
 func (x *TourAreaPvpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1160]
+	mi := &file_papi_proto_msgTypes[1162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78797,7 +78909,7 @@ func (x *TourAreaPvpRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaPvpRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaPvpRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1160}
+	return file_papi_proto_rawDescGZIP(), []int{1162}
 }
 
 func (x *TourAreaPvpRequest) GetTourId() string {
@@ -78840,7 +78952,7 @@ type TourAreaPvpResponse struct {
 
 func (x *TourAreaPvpResponse) Reset() {
 	*x = TourAreaPvpResponse{}
-	mi := &file_papi_proto_msgTypes[1161]
+	mi := &file_papi_proto_msgTypes[1163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78852,7 +78964,7 @@ func (x *TourAreaPvpResponse) String() string {
 func (*TourAreaPvpResponse) ProtoMessage() {}
 
 func (x *TourAreaPvpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1161]
+	mi := &file_papi_proto_msgTypes[1163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78865,7 +78977,7 @@ func (x *TourAreaPvpResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaPvpResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaPvpResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1161}
+	return file_papi_proto_rawDescGZIP(), []int{1163}
 }
 
 func (x *TourAreaPvpResponse) GetAreaInfo() *TourAreaInfo {
@@ -78905,7 +79017,7 @@ type TourAreaClearRequest struct {
 
 func (x *TourAreaClearRequest) Reset() {
 	*x = TourAreaClearRequest{}
-	mi := &file_papi_proto_msgTypes[1162]
+	mi := &file_papi_proto_msgTypes[1164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78917,7 +79029,7 @@ func (x *TourAreaClearRequest) String() string {
 func (*TourAreaClearRequest) ProtoMessage() {}
 
 func (x *TourAreaClearRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1162]
+	mi := &file_papi_proto_msgTypes[1164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78930,7 +79042,7 @@ func (x *TourAreaClearRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaClearRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaClearRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1162}
+	return file_papi_proto_rawDescGZIP(), []int{1164}
 }
 
 func (x *TourAreaClearRequest) GetTourId() string {
@@ -78952,7 +79064,7 @@ type TourAreaClearResponse struct {
 
 func (x *TourAreaClearResponse) Reset() {
 	*x = TourAreaClearResponse{}
-	mi := &file_papi_proto_msgTypes[1163]
+	mi := &file_papi_proto_msgTypes[1165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78964,7 +79076,7 @@ func (x *TourAreaClearResponse) String() string {
 func (*TourAreaClearResponse) ProtoMessage() {}
 
 func (x *TourAreaClearResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1163]
+	mi := &file_papi_proto_msgTypes[1165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -78977,7 +79089,7 @@ func (x *TourAreaClearResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaClearResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaClearResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1163}
+	return file_papi_proto_rawDescGZIP(), []int{1165}
 }
 
 func (x *TourAreaClearResponse) GetAreaInfo() *TourAreaInfo {
@@ -79017,7 +79129,7 @@ type TourAreaNextRequest struct {
 
 func (x *TourAreaNextRequest) Reset() {
 	*x = TourAreaNextRequest{}
-	mi := &file_papi_proto_msgTypes[1164]
+	mi := &file_papi_proto_msgTypes[1166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79029,7 +79141,7 @@ func (x *TourAreaNextRequest) String() string {
 func (*TourAreaNextRequest) ProtoMessage() {}
 
 func (x *TourAreaNextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1164]
+	mi := &file_papi_proto_msgTypes[1166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79042,7 +79154,7 @@ func (x *TourAreaNextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaNextRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaNextRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1164}
+	return file_papi_proto_rawDescGZIP(), []int{1166}
 }
 
 func (x *TourAreaNextRequest) GetTourId() string {
@@ -79062,7 +79174,7 @@ type TourAreaNextResponse struct {
 
 func (x *TourAreaNextResponse) Reset() {
 	*x = TourAreaNextResponse{}
-	mi := &file_papi_proto_msgTypes[1165]
+	mi := &file_papi_proto_msgTypes[1167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79074,7 +79186,7 @@ func (x *TourAreaNextResponse) String() string {
 func (*TourAreaNextResponse) ProtoMessage() {}
 
 func (x *TourAreaNextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1165]
+	mi := &file_papi_proto_msgTypes[1167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79087,7 +79199,7 @@ func (x *TourAreaNextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaNextResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaNextResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1165}
+	return file_papi_proto_rawDescGZIP(), []int{1167}
 }
 
 func (x *TourAreaNextResponse) GetAreaInfo() *TourAreaInfo {
@@ -79113,7 +79225,7 @@ type TourAreaRetireRequest struct {
 
 func (x *TourAreaRetireRequest) Reset() {
 	*x = TourAreaRetireRequest{}
-	mi := &file_papi_proto_msgTypes[1166]
+	mi := &file_papi_proto_msgTypes[1168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79125,7 +79237,7 @@ func (x *TourAreaRetireRequest) String() string {
 func (*TourAreaRetireRequest) ProtoMessage() {}
 
 func (x *TourAreaRetireRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1166]
+	mi := &file_papi_proto_msgTypes[1168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79138,7 +79250,7 @@ func (x *TourAreaRetireRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaRetireRequest.ProtoReflect.Descriptor instead.
 func (*TourAreaRetireRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1166}
+	return file_papi_proto_rawDescGZIP(), []int{1168}
 }
 
 func (x *TourAreaRetireRequest) GetTourId() string {
@@ -79159,7 +79271,7 @@ type TourAreaRetireResponse struct {
 
 func (x *TourAreaRetireResponse) Reset() {
 	*x = TourAreaRetireResponse{}
-	mi := &file_papi_proto_msgTypes[1167]
+	mi := &file_papi_proto_msgTypes[1169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79171,7 +79283,7 @@ func (x *TourAreaRetireResponse) String() string {
 func (*TourAreaRetireResponse) ProtoMessage() {}
 
 func (x *TourAreaRetireResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1167]
+	mi := &file_papi_proto_msgTypes[1169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79184,7 +79296,7 @@ func (x *TourAreaRetireResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaRetireResponse.ProtoReflect.Descriptor instead.
 func (*TourAreaRetireResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1167}
+	return file_papi_proto_rawDescGZIP(), []int{1169}
 }
 
 func (x *TourAreaRetireResponse) GetAreaInfo() *TourAreaInfo {
@@ -79218,7 +79330,7 @@ type TourDeckSaveRequest struct {
 
 func (x *TourDeckSaveRequest) Reset() {
 	*x = TourDeckSaveRequest{}
-	mi := &file_papi_proto_msgTypes[1168]
+	mi := &file_papi_proto_msgTypes[1170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79230,7 +79342,7 @@ func (x *TourDeckSaveRequest) String() string {
 func (*TourDeckSaveRequest) ProtoMessage() {}
 
 func (x *TourDeckSaveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1168]
+	mi := &file_papi_proto_msgTypes[1170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79243,7 +79355,7 @@ func (x *TourDeckSaveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourDeckSaveRequest.ProtoReflect.Descriptor instead.
 func (*TourDeckSaveRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1168}
+	return file_papi_proto_rawDescGZIP(), []int{1170}
 }
 
 func (x *TourDeckSaveRequest) GetTourId() string {
@@ -79269,7 +79381,7 @@ type TourDeckSaveResponse struct {
 
 func (x *TourDeckSaveResponse) Reset() {
 	*x = TourDeckSaveResponse{}
-	mi := &file_papi_proto_msgTypes[1169]
+	mi := &file_papi_proto_msgTypes[1171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79281,7 +79393,7 @@ func (x *TourDeckSaveResponse) String() string {
 func (*TourDeckSaveResponse) ProtoMessage() {}
 
 func (x *TourDeckSaveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1169]
+	mi := &file_papi_proto_msgTypes[1171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79294,7 +79406,7 @@ func (x *TourDeckSaveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourDeckSaveResponse.ProtoReflect.Descriptor instead.
 func (*TourDeckSaveResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1169}
+	return file_papi_proto_rawDescGZIP(), []int{1171}
 }
 
 func (x *TourDeckSaveResponse) GetCommonResponse() *CommonResponse {
@@ -79331,7 +79443,7 @@ type TourInfo struct {
 
 func (x *TourInfo) Reset() {
 	*x = TourInfo{}
-	mi := &file_papi_proto_msgTypes[1170]
+	mi := &file_papi_proto_msgTypes[1172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79343,7 +79455,7 @@ func (x *TourInfo) String() string {
 func (*TourInfo) ProtoMessage() {}
 
 func (x *TourInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1170]
+	mi := &file_papi_proto_msgTypes[1172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79356,7 +79468,7 @@ func (x *TourInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourInfo.ProtoReflect.Descriptor instead.
 func (*TourInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1170}
+	return file_papi_proto_rawDescGZIP(), []int{1172}
 }
 
 func (x *TourInfo) GetId() string {
@@ -79516,7 +79628,7 @@ type UserTourInfo struct {
 
 func (x *UserTourInfo) Reset() {
 	*x = UserTourInfo{}
-	mi := &file_papi_proto_msgTypes[1171]
+	mi := &file_papi_proto_msgTypes[1173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79528,7 +79640,7 @@ func (x *UserTourInfo) String() string {
 func (*UserTourInfo) ProtoMessage() {}
 
 func (x *UserTourInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1171]
+	mi := &file_papi_proto_msgTypes[1173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79541,7 +79653,7 @@ func (x *UserTourInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTourInfo.ProtoReflect.Descriptor instead.
 func (*UserTourInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1171}
+	return file_papi_proto_rawDescGZIP(), []int{1173}
 }
 
 func (x *UserTourInfo) GetAreaStamina() int32 {
@@ -79668,7 +79780,7 @@ type TourDeckInfo struct {
 
 func (x *TourDeckInfo) Reset() {
 	*x = TourDeckInfo{}
-	mi := &file_papi_proto_msgTypes[1172]
+	mi := &file_papi_proto_msgTypes[1174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79680,7 +79792,7 @@ func (x *TourDeckInfo) String() string {
 func (*TourDeckInfo) ProtoMessage() {}
 
 func (x *TourDeckInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1172]
+	mi := &file_papi_proto_msgTypes[1174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79693,7 +79805,7 @@ func (x *TourDeckInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourDeckInfo.ProtoReflect.Descriptor instead.
 func (*TourDeckInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1172}
+	return file_papi_proto_rawDescGZIP(), []int{1174}
 }
 
 func (x *TourDeckInfo) GetPosition() int32 {
@@ -79756,7 +79868,7 @@ type TourAreaInfo struct {
 
 func (x *TourAreaInfo) Reset() {
 	*x = TourAreaInfo{}
-	mi := &file_papi_proto_msgTypes[1173]
+	mi := &file_papi_proto_msgTypes[1175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79768,7 +79880,7 @@ func (x *TourAreaInfo) String() string {
 func (*TourAreaInfo) ProtoMessage() {}
 
 func (x *TourAreaInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1173]
+	mi := &file_papi_proto_msgTypes[1175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79781,7 +79893,7 @@ func (x *TourAreaInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaInfo.ProtoReflect.Descriptor instead.
 func (*TourAreaInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1173}
+	return file_papi_proto_rawDescGZIP(), []int{1175}
 }
 
 func (x *TourAreaInfo) GetAreaStamina() int32 {
@@ -79962,7 +80074,7 @@ type TourStepInfo struct {
 
 func (x *TourStepInfo) Reset() {
 	*x = TourStepInfo{}
-	mi := &file_papi_proto_msgTypes[1174]
+	mi := &file_papi_proto_msgTypes[1176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79974,7 +80086,7 @@ func (x *TourStepInfo) String() string {
 func (*TourStepInfo) ProtoMessage() {}
 
 func (x *TourStepInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1174]
+	mi := &file_papi_proto_msgTypes[1176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -79987,7 +80099,7 @@ func (x *TourStepInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourStepInfo.ProtoReflect.Descriptor instead.
 func (*TourStepInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1174}
+	return file_papi_proto_rawDescGZIP(), []int{1176}
 }
 
 func (x *TourStepInfo) GetStep() int32 {
@@ -80021,7 +80133,7 @@ type TourPositionInfo struct {
 
 func (x *TourPositionInfo) Reset() {
 	*x = TourPositionInfo{}
-	mi := &file_papi_proto_msgTypes[1175]
+	mi := &file_papi_proto_msgTypes[1177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80033,7 +80145,7 @@ func (x *TourPositionInfo) String() string {
 func (*TourPositionInfo) ProtoMessage() {}
 
 func (x *TourPositionInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1175]
+	mi := &file_papi_proto_msgTypes[1177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80046,7 +80158,7 @@ func (x *TourPositionInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourPositionInfo.ProtoReflect.Descriptor instead.
 func (*TourPositionInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1175}
+	return file_papi_proto_rawDescGZIP(), []int{1177}
 }
 
 func (x *TourPositionInfo) GetPosition() int32 {
@@ -80121,7 +80233,7 @@ type TourEffectScout struct {
 
 func (x *TourEffectScout) Reset() {
 	*x = TourEffectScout{}
-	mi := &file_papi_proto_msgTypes[1176]
+	mi := &file_papi_proto_msgTypes[1178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80133,7 +80245,7 @@ func (x *TourEffectScout) String() string {
 func (*TourEffectScout) ProtoMessage() {}
 
 func (x *TourEffectScout) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1176]
+	mi := &file_papi_proto_msgTypes[1178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80146,7 +80258,7 @@ func (x *TourEffectScout) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourEffectScout.ProtoReflect.Descriptor instead.
 func (*TourEffectScout) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1176}
+	return file_papi_proto_rawDescGZIP(), []int{1178}
 }
 
 func (x *TourEffectScout) GetScoutInfos() []*TourScoutInfo {
@@ -80167,7 +80279,7 @@ type TourOpponentInfo struct {
 
 func (x *TourOpponentInfo) Reset() {
 	*x = TourOpponentInfo{}
-	mi := &file_papi_proto_msgTypes[1177]
+	mi := &file_papi_proto_msgTypes[1179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80179,7 +80291,7 @@ func (x *TourOpponentInfo) String() string {
 func (*TourOpponentInfo) ProtoMessage() {}
 
 func (x *TourOpponentInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1177]
+	mi := &file_papi_proto_msgTypes[1179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80192,7 +80304,7 @@ func (x *TourOpponentInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourOpponentInfo.ProtoReflect.Descriptor instead.
 func (*TourOpponentInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1177}
+	return file_papi_proto_rawDescGZIP(), []int{1179}
 }
 
 func (x *TourOpponentInfo) GetName() string {
@@ -80227,7 +80339,7 @@ type TourCardInfo struct {
 
 func (x *TourCardInfo) Reset() {
 	*x = TourCardInfo{}
-	mi := &file_papi_proto_msgTypes[1178]
+	mi := &file_papi_proto_msgTypes[1180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80239,7 +80351,7 @@ func (x *TourCardInfo) String() string {
 func (*TourCardInfo) ProtoMessage() {}
 
 func (x *TourCardInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1178]
+	mi := &file_papi_proto_msgTypes[1180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80252,7 +80364,7 @@ func (x *TourCardInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourCardInfo.ProtoReflect.Descriptor instead.
 func (*TourCardInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1178}
+	return file_papi_proto_rawDescGZIP(), []int{1180}
 }
 
 func (x *TourCardInfo) GetCardId() string {
@@ -80301,7 +80413,7 @@ type TourScoutInfo struct {
 
 func (x *TourScoutInfo) Reset() {
 	*x = TourScoutInfo{}
-	mi := &file_papi_proto_msgTypes[1179]
+	mi := &file_papi_proto_msgTypes[1181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80313,7 +80425,7 @@ func (x *TourScoutInfo) String() string {
 func (*TourScoutInfo) ProtoMessage() {}
 
 func (x *TourScoutInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1179]
+	mi := &file_papi_proto_msgTypes[1181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80326,7 +80438,7 @@ func (x *TourScoutInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourScoutInfo.ProtoReflect.Descriptor instead.
 func (*TourScoutInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1179}
+	return file_papi_proto_rawDescGZIP(), []int{1181}
 }
 
 func (x *TourScoutInfo) GetScoutId() string {
@@ -80461,7 +80573,7 @@ type TourLiveInfo struct {
 
 func (x *TourLiveInfo) Reset() {
 	*x = TourLiveInfo{}
-	mi := &file_papi_proto_msgTypes[1180]
+	mi := &file_papi_proto_msgTypes[1182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80473,7 +80585,7 @@ func (x *TourLiveInfo) String() string {
 func (*TourLiveInfo) ProtoMessage() {}
 
 func (x *TourLiveInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1180]
+	mi := &file_papi_proto_msgTypes[1182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80486,7 +80598,7 @@ func (x *TourLiveInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourLiveInfo.ProtoReflect.Descriptor instead.
 func (*TourLiveInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1180}
+	return file_papi_proto_rawDescGZIP(), []int{1182}
 }
 
 func (x *TourLiveInfo) GetResult() *LiveResult {
@@ -80538,7 +80650,7 @@ type TourAreaClearInfo struct {
 
 func (x *TourAreaClearInfo) Reset() {
 	*x = TourAreaClearInfo{}
-	mi := &file_papi_proto_msgTypes[1181]
+	mi := &file_papi_proto_msgTypes[1183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80550,7 +80662,7 @@ func (x *TourAreaClearInfo) String() string {
 func (*TourAreaClearInfo) ProtoMessage() {}
 
 func (x *TourAreaClearInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1181]
+	mi := &file_papi_proto_msgTypes[1183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80563,7 +80675,7 @@ func (x *TourAreaClearInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourAreaClearInfo.ProtoReflect.Descriptor instead.
 func (*TourAreaClearInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1181}
+	return file_papi_proto_rawDescGZIP(), []int{1183}
 }
 
 func (x *TourAreaClearInfo) GetAreaRewards() []*ptransaction.Reward {
@@ -80619,7 +80731,7 @@ type TourResultInfo struct {
 
 func (x *TourResultInfo) Reset() {
 	*x = TourResultInfo{}
-	mi := &file_papi_proto_msgTypes[1182]
+	mi := &file_papi_proto_msgTypes[1184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80631,7 +80743,7 @@ func (x *TourResultInfo) String() string {
 func (*TourResultInfo) ProtoMessage() {}
 
 func (x *TourResultInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1182]
+	mi := &file_papi_proto_msgTypes[1184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80644,7 +80756,7 @@ func (x *TourResultInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourResultInfo.ProtoReflect.Descriptor instead.
 func (*TourResultInfo) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1182}
+	return file_papi_proto_rawDescGZIP(), []int{1184}
 }
 
 func (x *TourResultInfo) GetScore() int64 {
@@ -80677,7 +80789,7 @@ type TutorialInitRequest struct {
 
 func (x *TutorialInitRequest) Reset() {
 	*x = TutorialInitRequest{}
-	mi := &file_papi_proto_msgTypes[1183]
+	mi := &file_papi_proto_msgTypes[1185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80689,7 +80801,7 @@ func (x *TutorialInitRequest) String() string {
 func (*TutorialInitRequest) ProtoMessage() {}
 
 func (x *TutorialInitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1183]
+	mi := &file_papi_proto_msgTypes[1185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80702,7 +80814,7 @@ func (x *TutorialInitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialInitRequest.ProtoReflect.Descriptor instead.
 func (*TutorialInitRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1183}
+	return file_papi_proto_rawDescGZIP(), []int{1185}
 }
 
 func (x *TutorialInitRequest) GetName() string {
@@ -80721,7 +80833,7 @@ type TutorialInitResponse struct {
 
 func (x *TutorialInitResponse) Reset() {
 	*x = TutorialInitResponse{}
-	mi := &file_papi_proto_msgTypes[1184]
+	mi := &file_papi_proto_msgTypes[1186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80733,7 +80845,7 @@ func (x *TutorialInitResponse) String() string {
 func (*TutorialInitResponse) ProtoMessage() {}
 
 func (x *TutorialInitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1184]
+	mi := &file_papi_proto_msgTypes[1186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80746,7 +80858,7 @@ func (x *TutorialInitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialInitResponse.ProtoReflect.Descriptor instead.
 func (*TutorialInitResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1184}
+	return file_papi_proto_rawDescGZIP(), []int{1186}
 }
 
 func (x *TutorialInitResponse) GetCommonResponse() *CommonResponse {
@@ -80766,7 +80878,7 @@ type TutorialProgressRequest struct {
 
 func (x *TutorialProgressRequest) Reset() {
 	*x = TutorialProgressRequest{}
-	mi := &file_papi_proto_msgTypes[1185]
+	mi := &file_papi_proto_msgTypes[1187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80778,7 +80890,7 @@ func (x *TutorialProgressRequest) String() string {
 func (*TutorialProgressRequest) ProtoMessage() {}
 
 func (x *TutorialProgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1185]
+	mi := &file_papi_proto_msgTypes[1187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80791,7 +80903,7 @@ func (x *TutorialProgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialProgressRequest.ProtoReflect.Descriptor instead.
 func (*TutorialProgressRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1185}
+	return file_papi_proto_rawDescGZIP(), []int{1187}
 }
 
 func (x *TutorialProgressRequest) GetType() penum.TutorialType {
@@ -80817,7 +80929,7 @@ type TutorialProgressResponse struct {
 
 func (x *TutorialProgressResponse) Reset() {
 	*x = TutorialProgressResponse{}
-	mi := &file_papi_proto_msgTypes[1186]
+	mi := &file_papi_proto_msgTypes[1188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80829,7 +80941,7 @@ func (x *TutorialProgressResponse) String() string {
 func (*TutorialProgressResponse) ProtoMessage() {}
 
 func (x *TutorialProgressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1186]
+	mi := &file_papi_proto_msgTypes[1188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80842,7 +80954,7 @@ func (x *TutorialProgressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialProgressResponse.ProtoReflect.Descriptor instead.
 func (*TutorialProgressResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1186}
+	return file_papi_proto_rawDescGZIP(), []int{1188}
 }
 
 func (x *TutorialProgressResponse) GetCommonResponse() *CommonResponse {
@@ -80861,7 +80973,7 @@ type TutorialStartQuestRequest struct {
 
 func (x *TutorialStartQuestRequest) Reset() {
 	*x = TutorialStartQuestRequest{}
-	mi := &file_papi_proto_msgTypes[1187]
+	mi := &file_papi_proto_msgTypes[1189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80873,7 +80985,7 @@ func (x *TutorialStartQuestRequest) String() string {
 func (*TutorialStartQuestRequest) ProtoMessage() {}
 
 func (x *TutorialStartQuestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1187]
+	mi := &file_papi_proto_msgTypes[1189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80886,7 +80998,7 @@ func (x *TutorialStartQuestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialStartQuestRequest.ProtoReflect.Descriptor instead.
 func (*TutorialStartQuestRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1187}
+	return file_papi_proto_rawDescGZIP(), []int{1189}
 }
 
 func (x *TutorialStartQuestRequest) GetQuestId() string {
@@ -80907,7 +81019,7 @@ type TutorialStartQuestResponse struct {
 
 func (x *TutorialStartQuestResponse) Reset() {
 	*x = TutorialStartQuestResponse{}
-	mi := &file_papi_proto_msgTypes[1188]
+	mi := &file_papi_proto_msgTypes[1190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80919,7 +81031,7 @@ func (x *TutorialStartQuestResponse) String() string {
 func (*TutorialStartQuestResponse) ProtoMessage() {}
 
 func (x *TutorialStartQuestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1188]
+	mi := &file_papi_proto_msgTypes[1190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80932,7 +81044,7 @@ func (x *TutorialStartQuestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialStartQuestResponse.ProtoReflect.Descriptor instead.
 func (*TutorialStartQuestResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1188}
+	return file_papi_proto_rawDescGZIP(), []int{1190}
 }
 
 func (x *TutorialStartQuestResponse) GetResult() *LiveResult {
@@ -80966,7 +81078,7 @@ type TutorialActivityStartFanEventResponse struct {
 
 func (x *TutorialActivityStartFanEventResponse) Reset() {
 	*x = TutorialActivityStartFanEventResponse{}
-	mi := &file_papi_proto_msgTypes[1189]
+	mi := &file_papi_proto_msgTypes[1191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -80978,7 +81090,7 @@ func (x *TutorialActivityStartFanEventResponse) String() string {
 func (*TutorialActivityStartFanEventResponse) ProtoMessage() {}
 
 func (x *TutorialActivityStartFanEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1189]
+	mi := &file_papi_proto_msgTypes[1191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -80991,7 +81103,7 @@ func (x *TutorialActivityStartFanEventResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TutorialActivityStartFanEventResponse.ProtoReflect.Descriptor instead.
 func (*TutorialActivityStartFanEventResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1189}
+	return file_papi_proto_rawDescGZIP(), []int{1191}
 }
 
 func (x *TutorialActivityStartFanEventResponse) GetProgress() *FanEventProgress {
@@ -81019,7 +81131,7 @@ type TutorialActivityReceivePromotionRewardResponse struct {
 
 func (x *TutorialActivityReceivePromotionRewardResponse) Reset() {
 	*x = TutorialActivityReceivePromotionRewardResponse{}
-	mi := &file_papi_proto_msgTypes[1190]
+	mi := &file_papi_proto_msgTypes[1192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81031,7 +81143,7 @@ func (x *TutorialActivityReceivePromotionRewardResponse) String() string {
 func (*TutorialActivityReceivePromotionRewardResponse) ProtoMessage() {}
 
 func (x *TutorialActivityReceivePromotionRewardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1190]
+	mi := &file_papi_proto_msgTypes[1192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81044,7 +81156,7 @@ func (x *TutorialActivityReceivePromotionRewardResponse) ProtoReflect() protoref
 
 // Deprecated: Use TutorialActivityReceivePromotionRewardResponse.ProtoReflect.Descriptor instead.
 func (*TutorialActivityReceivePromotionRewardResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1190}
+	return file_papi_proto_rawDescGZIP(), []int{1192}
 }
 
 func (x *TutorialActivityReceivePromotionRewardResponse) GetRewards() []*ptransaction.Reward {
@@ -81078,7 +81190,7 @@ type TutorialActivityReceiveLessonRewardResponse struct {
 
 func (x *TutorialActivityReceiveLessonRewardResponse) Reset() {
 	*x = TutorialActivityReceiveLessonRewardResponse{}
-	mi := &file_papi_proto_msgTypes[1191]
+	mi := &file_papi_proto_msgTypes[1193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81090,7 +81202,7 @@ func (x *TutorialActivityReceiveLessonRewardResponse) String() string {
 func (*TutorialActivityReceiveLessonRewardResponse) ProtoMessage() {}
 
 func (x *TutorialActivityReceiveLessonRewardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1191]
+	mi := &file_papi_proto_msgTypes[1193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81103,7 +81215,7 @@ func (x *TutorialActivityReceiveLessonRewardResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use TutorialActivityReceiveLessonRewardResponse.ProtoReflect.Descriptor instead.
 func (*TutorialActivityReceiveLessonRewardResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1191}
+	return file_papi_proto_rawDescGZIP(), []int{1193}
 }
 
 func (x *TutorialActivityReceiveLessonRewardResponse) GetRewards() []*ptransaction.Reward {
@@ -81130,7 +81242,7 @@ type TutorialPhotoCreateShootingRequest struct {
 
 func (x *TutorialPhotoCreateShootingRequest) Reset() {
 	*x = TutorialPhotoCreateShootingRequest{}
-	mi := &file_papi_proto_msgTypes[1192]
+	mi := &file_papi_proto_msgTypes[1194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81142,7 +81254,7 @@ func (x *TutorialPhotoCreateShootingRequest) String() string {
 func (*TutorialPhotoCreateShootingRequest) ProtoMessage() {}
 
 func (x *TutorialPhotoCreateShootingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1192]
+	mi := &file_papi_proto_msgTypes[1194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81155,7 +81267,7 @@ func (x *TutorialPhotoCreateShootingRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use TutorialPhotoCreateShootingRequest.ProtoReflect.Descriptor instead.
 func (*TutorialPhotoCreateShootingRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1192}
+	return file_papi_proto_rawDescGZIP(), []int{1194}
 }
 
 func (x *TutorialPhotoCreateShootingRequest) GetMainCharacterId() string {
@@ -81183,7 +81295,7 @@ type TutorialPhotoCreateShootingResponse struct {
 
 func (x *TutorialPhotoCreateShootingResponse) Reset() {
 	*x = TutorialPhotoCreateShootingResponse{}
-	mi := &file_papi_proto_msgTypes[1193]
+	mi := &file_papi_proto_msgTypes[1195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81195,7 +81307,7 @@ func (x *TutorialPhotoCreateShootingResponse) String() string {
 func (*TutorialPhotoCreateShootingResponse) ProtoMessage() {}
 
 func (x *TutorialPhotoCreateShootingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1193]
+	mi := &file_papi_proto_msgTypes[1195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81208,7 +81320,7 @@ func (x *TutorialPhotoCreateShootingResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use TutorialPhotoCreateShootingResponse.ProtoReflect.Descriptor instead.
 func (*TutorialPhotoCreateShootingResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1193}
+	return file_papi_proto_rawDescGZIP(), []int{1195}
 }
 
 func (x *TutorialPhotoCreateShootingResponse) GetPhoto() *ptransaction.UserPhoto {
@@ -81241,7 +81353,7 @@ type TutorialSkipResponse struct {
 
 func (x *TutorialSkipResponse) Reset() {
 	*x = TutorialSkipResponse{}
-	mi := &file_papi_proto_msgTypes[1194]
+	mi := &file_papi_proto_msgTypes[1196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81253,7 +81365,7 @@ func (x *TutorialSkipResponse) String() string {
 func (*TutorialSkipResponse) ProtoMessage() {}
 
 func (x *TutorialSkipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1194]
+	mi := &file_papi_proto_msgTypes[1196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81266,7 +81378,7 @@ func (x *TutorialSkipResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TutorialSkipResponse.ProtoReflect.Descriptor instead.
 func (*TutorialSkipResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1194}
+	return file_papi_proto_rawDescGZIP(), []int{1196}
 }
 
 func (x *TutorialSkipResponse) GetCommonResponse() *CommonResponse {
@@ -81337,7 +81449,7 @@ type UserGetResponse struct {
 
 func (x *UserGetResponse) Reset() {
 	*x = UserGetResponse{}
-	mi := &file_papi_proto_msgTypes[1195]
+	mi := &file_papi_proto_msgTypes[1197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81349,7 +81461,7 @@ func (x *UserGetResponse) String() string {
 func (*UserGetResponse) ProtoMessage() {}
 
 func (x *UserGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1195]
+	mi := &file_papi_proto_msgTypes[1197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81362,7 +81474,7 @@ func (x *UserGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserGetResponse.ProtoReflect.Descriptor instead.
 func (*UserGetResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1195}
+	return file_papi_proto_rawDescGZIP(), []int{1197}
 }
 
 func (x *UserGetResponse) GetUser() *ptransaction.User {
@@ -81745,7 +81857,7 @@ type UserUpdateRequest struct {
 
 func (x *UserUpdateRequest) Reset() {
 	*x = UserUpdateRequest{}
-	mi := &file_papi_proto_msgTypes[1196]
+	mi := &file_papi_proto_msgTypes[1198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81757,7 +81869,7 @@ func (x *UserUpdateRequest) String() string {
 func (*UserUpdateRequest) ProtoMessage() {}
 
 func (x *UserUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1196]
+	mi := &file_papi_proto_msgTypes[1198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81770,7 +81882,7 @@ func (x *UserUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserUpdateRequest.ProtoReflect.Descriptor instead.
 func (*UserUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1196}
+	return file_papi_proto_rawDescGZIP(), []int{1198}
 }
 
 func (x *UserUpdateRequest) GetName() string {
@@ -81789,7 +81901,7 @@ type UserUpdateResponse struct {
 
 func (x *UserUpdateResponse) Reset() {
 	*x = UserUpdateResponse{}
-	mi := &file_papi_proto_msgTypes[1197]
+	mi := &file_papi_proto_msgTypes[1199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81801,7 +81913,7 @@ func (x *UserUpdateResponse) String() string {
 func (*UserUpdateResponse) ProtoMessage() {}
 
 func (x *UserUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1197]
+	mi := &file_papi_proto_msgTypes[1199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81814,7 +81926,7 @@ func (x *UserUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserUpdateResponse.ProtoReflect.Descriptor instead.
 func (*UserUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1197}
+	return file_papi_proto_rawDescGZIP(), []int{1199}
 }
 
 func (x *UserUpdateResponse) GetCommonResponse() *CommonResponse {
@@ -81833,7 +81945,7 @@ type UserProvideExternalRewardRequest struct {
 
 func (x *UserProvideExternalRewardRequest) Reset() {
 	*x = UserProvideExternalRewardRequest{}
-	mi := &file_papi_proto_msgTypes[1198]
+	mi := &file_papi_proto_msgTypes[1200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81845,7 +81957,7 @@ func (x *UserProvideExternalRewardRequest) String() string {
 func (*UserProvideExternalRewardRequest) ProtoMessage() {}
 
 func (x *UserProvideExternalRewardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1198]
+	mi := &file_papi_proto_msgTypes[1200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81858,7 +81970,7 @@ func (x *UserProvideExternalRewardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProvideExternalRewardRequest.ProtoReflect.Descriptor instead.
 func (*UserProvideExternalRewardRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1198}
+	return file_papi_proto_rawDescGZIP(), []int{1200}
 }
 
 func (x *UserProvideExternalRewardRequest) GetExternalRewardId() string {
@@ -81877,7 +81989,7 @@ type UserProvideExternalRewardResponse struct {
 
 func (x *UserProvideExternalRewardResponse) Reset() {
 	*x = UserProvideExternalRewardResponse{}
-	mi := &file_papi_proto_msgTypes[1199]
+	mi := &file_papi_proto_msgTypes[1201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81889,7 +82001,7 @@ func (x *UserProvideExternalRewardResponse) String() string {
 func (*UserProvideExternalRewardResponse) ProtoMessage() {}
 
 func (x *UserProvideExternalRewardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1199]
+	mi := &file_papi_proto_msgTypes[1201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81902,7 +82014,7 @@ func (x *UserProvideExternalRewardResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserProvideExternalRewardResponse.ProtoReflect.Descriptor instead.
 func (*UserProvideExternalRewardResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1199}
+	return file_papi_proto_rawDescGZIP(), []int{1201}
 }
 
 func (x *UserProvideExternalRewardResponse) GetCommonResponse() *CommonResponse {
@@ -81921,7 +82033,7 @@ type WarningSetDisplayedRequest struct {
 
 func (x *WarningSetDisplayedRequest) Reset() {
 	*x = WarningSetDisplayedRequest{}
-	mi := &file_papi_proto_msgTypes[1200]
+	mi := &file_papi_proto_msgTypes[1202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81933,7 +82045,7 @@ func (x *WarningSetDisplayedRequest) String() string {
 func (*WarningSetDisplayedRequest) ProtoMessage() {}
 
 func (x *WarningSetDisplayedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1200]
+	mi := &file_papi_proto_msgTypes[1202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81946,7 +82058,7 @@ func (x *WarningSetDisplayedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WarningSetDisplayedRequest.ProtoReflect.Descriptor instead.
 func (*WarningSetDisplayedRequest) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1200}
+	return file_papi_proto_rawDescGZIP(), []int{1202}
 }
 
 func (x *WarningSetDisplayedRequest) GetWarningIds() []string {
@@ -81965,7 +82077,7 @@ type WarningSetDisplayedResponse struct {
 
 func (x *WarningSetDisplayedResponse) Reset() {
 	*x = WarningSetDisplayedResponse{}
-	mi := &file_papi_proto_msgTypes[1201]
+	mi := &file_papi_proto_msgTypes[1203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81977,7 +82089,7 @@ func (x *WarningSetDisplayedResponse) String() string {
 func (*WarningSetDisplayedResponse) ProtoMessage() {}
 
 func (x *WarningSetDisplayedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1201]
+	mi := &file_papi_proto_msgTypes[1203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -81990,7 +82102,7 @@ func (x *WarningSetDisplayedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WarningSetDisplayedResponse.ProtoReflect.Descriptor instead.
 func (*WarningSetDisplayedResponse) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1201}
+	return file_papi_proto_rawDescGZIP(), []int{1203}
 }
 
 func (x *WarningSetDisplayedResponse) GetCommonResponse() *CommonResponse {
@@ -82008,7 +82120,7 @@ type Empty struct {
 
 func (x *Empty) Reset() {
 	*x = Empty{}
-	mi := &file_papi_proto_msgTypes[1202]
+	mi := &file_papi_proto_msgTypes[1204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -82020,7 +82132,7 @@ func (x *Empty) String() string {
 func (*Empty) ProtoMessage() {}
 
 func (x *Empty) ProtoReflect() protoreflect.Message {
-	mi := &file_papi_proto_msgTypes[1202]
+	mi := &file_papi_proto_msgTypes[1204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -82033,7 +82145,7 @@ func (x *Empty) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Empty.ProtoReflect.Descriptor instead.
 func (*Empty) Descriptor() ([]byte, []int) {
-	return file_papi_proto_rawDescGZIP(), []int{1202}
+	return file_papi_proto_rawDescGZIP(), []int{1204}
 }
 
 var File_papi_proto protoreflect.FileDescriptor
@@ -88159,7 +88271,14 @@ const file_papi_proto_rawDesc = "" +
 	"\rRacePhotoInfo\x12\x18\n" +
 	"\aphotoId\x18\x01 \x01(\tR\aphotoId\x12\x14\n" +
 	"\x05level\x18\x02 \x01(\x05R\x05level\x127\n" +
-	"\tabilities\x18\x03 \x03(\v2\x19.api.RacePhotoAbilityInfoR\tabilities\"\xf0\x02\n" +
+	"\tabilities\x18\x03 \x03(\v2\x19.api.RacePhotoAbilityInfoR\tabilities\"\x9b\x01\n" +
+	"\x15RefundGetTermResponse\x12 \n" +
+	"\vendDatetime\x18\x01 \x01(\x03R\vendDatetime\x12$\n" +
+	"\rstartDatetime\x18\x02 \x01(\x03R\rstartDatetime\x12:\n" +
+	"\x18shopInvalidStartDatetime\x18\x03 \x01(\x03R\x18shopInvalidStartDatetime\"p\n" +
+	"\x1aRefundGetPaidStoneResponse\x12&\n" +
+	"\x0etotalPaidStone\x18\x01 \x01(\tR\x0etotalPaidStone\x12*\n" +
+	"\x10refundRequestUrl\x18\x02 \x01(\tR\x10refundRequestUrl\"\xf0\x02\n" +
 	"\x13RouletteTopResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
 	"\x0efreeCountLimit\x18\x02 \x01(\x05R\x0efreeCountLimit\x12\"\n" +
@@ -89488,7 +89607,12 @@ const file_papi_proto_rawDesc = "" +
 	"\bListDeck\x12\x18.api.RaceListDeckRequest\x1a\x19.api.RaceListDeckResponse\x12?\n" +
 	"\bSaveDeck\x12\x18.api.RaceSaveDeckRequest\x1a\x19.api.RaceSaveDeckResponse\x12Z\n" +
 	"\x11ResetCardCoolTime\x12!.api.RaceResetCardCoolTimeRequest\x1a\".api.RaceResetCardCoolTimeResponse\x12<\n" +
-	"\aRanking\x12\x17.api.RaceRankingRequest\x1a\x18.api.RaceRankingResponse2\xb4\x01\n" +
+	"\aRanking\x12\x17.api.RaceRankingRequest\x1a\x18.api.RaceRankingResponse2x\n" +
+	"\x06Refund\x121\n" +
+	"\aGetTerm\x12\n" +
+	".api.Empty\x1a\x1a.api.RefundGetTermResponse\x12;\n" +
+	"\fGetPaidStone\x12\n" +
+	".api.Empty\x1a\x1f.api.RefundGetPaidStoneResponse2\xb4\x01\n" +
 	"\bRoulette\x12+\n" +
 	"\x03Top\x12\n" +
 	".api.Empty\x1a\x18.api.RouletteTopResponse\x12>\n" +
@@ -89627,7 +89751,7 @@ func file_papi_proto_rawDescGZIP() []byte {
 	return file_papi_proto_rawDescData
 }
 
-var file_papi_proto_msgTypes = make([]protoimpl.MessageInfo, 1203)
+var file_papi_proto_msgTypes = make([]protoimpl.MessageInfo, 1205)
 var file_papi_proto_goTypes = []any{
 	(*ActiveFanEvent)(nil),                                       // 0: api.ActiveFanEvent
 	(*ActivePromotion)(nil),                                      // 1: api.ActivePromotion
@@ -90649,377 +90773,379 @@ var file_papi_proto_goTypes = []any{
 	(*RaceDeckInfo)(nil),                                         // 1017: api.RaceDeckInfo
 	(*RaceDeckCardDetailInfo)(nil),                               // 1018: api.RaceDeckCardDetailInfo
 	(*RacePhotoInfo)(nil),                                        // 1019: api.RacePhotoInfo
-	(*RouletteTopResponse)(nil),                                  // 1020: api.RouletteTopResponse
-	(*RouletteCheckRequest)(nil),                                 // 1021: api.RouletteCheckRequest
-	(*RouletteCheckResponse)(nil),                                // 1022: api.RouletteCheckResponse
-	(*RouletteDrawRequest)(nil),                                  // 1023: api.RouletteDrawRequest
-	(*RouletteDrawResponse)(nil),                                 // 1024: api.RouletteDrawResponse
-	(*RouletteReward)(nil),                                       // 1025: api.RouletteReward
-	(*RouletteEffectInfo)(nil),                                   // 1026: api.RouletteEffectInfo
-	(*SalaryGetPayslipRequest)(nil),                              // 1027: api.SalaryGetPayslipRequest
-	(*SalaryGetPayslipResponse)(nil),                             // 1028: api.SalaryGetPayslipResponse
-	(*SalaryPayRequest)(nil),                                     // 1029: api.SalaryPayRequest
-	(*SalaryPayResponse)(nil),                                    // 1030: api.SalaryPayResponse
-	(*SatelliteInitCodeRequest)(nil),                             // 1031: api.SatelliteInitCodeRequest
-	(*SatelliteInitCodeResponse)(nil),                            // 1032: api.SatelliteInitCodeResponse
-	(*ShelfTopResponse)(nil),                                     // 1033: api.ShelfTopResponse
-	(*ShelfAlbumTopRequest)(nil),                                 // 1034: api.ShelfAlbumTopRequest
-	(*ShelfAlbumTopResponse)(nil),                                // 1035: api.ShelfAlbumTopResponse
-	(*ShelfCheckShootingRequest)(nil),                            // 1036: api.ShelfCheckShootingRequest
-	(*ShelfCheckShootingResponse)(nil),                           // 1037: api.ShelfCheckShootingResponse
-	(*ShelfSavePhotoRequest)(nil),                                // 1038: api.ShelfSavePhotoRequest
-	(*ShelfSavePhotoResponse)(nil),                               // 1039: api.ShelfSavePhotoResponse
-	(*ShelfSetPhotoRequest)(nil),                                 // 1040: api.ShelfSetPhotoRequest
-	(*ShelfSetPhotoResponse)(nil),                                // 1041: api.ShelfSetPhotoResponse
-	(*ShelfCreatePhotoRequest)(nil),                              // 1042: api.ShelfCreatePhotoRequest
-	(*ShelfCreatePhotoResponse)(nil),                             // 1043: api.ShelfCreatePhotoResponse
-	(*ShelfCreateAlbumPhotoRequest)(nil),                         // 1044: api.ShelfCreateAlbumPhotoRequest
-	(*ShelfCreateAlbumPhotoResponse)(nil),                        // 1045: api.ShelfCreateAlbumPhotoResponse
-	(*ShelfDeletePhotoRequest)(nil),                              // 1046: api.ShelfDeletePhotoRequest
-	(*ShelfDeletePhotoResponse)(nil),                             // 1047: api.ShelfDeletePhotoResponse
-	(*ShelfSwitchTemplateRequest)(nil),                           // 1048: api.ShelfSwitchTemplateRequest
-	(*ShelfSwitchTemplateResponse)(nil),                          // 1049: api.ShelfSwitchTemplateResponse
-	(*ShelfUnsetPhotoRequest)(nil),                               // 1050: api.ShelfUnsetPhotoRequest
-	(*ShelfUnsetPhotoResponse)(nil),                              // 1051: api.ShelfUnsetPhotoResponse
-	(*ShelfTemplateInfo)(nil),                                    // 1052: api.ShelfTemplateInfo
-	(*ShelfAlbumSlotInfo)(nil),                                   // 1053: api.ShelfAlbumSlotInfo
-	(*ShelfSavePhotoParam)(nil),                                  // 1054: api.ShelfSavePhotoParam
-	(*ShopListResponse)(nil),                                     // 1055: api.ShopListResponse
-	(*ShopListItemRequest)(nil),                                  // 1056: api.ShopListItemRequest
-	(*ShopListItemResponse)(nil),                                 // 1057: api.ShopListItemResponse
-	(*ShopGetLoginBonusPackageItemRequest)(nil),                  // 1058: api.ShopGetLoginBonusPackageItemRequest
-	(*ShopGetLoginBonusPackageItemResponse)(nil),                 // 1059: api.ShopGetLoginBonusPackageItemResponse
-	(*ShopGetConditionRewardPackageItemRequest)(nil),             // 1060: api.ShopGetConditionRewardPackageItemRequest
-	(*ShopGetConditionRewardPackageItemResponse)(nil),            // 1061: api.ShopGetConditionRewardPackageItemResponse
-	(*ShopPurchaseRequest)(nil),                                  // 1062: api.ShopPurchaseRequest
-	(*ShopPurchaseResponse)(nil),                                 // 1063: api.ShopPurchaseResponse
-	(*ShopRegisterPurchaseTransactionRequest)(nil),               // 1064: api.ShopRegisterPurchaseTransactionRequest
-	(*ShopRegisterPurchaseTransactionResponse)(nil),              // 1065: api.ShopRegisterPurchaseTransactionResponse
-	(*ShopCancelPurchaseTransactionRequest)(nil),                 // 1066: api.ShopCancelPurchaseTransactionRequest
-	(*ShopCancelPurchaseTransactionResponse)(nil),                // 1067: api.ShopCancelPurchaseTransactionResponse
-	(*ShopPurchaseStoneRequest)(nil),                             // 1068: api.ShopPurchaseStoneRequest
-	(*ShopPurchaseStoneResponse)(nil),                            // 1069: api.ShopPurchaseStoneResponse
-	(*ShopRecoverPurchaseStoneRequest)(nil),                      // 1070: api.ShopRecoverPurchaseStoneRequest
-	(*ShopRecoverPurchaseStoneResponse)(nil),                     // 1071: api.ShopRecoverPurchaseStoneResponse
-	(*ShopCheckPurchaseStoneRequest)(nil),                        // 1072: api.ShopCheckPurchaseStoneRequest
-	(*ShopCheckPurchaseStoneResponse)(nil),                       // 1073: api.ShopCheckPurchaseStoneResponse
-	(*ShopRegisterBirthdayRequest)(nil),                          // 1074: api.ShopRegisterBirthdayRequest
-	(*ShopRegisterBirthdayResponse)(nil),                         // 1075: api.ShopRegisterBirthdayResponse
-	(*ShopReceiveConditionRewardRequest)(nil),                    // 1076: api.ShopReceiveConditionRewardRequest
-	(*ShopReceiveConditionRewardResponse)(nil),                   // 1077: api.ShopReceiveConditionRewardResponse
-	(*ShopTryOnRequest)(nil),                                     // 1078: api.ShopTryOnRequest
-	(*ShopTryOnResponse)(nil),                                    // 1079: api.ShopTryOnResponse
-	(*ShopBannerInfo)(nil),                                       // 1080: api.ShopBannerInfo
-	(*ShowcaseSaveRequest)(nil),                                  // 1081: api.ShowcaseSaveRequest
-	(*ShowcaseSaveResponse)(nil),                                 // 1082: api.ShowcaseSaveResponse
-	(*ShowcaseSaveDetailRequest)(nil),                            // 1083: api.ShowcaseSaveDetailRequest
-	(*ShowcaseSaveDetailResponse)(nil),                           // 1084: api.ShowcaseSaveDetailResponse
-	(*ShowcaseSaveMysetRequest)(nil),                             // 1085: api.ShowcaseSaveMysetRequest
-	(*ShowcaseSaveMysetResponse)(nil),                            // 1086: api.ShowcaseSaveMysetResponse
-	(*ShowcaseDeleteMysetRequest)(nil),                           // 1087: api.ShowcaseDeleteMysetRequest
-	(*ShowcaseDeleteMysetResponse)(nil),                          // 1088: api.ShowcaseDeleteMysetResponse
-	(*ShowcaseApplyMysetRequest)(nil),                            // 1089: api.ShowcaseApplyMysetRequest
-	(*ShowcaseRenameMysetRequest)(nil),                           // 1090: api.ShowcaseRenameMysetRequest
-	(*ShowcaseRenameMysetResponse)(nil),                          // 1091: api.ShowcaseRenameMysetResponse
-	(*ShowcaseCheckThumbnailShootingRequest)(nil),                // 1092: api.ShowcaseCheckThumbnailShootingRequest
-	(*ShowcaseCheckThumbnailShootingResponse)(nil),               // 1093: api.ShowcaseCheckThumbnailShootingResponse
-	(*ShowcaseLikeRequest)(nil),                                  // 1094: api.ShowcaseLikeRequest
-	(*ShowcaseLikeResponse)(nil),                                 // 1095: api.ShowcaseLikeResponse
-	(*ShowcaseGetRequest)(nil),                                   // 1096: api.ShowcaseGetRequest
-	(*ShowcaseGetResponse)(nil),                                  // 1097: api.ShowcaseGetResponse
-	(*ShowcaseGalleryTopResponse)(nil),                           // 1098: api.ShowcaseGalleryTopResponse
-	(*ShowcaseSearchFriendRecommendListResponse)(nil),            // 1099: api.ShowcaseSearchFriendRecommendListResponse
-	(*ShowcaseSearchHashtagListRequest)(nil),                     // 1100: api.ShowcaseSearchHashtagListRequest
-	(*ShowcaseSearchHashtagListResponse)(nil),                    // 1101: api.ShowcaseSearchHashtagListResponse
-	(*ShowcaseDisplayRequest)(nil),                               // 1102: api.ShowcaseDisplayRequest
-	(*ShowcaseDisplayResponse)(nil),                              // 1103: api.ShowcaseDisplayResponse
-	(*ShowcaseCheckShootingRequest)(nil),                         // 1104: api.ShowcaseCheckShootingRequest
-	(*ShowcaseCheckShootingResponse)(nil),                        // 1105: api.ShowcaseCheckShootingResponse
-	(*ShowcaseCreatePhotoRequest)(nil),                           // 1106: api.ShowcaseCreatePhotoRequest
-	(*ShowcaseCreatePhotoResponse)(nil),                          // 1107: api.ShowcaseCreatePhotoResponse
-	(*ShowcaseToyInfo)(nil),                                      // 1108: api.ShowcaseToyInfo
-	(*ShowcaseMysetInfo)(nil),                                    // 1109: api.ShowcaseMysetInfo
-	(*ShowcaseInfo)(nil),                                         // 1110: api.ShowcaseInfo
-	(*ShowcaseTermInfo)(nil),                                     // 1111: api.ShowcaseTermInfo
-	(*ShowcaseCreatePhotoParam)(nil),                             // 1112: api.ShowcaseCreatePhotoParam
-	(*ShowcaseLayoutInfo)(nil),                                   // 1113: api.ShowcaseLayoutInfo
-	(*ShowcaseToyAssetInfo)(nil),                                 // 1114: api.ShowcaseToyAssetInfo
-	(*ShowcaseToyArrangementInfo)(nil),                           // 1115: api.ShowcaseToyArrangementInfo
-	(*StaffTrainRequest)(nil),                                    // 1116: api.StaffTrainRequest
-	(*StaffTrainResponse)(nil),                                   // 1117: api.StaffTrainResponse
-	(*StaffLevelLimitBreakRequest)(nil),                          // 1118: api.StaffLevelLimitBreakRequest
-	(*StaffLevelLimitBreakResponse)(nil),                         // 1119: api.StaffLevelLimitBreakResponse
-	(*StaffResetResponse)(nil),                                   // 1120: api.StaffResetResponse
-	(*StoryReadRequest)(nil),                                     // 1121: api.StoryReadRequest
-	(*StoryReadResponse)(nil),                                    // 1122: api.StoryReadResponse
-	(*StoryReleaseEpisodeRequest)(nil),                           // 1123: api.StoryReleaseEpisodeRequest
-	(*StoryReleaseEpisodeResponse)(nil),                          // 1124: api.StoryReleaseEpisodeResponse
-	(*StoryListEventResponse)(nil),                               // 1125: api.StoryListEventResponse
-	(*StoryReadEventRequest)(nil),                                // 1126: api.StoryReadEventRequest
-	(*StoryReadEventResponse)(nil),                               // 1127: api.StoryReadEventResponse
-	(*StoryListExtraResponse)(nil),                               // 1128: api.StoryListExtraResponse
-	(*StoryReadExtraRequest)(nil),                                // 1129: api.StoryReadExtraRequest
-	(*StoryReadExtraResponse)(nil),                               // 1130: api.StoryReadExtraResponse
-	(*StoryReadAnniversaryStoryRequest)(nil),                     // 1131: api.StoryReadAnniversaryStoryRequest
-	(*StoryReadCharacterCompanyEnjoyStoryRequest)(nil),           // 1132: api.StoryReadCharacterCompanyEnjoyStoryRequest
-	(*StoryReadCharacterCompanyEnjoyStoryResponse)(nil),          // 1133: api.StoryReadCharacterCompanyEnjoyStoryResponse
-	(*SystemCheckRequest)(nil),                                   // 1134: api.SystemCheckRequest
-	(*SystemCheckResponse)(nil),                                  // 1135: api.SystemCheckResponse
-	(*MaintenanceInfo)(nil),                                      // 1136: api.MaintenanceInfo
-	(*ReviewInfo)(nil),                                           // 1137: api.ReviewInfo
-	(*TelephoneReceiveRequest)(nil),                              // 1138: api.TelephoneReceiveRequest
-	(*TelephoneReceiveResponse)(nil),                             // 1139: api.TelephoneReceiveResponse
-	(*TelephoneFinishesRequest)(nil),                             // 1140: api.TelephoneFinishesRequest
-	(*TelephoneFinishesResponse)(nil),                            // 1141: api.TelephoneFinishesResponse
-	(*TelephoneCallHistoryRequest)(nil),                          // 1142: api.TelephoneCallHistoryRequest
-	(*TelephoneCallHistoryResponse)(nil),                         // 1143: api.TelephoneCallHistoryResponse
-	(*TourTopRequest)(nil),                                       // 1144: api.TourTopRequest
-	(*TourTopResponse)(nil),                                      // 1145: api.TourTopResponse
-	(*TourRankingRequest)(nil),                                   // 1146: api.TourRankingRequest
-	(*TourRankingResponse)(nil),                                  // 1147: api.TourRankingResponse
-	(*TourAreaTopRequest)(nil),                                   // 1148: api.TourAreaTopRequest
-	(*TourAreaTopResponse)(nil),                                  // 1149: api.TourAreaTopResponse
-	(*TourAreaActivityRequest)(nil),                              // 1150: api.TourAreaActivityRequest
-	(*TourAreaActivityResponse)(nil),                             // 1151: api.TourAreaActivityResponse
-	(*TourAreaRefreshRequest)(nil),                               // 1152: api.TourAreaRefreshRequest
-	(*TourAreaRefreshResponse)(nil),                              // 1153: api.TourAreaRefreshResponse
-	(*TourAreaScoutRequest)(nil),                                 // 1154: api.TourAreaScoutRequest
-	(*TourAreaScoutResponse)(nil),                                // 1155: api.TourAreaScoutResponse
-	(*TourAreaLiveRequest)(nil),                                  // 1156: api.TourAreaLiveRequest
-	(*TourAreaLiveResponse)(nil),                                 // 1157: api.TourAreaLiveResponse
-	(*TourAreaLiveBonusRequest)(nil),                             // 1158: api.TourAreaLiveBonusRequest
-	(*TourAreaLiveBonusResponse)(nil),                            // 1159: api.TourAreaLiveBonusResponse
-	(*TourAreaPvpRequest)(nil),                                   // 1160: api.TourAreaPvpRequest
-	(*TourAreaPvpResponse)(nil),                                  // 1161: api.TourAreaPvpResponse
-	(*TourAreaClearRequest)(nil),                                 // 1162: api.TourAreaClearRequest
-	(*TourAreaClearResponse)(nil),                                // 1163: api.TourAreaClearResponse
-	(*TourAreaNextRequest)(nil),                                  // 1164: api.TourAreaNextRequest
-	(*TourAreaNextResponse)(nil),                                 // 1165: api.TourAreaNextResponse
-	(*TourAreaRetireRequest)(nil),                                // 1166: api.TourAreaRetireRequest
-	(*TourAreaRetireResponse)(nil),                               // 1167: api.TourAreaRetireResponse
-	(*TourDeckSaveRequest)(nil),                                  // 1168: api.TourDeckSaveRequest
-	(*TourDeckSaveResponse)(nil),                                 // 1169: api.TourDeckSaveResponse
-	(*TourInfo)(nil),                                             // 1170: api.TourInfo
-	(*UserTourInfo)(nil),                                         // 1171: api.UserTourInfo
-	(*TourDeckInfo)(nil),                                         // 1172: api.TourDeckInfo
-	(*TourAreaInfo)(nil),                                         // 1173: api.TourAreaInfo
-	(*TourStepInfo)(nil),                                         // 1174: api.TourStepInfo
-	(*TourPositionInfo)(nil),                                     // 1175: api.TourPositionInfo
-	(*TourEffectScout)(nil),                                      // 1176: api.TourEffectScout
-	(*TourOpponentInfo)(nil),                                     // 1177: api.TourOpponentInfo
-	(*TourCardInfo)(nil),                                         // 1178: api.TourCardInfo
-	(*TourScoutInfo)(nil),                                        // 1179: api.TourScoutInfo
-	(*TourLiveInfo)(nil),                                         // 1180: api.TourLiveInfo
-	(*TourAreaClearInfo)(nil),                                    // 1181: api.TourAreaClearInfo
-	(*TourResultInfo)(nil),                                       // 1182: api.TourResultInfo
-	(*TutorialInitRequest)(nil),                                  // 1183: api.TutorialInitRequest
-	(*TutorialInitResponse)(nil),                                 // 1184: api.TutorialInitResponse
-	(*TutorialProgressRequest)(nil),                              // 1185: api.TutorialProgressRequest
-	(*TutorialProgressResponse)(nil),                             // 1186: api.TutorialProgressResponse
-	(*TutorialStartQuestRequest)(nil),                            // 1187: api.TutorialStartQuestRequest
-	(*TutorialStartQuestResponse)(nil),                           // 1188: api.TutorialStartQuestResponse
-	(*TutorialActivityStartFanEventResponse)(nil),                // 1189: api.TutorialActivityStartFanEventResponse
-	(*TutorialActivityReceivePromotionRewardResponse)(nil),       // 1190: api.TutorialActivityReceivePromotionRewardResponse
-	(*TutorialActivityReceiveLessonRewardResponse)(nil),          // 1191: api.TutorialActivityReceiveLessonRewardResponse
-	(*TutorialPhotoCreateShootingRequest)(nil),                   // 1192: api.TutorialPhotoCreateShootingRequest
-	(*TutorialPhotoCreateShootingResponse)(nil),                  // 1193: api.TutorialPhotoCreateShootingResponse
-	(*TutorialSkipResponse)(nil),                                 // 1194: api.TutorialSkipResponse
-	(*UserGetResponse)(nil),                                      // 1195: api.UserGetResponse
-	(*UserUpdateRequest)(nil),                                    // 1196: api.UserUpdateRequest
-	(*UserUpdateResponse)(nil),                                   // 1197: api.UserUpdateResponse
-	(*UserProvideExternalRewardRequest)(nil),                     // 1198: api.UserProvideExternalRewardRequest
-	(*UserProvideExternalRewardResponse)(nil),                    // 1199: api.UserProvideExternalRewardResponse
-	(*WarningSetDisplayedRequest)(nil),                           // 1200: api.WarningSetDisplayedRequest
-	(*WarningSetDisplayedResponse)(nil),                          // 1201: api.WarningSetDisplayedResponse
-	(*Empty)(nil),                                                // 1202: api.Empty
-	(*pmaster.Accessory)(nil),                                    // 1203: pmaster.Accessory
-	(*ptransaction.UserPhoto)(nil),                               // 1204: ptransaction.UserPhoto
-	(penum.ResultRankType)(0),                                    // 1205: penum.ResultRankType
-	(penum.LiveSkipType)(0),                                      // 1206: penum.LiveSkipType
-	(penum.LinkType)(0),                                          // 1207: penum.LinkType
-	(penum.BoxGachaItemType)(0),                                  // 1208: penum.BoxGachaItemType
-	(*ptransaction.RewardResult)(nil),                            // 1209: ptransaction.RewardResult
-	(*ptransaction.UserDeckPosition)(nil),                        // 1210: ptransaction.UserDeckPosition
-	(penum.AccessoryCategoryType)(0),                             // 1211: penum.AccessoryCategoryType
-	(penum.DiceQuestDifficultyType)(0),                           // 1212: penum.DiceQuestDifficultyType
-	(penum.LiveType)(0),                                          // 1213: penum.LiveType
-	(penum.AttributeType)(0),                                     // 1214: penum.AttributeType
-	(penum.MoodType)(0),                                          // 1215: penum.MoodType
-	(penum.DokanType)(0),                                         // 1216: penum.DokanType
-	(penum.ShopType)(0),                                          // 1217: penum.ShopType
-	(*ptransaction.UserMission)(nil),                             // 1218: ptransaction.UserMission
-	(penum.ResourceType)(0),                                      // 1219: penum.ResourceType
-	(penum.ResetTimingType)(0),                                   // 1220: penum.ResetTimingType
-	(penum.ActivityFanEventType)(0),                              // 1221: penum.ActivityFanEventType
-	(penum.CardDisplayType)(0),                                   // 1222: penum.CardDisplayType
-	(penum.GachaContinuousResultType)(0),                         // 1223: penum.GachaContinuousResultType
-	(penum.GachaType)(0),                                         // 1224: penum.GachaType
-	(*ptransaction.Reward)(nil),                                  // 1225: ptransaction.Reward
-	(penum.GvgMatchResultType)(0),                                // 1226: penum.GvgMatchResultType
-	(*ptransaction.Payslip)(nil),                                 // 1227: ptransaction.Payslip
-	(penum.LoveBaseType)(0),                                      // 1228: penum.LoveBaseType
-	(penum.MarathonType)(0),                                      // 1229: penum.MarathonType
-	(penum.LadderPanelType)(0),                                   // 1230: penum.LadderPanelType
-	(penum.LeagueDeckType)(0),                                    // 1231: penum.LeagueDeckType
-	(penum.SkillPossessionType)(0),                               // 1232: penum.SkillPossessionType
-	(penum.LoveType)(0),                                          // 1233: penum.LoveType
-	(penum.PhotoContestEvaluationRankType)(0),                    // 1234: penum.PhotoContestEvaluationRankType
-	(penum.ProfileBackgroundType)(0),                             // 1235: penum.ProfileBackgroundType
-	(penum.ProfileLayoutType)(0),                                 // 1236: penum.ProfileLayoutType
-	(penum.ProfileInformationType)(0),                            // 1237: penum.ProfileInformationType
-	(penum.ProfileColorType)(0),                                  // 1238: penum.ProfileColorType
-	(penum.ShopConditionRewardStatusType)(0),                     // 1239: penum.ShopConditionRewardStatusType
-	(penum.PhotoShootingActionType)(0),                           // 1240: penum.PhotoShootingActionType
-	(penum.AccessoryEnhanceMaterialType)(0),                      // 1241: penum.AccessoryEnhanceMaterialType
-	(penum.ActivityFanEventHappeningType)(0),                     // 1242: penum.ActivityFanEventHappeningType
-	(penum.ItemType)(0),                                          // 1243: penum.ItemType
-	(penum.WatchAdvertisementType)(0),                            // 1244: penum.WatchAdvertisementType
-	(penum.AnniversaryTransitionActionType)(0),                   // 1245: penum.AnniversaryTransitionActionType
-	(*ptransaction.UserPublic)(nil),                              // 1246: ptransaction.UserPublic
-	(*ptransaction.UserCharacter)(nil),                           // 1247: ptransaction.UserCharacter
-	(penum.BacksideType)(0),                                      // 1248: penum.BacksideType
-	(penum.BacksideAreaType)(0),                                  // 1249: penum.BacksideAreaType
-	(penum.BacksideDifficultyType)(0),                            // 1250: penum.BacksideDifficultyType
-	(penum.BacksidePracticeRankType)(0),                          // 1251: penum.BacksidePracticeRankType
-	(penum.BacksideStageType)(0),                                 // 1252: penum.BacksideStageType
-	(penum.BacksidePanelType)(0),                                 // 1253: penum.BacksidePanelType
-	(penum.BacksidePanelAttributeType)(0),                        // 1254: penum.BacksidePanelAttributeType
-	(penum.MusicChartType)(0),                                    // 1255: penum.MusicChartType
-	(penum.SkillFailureType)(0),                                  // 1256: penum.SkillFailureType
-	(penum.StatusEffectType)(0),                                  // 1257: penum.StatusEffectType
-	(penum.SkillEfficacyType)(0),                                 // 1258: penum.SkillEfficacyType
-	(penum.PhotoImageType)(0),                                    // 1259: penum.PhotoImageType
-	(penum.ActivityCampaignEffectType)(0),                        // 1260: penum.ActivityCampaignEffectType
-	(*ptransaction.User)(nil),                                    // 1261: ptransaction.User
-	(*ptransaction.UserItem)(nil),                                // 1262: ptransaction.UserItem
-	(*ptransaction.UserCard)(nil),                                // 1263: ptransaction.UserCard
-	(*ptransaction.UserCostume)(nil),                             // 1264: ptransaction.UserCostume
-	(*ptransaction.UserAccessory)(nil),                           // 1265: ptransaction.UserAccessory
-	(*ptransaction.UserDeck)(nil),                                // 1266: ptransaction.UserDeck
-	(*ptransaction.UserStory)(nil),                               // 1267: ptransaction.UserStory
-	(*ptransaction.UserPoint)(nil),                               // 1268: ptransaction.UserPoint
-	(*ptransaction.UserStaff)(nil),                               // 1269: ptransaction.UserStaff
-	(*ptransaction.UserMessage)(nil),                             // 1270: ptransaction.UserMessage
-	(*ptransaction.UserTelephone)(nil),                           // 1271: ptransaction.UserTelephone
-	(*ptransaction.UserProfile)(nil),                             // 1272: ptransaction.UserProfile
-	(*ptransaction.UserEmblem)(nil),                              // 1273: ptransaction.UserEmblem
-	(*ptransaction.UserCharacterMusic)(nil),                      // 1274: ptransaction.UserCharacterMusic
-	(*ptransaction.UserBalance)(nil),                             // 1275: ptransaction.UserBalance
-	(*ptransaction.UserTotalCount)(nil),                          // 1276: ptransaction.UserTotalCount
-	(*ptransaction.UserArea)(nil),                                // 1277: ptransaction.UserArea
-	(*ptransaction.UserQuest)(nil),                               // 1278: ptransaction.UserQuest
-	(*ptransaction.UserGachaButton)(nil),                         // 1279: ptransaction.UserGachaButton
-	(*ptransaction.UserHomeTalk)(nil),                            // 1280: ptransaction.UserHomeTalk
-	(*ptransaction.UserPhotoReport)(nil),                         // 1281: ptransaction.UserPhotoReport
-	(*ptransaction.UserCardSupport)(nil),                         // 1282: ptransaction.UserCardSupport
-	(*ptransaction.UserMessageSchedule)(nil),                     // 1283: ptransaction.UserMessageSchedule
-	(*ptransaction.UserNotification)(nil),                        // 1284: ptransaction.UserNotification
-	(*ptransaction.UserHierarchy)(nil),                           // 1285: ptransaction.UserHierarchy
-	(*ptransaction.UserTutorial)(nil),                            // 1286: ptransaction.UserTutorial
-	(*ptransaction.UserHomePosition)(nil),                        // 1287: ptransaction.UserHomePosition
-	(*ptransaction.UserMusic)(nil),                               // 1288: ptransaction.UserMusic
-	(*ptransaction.UserDecoration)(nil),                          // 1289: ptransaction.UserDecoration
-	(*ptransaction.UserPhotoRecipe)(nil),                         // 1290: ptransaction.UserPhotoRecipe
-	(*ptransaction.UserBuddy)(nil),                               // 1291: ptransaction.UserBuddy
-	(*ptransaction.UserInvite)(nil),                              // 1292: ptransaction.UserInvite
-	(*ptransaction.UserHair)(nil),                                // 1293: ptransaction.UserHair
-	(*ptransaction.UserActivityFanEventProgress)(nil),            // 1294: ptransaction.UserActivityFanEventProgress
-	(*ptransaction.UserLove)(nil),                                // 1295: ptransaction.UserLove
-	(*ptransaction.UserLeagueDeckPosition)(nil),                  // 1296: ptransaction.UserLeagueDeckPosition
-	(*ptransaction.UserDuty)(nil),                                // 1297: ptransaction.UserDuty
-	(*ptransaction.UserDutyPoint)(nil),                           // 1298: ptransaction.UserDutyPoint
-	(*ptransaction.UserCompany)(nil),                             // 1299: ptransaction.UserCompany
-	(*ptransaction.UserShowcase)(nil),                            // 1300: ptransaction.UserShowcase
-	(*ptransaction.UserShowcaseLike)(nil),                        // 1301: ptransaction.UserShowcaseLike
-	(*ptransaction.UserShowcaseMusic)(nil),                       // 1302: ptransaction.UserShowcaseMusic
-	(*ptransaction.UserShowcaseToy)(nil),                         // 1303: ptransaction.UserShowcaseToy
-	(*ptransaction.UserShowcaseMyset)(nil),                       // 1304: ptransaction.UserShowcaseMyset
-	(*ptransaction.UserTourArea)(nil),                            // 1305: ptransaction.UserTourArea
-	(*ptransaction.UserPhotoPose)(nil),                           // 1306: ptransaction.UserPhotoPose
-	(*ptransaction.UserStaffTrainingReset)(nil),                  // 1307: ptransaction.UserStaffTrainingReset
-	(*ptransaction.UserExcursionGazeReaction)(nil),               // 1308: ptransaction.UserExcursionGazeReaction
-	(penum.CompanyTrustMissionCategoryType)(0),                   // 1309: penum.CompanyTrustMissionCategoryType
-	(penum.CompanyEnjoyCharacterMissionCategoryType)(0),          // 1310: penum.CompanyEnjoyCharacterMissionCategoryType
-	(penum.DeckEditType)(0),                                      // 1311: penum.DeckEditType
-	(penum.DicePanelType)(0),                                     // 1312: penum.DicePanelType
-	(penum.DiceItemType)(0),                                      // 1313: penum.DiceItemType
-	(penum.DivisionCannotMoveReasonType)(0),                      // 1314: penum.DivisionCannotMoveReasonType
-	(penum.DreamAreaRankType)(0),                                 // 1315: penum.DreamAreaRankType
-	(penum.ForumListReplyRequestType)(0),                         // 1316: penum.ForumListReplyRequestType
-	(*ptransaction.ConsumptionResult)(nil),                       // 1317: ptransaction.ConsumptionResult
-	(penum.GachaRewardPatternType)(0),                            // 1318: penum.GachaRewardPatternType
-	(penum.GachaAnimationEmbeddedType)(0),                        // 1319: penum.GachaAnimationEmbeddedType
-	(penum.GiftSortType)(0),                                      // 1320: penum.GiftSortType
-	(penum.GiftFilterType)(0),                                    // 1321: penum.GiftFilterType
-	(*ptransaction.UserGift)(nil),                                // 1322: ptransaction.UserGift
-	(*ptransaction.UserGiftHistory)(nil),                         // 1323: ptransaction.UserGiftHistory
-	(penum.GvgChallengeConsumptionType)(0),                       // 1324: penum.GvgChallengeConsumptionType
-	(penum.GraphicType)(0),                                       // 1325: penum.GraphicType
-	(penum.HomePositionType)(0),                                  // 1326: penum.HomePositionType
-	(penum.LeagueStatusType)(0),                                  // 1327: penum.LeagueStatusType
-	(penum.FunctionMaintenanceType)(0),                           // 1328: penum.FunctionMaintenanceType
-	(penum.LeagueSeasonResultType)(0),                            // 1329: penum.LeagueSeasonResultType
-	(penum.LeagueSeasonCardResultType)(0),                        // 1330: penum.LeagueSeasonCardResultType
-	(*ptransaction.UserLoginBonus)(nil),                          // 1331: ptransaction.UserLoginBonus
-	(penum.LoveHintType)(0),                                      // 1332: penum.LoveHintType
-	(penum.MarathonRaidProgressType)(0),                          // 1333: penum.MarathonRaidProgressType
-	(*ptransaction.MasterTag)(nil),                               // 1334: ptransaction.MasterTag
-	(*pmaster.HelpCategory)(nil),                                 // 1335: pmaster.HelpCategory
-	(penum.RuleType)(0),                                          // 1336: penum.RuleType
-	(penum.InquiryTemplateType)(0),                               // 1337: penum.InquiryTemplateType
-	(penum.HelpType)(0),                                          // 1338: penum.HelpType
-	(penum.ProviderType)(0),                                      // 1339: penum.ProviderType
-	(penum.ErrorCode)(0),                                         // 1340: penum.ErrorCode
-	(penum.PhotoImageRequestType)(0),                             // 1341: penum.PhotoImageRequestType
-	(penum.PhotoLookingType)(0),                                  // 1342: penum.PhotoLookingType
-	(penum.PhotoContestBaseEvaluationType)(0),                    // 1343: penum.PhotoContestBaseEvaluationType
-	(penum.PhotoContestBaseGuideRankType)(0),                     // 1344: penum.PhotoContestBaseGuideRankType
-	(penum.PanoramaCameraType)(0),                                // 1345: penum.PanoramaCameraType
-	(penum.RouletteRarityType)(0),                                // 1346: penum.RouletteRarityType
-	(penum.RouletteSpecialEffectType)(0),                         // 1347: penum.RouletteSpecialEffectType
-	(penum.RouletteCharacterType)(0),                             // 1348: penum.RouletteCharacterType
-	(penum.RouletteBackgroundColorType)(0),                       // 1349: penum.RouletteBackgroundColorType
-	(penum.RouletteButtonColorType)(0),                           // 1350: penum.RouletteButtonColorType
-	(penum.RouletteObtainEffectType)(0),                          // 1351: penum.RouletteObtainEffectType
-	(penum.ShelfTemplateType)(0),                                 // 1352: penum.ShelfTemplateType
-	(penum.ParameterType)(0),                                     // 1353: penum.ParameterType
-	(penum.TourType)(0),                                          // 1354: penum.TourType
-	(penum.TourEnemyType)(0),                                     // 1355: penum.TourEnemyType
-	(penum.TourAreaType)(0),                                      // 1356: penum.TourAreaType
-	(penum.TourStepType)(0),                                      // 1357: penum.TourStepType
-	(penum.TutorialType)(0),                                      // 1358: penum.TutorialType
+	(*RefundGetTermResponse)(nil),                                // 1020: api.RefundGetTermResponse
+	(*RefundGetPaidStoneResponse)(nil),                           // 1021: api.RefundGetPaidStoneResponse
+	(*RouletteTopResponse)(nil),                                  // 1022: api.RouletteTopResponse
+	(*RouletteCheckRequest)(nil),                                 // 1023: api.RouletteCheckRequest
+	(*RouletteCheckResponse)(nil),                                // 1024: api.RouletteCheckResponse
+	(*RouletteDrawRequest)(nil),                                  // 1025: api.RouletteDrawRequest
+	(*RouletteDrawResponse)(nil),                                 // 1026: api.RouletteDrawResponse
+	(*RouletteReward)(nil),                                       // 1027: api.RouletteReward
+	(*RouletteEffectInfo)(nil),                                   // 1028: api.RouletteEffectInfo
+	(*SalaryGetPayslipRequest)(nil),                              // 1029: api.SalaryGetPayslipRequest
+	(*SalaryGetPayslipResponse)(nil),                             // 1030: api.SalaryGetPayslipResponse
+	(*SalaryPayRequest)(nil),                                     // 1031: api.SalaryPayRequest
+	(*SalaryPayResponse)(nil),                                    // 1032: api.SalaryPayResponse
+	(*SatelliteInitCodeRequest)(nil),                             // 1033: api.SatelliteInitCodeRequest
+	(*SatelliteInitCodeResponse)(nil),                            // 1034: api.SatelliteInitCodeResponse
+	(*ShelfTopResponse)(nil),                                     // 1035: api.ShelfTopResponse
+	(*ShelfAlbumTopRequest)(nil),                                 // 1036: api.ShelfAlbumTopRequest
+	(*ShelfAlbumTopResponse)(nil),                                // 1037: api.ShelfAlbumTopResponse
+	(*ShelfCheckShootingRequest)(nil),                            // 1038: api.ShelfCheckShootingRequest
+	(*ShelfCheckShootingResponse)(nil),                           // 1039: api.ShelfCheckShootingResponse
+	(*ShelfSavePhotoRequest)(nil),                                // 1040: api.ShelfSavePhotoRequest
+	(*ShelfSavePhotoResponse)(nil),                               // 1041: api.ShelfSavePhotoResponse
+	(*ShelfSetPhotoRequest)(nil),                                 // 1042: api.ShelfSetPhotoRequest
+	(*ShelfSetPhotoResponse)(nil),                                // 1043: api.ShelfSetPhotoResponse
+	(*ShelfCreatePhotoRequest)(nil),                              // 1044: api.ShelfCreatePhotoRequest
+	(*ShelfCreatePhotoResponse)(nil),                             // 1045: api.ShelfCreatePhotoResponse
+	(*ShelfCreateAlbumPhotoRequest)(nil),                         // 1046: api.ShelfCreateAlbumPhotoRequest
+	(*ShelfCreateAlbumPhotoResponse)(nil),                        // 1047: api.ShelfCreateAlbumPhotoResponse
+	(*ShelfDeletePhotoRequest)(nil),                              // 1048: api.ShelfDeletePhotoRequest
+	(*ShelfDeletePhotoResponse)(nil),                             // 1049: api.ShelfDeletePhotoResponse
+	(*ShelfSwitchTemplateRequest)(nil),                           // 1050: api.ShelfSwitchTemplateRequest
+	(*ShelfSwitchTemplateResponse)(nil),                          // 1051: api.ShelfSwitchTemplateResponse
+	(*ShelfUnsetPhotoRequest)(nil),                               // 1052: api.ShelfUnsetPhotoRequest
+	(*ShelfUnsetPhotoResponse)(nil),                              // 1053: api.ShelfUnsetPhotoResponse
+	(*ShelfTemplateInfo)(nil),                                    // 1054: api.ShelfTemplateInfo
+	(*ShelfAlbumSlotInfo)(nil),                                   // 1055: api.ShelfAlbumSlotInfo
+	(*ShelfSavePhotoParam)(nil),                                  // 1056: api.ShelfSavePhotoParam
+	(*ShopListResponse)(nil),                                     // 1057: api.ShopListResponse
+	(*ShopListItemRequest)(nil),                                  // 1058: api.ShopListItemRequest
+	(*ShopListItemResponse)(nil),                                 // 1059: api.ShopListItemResponse
+	(*ShopGetLoginBonusPackageItemRequest)(nil),                  // 1060: api.ShopGetLoginBonusPackageItemRequest
+	(*ShopGetLoginBonusPackageItemResponse)(nil),                 // 1061: api.ShopGetLoginBonusPackageItemResponse
+	(*ShopGetConditionRewardPackageItemRequest)(nil),             // 1062: api.ShopGetConditionRewardPackageItemRequest
+	(*ShopGetConditionRewardPackageItemResponse)(nil),            // 1063: api.ShopGetConditionRewardPackageItemResponse
+	(*ShopPurchaseRequest)(nil),                                  // 1064: api.ShopPurchaseRequest
+	(*ShopPurchaseResponse)(nil),                                 // 1065: api.ShopPurchaseResponse
+	(*ShopRegisterPurchaseTransactionRequest)(nil),               // 1066: api.ShopRegisterPurchaseTransactionRequest
+	(*ShopRegisterPurchaseTransactionResponse)(nil),              // 1067: api.ShopRegisterPurchaseTransactionResponse
+	(*ShopCancelPurchaseTransactionRequest)(nil),                 // 1068: api.ShopCancelPurchaseTransactionRequest
+	(*ShopCancelPurchaseTransactionResponse)(nil),                // 1069: api.ShopCancelPurchaseTransactionResponse
+	(*ShopPurchaseStoneRequest)(nil),                             // 1070: api.ShopPurchaseStoneRequest
+	(*ShopPurchaseStoneResponse)(nil),                            // 1071: api.ShopPurchaseStoneResponse
+	(*ShopRecoverPurchaseStoneRequest)(nil),                      // 1072: api.ShopRecoverPurchaseStoneRequest
+	(*ShopRecoverPurchaseStoneResponse)(nil),                     // 1073: api.ShopRecoverPurchaseStoneResponse
+	(*ShopCheckPurchaseStoneRequest)(nil),                        // 1074: api.ShopCheckPurchaseStoneRequest
+	(*ShopCheckPurchaseStoneResponse)(nil),                       // 1075: api.ShopCheckPurchaseStoneResponse
+	(*ShopRegisterBirthdayRequest)(nil),                          // 1076: api.ShopRegisterBirthdayRequest
+	(*ShopRegisterBirthdayResponse)(nil),                         // 1077: api.ShopRegisterBirthdayResponse
+	(*ShopReceiveConditionRewardRequest)(nil),                    // 1078: api.ShopReceiveConditionRewardRequest
+	(*ShopReceiveConditionRewardResponse)(nil),                   // 1079: api.ShopReceiveConditionRewardResponse
+	(*ShopTryOnRequest)(nil),                                     // 1080: api.ShopTryOnRequest
+	(*ShopTryOnResponse)(nil),                                    // 1081: api.ShopTryOnResponse
+	(*ShopBannerInfo)(nil),                                       // 1082: api.ShopBannerInfo
+	(*ShowcaseSaveRequest)(nil),                                  // 1083: api.ShowcaseSaveRequest
+	(*ShowcaseSaveResponse)(nil),                                 // 1084: api.ShowcaseSaveResponse
+	(*ShowcaseSaveDetailRequest)(nil),                            // 1085: api.ShowcaseSaveDetailRequest
+	(*ShowcaseSaveDetailResponse)(nil),                           // 1086: api.ShowcaseSaveDetailResponse
+	(*ShowcaseSaveMysetRequest)(nil),                             // 1087: api.ShowcaseSaveMysetRequest
+	(*ShowcaseSaveMysetResponse)(nil),                            // 1088: api.ShowcaseSaveMysetResponse
+	(*ShowcaseDeleteMysetRequest)(nil),                           // 1089: api.ShowcaseDeleteMysetRequest
+	(*ShowcaseDeleteMysetResponse)(nil),                          // 1090: api.ShowcaseDeleteMysetResponse
+	(*ShowcaseApplyMysetRequest)(nil),                            // 1091: api.ShowcaseApplyMysetRequest
+	(*ShowcaseRenameMysetRequest)(nil),                           // 1092: api.ShowcaseRenameMysetRequest
+	(*ShowcaseRenameMysetResponse)(nil),                          // 1093: api.ShowcaseRenameMysetResponse
+	(*ShowcaseCheckThumbnailShootingRequest)(nil),                // 1094: api.ShowcaseCheckThumbnailShootingRequest
+	(*ShowcaseCheckThumbnailShootingResponse)(nil),               // 1095: api.ShowcaseCheckThumbnailShootingResponse
+	(*ShowcaseLikeRequest)(nil),                                  // 1096: api.ShowcaseLikeRequest
+	(*ShowcaseLikeResponse)(nil),                                 // 1097: api.ShowcaseLikeResponse
+	(*ShowcaseGetRequest)(nil),                                   // 1098: api.ShowcaseGetRequest
+	(*ShowcaseGetResponse)(nil),                                  // 1099: api.ShowcaseGetResponse
+	(*ShowcaseGalleryTopResponse)(nil),                           // 1100: api.ShowcaseGalleryTopResponse
+	(*ShowcaseSearchFriendRecommendListResponse)(nil),            // 1101: api.ShowcaseSearchFriendRecommendListResponse
+	(*ShowcaseSearchHashtagListRequest)(nil),                     // 1102: api.ShowcaseSearchHashtagListRequest
+	(*ShowcaseSearchHashtagListResponse)(nil),                    // 1103: api.ShowcaseSearchHashtagListResponse
+	(*ShowcaseDisplayRequest)(nil),                               // 1104: api.ShowcaseDisplayRequest
+	(*ShowcaseDisplayResponse)(nil),                              // 1105: api.ShowcaseDisplayResponse
+	(*ShowcaseCheckShootingRequest)(nil),                         // 1106: api.ShowcaseCheckShootingRequest
+	(*ShowcaseCheckShootingResponse)(nil),                        // 1107: api.ShowcaseCheckShootingResponse
+	(*ShowcaseCreatePhotoRequest)(nil),                           // 1108: api.ShowcaseCreatePhotoRequest
+	(*ShowcaseCreatePhotoResponse)(nil),                          // 1109: api.ShowcaseCreatePhotoResponse
+	(*ShowcaseToyInfo)(nil),                                      // 1110: api.ShowcaseToyInfo
+	(*ShowcaseMysetInfo)(nil),                                    // 1111: api.ShowcaseMysetInfo
+	(*ShowcaseInfo)(nil),                                         // 1112: api.ShowcaseInfo
+	(*ShowcaseTermInfo)(nil),                                     // 1113: api.ShowcaseTermInfo
+	(*ShowcaseCreatePhotoParam)(nil),                             // 1114: api.ShowcaseCreatePhotoParam
+	(*ShowcaseLayoutInfo)(nil),                                   // 1115: api.ShowcaseLayoutInfo
+	(*ShowcaseToyAssetInfo)(nil),                                 // 1116: api.ShowcaseToyAssetInfo
+	(*ShowcaseToyArrangementInfo)(nil),                           // 1117: api.ShowcaseToyArrangementInfo
+	(*StaffTrainRequest)(nil),                                    // 1118: api.StaffTrainRequest
+	(*StaffTrainResponse)(nil),                                   // 1119: api.StaffTrainResponse
+	(*StaffLevelLimitBreakRequest)(nil),                          // 1120: api.StaffLevelLimitBreakRequest
+	(*StaffLevelLimitBreakResponse)(nil),                         // 1121: api.StaffLevelLimitBreakResponse
+	(*StaffResetResponse)(nil),                                   // 1122: api.StaffResetResponse
+	(*StoryReadRequest)(nil),                                     // 1123: api.StoryReadRequest
+	(*StoryReadResponse)(nil),                                    // 1124: api.StoryReadResponse
+	(*StoryReleaseEpisodeRequest)(nil),                           // 1125: api.StoryReleaseEpisodeRequest
+	(*StoryReleaseEpisodeResponse)(nil),                          // 1126: api.StoryReleaseEpisodeResponse
+	(*StoryListEventResponse)(nil),                               // 1127: api.StoryListEventResponse
+	(*StoryReadEventRequest)(nil),                                // 1128: api.StoryReadEventRequest
+	(*StoryReadEventResponse)(nil),                               // 1129: api.StoryReadEventResponse
+	(*StoryListExtraResponse)(nil),                               // 1130: api.StoryListExtraResponse
+	(*StoryReadExtraRequest)(nil),                                // 1131: api.StoryReadExtraRequest
+	(*StoryReadExtraResponse)(nil),                               // 1132: api.StoryReadExtraResponse
+	(*StoryReadAnniversaryStoryRequest)(nil),                     // 1133: api.StoryReadAnniversaryStoryRequest
+	(*StoryReadCharacterCompanyEnjoyStoryRequest)(nil),           // 1134: api.StoryReadCharacterCompanyEnjoyStoryRequest
+	(*StoryReadCharacterCompanyEnjoyStoryResponse)(nil),          // 1135: api.StoryReadCharacterCompanyEnjoyStoryResponse
+	(*SystemCheckRequest)(nil),                                   // 1136: api.SystemCheckRequest
+	(*SystemCheckResponse)(nil),                                  // 1137: api.SystemCheckResponse
+	(*MaintenanceInfo)(nil),                                      // 1138: api.MaintenanceInfo
+	(*ReviewInfo)(nil),                                           // 1139: api.ReviewInfo
+	(*TelephoneReceiveRequest)(nil),                              // 1140: api.TelephoneReceiveRequest
+	(*TelephoneReceiveResponse)(nil),                             // 1141: api.TelephoneReceiveResponse
+	(*TelephoneFinishesRequest)(nil),                             // 1142: api.TelephoneFinishesRequest
+	(*TelephoneFinishesResponse)(nil),                            // 1143: api.TelephoneFinishesResponse
+	(*TelephoneCallHistoryRequest)(nil),                          // 1144: api.TelephoneCallHistoryRequest
+	(*TelephoneCallHistoryResponse)(nil),                         // 1145: api.TelephoneCallHistoryResponse
+	(*TourTopRequest)(nil),                                       // 1146: api.TourTopRequest
+	(*TourTopResponse)(nil),                                      // 1147: api.TourTopResponse
+	(*TourRankingRequest)(nil),                                   // 1148: api.TourRankingRequest
+	(*TourRankingResponse)(nil),                                  // 1149: api.TourRankingResponse
+	(*TourAreaTopRequest)(nil),                                   // 1150: api.TourAreaTopRequest
+	(*TourAreaTopResponse)(nil),                                  // 1151: api.TourAreaTopResponse
+	(*TourAreaActivityRequest)(nil),                              // 1152: api.TourAreaActivityRequest
+	(*TourAreaActivityResponse)(nil),                             // 1153: api.TourAreaActivityResponse
+	(*TourAreaRefreshRequest)(nil),                               // 1154: api.TourAreaRefreshRequest
+	(*TourAreaRefreshResponse)(nil),                              // 1155: api.TourAreaRefreshResponse
+	(*TourAreaScoutRequest)(nil),                                 // 1156: api.TourAreaScoutRequest
+	(*TourAreaScoutResponse)(nil),                                // 1157: api.TourAreaScoutResponse
+	(*TourAreaLiveRequest)(nil),                                  // 1158: api.TourAreaLiveRequest
+	(*TourAreaLiveResponse)(nil),                                 // 1159: api.TourAreaLiveResponse
+	(*TourAreaLiveBonusRequest)(nil),                             // 1160: api.TourAreaLiveBonusRequest
+	(*TourAreaLiveBonusResponse)(nil),                            // 1161: api.TourAreaLiveBonusResponse
+	(*TourAreaPvpRequest)(nil),                                   // 1162: api.TourAreaPvpRequest
+	(*TourAreaPvpResponse)(nil),                                  // 1163: api.TourAreaPvpResponse
+	(*TourAreaClearRequest)(nil),                                 // 1164: api.TourAreaClearRequest
+	(*TourAreaClearResponse)(nil),                                // 1165: api.TourAreaClearResponse
+	(*TourAreaNextRequest)(nil),                                  // 1166: api.TourAreaNextRequest
+	(*TourAreaNextResponse)(nil),                                 // 1167: api.TourAreaNextResponse
+	(*TourAreaRetireRequest)(nil),                                // 1168: api.TourAreaRetireRequest
+	(*TourAreaRetireResponse)(nil),                               // 1169: api.TourAreaRetireResponse
+	(*TourDeckSaveRequest)(nil),                                  // 1170: api.TourDeckSaveRequest
+	(*TourDeckSaveResponse)(nil),                                 // 1171: api.TourDeckSaveResponse
+	(*TourInfo)(nil),                                             // 1172: api.TourInfo
+	(*UserTourInfo)(nil),                                         // 1173: api.UserTourInfo
+	(*TourDeckInfo)(nil),                                         // 1174: api.TourDeckInfo
+	(*TourAreaInfo)(nil),                                         // 1175: api.TourAreaInfo
+	(*TourStepInfo)(nil),                                         // 1176: api.TourStepInfo
+	(*TourPositionInfo)(nil),                                     // 1177: api.TourPositionInfo
+	(*TourEffectScout)(nil),                                      // 1178: api.TourEffectScout
+	(*TourOpponentInfo)(nil),                                     // 1179: api.TourOpponentInfo
+	(*TourCardInfo)(nil),                                         // 1180: api.TourCardInfo
+	(*TourScoutInfo)(nil),                                        // 1181: api.TourScoutInfo
+	(*TourLiveInfo)(nil),                                         // 1182: api.TourLiveInfo
+	(*TourAreaClearInfo)(nil),                                    // 1183: api.TourAreaClearInfo
+	(*TourResultInfo)(nil),                                       // 1184: api.TourResultInfo
+	(*TutorialInitRequest)(nil),                                  // 1185: api.TutorialInitRequest
+	(*TutorialInitResponse)(nil),                                 // 1186: api.TutorialInitResponse
+	(*TutorialProgressRequest)(nil),                              // 1187: api.TutorialProgressRequest
+	(*TutorialProgressResponse)(nil),                             // 1188: api.TutorialProgressResponse
+	(*TutorialStartQuestRequest)(nil),                            // 1189: api.TutorialStartQuestRequest
+	(*TutorialStartQuestResponse)(nil),                           // 1190: api.TutorialStartQuestResponse
+	(*TutorialActivityStartFanEventResponse)(nil),                // 1191: api.TutorialActivityStartFanEventResponse
+	(*TutorialActivityReceivePromotionRewardResponse)(nil),       // 1192: api.TutorialActivityReceivePromotionRewardResponse
+	(*TutorialActivityReceiveLessonRewardResponse)(nil),          // 1193: api.TutorialActivityReceiveLessonRewardResponse
+	(*TutorialPhotoCreateShootingRequest)(nil),                   // 1194: api.TutorialPhotoCreateShootingRequest
+	(*TutorialPhotoCreateShootingResponse)(nil),                  // 1195: api.TutorialPhotoCreateShootingResponse
+	(*TutorialSkipResponse)(nil),                                 // 1196: api.TutorialSkipResponse
+	(*UserGetResponse)(nil),                                      // 1197: api.UserGetResponse
+	(*UserUpdateRequest)(nil),                                    // 1198: api.UserUpdateRequest
+	(*UserUpdateResponse)(nil),                                   // 1199: api.UserUpdateResponse
+	(*UserProvideExternalRewardRequest)(nil),                     // 1200: api.UserProvideExternalRewardRequest
+	(*UserProvideExternalRewardResponse)(nil),                    // 1201: api.UserProvideExternalRewardResponse
+	(*WarningSetDisplayedRequest)(nil),                           // 1202: api.WarningSetDisplayedRequest
+	(*WarningSetDisplayedResponse)(nil),                          // 1203: api.WarningSetDisplayedResponse
+	(*Empty)(nil),                                                // 1204: api.Empty
+	(*pmaster.Accessory)(nil),                                    // 1205: pmaster.Accessory
+	(*ptransaction.UserPhoto)(nil),                               // 1206: ptransaction.UserPhoto
+	(penum.ResultRankType)(0),                                    // 1207: penum.ResultRankType
+	(penum.LiveSkipType)(0),                                      // 1208: penum.LiveSkipType
+	(penum.LinkType)(0),                                          // 1209: penum.LinkType
+	(penum.BoxGachaItemType)(0),                                  // 1210: penum.BoxGachaItemType
+	(*ptransaction.RewardResult)(nil),                            // 1211: ptransaction.RewardResult
+	(*ptransaction.UserDeckPosition)(nil),                        // 1212: ptransaction.UserDeckPosition
+	(penum.AccessoryCategoryType)(0),                             // 1213: penum.AccessoryCategoryType
+	(penum.DiceQuestDifficultyType)(0),                           // 1214: penum.DiceQuestDifficultyType
+	(penum.LiveType)(0),                                          // 1215: penum.LiveType
+	(penum.AttributeType)(0),                                     // 1216: penum.AttributeType
+	(penum.MoodType)(0),                                          // 1217: penum.MoodType
+	(penum.DokanType)(0),                                         // 1218: penum.DokanType
+	(penum.ShopType)(0),                                          // 1219: penum.ShopType
+	(*ptransaction.UserMission)(nil),                             // 1220: ptransaction.UserMission
+	(penum.ResourceType)(0),                                      // 1221: penum.ResourceType
+	(penum.ResetTimingType)(0),                                   // 1222: penum.ResetTimingType
+	(penum.ActivityFanEventType)(0),                              // 1223: penum.ActivityFanEventType
+	(penum.CardDisplayType)(0),                                   // 1224: penum.CardDisplayType
+	(penum.GachaContinuousResultType)(0),                         // 1225: penum.GachaContinuousResultType
+	(penum.GachaType)(0),                                         // 1226: penum.GachaType
+	(*ptransaction.Reward)(nil),                                  // 1227: ptransaction.Reward
+	(penum.GvgMatchResultType)(0),                                // 1228: penum.GvgMatchResultType
+	(*ptransaction.Payslip)(nil),                                 // 1229: ptransaction.Payslip
+	(penum.LoveBaseType)(0),                                      // 1230: penum.LoveBaseType
+	(penum.MarathonType)(0),                                      // 1231: penum.MarathonType
+	(penum.LadderPanelType)(0),                                   // 1232: penum.LadderPanelType
+	(penum.LeagueDeckType)(0),                                    // 1233: penum.LeagueDeckType
+	(penum.SkillPossessionType)(0),                               // 1234: penum.SkillPossessionType
+	(penum.LoveType)(0),                                          // 1235: penum.LoveType
+	(penum.PhotoContestEvaluationRankType)(0),                    // 1236: penum.PhotoContestEvaluationRankType
+	(penum.ProfileBackgroundType)(0),                             // 1237: penum.ProfileBackgroundType
+	(penum.ProfileLayoutType)(0),                                 // 1238: penum.ProfileLayoutType
+	(penum.ProfileInformationType)(0),                            // 1239: penum.ProfileInformationType
+	(penum.ProfileColorType)(0),                                  // 1240: penum.ProfileColorType
+	(penum.ShopConditionRewardStatusType)(0),                     // 1241: penum.ShopConditionRewardStatusType
+	(penum.PhotoShootingActionType)(0),                           // 1242: penum.PhotoShootingActionType
+	(penum.AccessoryEnhanceMaterialType)(0),                      // 1243: penum.AccessoryEnhanceMaterialType
+	(penum.ActivityFanEventHappeningType)(0),                     // 1244: penum.ActivityFanEventHappeningType
+	(penum.ItemType)(0),                                          // 1245: penum.ItemType
+	(penum.WatchAdvertisementType)(0),                            // 1246: penum.WatchAdvertisementType
+	(penum.AnniversaryTransitionActionType)(0),                   // 1247: penum.AnniversaryTransitionActionType
+	(*ptransaction.UserPublic)(nil),                              // 1248: ptransaction.UserPublic
+	(*ptransaction.UserCharacter)(nil),                           // 1249: ptransaction.UserCharacter
+	(penum.BacksideType)(0),                                      // 1250: penum.BacksideType
+	(penum.BacksideAreaType)(0),                                  // 1251: penum.BacksideAreaType
+	(penum.BacksideDifficultyType)(0),                            // 1252: penum.BacksideDifficultyType
+	(penum.BacksidePracticeRankType)(0),                          // 1253: penum.BacksidePracticeRankType
+	(penum.BacksideStageType)(0),                                 // 1254: penum.BacksideStageType
+	(penum.BacksidePanelType)(0),                                 // 1255: penum.BacksidePanelType
+	(penum.BacksidePanelAttributeType)(0),                        // 1256: penum.BacksidePanelAttributeType
+	(penum.MusicChartType)(0),                                    // 1257: penum.MusicChartType
+	(penum.SkillFailureType)(0),                                  // 1258: penum.SkillFailureType
+	(penum.StatusEffectType)(0),                                  // 1259: penum.StatusEffectType
+	(penum.SkillEfficacyType)(0),                                 // 1260: penum.SkillEfficacyType
+	(penum.PhotoImageType)(0),                                    // 1261: penum.PhotoImageType
+	(penum.ActivityCampaignEffectType)(0),                        // 1262: penum.ActivityCampaignEffectType
+	(*ptransaction.User)(nil),                                    // 1263: ptransaction.User
+	(*ptransaction.UserItem)(nil),                                // 1264: ptransaction.UserItem
+	(*ptransaction.UserCard)(nil),                                // 1265: ptransaction.UserCard
+	(*ptransaction.UserCostume)(nil),                             // 1266: ptransaction.UserCostume
+	(*ptransaction.UserAccessory)(nil),                           // 1267: ptransaction.UserAccessory
+	(*ptransaction.UserDeck)(nil),                                // 1268: ptransaction.UserDeck
+	(*ptransaction.UserStory)(nil),                               // 1269: ptransaction.UserStory
+	(*ptransaction.UserPoint)(nil),                               // 1270: ptransaction.UserPoint
+	(*ptransaction.UserStaff)(nil),                               // 1271: ptransaction.UserStaff
+	(*ptransaction.UserMessage)(nil),                             // 1272: ptransaction.UserMessage
+	(*ptransaction.UserTelephone)(nil),                           // 1273: ptransaction.UserTelephone
+	(*ptransaction.UserProfile)(nil),                             // 1274: ptransaction.UserProfile
+	(*ptransaction.UserEmblem)(nil),                              // 1275: ptransaction.UserEmblem
+	(*ptransaction.UserCharacterMusic)(nil),                      // 1276: ptransaction.UserCharacterMusic
+	(*ptransaction.UserBalance)(nil),                             // 1277: ptransaction.UserBalance
+	(*ptransaction.UserTotalCount)(nil),                          // 1278: ptransaction.UserTotalCount
+	(*ptransaction.UserArea)(nil),                                // 1279: ptransaction.UserArea
+	(*ptransaction.UserQuest)(nil),                               // 1280: ptransaction.UserQuest
+	(*ptransaction.UserGachaButton)(nil),                         // 1281: ptransaction.UserGachaButton
+	(*ptransaction.UserHomeTalk)(nil),                            // 1282: ptransaction.UserHomeTalk
+	(*ptransaction.UserPhotoReport)(nil),                         // 1283: ptransaction.UserPhotoReport
+	(*ptransaction.UserCardSupport)(nil),                         // 1284: ptransaction.UserCardSupport
+	(*ptransaction.UserMessageSchedule)(nil),                     // 1285: ptransaction.UserMessageSchedule
+	(*ptransaction.UserNotification)(nil),                        // 1286: ptransaction.UserNotification
+	(*ptransaction.UserHierarchy)(nil),                           // 1287: ptransaction.UserHierarchy
+	(*ptransaction.UserTutorial)(nil),                            // 1288: ptransaction.UserTutorial
+	(*ptransaction.UserHomePosition)(nil),                        // 1289: ptransaction.UserHomePosition
+	(*ptransaction.UserMusic)(nil),                               // 1290: ptransaction.UserMusic
+	(*ptransaction.UserDecoration)(nil),                          // 1291: ptransaction.UserDecoration
+	(*ptransaction.UserPhotoRecipe)(nil),                         // 1292: ptransaction.UserPhotoRecipe
+	(*ptransaction.UserBuddy)(nil),                               // 1293: ptransaction.UserBuddy
+	(*ptransaction.UserInvite)(nil),                              // 1294: ptransaction.UserInvite
+	(*ptransaction.UserHair)(nil),                                // 1295: ptransaction.UserHair
+	(*ptransaction.UserActivityFanEventProgress)(nil),            // 1296: ptransaction.UserActivityFanEventProgress
+	(*ptransaction.UserLove)(nil),                                // 1297: ptransaction.UserLove
+	(*ptransaction.UserLeagueDeckPosition)(nil),                  // 1298: ptransaction.UserLeagueDeckPosition
+	(*ptransaction.UserDuty)(nil),                                // 1299: ptransaction.UserDuty
+	(*ptransaction.UserDutyPoint)(nil),                           // 1300: ptransaction.UserDutyPoint
+	(*ptransaction.UserCompany)(nil),                             // 1301: ptransaction.UserCompany
+	(*ptransaction.UserShowcase)(nil),                            // 1302: ptransaction.UserShowcase
+	(*ptransaction.UserShowcaseLike)(nil),                        // 1303: ptransaction.UserShowcaseLike
+	(*ptransaction.UserShowcaseMusic)(nil),                       // 1304: ptransaction.UserShowcaseMusic
+	(*ptransaction.UserShowcaseToy)(nil),                         // 1305: ptransaction.UserShowcaseToy
+	(*ptransaction.UserShowcaseMyset)(nil),                       // 1306: ptransaction.UserShowcaseMyset
+	(*ptransaction.UserTourArea)(nil),                            // 1307: ptransaction.UserTourArea
+	(*ptransaction.UserPhotoPose)(nil),                           // 1308: ptransaction.UserPhotoPose
+	(*ptransaction.UserStaffTrainingReset)(nil),                  // 1309: ptransaction.UserStaffTrainingReset
+	(*ptransaction.UserExcursionGazeReaction)(nil),               // 1310: ptransaction.UserExcursionGazeReaction
+	(penum.CompanyTrustMissionCategoryType)(0),                   // 1311: penum.CompanyTrustMissionCategoryType
+	(penum.CompanyEnjoyCharacterMissionCategoryType)(0),          // 1312: penum.CompanyEnjoyCharacterMissionCategoryType
+	(penum.DeckEditType)(0),                                      // 1313: penum.DeckEditType
+	(penum.DicePanelType)(0),                                     // 1314: penum.DicePanelType
+	(penum.DiceItemType)(0),                                      // 1315: penum.DiceItemType
+	(penum.DivisionCannotMoveReasonType)(0),                      // 1316: penum.DivisionCannotMoveReasonType
+	(penum.DreamAreaRankType)(0),                                 // 1317: penum.DreamAreaRankType
+	(penum.ForumListReplyRequestType)(0),                         // 1318: penum.ForumListReplyRequestType
+	(*ptransaction.ConsumptionResult)(nil),                       // 1319: ptransaction.ConsumptionResult
+	(penum.GachaRewardPatternType)(0),                            // 1320: penum.GachaRewardPatternType
+	(penum.GachaAnimationEmbeddedType)(0),                        // 1321: penum.GachaAnimationEmbeddedType
+	(penum.GiftSortType)(0),                                      // 1322: penum.GiftSortType
+	(penum.GiftFilterType)(0),                                    // 1323: penum.GiftFilterType
+	(*ptransaction.UserGift)(nil),                                // 1324: ptransaction.UserGift
+	(*ptransaction.UserGiftHistory)(nil),                         // 1325: ptransaction.UserGiftHistory
+	(penum.GvgChallengeConsumptionType)(0),                       // 1326: penum.GvgChallengeConsumptionType
+	(penum.GraphicType)(0),                                       // 1327: penum.GraphicType
+	(penum.HomePositionType)(0),                                  // 1328: penum.HomePositionType
+	(penum.LeagueStatusType)(0),                                  // 1329: penum.LeagueStatusType
+	(penum.FunctionMaintenanceType)(0),                           // 1330: penum.FunctionMaintenanceType
+	(penum.LeagueSeasonResultType)(0),                            // 1331: penum.LeagueSeasonResultType
+	(penum.LeagueSeasonCardResultType)(0),                        // 1332: penum.LeagueSeasonCardResultType
+	(*ptransaction.UserLoginBonus)(nil),                          // 1333: ptransaction.UserLoginBonus
+	(penum.LoveHintType)(0),                                      // 1334: penum.LoveHintType
+	(penum.MarathonRaidProgressType)(0),                          // 1335: penum.MarathonRaidProgressType
+	(*ptransaction.MasterTag)(nil),                               // 1336: ptransaction.MasterTag
+	(*pmaster.HelpCategory)(nil),                                 // 1337: pmaster.HelpCategory
+	(penum.RuleType)(0),                                          // 1338: penum.RuleType
+	(penum.InquiryTemplateType)(0),                               // 1339: penum.InquiryTemplateType
+	(penum.HelpType)(0),                                          // 1340: penum.HelpType
+	(penum.ProviderType)(0),                                      // 1341: penum.ProviderType
+	(penum.ErrorCode)(0),                                         // 1342: penum.ErrorCode
+	(penum.PhotoImageRequestType)(0),                             // 1343: penum.PhotoImageRequestType
+	(penum.PhotoLookingType)(0),                                  // 1344: penum.PhotoLookingType
+	(penum.PhotoContestBaseEvaluationType)(0),                    // 1345: penum.PhotoContestBaseEvaluationType
+	(penum.PhotoContestBaseGuideRankType)(0),                     // 1346: penum.PhotoContestBaseGuideRankType
+	(penum.PanoramaCameraType)(0),                                // 1347: penum.PanoramaCameraType
+	(penum.RouletteRarityType)(0),                                // 1348: penum.RouletteRarityType
+	(penum.RouletteSpecialEffectType)(0),                         // 1349: penum.RouletteSpecialEffectType
+	(penum.RouletteCharacterType)(0),                             // 1350: penum.RouletteCharacterType
+	(penum.RouletteBackgroundColorType)(0),                       // 1351: penum.RouletteBackgroundColorType
+	(penum.RouletteButtonColorType)(0),                           // 1352: penum.RouletteButtonColorType
+	(penum.RouletteObtainEffectType)(0),                          // 1353: penum.RouletteObtainEffectType
+	(penum.ShelfTemplateType)(0),                                 // 1354: penum.ShelfTemplateType
+	(penum.ParameterType)(0),                                     // 1355: penum.ParameterType
+	(penum.TourType)(0),                                          // 1356: penum.TourType
+	(penum.TourEnemyType)(0),                                     // 1357: penum.TourEnemyType
+	(penum.TourAreaType)(0),                                      // 1358: penum.TourAreaType
+	(penum.TourStepType)(0),                                      // 1359: penum.TourStepType
+	(penum.TutorialType)(0),                                      // 1360: penum.TutorialType
 }
 var file_papi_proto_depIdxs = []int32{
 	386,  // 0: api.ActivePromotion.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1203, // 1: api.BacksideDeckCardDetailInfo.part1Accessory:type_name -> pmaster.Accessory
-	1203, // 2: api.BacksideDeckCardDetailInfo.part2Accessory:type_name -> pmaster.Accessory
-	1204, // 3: api.BacksideDeckCardDetailInfo.photos:type_name -> ptransaction.UserPhoto
+	1205, // 1: api.BacksideDeckCardDetailInfo.part1Accessory:type_name -> pmaster.Accessory
+	1205, // 2: api.BacksideDeckCardDetailInfo.part2Accessory:type_name -> pmaster.Accessory
+	1206, // 3: api.BacksideDeckCardDetailInfo.photos:type_name -> ptransaction.UserPhoto
 	310,  // 4: api.BacksideDifficultyInfo.stageTotalResultInfo:type_name -> api.BacksidePracticeStageTotalResultInfo
 	16,   // 5: api.BacksideDifficultyInfo.practiceStageInfos:type_name -> api.BacksidePracticeStageInfo
 	11,   // 6: api.BacksideDifficultyInfo.finalStageInfo:type_name -> api.BacksideFinalStageInfo
-	1205, // 7: api.BacksideDifficultyInfo.rewardReceivedRankType:type_name -> penum.ResultRankType
+	1207, // 7: api.BacksideDifficultyInfo.rewardReceivedRankType:type_name -> penum.ResultRankType
 	312,  // 8: api.BacksideFinalStageInfo.stageResultInfo:type_name -> api.BacksideFinalStageResultInfo
 	314,  // 9: api.BacksideFinalStageInfo.stageHalfwayInfo:type_name -> api.BacksideFinalStageHalfwayInfo
-	1206, // 10: api.BacksidePanelGoalInfo.liveSkipType:type_name -> penum.LiveSkipType
-	1206, // 11: api.BacksidePanelLiveInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1208, // 10: api.BacksidePanelGoalInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1208, // 11: api.BacksidePanelLiveInfo.liveSkipType:type_name -> penum.LiveSkipType
 	320,  // 12: api.BacksidePanelPvpInfo.opponentInfo:type_name -> api.BacksideOpponentInfo
-	1206, // 13: api.BacksidePanelPvpInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1208, // 13: api.BacksidePanelPvpInfo.liveSkipType:type_name -> penum.LiveSkipType
 	311,  // 14: api.BacksidePracticeStageInfo.stageResultInfo:type_name -> api.BacksidePracticeStageResultInfo
 	313,  // 15: api.BacksidePracticeStageInfo.stageHalfwayInfo:type_name -> api.BacksidePracticeStageHalfwayInfo
 	8,    // 16: api.BacksideRankingInfo.deckCardInfos:type_name -> api.BacksideDeckCardInfo
-	1207, // 17: api.Banner.linkType:type_name -> penum.LinkType
+	1209, // 17: api.Banner.linkType:type_name -> penum.LinkType
 	402,  // 18: api.BirthdayInfo.birthdayAdvInfo:type_name -> api.BirthdayAdvInfo
-	1208, // 19: api.BoxGachaItem.itemType:type_name -> penum.BoxGachaItemType
-	1209, // 20: api.CompanyBulkReceiveEnjoyResult.enjoyCharacterLevelRewardResults:type_name -> ptransaction.RewardResult
+	1210, // 19: api.BoxGachaItem.itemType:type_name -> penum.BoxGachaItemType
+	1211, // 20: api.CompanyBulkReceiveEnjoyResult.enjoyCharacterLevelRewardResults:type_name -> ptransaction.RewardResult
 	26,   // 21: api.CompanyTopResponse.companyGradeInfos:type_name -> api.CompanyGradeInfo
 	428,  // 22: api.CompanyTopResponse.trustMissionInfos:type_name -> api.CompanyTrustMissionInfo
 	29,   // 23: api.CompanyTopResponse.trustLevelInfos:type_name -> api.CompanyTrustLevelInfo
 	41,   // 24: api.CompanyTopResponse.dokanInfos:type_name -> api.DokanInfo
 	406,  // 25: api.CompanyTopResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 26: api.DeckPositionCharacter.userDeckPosition:type_name -> ptransaction.UserDeckPosition
-	1211, // 27: api.DiceAccessoryInfo.categoryType:type_name -> penum.AccessoryCategoryType
+	1212, // 26: api.DeckPositionCharacter.userDeckPosition:type_name -> ptransaction.UserDeckPosition
+	1213, // 27: api.DiceAccessoryInfo.categoryType:type_name -> penum.AccessoryCategoryType
 	35,   // 28: api.DiceDailyRewardInfo.liveBonus:type_name -> api.DiceLiveBonus
-	1209, // 29: api.DiceDailyRewardResultInfo.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 29: api.DiceDailyRewardResultInfo.rewardResults:type_name -> ptransaction.RewardResult
 	35,   // 30: api.DiceDailyRewardResultInfo.liveBonuses:type_name -> api.DiceLiveBonus
 	32,   // 31: api.DiceDailyRewardResultInfo.dailyRewardInfos:type_name -> api.DiceDailyRewardInfo
 	381,  // 32: api.DiceInfo.noticeInfo:type_name -> api.NoticeInfo
@@ -91027,31 +91153,31 @@ var file_papi_proto_depIdxs = []int32{
 	449,  // 34: api.DiceInfo.areaInfo:type_name -> api.DiceAreaInfo
 	32,   // 35: api.DiceInfo.dailyRewardInfos:type_name -> api.DiceDailyRewardInfo
 	38,   // 36: api.DiceInfo.rankingRewardInfos:type_name -> api.DiceRankingRewardInfo
-	1212, // 37: api.DiceQuestInfo.difficultyType:type_name -> penum.DiceQuestDifficultyType
-	1205, // 38: api.DiceQuestInfo.highestScoreRankType:type_name -> penum.ResultRankType
-	1213, // 39: api.DiceQuestInfo.liveType:type_name -> penum.LiveType
+	1214, // 37: api.DiceQuestInfo.difficultyType:type_name -> penum.DiceQuestDifficultyType
+	1207, // 38: api.DiceQuestInfo.highestScoreRankType:type_name -> penum.ResultRankType
+	1215, // 39: api.DiceQuestInfo.liveType:type_name -> penum.LiveType
 	396,  // 40: api.DiceQuestInfo.opponentInfo:type_name -> api.QuestOpponentInfo
-	1214, // 41: api.DiceQuestInfo.position1AttributeType:type_name -> penum.AttributeType
-	1214, // 42: api.DiceQuestInfo.position2AttributeType:type_name -> penum.AttributeType
-	1214, // 43: api.DiceQuestInfo.position3AttributeType:type_name -> penum.AttributeType
-	1214, // 44: api.DiceQuestInfo.position4AttributeType:type_name -> penum.AttributeType
-	1214, // 45: api.DiceQuestInfo.position5AttributeType:type_name -> penum.AttributeType
-	1215, // 46: api.DiceQuestInfo.moodType:type_name -> penum.MoodType
+	1216, // 41: api.DiceQuestInfo.position1AttributeType:type_name -> penum.AttributeType
+	1216, // 42: api.DiceQuestInfo.position2AttributeType:type_name -> penum.AttributeType
+	1216, // 43: api.DiceQuestInfo.position3AttributeType:type_name -> penum.AttributeType
+	1216, // 44: api.DiceQuestInfo.position4AttributeType:type_name -> penum.AttributeType
+	1216, // 45: api.DiceQuestInfo.position5AttributeType:type_name -> penum.AttributeType
+	1217, // 46: api.DiceQuestInfo.moodType:type_name -> penum.MoodType
 	453,  // 47: api.DiceQuestInfo.obtainDiceItem:type_name -> api.DiceItem
 	35,   // 48: api.DiceQuestInfo.obtainLiveBonus:type_name -> api.DiceLiveBonus
-	1206, // 49: api.DiceQuestInfo.liveSkipType:type_name -> penum.LiveSkipType
-	1216, // 50: api.DokanInfo.type:type_name -> penum.DokanType
+	1208, // 49: api.DiceQuestInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1218, // 50: api.DokanInfo.type:type_name -> penum.DokanType
 	381,  // 51: api.DokanInfo.noticeInfo:type_name -> api.NoticeInfo
 	212,  // 52: api.DokanInfo.shopItem:type_name -> api.ShopItem
-	1217, // 53: api.DokanInfo.shopType:type_name -> penum.ShopType
-	1207, // 54: api.DokanInfo.linkType:type_name -> penum.LinkType
-	1214, // 55: api.DreamAreaAttributeInfo.attributeType:type_name -> penum.AttributeType
-	1214, // 56: api.DreamQuestInfo.position1AttributeType:type_name -> penum.AttributeType
-	1214, // 57: api.DreamQuestInfo.position2AttributeType:type_name -> penum.AttributeType
-	1214, // 58: api.DreamQuestInfo.position3AttributeType:type_name -> penum.AttributeType
-	1214, // 59: api.DreamQuestInfo.position4AttributeType:type_name -> penum.AttributeType
-	1214, // 60: api.DreamQuestInfo.position5AttributeType:type_name -> penum.AttributeType
-	1206, // 61: api.DreamQuestInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1219, // 53: api.DokanInfo.shopType:type_name -> penum.ShopType
+	1209, // 54: api.DokanInfo.linkType:type_name -> penum.LinkType
+	1216, // 55: api.DreamAreaAttributeInfo.attributeType:type_name -> penum.AttributeType
+	1216, // 56: api.DreamQuestInfo.position1AttributeType:type_name -> penum.AttributeType
+	1216, // 57: api.DreamQuestInfo.position2AttributeType:type_name -> penum.AttributeType
+	1216, // 58: api.DreamQuestInfo.position3AttributeType:type_name -> penum.AttributeType
+	1216, // 59: api.DreamQuestInfo.position4AttributeType:type_name -> penum.AttributeType
+	1216, // 60: api.DreamQuestInfo.position5AttributeType:type_name -> penum.AttributeType
+	1208, // 61: api.DreamQuestInfo.liveSkipType:type_name -> penum.LiveSkipType
 	49,   // 62: api.DreamQuestInfo.userPhotoAbilityUpInfos:type_name -> api.DreamUserPhotoAbilityUpInfo
 	381,  // 63: api.DreamSeasonInfo.noticeInfo:type_name -> api.NoticeInfo
 	496,  // 64: api.DreamSeasonInfo.rankInfos:type_name -> api.DreamRankInfo
@@ -91065,51 +91191,51 @@ var file_papi_proto_depIdxs = []int32{
 	516,  // 72: api.DutyTopResponse.homeActionInfos:type_name -> api.DutyHomeActionInfo
 	41,   // 73: api.DutyTopResponse.dokanInfos:type_name -> api.DokanInfo
 	406,  // 74: api.DutyTopResponse.commonResponse:type_name -> api.CommonResponse
-	1218, // 75: api.EventMissionInfo.userMissions:type_name -> ptransaction.UserMission
+	1220, // 75: api.EventMissionInfo.userMissions:type_name -> ptransaction.UserMission
 	387,  // 76: api.EventStoryInfo.episodes:type_name -> api.EventStoryEpisodeInfo
-	1219, // 77: api.ExchangeBooth.requiredResourceType:type_name -> penum.ResourceType
-	1220, // 78: api.ExchangeBooth.resetTimingType:type_name -> penum.ResetTimingType
-	1207, // 79: api.ExchangeBooth.linkType:type_name -> penum.LinkType
+	1221, // 77: api.ExchangeBooth.requiredResourceType:type_name -> penum.ResourceType
+	1222, // 78: api.ExchangeBooth.resetTimingType:type_name -> penum.ResetTimingType
+	1209, // 79: api.ExchangeBooth.linkType:type_name -> penum.LinkType
 	59,   // 80: api.ExchangeBooth.exchanges:type_name -> api.ExchangeItem
-	1220, // 81: api.ExchangeItem.resetTimingType:type_name -> penum.ResetTimingType
+	1222, // 81: api.ExchangeItem.resetTimingType:type_name -> penum.ResetTimingType
 	406,  // 82: api.ExcursionListResponse.commonResponse:type_name -> api.CommonResponse
 	61,   // 83: api.ExerciseInfo.positions:type_name -> api.ExerciseDeckPosition
 	396,  // 84: api.ExerciseInfo.opponentInfo:type_name -> api.QuestOpponentInfo
 	360,  // 85: api.ExerciseStartResponse.result:type_name -> api.LiveResult
-	1205, // 86: api.ExerciseStartResponse.rankType:type_name -> penum.ResultRankType
+	1207, // 86: api.ExerciseStartResponse.rankType:type_name -> penum.ResultRankType
 	377,  // 87: api.ExerciseStartResponse.rankPatterns:type_name -> api.QuestRankPattern
-	1209, // 88: api.ExerciseStartResponse.clearRewards:type_name -> ptransaction.RewardResult
+	1211, // 88: api.ExerciseStartResponse.clearRewards:type_name -> ptransaction.RewardResult
 	406,  // 89: api.ExerciseStartResponse.commonResponse:type_name -> api.CommonResponse
 	388,  // 90: api.ExtraStoryInfo.episodes:type_name -> api.ExtraStoryEpisodeInfo
 	66,   // 91: api.ExtraStoryPartInfo.stories:type_name -> api.ExtraStoryInfo
-	1221, // 92: api.FanEvent.type:type_name -> penum.ActivityFanEventType
-	1221, // 93: api.FanEventProgress.activityFanEventType:type_name -> penum.ActivityFanEventType
+	1223, // 92: api.FanEvent.type:type_name -> penum.ActivityFanEventType
+	1223, // 93: api.FanEventProgress.activityFanEventType:type_name -> penum.ActivityFanEventType
 	69,   // 94: api.FanEventProgress.characters:type_name -> api.FanEventCharacterInfo
 	383,  // 95: api.FanEventProgress.rankPatterns:type_name -> api.FanEventRankPattern
-	1222, // 96: api.FavoriteCardInfo.displayType:type_name -> penum.CardDisplayType
+	1224, // 96: api.FavoriteCardInfo.displayType:type_name -> penum.CardDisplayType
 	540,  // 97: api.FishHeavenStartMiniGameResponse.difficultyInfos:type_name -> api.FishHeavenDifficultyInfo
 	41,   // 98: api.FishHeavenStartMiniGameResponse.tipsDokanInfo:type_name -> api.DokanInfo
 	406,  // 99: api.FishHeavenStartMiniGameResponse.commonResponse:type_name -> api.CommonResponse
 	64,   // 100: api.GachaContinuousInfo.externalRewardInfo:type_name -> api.ExternalRewardInfo
-	1223, // 101: api.GachaContinuousResult.resultType:type_name -> penum.GachaContinuousResultType
+	1225, // 101: api.GachaContinuousResult.resultType:type_name -> penum.GachaContinuousResultType
 	64,   // 102: api.GachaContinuousResult.externalRewardInfo:type_name -> api.ExternalRewardInfo
-	1224, // 103: api.GachaHistory.gachaType:type_name -> penum.GachaType
-	1219, // 104: api.GachaHistory.resourceType:type_name -> penum.ResourceType
+	1226, // 103: api.GachaHistory.gachaType:type_name -> penum.GachaType
+	1221, // 104: api.GachaHistory.resourceType:type_name -> penum.ResourceType
 	75,   // 105: api.GachaInfo.buttons:type_name -> api.GachaButtonInfo
 	78,   // 106: api.GachaInfo.exchanges:type_name -> api.GachaExchangeInfo
-	1225, // 107: api.GachaInfo.itemGachaRewards:type_name -> ptransaction.Reward
+	1227, // 107: api.GachaInfo.itemGachaRewards:type_name -> ptransaction.Reward
 	381,  // 108: api.GachaInfo.noticeInfo:type_name -> api.NoticeInfo
 	81,   // 109: api.GachaInfo.premiumInfo:type_name -> api.GachaPremiumInfo
 	76,   // 110: api.GachaInfo.continuousInfo:type_name -> api.GachaContinuousInfo
 	392,  // 111: api.GachaInfo.stampInfo:type_name -> api.GachaStampInfo
-	1225, // 112: api.GachaInfo.showcaseToyGachaRewards:type_name -> ptransaction.Reward
-	1225, // 113: api.GachaPremiumInfo.featuredRewards:type_name -> ptransaction.Reward
+	1227, // 112: api.GachaInfo.showcaseToyGachaRewards:type_name -> ptransaction.Reward
+	1227, // 113: api.GachaPremiumInfo.featuredRewards:type_name -> ptransaction.Reward
 	605,  // 114: api.GuildGvgSeasonInfo.ranks:type_name -> api.GuildGvgRankInfo
 	84,   // 115: api.GuildGvgSeasonInfo.preMatchResult:type_name -> api.GuildGvgSeasonMatchResult
-	1226, // 116: api.GuildGvgSeasonMatchResult.resultType:type_name -> penum.GvgMatchResultType
+	1228, // 116: api.GuildGvgSeasonMatchResult.resultType:type_name -> penum.GvgMatchResultType
 	82,   // 117: api.GuildGvgSeasonMatchResult.mvpInfo:type_name -> api.GuildGvgMatchRankInfo
 	603,  // 118: api.GuildParam.prevSeasonResult:type_name -> api.GuildGvgSeasonResult
-	1226, // 119: api.GvgSeasonMatchInfo.resultType:type_name -> penum.GvgMatchResultType
+	1228, // 119: api.GvgSeasonMatchInfo.resultType:type_name -> penum.GvgMatchResultType
 	175,  // 120: api.HierarchyDivisionRewardInfo.firstUserInfo:type_name -> api.ProfileInfo
 	116,  // 121: api.HierarchyRankUserInfo.cardInfos:type_name -> api.LastCardInfo
 	80,   // 122: api.HomeEnterResponse.gachaInfos:type_name -> api.GachaInfo
@@ -91122,7 +91248,7 @@ var file_papi_proto_depIdxs = []int32{
 	391,  // 129: api.HomeEnterResponse.gvgInfo:type_name -> api.CurrentGvgInfo
 	630,  // 130: api.HomeEnterResponse.notiStoneShopItem:type_name -> api.NotiShopItem
 	630,  // 131: api.HomeEnterResponse.notiNormalShopItem:type_name -> api.NotiShopItem
-	1227, // 132: api.HomeEnterResponse.payslip:type_name -> ptransaction.Payslip
+	1229, // 132: api.HomeEnterResponse.payslip:type_name -> ptransaction.Payslip
 	393,  // 133: api.HomeEnterResponse.eventInfo:type_name -> api.HomeEventInfo
 	643,  // 134: api.HomeEnterResponse.pvpInfo:type_name -> api.HomePvpInfo
 	93,   // 135: api.HomeEnterResponse.hierarchyNotiInfo:type_name -> api.HierarchyNotiInfo
@@ -91160,39 +91286,39 @@ var file_papi_proto_depIdxs = []int32{
 	665,  // 167: api.HomeEnterResponse.diceRewardResultInfo:type_name -> api.DiceRewardResultInfo
 	666,  // 168: api.HomeEnterResponse.showcaseLikedRewardResultInfo:type_name -> api.ShowcaseLikedRewardResultInfo
 	406,  // 169: api.HomeEnterResponse.commonResponse:type_name -> api.CommonResponse
-	1207, // 170: api.HomeGeneralEventInfo.linkType:type_name -> penum.LinkType
-	1228, // 171: api.HomeLoveEventInfo.baseType:type_name -> penum.LoveBaseType
-	1229, // 172: api.HomeMarathonInfo.type:type_name -> penum.MarathonType
+	1209, // 170: api.HomeGeneralEventInfo.linkType:type_name -> penum.LinkType
+	1230, // 171: api.HomeLoveEventInfo.baseType:type_name -> penum.LoveBaseType
+	1231, // 172: api.HomeMarathonInfo.type:type_name -> penum.MarathonType
 	207,  // 173: api.HomeShelfInfo.albumInfos:type_name -> api.ShelfAlbumInfo
 	22,   // 174: api.InviteGuestInfo.buddyCardInfo:type_name -> api.BuddyCardInfo
 	56,   // 175: api.LadderInfo.eventMissionInfo:type_name -> api.EventMissionInfo
-	1230, // 176: api.LadderPanel.type:type_name -> penum.LadderPanelType
+	1232, // 176: api.LadderPanel.type:type_name -> penum.LadderPanelType
 	117,  // 177: api.LeagueCardRanking.cardInfo:type_name -> api.LeagueCardInfo
 	126,  // 178: api.LeagueNewsInfo.deckACards:type_name -> api.LiveCardInfo
 	126,  // 179: api.LeagueNewsInfo.deckBCards:type_name -> api.LiveCardInfo
-	1231, // 180: api.LeagueNewsInfo.mvpDeckType:type_name -> penum.LeagueDeckType
+	1233, // 180: api.LeagueNewsInfo.mvpDeckType:type_name -> penum.LeagueDeckType
 	684,  // 181: api.LeagueNewsInfo.mvpSeasonCardResultInfo:type_name -> api.LeagueSeasonCardResultInfo
 	30,   // 182: api.LeagueNewsInfo.displayPositionCharacters:type_name -> api.DeckPositionCharacter
 	126,  // 183: api.LeaguePointRanking.deckACards:type_name -> api.LiveCardInfo
 	126,  // 184: api.LeaguePointRanking.deckBCards:type_name -> api.LiveCardInfo
 	4,    // 185: api.LessonInfo.lessonProgress:type_name -> api.ActivityLessonProgress
 	386,  // 186: api.LessonInfo.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1214, // 187: api.LiveBattleQuestInfo.position1AttributeType:type_name -> penum.AttributeType
-	1214, // 188: api.LiveBattleQuestInfo.position2AttributeType:type_name -> penum.AttributeType
-	1214, // 189: api.LiveBattleQuestInfo.position3AttributeType:type_name -> penum.AttributeType
-	1214, // 190: api.LiveBattleQuestInfo.position4AttributeType:type_name -> penum.AttributeType
-	1214, // 191: api.LiveBattleQuestInfo.position5AttributeType:type_name -> penum.AttributeType
-	1215, // 192: api.LiveBattleQuestInfo.moodType:type_name -> penum.MoodType
-	1206, // 193: api.LiveBattleQuestInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1216, // 187: api.LiveBattleQuestInfo.position1AttributeType:type_name -> penum.AttributeType
+	1216, // 188: api.LiveBattleQuestInfo.position2AttributeType:type_name -> penum.AttributeType
+	1216, // 189: api.LiveBattleQuestInfo.position3AttributeType:type_name -> penum.AttributeType
+	1216, // 190: api.LiveBattleQuestInfo.position4AttributeType:type_name -> penum.AttributeType
+	1216, // 191: api.LiveBattleQuestInfo.position5AttributeType:type_name -> penum.AttributeType
+	1217, // 192: api.LiveBattleQuestInfo.moodType:type_name -> penum.MoodType
+	1208, // 193: api.LiveBattleQuestInfo.liveSkipType:type_name -> penum.LiveSkipType
 	130,  // 194: api.LiveDeckCard.skills:type_name -> api.LiveDeckCardSkill
-	1232, // 195: api.LiveDeckCardSkill.possessionType:type_name -> penum.SkillPossessionType
+	1234, // 195: api.LiveDeckCardSkill.possessionType:type_name -> penum.SkillPossessionType
 	126,  // 196: api.LiveRankingInfo.cardInfos:type_name -> api.LiveCardInfo
 	361,  // 197: api.LiveUserInfo.userDeck:type_name -> api.LiveUserDeck
 	374,  // 198: api.LiveUserInfo.userResult:type_name -> api.LiveUserResult
 	713,  // 199: api.LoveInfo.storyEndInfos:type_name -> api.LoveStoryEndInfo
-	1233, // 200: api.LoveInfo.type:type_name -> penum.LoveType
+	1235, // 200: api.LoveInfo.type:type_name -> penum.LoveType
 	136,  // 201: api.LoveInfo.mainCharacterInfo:type_name -> api.LoveMainCharacterInfo
-	1228, // 202: api.LoveInfo.baseType:type_name -> penum.LoveBaseType
+	1230, // 202: api.LoveInfo.baseType:type_name -> penum.LoveBaseType
 	406,  // 203: api.LoveLoadResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 204: api.LoveResetResponse.commonResponse:type_name -> api.CommonResponse
 	718,  // 205: api.LoveTopResponse.lessonProgress:type_name -> api.LoveLessonProgress
@@ -91205,45 +91331,45 @@ var file_papi_proto_depIdxs = []int32{
 	381,  // 212: api.LoveTopResponse.noticeInfo:type_name -> api.NoticeInfo
 	136,  // 213: api.LoveTopResponse.mainCharacterInfo:type_name -> api.LoveMainCharacterInfo
 	406,  // 214: api.LoveTopResponse.commonResponse:type_name -> api.CommonResponse
-	1211, // 215: api.MarathonAccessoryInfo.categoryType:type_name -> penum.AccessoryCategoryType
+	1213, // 215: api.MarathonAccessoryInfo.categoryType:type_name -> penum.AccessoryCategoryType
 	21,   // 216: api.MarathonBoxGachaInfo.boxGachaItems:type_name -> api.BoxGachaItem
 	57,   // 217: api.MarathonInfo.eventStoryInfo:type_name -> api.EventStoryInfo
 	56,   // 218: api.MarathonInfo.eventMissionInfo:type_name -> api.EventMissionInfo
 	381,  // 219: api.MarathonInfo.noticeInfo:type_name -> api.NoticeInfo
-	1229, // 220: api.MarathonInfo.type:type_name -> penum.MarathonType
+	1231, // 220: api.MarathonInfo.type:type_name -> penum.MarathonType
 	149,  // 221: api.MarathonInfo.raidQuest:type_name -> api.MarathonRaidQuest
 	114,  // 222: api.MarathonInfo.ladderInfo:type_name -> api.LadderInfo
 	789,  // 223: api.MarathonQuestInfo.difficultyLevelInfos:type_name -> api.MarathonQuestDifficultyLevelInfo
 	360,  // 224: api.MarathonQuestStartResponse.result:type_name -> api.LiveResult
 	395,  // 225: api.MarathonQuestStartResponse.reward:type_name -> api.QuestReward
-	1205, // 226: api.MarathonQuestStartResponse.rankType:type_name -> penum.ResultRankType
+	1207, // 226: api.MarathonQuestStartResponse.rankType:type_name -> penum.ResultRankType
 	377,  // 227: api.MarathonQuestStartResponse.rankPatterns:type_name -> api.QuestRankPattern
-	1205, // 228: api.MarathonQuestStartResponse.highestClearRankType:type_name -> penum.ResultRankType
+	1207, // 228: api.MarathonQuestStartResponse.highestClearRankType:type_name -> penum.ResultRankType
 	401,  // 229: api.MarathonQuestStartResponse.friendApplyToBuddyInfo:type_name -> api.FriendApplyToBuddyInfo
 	406,  // 230: api.MarathonQuestStartResponse.commonResponse:type_name -> api.CommonResponse
 	72,   // 231: api.MarathonRaidHostUser.favoriteCard:type_name -> api.FavoriteCardInfo
 	380,  // 232: api.MarathonRaidHostUser.favoritePhoto:type_name -> api.FavoritePhotoInfo
 	360,  // 233: api.MarathonRaidJoinResponse.result:type_name -> api.LiveResult
-	1209, // 234: api.MarathonRaidJoinResponse.joinRewards:type_name -> ptransaction.RewardResult
+	1211, // 234: api.MarathonRaidJoinResponse.joinRewards:type_name -> ptransaction.RewardResult
 	793,  // 235: api.MarathonRaidJoinResponse.raidResult:type_name -> api.MarathonRaidResult
 	377,  // 236: api.MarathonRaidJoinResponse.rankPatterns:type_name -> api.QuestRankPattern
 	406,  // 237: api.MarathonRaidJoinResponse.commonResponse:type_name -> api.CommonResponse
-	1214, // 238: api.MarathonRaidQuest.position1AttributeType:type_name -> penum.AttributeType
-	1214, // 239: api.MarathonRaidQuest.position2AttributeType:type_name -> penum.AttributeType
-	1214, // 240: api.MarathonRaidQuest.position3AttributeType:type_name -> penum.AttributeType
-	1214, // 241: api.MarathonRaidQuest.position4AttributeType:type_name -> penum.AttributeType
-	1214, // 242: api.MarathonRaidQuest.position5AttributeType:type_name -> penum.AttributeType
-	1215, // 243: api.MarathonRaidQuest.moodType:type_name -> penum.MoodType
+	1216, // 238: api.MarathonRaidQuest.position1AttributeType:type_name -> penum.AttributeType
+	1216, // 239: api.MarathonRaidQuest.position2AttributeType:type_name -> penum.AttributeType
+	1216, // 240: api.MarathonRaidQuest.position3AttributeType:type_name -> penum.AttributeType
+	1216, // 241: api.MarathonRaidQuest.position4AttributeType:type_name -> penum.AttributeType
+	1216, // 242: api.MarathonRaidQuest.position5AttributeType:type_name -> penum.AttributeType
+	1217, // 243: api.MarathonRaidQuest.moodType:type_name -> penum.MoodType
 	150,  // 244: api.MarathonRaidQuest.difficulties:type_name -> api.MarathonRaidQuestDifficulty
-	1206, // 245: api.MarathonRaidQuestDifficulty.liveSkipType:type_name -> penum.LiveSkipType
+	1208, // 245: api.MarathonRaidQuestDifficulty.liveSkipType:type_name -> penum.LiveSkipType
 	126,  // 246: api.MarathonRaidRankedUser.cardInfos:type_name -> api.LiveCardInfo
 	360,  // 247: api.MarathonRaidStartResponse.result:type_name -> api.LiveResult
 	395,  // 248: api.MarathonRaidStartResponse.reward:type_name -> api.QuestReward
-	1209, // 249: api.MarathonRaidStartResponse.hostRewards:type_name -> ptransaction.RewardResult
+	1211, // 249: api.MarathonRaidStartResponse.hostRewards:type_name -> ptransaction.RewardResult
 	793,  // 250: api.MarathonRaidStartResponse.raidResult:type_name -> api.MarathonRaidResult
 	377,  // 251: api.MarathonRaidStartResponse.rankPatterns:type_name -> api.QuestRankPattern
 	406,  // 252: api.MarathonRaidStartResponse.commonResponse:type_name -> api.CommonResponse
-	1219, // 253: api.MarketItem.consumptionResourceType:type_name -> penum.ResourceType
+	1221, // 253: api.MarketItem.consumptionResourceType:type_name -> penum.ResourceType
 	226,  // 254: api.MessageGroupInfo.latestTimelineInfo:type_name -> api.TimelineInfo
 	56,   // 255: api.MosaicInfo.eventMissionInfo:type_name -> api.EventMissionInfo
 	381,  // 256: api.MosaicInfo.noticeInfo:type_name -> api.NoticeInfo
@@ -91257,12 +91383,12 @@ var file_papi_proto_depIdxs = []int32{
 	159,  // 264: api.PhotoContestInfo.activities:type_name -> api.PhotoContestActivity
 	162,  // 265: api.PhotoContestInfo.musics:type_name -> api.PhotoContestQuestMusic
 	163,  // 266: api.PhotoContestInfo.stages:type_name -> api.PhotoContestQuestStage
-	1209, // 267: api.PhotoContestInfo.dailyRewardResults:type_name -> ptransaction.RewardResult
-	1234, // 268: api.PhotoContestPhotoInfo.evaluationRankType:type_name -> penum.PhotoContestEvaluationRankType
+	1211, // 267: api.PhotoContestInfo.dailyRewardResults:type_name -> ptransaction.RewardResult
+	1236, // 268: api.PhotoContestPhotoInfo.evaluationRankType:type_name -> penum.PhotoContestEvaluationRankType
 	161,  // 269: api.PhotoContestRankingInfo.bestPhotoInfos:type_name -> api.PhotoContestPhotoInfo
 	167,  // 270: api.PhotoContestSectionInfo.sectionRewardInfos:type_name -> api.PhotoContestSectionRewardInfo
 	930,  // 271: api.PhotoContestSectionInfo.advanceGuideInfos:type_name -> api.PhotoContestSectionAdvanceGuideInfo
-	1234, // 272: api.PhotoContestSubmitShootingResponse.evaluationRankType:type_name -> penum.PhotoContestEvaluationRankType
+	1236, // 272: api.PhotoContestSubmitShootingResponse.evaluationRankType:type_name -> penum.PhotoContestEvaluationRankType
 	929,  // 273: api.PhotoContestSubmitShootingResponse.baseGuideInfos:type_name -> api.PhotoContestSectionBaseGuideInfo
 	930,  // 274: api.PhotoContestSubmitShootingResponse.advanceGuideInfos:type_name -> api.PhotoContestSectionAdvanceGuideInfo
 	406,  // 275: api.PhotoContestSubmitShootingResponse.commonResponse:type_name -> api.CommonResponse
@@ -91271,17 +91397,17 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 278: api.PhotoListSpecialShootingResponse.commonResponse:type_name -> api.CommonResponse
 	72,   // 279: api.ProfileFindUserResponse.favoriteCard:type_name -> api.FavoriteCardInfo
 	380,  // 280: api.ProfileFindUserResponse.favoritePhoto:type_name -> api.FavoritePhotoInfo
-	1235, // 281: api.ProfileFindUserResponse.backgroundType:type_name -> penum.ProfileBackgroundType
-	1236, // 282: api.ProfileFindUserResponse.layoutType:type_name -> penum.ProfileLayoutType
-	1237, // 283: api.ProfileFindUserResponse.informationType:type_name -> penum.ProfileInformationType
-	1238, // 284: api.ProfileFindUserResponse.colorType:type_name -> penum.ProfileColorType
+	1237, // 281: api.ProfileFindUserResponse.backgroundType:type_name -> penum.ProfileBackgroundType
+	1238, // 282: api.ProfileFindUserResponse.layoutType:type_name -> penum.ProfileLayoutType
+	1239, // 283: api.ProfileFindUserResponse.informationType:type_name -> penum.ProfileInformationType
+	1240, // 284: api.ProfileFindUserResponse.colorType:type_name -> penum.ProfileColorType
 	406,  // 285: api.ProfileFindUserResponse.commonResponse:type_name -> api.CommonResponse
 	72,   // 286: api.ProfileInfo.favoriteCard:type_name -> api.FavoriteCardInfo
 	380,  // 287: api.ProfileInfo.favoritePhoto:type_name -> api.FavoritePhotoInfo
-	1235, // 288: api.ProfileInfo.backgroundType:type_name -> penum.ProfileBackgroundType
-	1236, // 289: api.ProfileInfo.layoutType:type_name -> penum.ProfileLayoutType
-	1237, // 290: api.ProfileInfo.informationType:type_name -> penum.ProfileInformationType
-	1238, // 291: api.ProfileInfo.colorType:type_name -> penum.ProfileColorType
+	1237, // 288: api.ProfileInfo.backgroundType:type_name -> penum.ProfileBackgroundType
+	1238, // 289: api.ProfileInfo.layoutType:type_name -> penum.ProfileLayoutType
+	1239, // 290: api.ProfileInfo.informationType:type_name -> penum.ProfileInformationType
+	1240, // 291: api.ProfileInfo.colorType:type_name -> penum.ProfileColorType
 	22,   // 292: api.ProfileInfo.buddyCardInfo:type_name -> api.BuddyCardInfo
 	175,  // 293: api.ProfileTopResponse.friendProfiles:type_name -> api.ProfileInfo
 	406,  // 294: api.ProfileTopResponse.commonResponse:type_name -> api.CommonResponse
@@ -91291,20 +91417,20 @@ var file_papi_proto_depIdxs = []int32{
 	181,  // 298: api.QuestAreaGroupInfo.areas:type_name -> api.QuestAreaInfo
 	187,  // 299: api.QuestAreaInfo.quests:type_name -> api.QuestInfo
 	182,  // 300: api.QuestBulkDailyInfo.deckPositions:type_name -> api.QuestBulkDailyDeckPositionInfo
-	1205, // 301: api.QuestBulkDailyInfo.rankType:type_name -> penum.ResultRankType
+	1207, // 301: api.QuestBulkDailyInfo.rankType:type_name -> penum.ResultRankType
 	182,  // 302: api.QuestBulkDailyResultInfo.deckPositions:type_name -> api.QuestBulkDailyDeckPositionInfo
 	395,  // 303: api.QuestBulkDailyResultInfo.reward:type_name -> api.QuestReward
-	1205, // 304: api.QuestBulkDailyResultInfo.rankType:type_name -> penum.ResultRankType
+	1207, // 304: api.QuestBulkDailyResultInfo.rankType:type_name -> penum.ResultRankType
 	126,  // 305: api.QuestClearInfo.cards:type_name -> api.LiveCardInfo
-	1205, // 306: api.QuestClearInfo.rankType:type_name -> penum.ResultRankType
+	1207, // 306: api.QuestClearInfo.rankType:type_name -> penum.ResultRankType
 	126,  // 307: api.QuestContestRankInfo.cards:type_name -> api.LiveCardInfo
-	1205, // 308: api.QuestInfo.rankType:type_name -> penum.ResultRankType
+	1207, // 308: api.QuestInfo.rankType:type_name -> penum.ResultRankType
 	396,  // 309: api.QuestInfo.opponentInfo:type_name -> api.QuestOpponentInfo
 	193,  // 310: api.QuestListTowerRankingResponse.ranks:type_name -> api.QuestTowerRankInfo
 	406,  // 311: api.QuestListTowerRankingResponse.commonResponse:type_name -> api.CommonResponse
 	360,  // 312: api.QuestStartResponse.result:type_name -> api.LiveResult
 	395,  // 313: api.QuestStartResponse.reward:type_name -> api.QuestReward
-	1205, // 314: api.QuestStartResponse.rankType:type_name -> penum.ResultRankType
+	1207, // 314: api.QuestStartResponse.rankType:type_name -> penum.ResultRankType
 	377,  // 315: api.QuestStartResponse.rankPatterns:type_name -> api.QuestRankPattern
 	91,   // 316: api.QuestStartResponse.hierarchyChangeInfo:type_name -> api.HierarchyChangeInfo
 	401,  // 317: api.QuestStartResponse.friendApplyToBuddyInfo:type_name -> api.FriendApplyToBuddyInfo
@@ -91320,7 +91446,7 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 327: api.QuestTopResponse.commonResponse:type_name -> api.CommonResponse
 	181,  // 328: api.QuestTowerAreaInfo.area:type_name -> api.QuestAreaInfo
 	126,  // 329: api.QuestTowerRankInfo.cards:type_name -> api.LiveCardInfo
-	1211, // 330: api.RaceAccessoryInfo.categoryType:type_name -> penum.AccessoryCategoryType
+	1213, // 330: api.RaceAccessoryInfo.categoryType:type_name -> penum.AccessoryCategoryType
 	57,   // 331: api.RaceInfo.eventStoryInfo:type_name -> api.EventStoryInfo
 	56,   // 332: api.RaceInfo.eventMissionInfo:type_name -> api.EventMissionInfo
 	381,  // 333: api.RaceInfo.noticeInfo:type_name -> api.NoticeInfo
@@ -91333,32 +91459,32 @@ var file_papi_proto_depIdxs = []int32{
 	56,   // 340: api.ShelfInfo.eventMissionInfo:type_name -> api.EventMissionInfo
 	381,  // 341: api.ShelfInfo.noticeInfo:type_name -> api.NoticeInfo
 	207,  // 342: api.ShelfInfo.albumInfos:type_name -> api.ShelfAlbumInfo
-	1239, // 343: api.ShopConditionReward.statusType:type_name -> penum.ShopConditionRewardStatusType
-	1217, // 344: api.ShopInfo.type:type_name -> penum.ShopType
+	1241, // 343: api.ShopConditionReward.statusType:type_name -> penum.ShopConditionRewardStatusType
+	1219, // 344: api.ShopInfo.type:type_name -> penum.ShopType
 	381,  // 345: api.ShopInfo.noticeInfo:type_name -> api.NoticeInfo
-	1220, // 346: api.ShopInfo.resetTimingType:type_name -> penum.ResetTimingType
-	1220, // 347: api.ShopItem.resetTimingType:type_name -> penum.ResetTimingType
-	1113, // 348: api.ShowcaseApplyMysetResponse.layoutInfo:type_name -> api.ShowcaseLayoutInfo
+	1222, // 346: api.ShopInfo.resetTimingType:type_name -> penum.ResetTimingType
+	1222, // 347: api.ShopItem.resetTimingType:type_name -> penum.ResetTimingType
+	1115, // 348: api.ShowcaseApplyMysetResponse.layoutInfo:type_name -> api.ShowcaseLayoutInfo
 	406,  // 349: api.ShowcaseApplyMysetResponse.commonResponse:type_name -> api.CommonResponse
-	1113, // 350: api.ShowcaseSelfInfo.layoutInfo:type_name -> api.ShowcaseLayoutInfo
+	1115, // 350: api.ShowcaseSelfInfo.layoutInfo:type_name -> api.ShowcaseLayoutInfo
 	211,  // 351: api.ShowcaseTopResponse.shops:type_name -> api.ShopInfo
 	41,   // 352: api.ShowcaseTopResponse.dokanInfos:type_name -> api.DokanInfo
 	216,  // 353: api.ShowcaseTopResponse.showcaseInfos:type_name -> api.ShowcaseSelfInfo
-	1109, // 354: api.ShowcaseTopResponse.mysetInfos:type_name -> api.ShowcaseMysetInfo
+	1111, // 354: api.ShowcaseTopResponse.mysetInfos:type_name -> api.ShowcaseMysetInfo
 	215,  // 355: api.ShowcaseTopResponse.frameInfos:type_name -> api.ShowcaseFrameInfo
 	41,   // 356: api.ShowcaseTopResponse.topDokanInfos:type_name -> api.DokanInfo
 	406,  // 357: api.ShowcaseTopResponse.commonResponse:type_name -> api.CommonResponse
 	631,  // 358: api.SpecialHomeActionInfo.specialHomeActionDetails:type_name -> api.SpecialHomeActionDetail
 	219,  // 359: api.SpecialHomePositionInfo.specialHomeMotionInfos:type_name -> api.SpecialHomeMotionInfo
-	1240, // 360: api.SpecialPhotoActivityInfo.actionType:type_name -> penum.PhotoShootingActionType
+	1242, // 360: api.SpecialPhotoActivityInfo.actionType:type_name -> penum.PhotoShootingActionType
 	223,  // 361: api.SpecialPhotoQuestMusicInfo.photoStages:type_name -> api.SpecialPhotoQuestStage
-	1209, // 362: api.StoryReadAnniversaryStoryResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 362: api.StoryReadAnniversaryStoryResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 363: api.StoryReadAnniversaryStoryResponse.commonResponse:type_name -> api.CommonResponse
-	1206, // 364: api.TourEffectLive.liveSkipType:type_name -> penum.LiveSkipType
-	1177, // 365: api.TourEffectPvp.opponentInfo:type_name -> api.TourOpponentInfo
-	1179, // 366: api.TourEffectPvp.scoutInfo:type_name -> api.TourScoutInfo
-	1206, // 367: api.TourEffectPvp.liveSkipType:type_name -> penum.LiveSkipType
-	1241, // 368: api.AccessoryEnhanceRequest.materialType:type_name -> penum.AccessoryEnhanceMaterialType
+	1208, // 364: api.TourEffectLive.liveSkipType:type_name -> penum.LiveSkipType
+	1179, // 365: api.TourEffectPvp.opponentInfo:type_name -> api.TourOpponentInfo
+	1181, // 366: api.TourEffectPvp.scoutInfo:type_name -> api.TourScoutInfo
+	1208, // 367: api.TourEffectPvp.liveSkipType:type_name -> penum.LiveSkipType
+	1243, // 368: api.AccessoryEnhanceRequest.materialType:type_name -> penum.AccessoryEnhanceMaterialType
 	406,  // 369: api.AccessoryEnhanceResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 370: api.AccessoryLimitBreakResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 371: api.AccessorySellResponse.commonResponse:type_name -> api.CommonResponse
@@ -91371,13 +91497,13 @@ var file_papi_proto_depIdxs = []int32{
 	274,  // 378: api.ActivitySaveFanEventRequest.characterResults:type_name -> api.FanEventCharacterResult
 	270,  // 379: api.ActivitySaveFanEventResponse.characterSteps:type_name -> api.FanEventCharacterSteps
 	406,  // 380: api.ActivitySaveFanEventResponse.commonResponse:type_name -> api.CommonResponse
-	1205, // 381: api.ActivityFinishFanEventResponse.rankType:type_name -> penum.ResultRankType
-	1225, // 382: api.ActivityFinishFanEventResponse.rewards:type_name -> ptransaction.Reward
+	1207, // 381: api.ActivityFinishFanEventResponse.rankType:type_name -> penum.ResultRankType
+	1227, // 382: api.ActivityFinishFanEventResponse.rewards:type_name -> ptransaction.Reward
 	383,  // 383: api.ActivityFinishFanEventResponse.rankPatterns:type_name -> api.FanEventRankPattern
 	384,  // 384: api.ActivityFinishFanEventResponse.activityLevelProgress:type_name -> api.ActivityLevelProgress
 	3,    // 385: api.ActivityFinishFanEventResponse.characters:type_name -> api.ActivityCharacterInfo
 	386,  // 386: api.ActivityFinishFanEventResponse.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1225, // 387: api.ActivityFinishFanEventResponse.campaignDropRewards:type_name -> ptransaction.Reward
+	1227, // 387: api.ActivityFinishFanEventResponse.campaignDropRewards:type_name -> ptransaction.Reward
 	406,  // 388: api.ActivityFinishFanEventResponse.commonResponse:type_name -> api.CommonResponse
 	71,   // 389: api.ActivityGetFanEventRankingResponse.rankInfos:type_name -> api.FanEventRankingInfo
 	406,  // 390: api.ActivityGetFanEventRankingResponse.commonResponse:type_name -> api.CommonResponse
@@ -91387,21 +91513,21 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 394: api.ActivityLoadPromotionResponse.commonResponse:type_name -> api.CommonResponse
 	178,  // 395: api.ActivityUsePromotionItemResponse.progress:type_name -> api.PromotionProgress
 	406,  // 396: api.ActivityUsePromotionItemResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 397: api.ActivityReceivePromotionRewardResponse.rewards:type_name -> ptransaction.Reward
-	1225, // 398: api.ActivityReceivePromotionRewardResponse.bonusRewards:type_name -> ptransaction.Reward
+	1227, // 397: api.ActivityReceivePromotionRewardResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 398: api.ActivityReceivePromotionRewardResponse.bonusRewards:type_name -> ptransaction.Reward
 	178,  // 399: api.ActivityReceivePromotionRewardResponse.progress:type_name -> api.PromotionProgress
 	384,  // 400: api.ActivityReceivePromotionRewardResponse.activityLevelProgress:type_name -> api.ActivityLevelProgress
 	386,  // 401: api.ActivityReceivePromotionRewardResponse.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1225, // 402: api.ActivityReceivePromotionRewardResponse.campaignDropRewards:type_name -> ptransaction.Reward
+	1227, // 402: api.ActivityReceivePromotionRewardResponse.campaignDropRewards:type_name -> ptransaction.Reward
 	406,  // 403: api.ActivityReceivePromotionRewardResponse.commonResponse:type_name -> api.CommonResponse
 	276,  // 404: api.ActivityFetchPromotionStepsResponse.steps:type_name -> api.PromotionStep
 	406,  // 405: api.ActivityFetchPromotionStepsResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 406: api.ActivityFinishPromotionResponse.rewards:type_name -> ptransaction.Reward
-	1225, // 407: api.ActivityFinishPromotionResponse.bonusRewards:type_name -> ptransaction.Reward
+	1227, // 406: api.ActivityFinishPromotionResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 407: api.ActivityFinishPromotionResponse.bonusRewards:type_name -> ptransaction.Reward
 	384,  // 408: api.ActivityFinishPromotionResponse.activityLevelProgress:type_name -> api.ActivityLevelProgress
 	3,    // 409: api.ActivityFinishPromotionResponse.characters:type_name -> api.ActivityCharacterInfo
 	386,  // 410: api.ActivityFinishPromotionResponse.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1225, // 411: api.ActivityFinishPromotionResponse.campaignDropRewards:type_name -> ptransaction.Reward
+	1227, // 411: api.ActivityFinishPromotionResponse.campaignDropRewards:type_name -> ptransaction.Reward
 	406,  // 412: api.ActivityFinishPromotionResponse.commonResponse:type_name -> api.CommonResponse
 	205,  // 413: api.ActivityStartRefreshResponse.progress:type_name -> api.RefreshProgress
 	406,  // 414: api.ActivityStartRefreshResponse.commonResponse:type_name -> api.CommonResponse
@@ -91412,30 +91538,30 @@ var file_papi_proto_depIdxs = []int32{
 	384,  // 419: api.ActivityFinishRefreshResponse.activityLevelProgress:type_name -> api.ActivityLevelProgress
 	3,    // 420: api.ActivityFinishRefreshResponse.characters:type_name -> api.ActivityCharacterInfo
 	406,  // 421: api.ActivityFinishRefreshResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 422: api.ActivityReceiveLessonRewardResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 422: api.ActivityReceiveLessonRewardResponse.rewards:type_name -> ptransaction.Reward
 	4,    // 423: api.ActivityReceiveLessonRewardResponse.progress:type_name -> api.ActivityLessonProgress
 	386,  // 424: api.ActivityReceiveLessonRewardResponse.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1225, // 425: api.ActivityReceiveLessonRewardResponse.campaignDropRewards:type_name -> ptransaction.Reward
+	1227, // 425: api.ActivityReceiveLessonRewardResponse.campaignDropRewards:type_name -> ptransaction.Reward
 	406,  // 426: api.ActivityReceiveLessonRewardResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 427: api.ActivityPromoteLessonResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 427: api.ActivityPromoteLessonResponse.rewards:type_name -> ptransaction.Reward
 	4,    // 428: api.ActivityPromoteLessonResponse.progress:type_name -> api.ActivityLessonProgress
 	386,  // 429: api.ActivityPromoteLessonResponse.campaignEffects:type_name -> api.ActivityCampaignEffect
-	1225, // 430: api.ActivityPromoteLessonResponse.campaignDropRewards:type_name -> ptransaction.Reward
+	1227, // 430: api.ActivityPromoteLessonResponse.campaignDropRewards:type_name -> ptransaction.Reward
 	406,  // 431: api.ActivityPromoteLessonResponse.commonResponse:type_name -> api.CommonResponse
 	271,  // 432: api.FanEventCharacterSteps.steps:type_name -> api.FanEventStep
 	272,  // 433: api.FanEventStep.happenings:type_name -> api.FanEventHappening
 	273,  // 434: api.FanEventStep.itemEffects:type_name -> api.FanEventItemEffect
-	1242, // 435: api.FanEventHappening.type:type_name -> penum.ActivityFanEventHappeningType
-	1243, // 436: api.FanEventItemEffect.type:type_name -> penum.ItemType
+	1244, // 435: api.FanEventHappening.type:type_name -> penum.ActivityFanEventHappeningType
+	1245, // 436: api.FanEventItemEffect.type:type_name -> penum.ItemType
 	275,  // 437: api.FanEventCharacterResult.stepResults:type_name -> api.FanEventStepResult
 	378,  // 438: api.PromotionStep.rewards:type_name -> api.ActivityPromotionReward
-	1244, // 439: api.AdvertisementStartRequest.watchAdType:type_name -> penum.WatchAdvertisementType
+	1246, // 439: api.AdvertisementStartRequest.watchAdType:type_name -> penum.WatchAdvertisementType
 	406,  // 440: api.AdvertisementStartResponse.commonResponse:type_name -> api.CommonResponse
-	1244, // 441: api.AdvertisementEndRequest.watchAdType:type_name -> penum.WatchAdvertisementType
+	1246, // 441: api.AdvertisementEndRequest.watchAdType:type_name -> penum.WatchAdvertisementType
 	406,  // 442: api.AdvertisementEndResponse.commonResponse:type_name -> api.CommonResponse
-	1245, // 443: api.AnniversaryOutputTransitionLogRequest.actionType:type_name -> penum.AnniversaryTransitionActionType
+	1247, // 443: api.AnniversaryOutputTransitionLogRequest.actionType:type_name -> penum.AnniversaryTransitionActionType
 	406,  // 444: api.AnniversaryOutputTransitionLogResponse.commonResponse:type_name -> api.CommonResponse
-	1246, // 445: api.AuthLoginResponse.userPublic:type_name -> ptransaction.UserPublic
+	1248, // 445: api.AuthLoginResponse.userPublic:type_name -> ptransaction.UserPublic
 	308,  // 446: api.BacksideTopResponse.backsideInfo:type_name -> api.BacksideInfo
 	41,   // 447: api.BacksideTopResponse.dokanInfos:type_name -> api.DokanInfo
 	406,  // 448: api.BacksideTopResponse.commonResponse:type_name -> api.CommonResponse
@@ -91461,35 +91587,35 @@ var file_papi_proto_depIdxs = []int32{
 	318,  // 468: api.BacksideStageSurpriseFinishResponse.stageProgressInfo:type_name -> api.BacksideStageProgressInfo
 	406,  // 469: api.BacksideStageSurpriseFinishResponse.commonResponse:type_name -> api.CommonResponse
 	328,  // 470: api.BacksideStageDeckPositionChangeRequest.deckPositionInfos:type_name -> api.BacksideDeckPositionInfo
-	1247, // 471: api.BacksideStageDeckPositionChangeResponse.deckUserCharacters:type_name -> ptransaction.UserCharacter
+	1249, // 471: api.BacksideStageDeckPositionChangeResponse.deckUserCharacters:type_name -> ptransaction.UserCharacter
 	316,  // 472: api.BacksideStageDeckPositionChangeResponse.deckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	316,  // 473: api.BacksideStageDeckPositionChangeResponse.scoreLiveDeckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	316,  // 474: api.BacksideStageDeckPositionChangeResponse.battleLiveDeckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	406,  // 475: api.BacksideStageDeckPositionChangeResponse.commonResponse:type_name -> api.CommonResponse
-	1248, // 476: api.BacksideInfo.type:type_name -> penum.BacksideType
+	1250, // 476: api.BacksideInfo.type:type_name -> penum.BacksideType
 	57,   // 477: api.BacksideInfo.eventStoryInfo:type_name -> api.EventStoryInfo
 	56,   // 478: api.BacksideInfo.eventMissionInfo:type_name -> api.EventMissionInfo
 	389,  // 479: api.BacksideInfo.eventExchangeBoothInfo:type_name -> api.EventExchangeBoothInfo
 	381,  // 480: api.BacksideInfo.noticeInfo:type_name -> api.NoticeInfo
 	309,  // 481: api.BacksideInfo.areaInfo:type_name -> api.BacksideAreaInfo
 	18,   // 482: api.BacksideInfo.rankingRewardInfos:type_name -> api.BacksideRankingRewardInfo
-	1249, // 483: api.BacksideAreaInfo.type:type_name -> penum.BacksideAreaType
+	1251, // 483: api.BacksideAreaInfo.type:type_name -> penum.BacksideAreaType
 	10,   // 484: api.BacksideAreaInfo.backsideDifficultyInfos:type_name -> api.BacksideDifficultyInfo
-	1250, // 485: api.BacksideAreaInfo.difficultyType:type_name -> penum.BacksideDifficultyType
-	1251, // 486: api.BacksidePracticeStageTotalResultInfo.practiceRankType:type_name -> penum.BacksidePracticeRankType
+	1252, // 485: api.BacksideAreaInfo.difficultyType:type_name -> penum.BacksideDifficultyType
+	1253, // 486: api.BacksidePracticeStageTotalResultInfo.practiceRankType:type_name -> penum.BacksidePracticeRankType
 	315,  // 487: api.BacksidePracticeStageTotalResultInfo.practiceLiveBonusInfos:type_name -> api.BacksideLiveBonusInfo
-	1251, // 488: api.BacksidePracticeStageResultInfo.practiceRankType:type_name -> penum.BacksidePracticeRankType
+	1253, // 488: api.BacksidePracticeStageResultInfo.practiceRankType:type_name -> penum.BacksidePracticeRankType
 	8,    // 489: api.BacksidePracticeStageResultInfo.deckCardInfos:type_name -> api.BacksideDeckCardInfo
 	12,   // 490: api.BacksidePracticeStageResultInfo.liveBonuses:type_name -> api.BacksideLiveBonus
-	1251, // 491: api.BacksideFinalStageResultInfo.totalPracticeRankType:type_name -> penum.BacksidePracticeRankType
-	1205, // 492: api.BacksideFinalStageResultInfo.finalRankType:type_name -> penum.ResultRankType
+	1253, // 491: api.BacksideFinalStageResultInfo.totalPracticeRankType:type_name -> penum.BacksidePracticeRankType
+	1207, // 492: api.BacksideFinalStageResultInfo.finalRankType:type_name -> penum.ResultRankType
 	8,    // 493: api.BacksideFinalStageResultInfo.deckCardInfos:type_name -> api.BacksideDeckCardInfo
 	315,  // 494: api.BacksideFinalStageResultInfo.allLiveBonusInfos:type_name -> api.BacksideLiveBonusInfo
 	8,    // 495: api.BacksidePracticeStageHalfwayInfo.deckCardInfos:type_name -> api.BacksideDeckCardInfo
 	12,   // 496: api.BacksidePracticeStageHalfwayInfo.liveBonuses:type_name -> api.BacksideLiveBonus
 	8,    // 497: api.BacksideFinalStageHalfwayInfo.deckCardInfos:type_name -> api.BacksideDeckCardInfo
 	315,  // 498: api.BacksideFinalStageHalfwayInfo.allLiveBonusInfos:type_name -> api.BacksideLiveBonusInfo
-	1252, // 499: api.BacksideLiveBonusInfo.stageType:type_name -> penum.BacksideStageType
+	1254, // 499: api.BacksideLiveBonusInfo.stageType:type_name -> penum.BacksideStageType
 	12,   // 500: api.BacksideLiveBonusInfo.liveBonuses:type_name -> api.BacksideLiveBonus
 	7,    // 501: api.BacksideStageDeckDetailInfo.deckCardDetailInfos:type_name -> api.BacksideDeckCardDetailInfo
 	9,    // 502: api.BacksideStageDeckDetailInfo.deckCardStaminaInfos:type_name -> api.BacksideDeckCardStaminaInfo
@@ -91498,45 +91624,45 @@ var file_papi_proto_depIdxs = []int32{
 	12,   // 505: api.BacksideStageInfo.liveBonuses:type_name -> api.BacksideLiveBonus
 	315,  // 506: api.BacksideStageInfo.allLiveBonusInfos:type_name -> api.BacksideLiveBonusInfo
 	6,    // 507: api.BacksideStageInfo.cardLiveAbilityInfos:type_name -> api.BacksideCardLiveAbilityInfo
-	1247, // 508: api.BacksideStageInfo.deckUserCharacters:type_name -> ptransaction.UserCharacter
+	1249, // 508: api.BacksideStageInfo.deckUserCharacters:type_name -> ptransaction.UserCharacter
 	316,  // 509: api.BacksideStageInfo.deckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	316,  // 510: api.BacksideStageInfo.scoreLiveDeckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	316,  // 511: api.BacksideStageInfo.battleLiveDeckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	319,  // 512: api.BacksideStageProgressInfo.panelInfos:type_name -> api.BacksidePanelInfo
 	12,   // 513: api.BacksideStageProgressInfo.liveBonuses:type_name -> api.BacksideLiveBonus
 	327,  // 514: api.BacksideStageProgressInfo.execPanelLocationInfo:type_name -> api.BacksideExecPanelLocationInfo
-	1247, // 515: api.BacksideStageProgressInfo.deckUserCharacters:type_name -> ptransaction.UserCharacter
+	1249, // 515: api.BacksideStageProgressInfo.deckUserCharacters:type_name -> ptransaction.UserCharacter
 	316,  // 516: api.BacksideStageProgressInfo.deckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	316,  // 517: api.BacksideStageProgressInfo.scoreLiveDeckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
 	316,  // 518: api.BacksideStageProgressInfo.battleLiveDeckDetailInfo:type_name -> api.BacksideStageDeckDetailInfo
-	1253, // 519: api.BacksidePanelInfo.panelType:type_name -> penum.BacksidePanelType
-	1254, // 520: api.BacksidePanelInfo.panelAttributeType:type_name -> penum.BacksidePanelAttributeType
+	1255, // 519: api.BacksidePanelInfo.panelType:type_name -> penum.BacksidePanelType
+	1256, // 520: api.BacksidePanelInfo.panelAttributeType:type_name -> penum.BacksidePanelAttributeType
 	13,   // 521: api.BacksidePanelInfo.panelGoalInfo:type_name -> api.BacksidePanelGoalInfo
 	14,   // 522: api.BacksidePanelInfo.panelLiveInfo:type_name -> api.BacksidePanelLiveInfo
 	15,   // 523: api.BacksidePanelInfo.panelPvpInfo:type_name -> api.BacksidePanelPvpInfo
 	321,  // 524: api.BacksidePanelInfo.panelStaminaInfo:type_name -> api.BacksidePanelStaminaInfo
 	124,  // 525: api.BacksideOpponentInfo.cardInfos:type_name -> api.LiveBattleCardInfo
-	1253, // 526: api.BacksideScheduleInfo.panelType:type_name -> penum.BacksidePanelType
+	1255, // 526: api.BacksideScheduleInfo.panelType:type_name -> penum.BacksidePanelType
 	360,  // 527: api.BacksideLiveInfo.result:type_name -> api.LiveResult
-	1205, // 528: api.BacksideLiveInfo.rankType:type_name -> penum.ResultRankType
+	1207, // 528: api.BacksideLiveInfo.rankType:type_name -> penum.ResultRankType
 	377,  // 529: api.BacksideLiveInfo.rankPatterns:type_name -> api.QuestRankPattern
-	1251, // 530: api.BacksidePracticeStageClearInfo.practiceRankType:type_name -> penum.BacksidePracticeRankType
+	1253, // 530: api.BacksidePracticeStageClearInfo.practiceRankType:type_name -> penum.BacksidePracticeRankType
 	12,   // 531: api.BacksidePracticeStageClearInfo.liveBonuses:type_name -> api.BacksideLiveBonus
-	1251, // 532: api.BacksidePracticeStageClearInfo.lastPracticeRankType:type_name -> penum.BacksidePracticeRankType
+	1253, // 532: api.BacksidePracticeStageClearInfo.lastPracticeRankType:type_name -> penum.BacksidePracticeRankType
 	12,   // 533: api.BacksidePracticeStageClearInfo.lastLiveBonuses:type_name -> api.BacksideLiveBonus
-	1209, // 534: api.BacksidePracticeStageClearInfo.firstClearRewardResults:type_name -> ptransaction.RewardResult
-	1209, // 535: api.BacksidePracticeStageClearInfo.firstPracticeRankRewardResults:type_name -> ptransaction.RewardResult
-	1209, // 536: api.BacksidePracticeStageClearInfo.loopPracticeRankRewardResults:type_name -> ptransaction.RewardResult
-	1205, // 537: api.BacksideFinalStageClearInfo.finalRankType:type_name -> penum.ResultRankType
-	1209, // 538: api.BacksideFinalStageClearInfo.firstClearRewardResults:type_name -> ptransaction.RewardResult
-	1209, // 539: api.BacksideFinalStageClearInfo.firstFinalRankRewardResults:type_name -> ptransaction.RewardResult
-	1209, // 540: api.BacksideFinalStageClearInfo.loopFinalRankRewardResults:type_name -> ptransaction.RewardResult
-	1209, // 541: api.BacksideFinalStageClearInfo.difficultyAreaRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 534: api.BacksidePracticeStageClearInfo.firstClearRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 535: api.BacksidePracticeStageClearInfo.firstPracticeRankRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 536: api.BacksidePracticeStageClearInfo.loopPracticeRankRewardResults:type_name -> ptransaction.RewardResult
+	1207, // 537: api.BacksideFinalStageClearInfo.finalRankType:type_name -> penum.ResultRankType
+	1211, // 538: api.BacksideFinalStageClearInfo.firstClearRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 539: api.BacksideFinalStageClearInfo.firstFinalRankRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 540: api.BacksideFinalStageClearInfo.loopFinalRankRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 541: api.BacksideFinalStageClearInfo.difficultyAreaRewardResults:type_name -> ptransaction.RewardResult
 	12,   // 542: api.BacksideSurpriseInfo.liveBonus:type_name -> api.BacksideLiveBonus
 	20,   // 543: api.BirthdayTopResponse.birthdayInfos:type_name -> api.BirthdayInfo
 	406,  // 544: api.BirthdayTopResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 545: api.BirthdaySetWatchedResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 546: api.BirthdayReceiveRewardResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 546: api.BirthdayReceiveRewardResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 547: api.BirthdayReceiveRewardResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 548: api.BirthdayOutputWatchedLogResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 549: api.BirthdaySetWatchedRemindInfoResponse.commonResponse:type_name -> api.CommonResponse
@@ -91545,14 +91671,14 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 552: api.CardSkillEnhanceResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 553: api.CardLiveAbilityEnhanceResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 554: api.CardActivityAbilityEnhanceResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 555: api.CardResetResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 555: api.CardResetResponse.rewards:type_name -> ptransaction.Reward
 	406,  // 556: api.CardResetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 557: api.CardSetSupportResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 558: api.CardRemoveSupportResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 558: api.CardRemoveSupportResponse.rewards:type_name -> ptransaction.Reward
 	406,  // 559: api.CardRemoveSupportResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 560: api.CardReleaseSupportResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 561: api.CardRankUpResponse.commonResponse:type_name -> api.CommonResponse
-	1222, // 562: api.CardUpdateDisplayTypeRequest.displayType:type_name -> penum.CardDisplayType
+	1224, // 562: api.CardUpdateDisplayTypeRequest.displayType:type_name -> penum.CardDisplayType
 	406,  // 563: api.CardUpdateDisplayTypeResponse.commonResponse:type_name -> api.CommonResponse
 	212,  // 564: api.LoginBonusPackageItem.shopItem:type_name -> api.ShopItem
 	213,  // 565: api.LoginBonusPackageItem.loginBonuses:type_name -> api.ShopLoginBonus
@@ -91565,8 +91691,8 @@ var file_papi_proto_depIdxs = []int32{
 	129,  // 572: api.LiveUserDeck.cards:type_name -> api.LiveDeckCard
 	130,  // 573: api.LiveUserDeck.bonusSkills:type_name -> api.LiveDeckCardSkill
 	65,   // 574: api.LiveUserDeck.extraCharacterInfos:type_name -> api.ExtraCharacterInfo
-	1255, // 575: api.LiveChart.chartType:type_name -> penum.MusicChartType
-	1214, // 576: api.LiveChart.attributeType:type_name -> penum.AttributeType
+	1257, // 575: api.LiveChart.chartType:type_name -> penum.MusicChartType
+	1216, // 576: api.LiveChart.attributeType:type_name -> penum.AttributeType
 	363,  // 577: api.LiveChart.beats:type_name -> api.LiveBeat
 	364,  // 578: api.LiveChart.activatedSkill:type_name -> api.LiveSkill
 	364,  // 579: api.LiveChart.activatedPassiveSkills:type_name -> api.LiveSkill
@@ -91577,29 +91703,29 @@ var file_papi_proto_depIdxs = []int32{
 	370,  // 584: api.LiveSkill.cardStatuses:type_name -> api.LiveCardStatus
 	369,  // 585: api.LiveSkill.userStatuses:type_name -> api.LiveUserStatus
 	368,  // 586: api.LiveSkill.descriptions:type_name -> api.LiveLogDescription
-	1256, // 587: api.LiveSkillFailure.type:type_name -> penum.SkillFailureType
-	1256, // 588: api.LiveSkillFailure.eachFailureTypes:type_name -> penum.SkillFailureType
-	1257, // 589: api.LiveSkillDetail.statusType:type_name -> penum.StatusEffectType
+	1258, // 587: api.LiveSkillFailure.type:type_name -> penum.SkillFailureType
+	1258, // 588: api.LiveSkillFailure.eachFailureTypes:type_name -> penum.SkillFailureType
+	1259, // 589: api.LiveSkillDetail.statusType:type_name -> penum.StatusEffectType
 	367,  // 590: api.LiveSkillDetail.targetCardInfos:type_name -> api.LiveSkillDetailTargetCardInfo
 	371,  // 591: api.LiveCardStatus.effects:type_name -> api.LiveCardStatusEffect
 	373,  // 592: api.LiveCardStatus.skillStatuses:type_name -> api.LiveSkillStatus
-	1257, // 593: api.LiveCardStatusEffect.statusType:type_name -> penum.StatusEffectType
-	1258, // 594: api.LiveCardStatusEffect.skillEfficacyType:type_name -> penum.SkillEfficacyType
+	1259, // 593: api.LiveCardStatusEffect.statusType:type_name -> penum.StatusEffectType
+	1260, // 594: api.LiveCardStatusEffect.skillEfficacyType:type_name -> penum.SkillEfficacyType
 	372,  // 595: api.LiveCardStatusEffect.statusReasons:type_name -> api.LiveStatusEffectReason
 	127,  // 596: api.LiveUserResult.cardResults:type_name -> api.LiveCardResult
 	124,  // 597: api.PvpOpponentInfo.cardInfos:type_name -> api.LiveBattleCardInfo
 	124,  // 598: api.GvgOpponentInfo.cardInfos:type_name -> api.LiveBattleCardInfo
-	1205, // 599: api.QuestRankPattern.rankType:type_name -> penum.ResultRankType
-	1219, // 600: api.ActivityPromotionReward.resourceType:type_name -> penum.ResourceType
+	1207, // 599: api.QuestRankPattern.rankType:type_name -> penum.ResultRankType
+	1221, // 600: api.ActivityPromotionReward.resourceType:type_name -> penum.ResourceType
 	175,  // 601: api.AllProfileInfo.profile:type_name -> api.ProfileInfo
 	94,   // 602: api.AllProfileInfo.hierarchy:type_name -> api.HierarchyProfileInfo
-	1259, // 603: api.FavoritePhotoInfo.imageType:type_name -> penum.PhotoImageType
-	1207, // 604: api.NoticeInfo.linkType:type_name -> penum.LinkType
-	1205, // 605: api.FanEventRankPattern.rankType:type_name -> penum.ResultRankType
+	1261, // 603: api.FavoritePhotoInfo.imageType:type_name -> penum.PhotoImageType
+	1209, // 604: api.NoticeInfo.linkType:type_name -> penum.LinkType
+	1207, // 605: api.FanEventRankPattern.rankType:type_name -> penum.ResultRankType
 	385,  // 606: api.ActivityLevelProgress.before:type_name -> api.ActivityLevelInfo
 	385,  // 607: api.ActivityLevelProgress.after:type_name -> api.ActivityLevelInfo
-	1260, // 608: api.ActivityCampaignEffect.type:type_name -> penum.ActivityCampaignEffectType
-	1219, // 609: api.EventExchangeBoothInfo.requiredResourceType:type_name -> penum.ResourceType
+	1262, // 608: api.ActivityCampaignEffect.type:type_name -> penum.ActivityCampaignEffectType
+	1221, // 609: api.EventExchangeBoothInfo.requiredResourceType:type_name -> penum.ResourceType
 	89,   // 610: api.CurrentGvgInfo.gvgSeason:type_name -> api.GvgSeasonInfo
 	102,  // 611: api.HomeEventInfo.eventMissionInfos:type_name -> api.HomeEventMissionInfo
 	112,  // 612: api.HomeEventInfo.tourInfos:type_name -> api.HomeTourInfo
@@ -91616,123 +91742,123 @@ var file_papi_proto_depIdxs = []int32{
 	111,  // 623: api.HomeEventInfo.shelfInfo:type_name -> api.HomeShelfInfo
 	100,  // 624: api.HomeEventInfo.dutyInfos:type_name -> api.HomeDutyInfo
 	103,  // 625: api.HomeEventInfo.generalEventInfos:type_name -> api.HomeGeneralEventInfo
-	1209, // 626: api.QuestReward.clearRewards:type_name -> ptransaction.RewardResult
-	1209, // 627: api.QuestReward.scoreRankRewards:type_name -> ptransaction.RewardResult
-	1209, // 628: api.QuestReward.scoreRankAdditionalRewards:type_name -> ptransaction.RewardResult
-	1225, // 629: api.QuestReward.musicMasteryRewards:type_name -> ptransaction.Reward
-	1225, // 630: api.QuestReward.achievedRankRewards:type_name -> ptransaction.Reward
+	1211, // 626: api.QuestReward.clearRewards:type_name -> ptransaction.RewardResult
+	1211, // 627: api.QuestReward.scoreRankRewards:type_name -> ptransaction.RewardResult
+	1211, // 628: api.QuestReward.scoreRankAdditionalRewards:type_name -> ptransaction.RewardResult
+	1227, // 629: api.QuestReward.musicMasteryRewards:type_name -> ptransaction.Reward
+	1227, // 630: api.QuestReward.achievedRankRewards:type_name -> ptransaction.Reward
 	189,  // 631: api.QuestReward.rewardCards:type_name -> api.QuestRewardCard
-	1209, // 632: api.QuestReward.campaignDropRewards:type_name -> ptransaction.RewardResult
+	1211, // 632: api.QuestReward.campaignDropRewards:type_name -> ptransaction.RewardResult
 	124,  // 633: api.QuestOpponentInfo.cardInfos:type_name -> api.LiveBattleCardInfo
-	1208, // 634: api.BoxGachaDrawResult.itemType:type_name -> penum.BoxGachaItemType
-	1225, // 635: api.BoxGachaDrawResult.rewards:type_name -> ptransaction.Reward
+	1210, // 634: api.BoxGachaDrawResult.itemType:type_name -> penum.BoxGachaItemType
+	1227, // 635: api.BoxGachaDrawResult.rewards:type_name -> ptransaction.Reward
 	400,  // 636: api.LadderProgressInfo.steps:type_name -> api.LadderStep
 	115,  // 637: api.LadderStep.lane1Panel:type_name -> api.LadderPanel
 	115,  // 638: api.LadderStep.lane2Panel:type_name -> api.LadderPanel
 	115,  // 639: api.LadderStep.lane3Panel:type_name -> api.LadderPanel
-	1207, // 640: api.BirthdayRemindInfo.linkType:type_name -> penum.LinkType
+	1209, // 640: api.BirthdayRemindInfo.linkType:type_name -> penum.LinkType
 	407,  // 641: api.CommonResponse.updatedData:type_name -> api.UpdatedData
 	408,  // 642: api.CommonResponse.deletedData:type_name -> api.DeletedData
-	1261, // 643: api.UpdatedData.user:type_name -> ptransaction.User
-	1262, // 644: api.UpdatedData.items:type_name -> ptransaction.UserItem
-	1263, // 645: api.UpdatedData.cards:type_name -> ptransaction.UserCard
-	1247, // 646: api.UpdatedData.characters:type_name -> ptransaction.UserCharacter
-	1264, // 647: api.UpdatedData.costumes:type_name -> ptransaction.UserCostume
-	1265, // 648: api.UpdatedData.accessories:type_name -> ptransaction.UserAccessory
-	1204, // 649: api.UpdatedData.photos:type_name -> ptransaction.UserPhoto
-	1266, // 650: api.UpdatedData.decks:type_name -> ptransaction.UserDeck
-	1210, // 651: api.UpdatedData.deckPositions:type_name -> ptransaction.UserDeckPosition
-	1267, // 652: api.UpdatedData.stories:type_name -> ptransaction.UserStory
-	1268, // 653: api.UpdatedData.points:type_name -> ptransaction.UserPoint
-	1269, // 654: api.UpdatedData.staffs:type_name -> ptransaction.UserStaff
-	1270, // 655: api.UpdatedData.messages:type_name -> ptransaction.UserMessage
-	1271, // 656: api.UpdatedData.telephones:type_name -> ptransaction.UserTelephone
-	1218, // 657: api.UpdatedData.missions:type_name -> ptransaction.UserMission
-	1272, // 658: api.UpdatedData.profile:type_name -> ptransaction.UserProfile
-	1273, // 659: api.UpdatedData.emblems:type_name -> ptransaction.UserEmblem
-	1274, // 660: api.UpdatedData.characterMusics:type_name -> ptransaction.UserCharacterMusic
-	1275, // 661: api.UpdatedData.balance:type_name -> ptransaction.UserBalance
-	1276, // 662: api.UpdatedData.totalCount:type_name -> ptransaction.UserTotalCount
-	1277, // 663: api.UpdatedData.areas:type_name -> ptransaction.UserArea
-	1278, // 664: api.UpdatedData.quests:type_name -> ptransaction.UserQuest
-	1279, // 665: api.UpdatedData.gachaButtons:type_name -> ptransaction.UserGachaButton
-	1280, // 666: api.UpdatedData.homeTalks:type_name -> ptransaction.UserHomeTalk
-	1281, // 667: api.UpdatedData.photoReport:type_name -> ptransaction.UserPhotoReport
-	1282, // 668: api.UpdatedData.cardSupports:type_name -> ptransaction.UserCardSupport
-	1283, // 669: api.UpdatedData.messageSchedules:type_name -> ptransaction.UserMessageSchedule
-	1284, // 670: api.UpdatedData.notifications:type_name -> ptransaction.UserNotification
-	1285, // 671: api.UpdatedData.hierarchy:type_name -> ptransaction.UserHierarchy
-	1286, // 672: api.UpdatedData.tutorials:type_name -> ptransaction.UserTutorial
-	1287, // 673: api.UpdatedData.homePositions:type_name -> ptransaction.UserHomePosition
-	1288, // 674: api.UpdatedData.musics:type_name -> ptransaction.UserMusic
-	1289, // 675: api.UpdatedData.decorations:type_name -> ptransaction.UserDecoration
-	1290, // 676: api.UpdatedData.photoRecipes:type_name -> ptransaction.UserPhotoRecipe
-	1291, // 677: api.UpdatedData.buddy:type_name -> ptransaction.UserBuddy
-	1292, // 678: api.UpdatedData.invite:type_name -> ptransaction.UserInvite
-	1293, // 679: api.UpdatedData.hairs:type_name -> ptransaction.UserHair
-	1294, // 680: api.UpdatedData.activityFanEventProgress:type_name -> ptransaction.UserActivityFanEventProgress
-	1295, // 681: api.UpdatedData.loves:type_name -> ptransaction.UserLove
-	1296, // 682: api.UpdatedData.leagueDeckPositions:type_name -> ptransaction.UserLeagueDeckPosition
-	1297, // 683: api.UpdatedData.duties:type_name -> ptransaction.UserDuty
-	1298, // 684: api.UpdatedData.dutyPoints:type_name -> ptransaction.UserDutyPoint
-	1299, // 685: api.UpdatedData.company:type_name -> ptransaction.UserCompany
-	1300, // 686: api.UpdatedData.showcases:type_name -> ptransaction.UserShowcase
-	1301, // 687: api.UpdatedData.showcaseLike:type_name -> ptransaction.UserShowcaseLike
-	1302, // 688: api.UpdatedData.showcaseMusics:type_name -> ptransaction.UserShowcaseMusic
-	1303, // 689: api.UpdatedData.showcaseToys:type_name -> ptransaction.UserShowcaseToy
-	1304, // 690: api.UpdatedData.showcaseMysets:type_name -> ptransaction.UserShowcaseMyset
-	1305, // 691: api.UpdatedData.tourAreas:type_name -> ptransaction.UserTourArea
-	1306, // 692: api.UpdatedData.photoPoses:type_name -> ptransaction.UserPhotoPose
-	1307, // 693: api.UpdatedData.staffTrainingReset:type_name -> ptransaction.UserStaffTrainingReset
-	1308, // 694: api.UpdatedData.excursionGazeReactions:type_name -> ptransaction.UserExcursionGazeReaction
-	1262, // 695: api.DeletedData.items:type_name -> ptransaction.UserItem
-	1265, // 696: api.DeletedData.accessories:type_name -> ptransaction.UserAccessory
-	1204, // 697: api.DeletedData.photos:type_name -> ptransaction.UserPhoto
-	1266, // 698: api.DeletedData.decks:type_name -> ptransaction.UserDeck
-	1210, // 699: api.DeletedData.deckPositions:type_name -> ptransaction.UserDeckPosition
-	1268, // 700: api.DeletedData.points:type_name -> ptransaction.UserPoint
-	1283, // 701: api.DeletedData.messageSchedules:type_name -> ptransaction.UserMessageSchedule
-	1267, // 702: api.DeletedData.stories:type_name -> ptransaction.UserStory
-	1290, // 703: api.DeletedData.photoRecipes:type_name -> ptransaction.UserPhotoRecipe
-	1296, // 704: api.DeletedData.leagueDeckPositions:type_name -> ptransaction.UserLeagueDeckPosition
-	1304, // 705: api.DeletedData.showcaseMysets:type_name -> ptransaction.UserShowcaseMyset
-	1305, // 706: api.DeletedData.tourAreas:type_name -> ptransaction.UserTourArea
+	1263, // 643: api.UpdatedData.user:type_name -> ptransaction.User
+	1264, // 644: api.UpdatedData.items:type_name -> ptransaction.UserItem
+	1265, // 645: api.UpdatedData.cards:type_name -> ptransaction.UserCard
+	1249, // 646: api.UpdatedData.characters:type_name -> ptransaction.UserCharacter
+	1266, // 647: api.UpdatedData.costumes:type_name -> ptransaction.UserCostume
+	1267, // 648: api.UpdatedData.accessories:type_name -> ptransaction.UserAccessory
+	1206, // 649: api.UpdatedData.photos:type_name -> ptransaction.UserPhoto
+	1268, // 650: api.UpdatedData.decks:type_name -> ptransaction.UserDeck
+	1212, // 651: api.UpdatedData.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1269, // 652: api.UpdatedData.stories:type_name -> ptransaction.UserStory
+	1270, // 653: api.UpdatedData.points:type_name -> ptransaction.UserPoint
+	1271, // 654: api.UpdatedData.staffs:type_name -> ptransaction.UserStaff
+	1272, // 655: api.UpdatedData.messages:type_name -> ptransaction.UserMessage
+	1273, // 656: api.UpdatedData.telephones:type_name -> ptransaction.UserTelephone
+	1220, // 657: api.UpdatedData.missions:type_name -> ptransaction.UserMission
+	1274, // 658: api.UpdatedData.profile:type_name -> ptransaction.UserProfile
+	1275, // 659: api.UpdatedData.emblems:type_name -> ptransaction.UserEmblem
+	1276, // 660: api.UpdatedData.characterMusics:type_name -> ptransaction.UserCharacterMusic
+	1277, // 661: api.UpdatedData.balance:type_name -> ptransaction.UserBalance
+	1278, // 662: api.UpdatedData.totalCount:type_name -> ptransaction.UserTotalCount
+	1279, // 663: api.UpdatedData.areas:type_name -> ptransaction.UserArea
+	1280, // 664: api.UpdatedData.quests:type_name -> ptransaction.UserQuest
+	1281, // 665: api.UpdatedData.gachaButtons:type_name -> ptransaction.UserGachaButton
+	1282, // 666: api.UpdatedData.homeTalks:type_name -> ptransaction.UserHomeTalk
+	1283, // 667: api.UpdatedData.photoReport:type_name -> ptransaction.UserPhotoReport
+	1284, // 668: api.UpdatedData.cardSupports:type_name -> ptransaction.UserCardSupport
+	1285, // 669: api.UpdatedData.messageSchedules:type_name -> ptransaction.UserMessageSchedule
+	1286, // 670: api.UpdatedData.notifications:type_name -> ptransaction.UserNotification
+	1287, // 671: api.UpdatedData.hierarchy:type_name -> ptransaction.UserHierarchy
+	1288, // 672: api.UpdatedData.tutorials:type_name -> ptransaction.UserTutorial
+	1289, // 673: api.UpdatedData.homePositions:type_name -> ptransaction.UserHomePosition
+	1290, // 674: api.UpdatedData.musics:type_name -> ptransaction.UserMusic
+	1291, // 675: api.UpdatedData.decorations:type_name -> ptransaction.UserDecoration
+	1292, // 676: api.UpdatedData.photoRecipes:type_name -> ptransaction.UserPhotoRecipe
+	1293, // 677: api.UpdatedData.buddy:type_name -> ptransaction.UserBuddy
+	1294, // 678: api.UpdatedData.invite:type_name -> ptransaction.UserInvite
+	1295, // 679: api.UpdatedData.hairs:type_name -> ptransaction.UserHair
+	1296, // 680: api.UpdatedData.activityFanEventProgress:type_name -> ptransaction.UserActivityFanEventProgress
+	1297, // 681: api.UpdatedData.loves:type_name -> ptransaction.UserLove
+	1298, // 682: api.UpdatedData.leagueDeckPositions:type_name -> ptransaction.UserLeagueDeckPosition
+	1299, // 683: api.UpdatedData.duties:type_name -> ptransaction.UserDuty
+	1300, // 684: api.UpdatedData.dutyPoints:type_name -> ptransaction.UserDutyPoint
+	1301, // 685: api.UpdatedData.company:type_name -> ptransaction.UserCompany
+	1302, // 686: api.UpdatedData.showcases:type_name -> ptransaction.UserShowcase
+	1303, // 687: api.UpdatedData.showcaseLike:type_name -> ptransaction.UserShowcaseLike
+	1304, // 688: api.UpdatedData.showcaseMusics:type_name -> ptransaction.UserShowcaseMusic
+	1305, // 689: api.UpdatedData.showcaseToys:type_name -> ptransaction.UserShowcaseToy
+	1306, // 690: api.UpdatedData.showcaseMysets:type_name -> ptransaction.UserShowcaseMyset
+	1307, // 691: api.UpdatedData.tourAreas:type_name -> ptransaction.UserTourArea
+	1308, // 692: api.UpdatedData.photoPoses:type_name -> ptransaction.UserPhotoPose
+	1309, // 693: api.UpdatedData.staffTrainingReset:type_name -> ptransaction.UserStaffTrainingReset
+	1310, // 694: api.UpdatedData.excursionGazeReactions:type_name -> ptransaction.UserExcursionGazeReaction
+	1264, // 695: api.DeletedData.items:type_name -> ptransaction.UserItem
+	1267, // 696: api.DeletedData.accessories:type_name -> ptransaction.UserAccessory
+	1206, // 697: api.DeletedData.photos:type_name -> ptransaction.UserPhoto
+	1268, // 698: api.DeletedData.decks:type_name -> ptransaction.UserDeck
+	1212, // 699: api.DeletedData.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1270, // 700: api.DeletedData.points:type_name -> ptransaction.UserPoint
+	1285, // 701: api.DeletedData.messageSchedules:type_name -> ptransaction.UserMessageSchedule
+	1269, // 702: api.DeletedData.stories:type_name -> ptransaction.UserStory
+	1292, // 703: api.DeletedData.photoRecipes:type_name -> ptransaction.UserPhotoRecipe
+	1298, // 704: api.DeletedData.leagueDeckPositions:type_name -> ptransaction.UserLeagueDeckPosition
+	1306, // 705: api.DeletedData.showcaseMysets:type_name -> ptransaction.UserShowcaseMyset
+	1307, // 706: api.DeletedData.tourAreas:type_name -> ptransaction.UserTourArea
 	27,   // 707: api.CompanyListRankingResponse.rankingInfos:type_name -> api.CompanyRankingInfo
 	406,  // 708: api.CompanyListRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 709: api.CompanyReceiveGradeRewardsResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 709: api.CompanyReceiveGradeRewardsResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 710: api.CompanyReceiveGradeRewardsResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 711: api.CompanyBulkReceiveMissionResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 711: api.CompanyBulkReceiveMissionResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 712: api.CompanyBulkReceiveMissionResponse.commonResponse:type_name -> api.CommonResponse
 	24,   // 713: api.CompanyEnjoyCharacterTopResponse.enjoyLevelInfos:type_name -> api.CompanyEnjoyCharacterLevelInfo
 	429,  // 714: api.CompanyEnjoyCharacterTopResponse.missionInfos:type_name -> api.CompanyEnjoyCharacterMissionInfo
 	406,  // 715: api.CompanyEnjoyCharacterTopResponse.commonResponse:type_name -> api.CommonResponse
 	25,   // 716: api.CompanyListEnjoyCharacterRankingResponse.rankingInfos:type_name -> api.CompanyEnjoyCharacterRankingInfo
 	406,  // 717: api.CompanyListEnjoyCharacterRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 718: api.CompanyReceiveEnjoyCharacterLevelRewardsResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 718: api.CompanyReceiveEnjoyCharacterLevelRewardsResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 719: api.CompanyReceiveEnjoyCharacterLevelRewardsResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 720: api.CompanyUseObtainEnjoyPointItemResponse.commonResponse:type_name -> api.CommonResponse
 	23,   // 721: api.CompanyBulkReceiveEnjoyResponse.results:type_name -> api.CompanyBulkReceiveEnjoyResult
 	406,  // 722: api.CompanyBulkReceiveEnjoyResponse.commonResponse:type_name -> api.CommonResponse
 	23,   // 723: api.CompanyBulkReceiveEnjoyCharacterLevelRewardsResponse.results:type_name -> api.CompanyBulkReceiveEnjoyResult
 	406,  // 724: api.CompanyBulkReceiveEnjoyCharacterLevelRewardsResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 725: api.CompanyReceiveTrustLevelRewardsResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 725: api.CompanyReceiveTrustLevelRewardsResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 726: api.CompanyReceiveTrustLevelRewardsResponse.commonResponse:type_name -> api.CommonResponse
-	1309, // 727: api.CompanyTrustMissionInfo.categoryType:type_name -> penum.CompanyTrustMissionCategoryType
-	1218, // 728: api.CompanyTrustMissionInfo.userMissions:type_name -> ptransaction.UserMission
-	1310, // 729: api.CompanyEnjoyCharacterMissionInfo.categoryType:type_name -> penum.CompanyEnjoyCharacterMissionCategoryType
-	1218, // 730: api.CompanyEnjoyCharacterMissionInfo.userMissions:type_name -> ptransaction.UserMission
+	1311, // 727: api.CompanyTrustMissionInfo.categoryType:type_name -> penum.CompanyTrustMissionCategoryType
+	1220, // 728: api.CompanyTrustMissionInfo.userMissions:type_name -> ptransaction.UserMission
+	1312, // 729: api.CompanyEnjoyCharacterMissionInfo.categoryType:type_name -> penum.CompanyEnjoyCharacterMissionCategoryType
+	1220, // 730: api.CompanyEnjoyCharacterMissionInfo.userMissions:type_name -> ptransaction.UserMission
 	406,  // 731: api.CostumeSetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 732: api.CostumeLiveSetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 733: api.CostumeCheckResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 734: api.CostumeCheckBulkResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 735: api.DeckSaveRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
-	1311, // 736: api.DeckSaveRequest.deckEditType:type_name -> penum.DeckEditType
+	1212, // 735: api.DeckSaveRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1313, // 736: api.DeckSaveRequest.deckEditType:type_name -> penum.DeckEditType
 	406,  // 737: api.DeckSaveResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 738: api.DeckDeleteResponse.commonResponse:type_name -> api.CommonResponse
 	443,  // 739: api.DeckBuddyListResponse.friendBuddyUserCardInfos:type_name -> api.DeckBuddyUserCardInfo
 	443,  // 740: api.DeckBuddyListResponse.notFriendBuddyUserCardInfos:type_name -> api.DeckBuddyUserCardInfo
 	406,  // 741: api.DeckBuddyListResponse.commonResponse:type_name -> api.CommonResponse
-	1263, // 742: api.DeckBuddyUserCardInfo.userCard:type_name -> ptransaction.UserCard
+	1265, // 742: api.DeckBuddyUserCardInfo.userCard:type_name -> ptransaction.UserCard
 	447,  // 743: api.DiaryGetInfosResponse.infos:type_name -> api.DiaryInfo
 	406,  // 744: api.DiaryGetInfosResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 745: api.DiaryReadResponse.commonResponse:type_name -> api.CommonResponse
@@ -91744,7 +91870,7 @@ var file_papi_proto_depIdxs = []int32{
 	37,   // 751: api.DiceTopResponse.questInfos:type_name -> api.DiceQuestInfo
 	406,  // 752: api.DiceTopResponse.commonResponse:type_name -> api.CommonResponse
 	450,  // 753: api.DiceAreaInfo.panelInfos:type_name -> api.DicePanelInfo
-	1312, // 754: api.DicePanelInfo.type:type_name -> penum.DicePanelType
+	1314, // 754: api.DicePanelInfo.type:type_name -> penum.DicePanelType
 	35,   // 755: api.DicePanelInfo.liveBonus:type_name -> api.DiceLiveBonus
 	39,   // 756: api.DicePanelInfo.forceStoryCharacterInfo:type_name -> api.DiceStoryCharacterInfo
 	453,  // 757: api.DiceUserInfo.diceItems:type_name -> api.DiceItem
@@ -91754,13 +91880,13 @@ var file_papi_proto_depIdxs = []int32{
 	457,  // 761: api.DicePanelProgressInfo.shopItemInfos:type_name -> api.DiceShopItemInfo
 	458,  // 762: api.DicePanelProgressInfo.storyInfo:type_name -> api.DiceStoryInfo
 	35,   // 763: api.DicePanelProgressInfo.liveBonuses:type_name -> api.DiceLiveBonus
-	1313, // 764: api.DiceItem.type:type_name -> penum.DiceItemType
+	1315, // 764: api.DiceItem.type:type_name -> penum.DiceItemType
 	451,  // 765: api.DiceMovePanelResponse.userInfo:type_name -> api.DiceUserInfo
-	1209, // 766: api.DiceMovePanelResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 766: api.DiceMovePanelResponse.rewardResults:type_name -> ptransaction.RewardResult
 	37,   // 767: api.DiceMovePanelResponse.questInfos:type_name -> api.DiceQuestInfo
 	406,  // 768: api.DiceMovePanelResponse.commonResponse:type_name -> api.CommonResponse
 	451,  // 769: api.DiceUseItemResponse.userInfo:type_name -> api.DiceUserInfo
-	1209, // 770: api.DiceUseItemResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 770: api.DiceUseItemResponse.rewardResults:type_name -> ptransaction.RewardResult
 	37,   // 771: api.DiceUseItemResponse.questInfos:type_name -> api.DiceQuestInfo
 	406,  // 772: api.DiceUseItemResponse.commonResponse:type_name -> api.CommonResponse
 	453,  // 773: api.DiceShopItemInfo.diceItem:type_name -> api.DiceItem
@@ -91778,34 +91904,34 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 785: api.DicePurchaseItemResponse.commonResponse:type_name -> api.CommonResponse
 	35,   // 786: api.DiceLiveBonusInfo.diceLiveBonus:type_name -> api.DiceLiveBonus
 	451,  // 787: api.DiceSellItemResponse.userInfo:type_name -> api.DiceUserInfo
-	1209, // 788: api.DiceSellItemResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 788: api.DiceSellItemResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 789: api.DiceSellItemResponse.commonResponse:type_name -> api.CommonResponse
 	451,  // 790: api.DiceFinishShopPanelResponse.userInfo:type_name -> api.DiceUserInfo
 	406,  // 791: api.DiceFinishShopPanelResponse.commonResponse:type_name -> api.CommonResponse
 	451,  // 792: api.DiceFinishStoryPanelResponse.userInfo:type_name -> api.DiceUserInfo
 	453,  // 793: api.DiceFinishStoryPanelResponse.diceItems:type_name -> api.DiceItem
 	35,   // 794: api.DiceFinishStoryPanelResponse.diceLiveBonuses:type_name -> api.DiceLiveBonus
-	1209, // 795: api.DiceFinishStoryPanelResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 795: api.DiceFinishStoryPanelResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 796: api.DiceFinishStoryPanelResponse.commonResponse:type_name -> api.CommonResponse
 	451,  // 797: api.DiceUseStaminaRecoveryItemResponse.userInfo:type_name -> api.DiceUserInfo
 	406,  // 798: api.DiceUseStaminaRecoveryItemResponse.commonResponse:type_name -> api.CommonResponse
-	1212, // 799: api.DiceStartQuestRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
+	1214, // 799: api.DiceStartQuestRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
 	360,  // 800: api.DiceStartQuestResponse.result:type_name -> api.LiveResult
-	1205, // 801: api.DiceStartQuestResponse.rankType:type_name -> penum.ResultRankType
+	1207, // 801: api.DiceStartQuestResponse.rankType:type_name -> penum.ResultRankType
 	377,  // 802: api.DiceStartQuestResponse.rankPatterns:type_name -> api.QuestRankPattern
-	1209, // 803: api.DiceStartQuestResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 803: api.DiceStartQuestResponse.rewardResults:type_name -> ptransaction.RewardResult
 	451,  // 804: api.DiceStartQuestResponse.userInfo:type_name -> api.DiceUserInfo
 	453,  // 805: api.DiceStartQuestResponse.diceItem:type_name -> api.DiceItem
 	35,   // 806: api.DiceStartQuestResponse.diceLiveBonus:type_name -> api.DiceLiveBonus
 	406,  // 807: api.DiceStartQuestResponse.commonResponse:type_name -> api.CommonResponse
-	1212, // 808: api.DiceStartGoalQuestRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
+	1214, // 808: api.DiceStartGoalQuestRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
 	360,  // 809: api.DiceStartGoalQuestResponse.result:type_name -> api.LiveResult
-	1205, // 810: api.DiceStartGoalQuestResponse.rankType:type_name -> penum.ResultRankType
+	1207, // 810: api.DiceStartGoalQuestResponse.rankType:type_name -> penum.ResultRankType
 	377,  // 811: api.DiceStartGoalQuestResponse.rankPatterns:type_name -> api.QuestRankPattern
-	1209, // 812: api.DiceStartGoalQuestResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 812: api.DiceStartGoalQuestResponse.rewardResults:type_name -> ptransaction.RewardResult
 	451,  // 813: api.DiceStartGoalQuestResponse.userInfo:type_name -> api.DiceUserInfo
 	406,  // 814: api.DiceStartGoalQuestResponse.commonResponse:type_name -> api.CommonResponse
-	1212, // 815: api.DiceListDeckRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
+	1214, // 815: api.DiceListDeckRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
 	461,  // 816: api.DiceListDeckResponse.deckInfos:type_name -> api.DiceDeckInfo
 	406,  // 817: api.DiceListDeckResponse.commonResponse:type_name -> api.CommonResponse
 	451,  // 818: api.DiceChooseLiveBonusResponse.userInfo:type_name -> api.DiceUserInfo
@@ -91813,12 +91939,12 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 820: api.DiceChooseLiveBonusResponse.commonResponse:type_name -> api.CommonResponse
 	131,  // 821: api.DiceListRankingResponse.rankingInfos:type_name -> api.LiveRankingInfo
 	406,  // 822: api.DiceListRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 823: api.DiceSaveDeckRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
-	1212, // 824: api.DiceSaveDeckRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
+	1212, // 823: api.DiceSaveDeckRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1214, // 824: api.DiceSaveDeckRequest.difficultyType:type_name -> penum.DiceQuestDifficultyType
 	461,  // 825: api.DiceSaveDeckResponse.deckInfo:type_name -> api.DiceDeckInfo
 	406,  // 826: api.DiceSaveDeckResponse.commonResponse:type_name -> api.CommonResponse
 	40,   // 827: api.DivisionListResponse.divisions:type_name -> api.DivisionInfo
-	1314, // 828: api.DivisionListResponse.reasonType:type_name -> penum.DivisionCannotMoveReasonType
+	1316, // 828: api.DivisionListResponse.reasonType:type_name -> penum.DivisionCannotMoveReasonType
 	406,  // 829: api.DivisionListResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 830: api.DivisionMoveResponse.commonResponse:type_name -> api.CommonResponse
 	41,   // 831: api.DokanListResponse.dokanInfos:type_name -> api.DokanInfo
@@ -91827,26 +91953,26 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 834: api.DokanOutputWatchedLogResponse.commonResponse:type_name -> api.CommonResponse
 	45,   // 835: api.DreamTopResponse.seasonInfo:type_name -> api.DreamSeasonInfo
 	497,  // 836: api.DreamTopResponse.dreamUserPhotos:type_name -> api.DreamUserPhoto
-	1209, // 837: api.DreamTopResponse.loginRewardResults:type_name -> ptransaction.RewardResult
+	1211, // 837: api.DreamTopResponse.loginRewardResults:type_name -> ptransaction.RewardResult
 	41,   // 838: api.DreamTopResponse.dokanInfos:type_name -> api.DokanInfo
 	381,  // 839: api.DreamTopResponse.growthPermilNoticeInfo:type_name -> api.NoticeInfo
 	406,  // 840: api.DreamTopResponse.commonResponse:type_name -> api.CommonResponse
-	1315, // 841: api.DreamRankInfo.areaRankType:type_name -> penum.DreamAreaRankType
-	1315, // 842: api.DreamUserPhoto.areaRankType:type_name -> penum.DreamAreaRankType
+	1317, // 841: api.DreamRankInfo.areaRankType:type_name -> penum.DreamAreaRankType
+	1317, // 842: api.DreamUserPhoto.areaRankType:type_name -> penum.DreamAreaRankType
 	47,   // 843: api.DreamUserPhoto.abilities:type_name -> api.DreamUserPhotoAbility
 	42,   // 844: api.DreamUserPhoto.attributeInfo:type_name -> api.DreamAreaAttributeInfo
 	500,  // 845: api.DreamListMaterialPhotoResponse.userMaterialPhotos:type_name -> api.DreamUserMaterialPhoto
 	406,  // 846: api.DreamListMaterialPhotoResponse.commonResponse:type_name -> api.CommonResponse
-	1315, // 847: api.DreamUserMaterialPhoto.areaRankType:type_name -> penum.DreamAreaRankType
+	1317, // 847: api.DreamUserMaterialPhoto.areaRankType:type_name -> penum.DreamAreaRankType
 	47,   // 848: api.DreamUserMaterialPhoto.enhancePlanAbilities:type_name -> api.DreamUserPhotoAbility
 	42,   // 849: api.DreamUserMaterialPhoto.attributeInfo:type_name -> api.DreamAreaAttributeInfo
 	44,   // 850: api.DreamListQuestResponse.questInfos:type_name -> api.DreamQuestInfo
 	406,  // 851: api.DreamListQuestResponse.commonResponse:type_name -> api.CommonResponse
 	497,  // 852: api.DreamGenerateAreaResponse.dreamUserPhoto:type_name -> api.DreamUserPhoto
 	406,  // 853: api.DreamGenerateAreaResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 854: api.DreamStartQuestRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 854: api.DreamStartQuestRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
 	360,  // 855: api.DreamStartQuestResponse.result:type_name -> api.LiveResult
-	1225, // 856: api.DreamStartQuestResponse.musicMasteryRewards:type_name -> ptransaction.Reward
+	1227, // 856: api.DreamStartQuestResponse.musicMasteryRewards:type_name -> ptransaction.Reward
 	48,   // 857: api.DreamStartQuestResponse.abilityChangeInfos:type_name -> api.DreamUserPhotoAbilityChangeInfo
 	401,  // 858: api.DreamStartQuestResponse.friendApplyToBuddyInfo:type_name -> api.FriendApplyToBuddyInfo
 	377,  // 859: api.DreamStartQuestResponse.rankPatterns:type_name -> api.QuestRankPattern
@@ -91857,21 +91983,21 @@ var file_papi_proto_depIdxs = []int32{
 	497,  // 864: api.DreamSkipQuestResponse.dreamUserPhoto:type_name -> api.DreamUserPhoto
 	406,  // 865: api.DreamSkipQuestResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 866: api.DreamResetAreaResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 867: api.DutyExchangeRewardResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 867: api.DutyExchangeRewardResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 868: api.DutyExchangeRewardResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 869: api.DutyReceiveTotalObtainRewardResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 869: api.DutyReceiveTotalObtainRewardResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 870: api.DutyReceiveTotalObtainRewardResponse.commonResponse:type_name -> api.CommonResponse
 	58,   // 871: api.ExchangeListResponse.booths:type_name -> api.ExchangeBooth
 	406,  // 872: api.ExchangeListResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 873: api.ExchangeExecuteResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 873: api.ExchangeExecuteResponse.results:type_name -> ptransaction.RewardResult
 	59,   // 874: api.ExchangeExecuteResponse.afterExchangeItem:type_name -> api.ExchangeItem
 	58,   // 875: api.ExchangeExecuteResponse.booth:type_name -> api.ExchangeBooth
 	406,  // 876: api.ExchangeExecuteResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 877: api.ExchangeTryOnResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 878: api.ExcursionStartResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 878: api.ExcursionStartResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 879: api.ExcursionStartResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 880: api.ExcursionSetWatchedGazeReactionResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 881: api.ExcursionFinishResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 881: api.ExcursionFinishResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 882: api.ExcursionFinishResponse.commonResponse:type_name -> api.CommonResponse
 	62,   // 883: api.ExerciseTopResponse.exercises:type_name -> api.ExerciseInfo
 	406,  // 884: api.ExerciseTopResponse.commonResponse:type_name -> api.CommonResponse
@@ -91885,7 +92011,7 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 892: api.FishHeavenFinishMiniGameResponse.commonResponse:type_name -> api.CommonResponse
 	73,   // 893: api.FishHeavenListRankingResponse.rankingInfos:type_name -> api.FishHeavenRankingInfo
 	406,  // 894: api.FishHeavenListRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1316, // 895: api.ForumListThreadReplyRequest.requestType:type_name -> penum.ForumListReplyRequestType
+	1318, // 895: api.ForumListThreadReplyRequest.requestType:type_name -> penum.ForumListReplyRequestType
 	558,  // 896: api.ForumListThreadResponse.threads:type_name -> api.ForumThreadInfo
 	406,  // 897: api.ForumListThreadResponse.commonResponse:type_name -> api.CommonResponse
 	559,  // 898: api.ForumListThreadReplyResponse.threadReplies:type_name -> api.ForumThreadReplyInfo
@@ -91915,49 +92041,49 @@ var file_papi_proto_depIdxs = []int32{
 	80,   // 922: api.GachaListResponse.gachas:type_name -> api.GachaInfo
 	406,  // 923: api.GachaListResponse.commonResponse:type_name -> api.CommonResponse
 	75,   // 924: api.GachaDrawResponse.button:type_name -> api.GachaButtonInfo
-	1225, // 925: api.GachaDrawResponse.rewards:type_name -> ptransaction.Reward
-	1317, // 926: api.GachaDrawResponse.consumptionResults:type_name -> ptransaction.ConsumptionResult
-	1209, // 927: api.GachaDrawResponse.rewardResults:type_name -> ptransaction.RewardResult
-	1209, // 928: api.GachaDrawResponse.drawRewardResults:type_name -> ptransaction.RewardResult
-	1225, // 929: api.GachaDrawResponse.bonusRewards:type_name -> ptransaction.Reward
+	1227, // 925: api.GachaDrawResponse.rewards:type_name -> ptransaction.Reward
+	1319, // 926: api.GachaDrawResponse.consumptionResults:type_name -> ptransaction.ConsumptionResult
+	1211, // 927: api.GachaDrawResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 928: api.GachaDrawResponse.drawRewardResults:type_name -> ptransaction.RewardResult
+	1227, // 929: api.GachaDrawResponse.bonusRewards:type_name -> ptransaction.Reward
 	592,  // 930: api.GachaDrawResponse.gachaMovie:type_name -> api.GachaMovie
-	1225, // 931: api.GachaDrawResponse.cardRewards:type_name -> ptransaction.Reward
+	1227, // 931: api.GachaDrawResponse.cardRewards:type_name -> ptransaction.Reward
 	77,   // 932: api.GachaDrawResponse.continuousResult:type_name -> api.GachaContinuousResult
 	392,  // 933: api.GachaDrawResponse.stampInfo:type_name -> api.GachaStampInfo
-	1225, // 934: api.GachaDrawResponse.stampRewards:type_name -> ptransaction.Reward
-	1225, // 935: api.GachaDrawResponse.pickupRewards:type_name -> ptransaction.Reward
+	1227, // 934: api.GachaDrawResponse.stampRewards:type_name -> ptransaction.Reward
+	1227, // 935: api.GachaDrawResponse.pickupRewards:type_name -> ptransaction.Reward
 	406,  // 936: api.GachaDrawResponse.commonResponse:type_name -> api.CommonResponse
 	78,   // 937: api.GachaExchangeResponse.exchange:type_name -> api.GachaExchangeInfo
-	1209, // 938: api.GachaExchangeResponse.rewardResults:type_name -> ptransaction.RewardResult
-	1317, // 939: api.GachaExchangeResponse.consumptionResults:type_name -> ptransaction.ConsumptionResult
+	1211, // 938: api.GachaExchangeResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1319, // 939: api.GachaExchangeResponse.consumptionResults:type_name -> ptransaction.ConsumptionResult
 	406,  // 940: api.GachaExchangeResponse.commonResponse:type_name -> api.CommonResponse
 	588,  // 941: api.GachaProbabilityResponse.rarityProbabilityInfos:type_name -> api.RarityProbabilityInfo
 	589,  // 942: api.GachaProbabilityResponse.fixProbabilityInfos:type_name -> api.FixProbabilityInfo
 	590,  // 943: api.GachaProbabilityResponse.probabilityInfos:type_name -> api.ProbabilityInfo
 	406,  // 944: api.GachaProbabilityResponse.commonResponse:type_name -> api.CommonResponse
-	1224, // 945: api.GachaHistoryRequest.gachaType:type_name -> penum.GachaType
+	1226, // 945: api.GachaHistoryRequest.gachaType:type_name -> penum.GachaType
 	79,   // 946: api.GachaHistoryResponse.histories:type_name -> api.GachaHistory
 	406,  // 947: api.GachaHistoryResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 948: api.GachaSelectCardResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 949: api.GachaReceiveFreePremiumGachaTicketResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 949: api.GachaReceiveFreePremiumGachaTicketResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 950: api.GachaReceiveFreePremiumGachaTicketResponse.commonResponse:type_name -> api.CommonResponse
 	590,  // 951: api.RarityProbabilityInfo.probabilityInfos:type_name -> api.ProbabilityInfo
-	1318, // 952: api.RarityProbabilityInfo.gachaRewardPatternType:type_name -> penum.GachaRewardPatternType
+	1320, // 952: api.RarityProbabilityInfo.gachaRewardPatternType:type_name -> penum.GachaRewardPatternType
 	588,  // 953: api.FixProbabilityInfo.rarityProbabilityInfos:type_name -> api.RarityProbabilityInfo
-	1219, // 954: api.ProbabilityInfo.resourceType:type_name -> penum.ResourceType
-	1319, // 955: api.GachaAnimation.embeddedType:type_name -> penum.GachaAnimationEmbeddedType
-	1320, // 956: api.GiftListRequest.sortType:type_name -> penum.GiftSortType
-	1321, // 957: api.GiftListRequest.filters:type_name -> penum.GiftFilterType
-	1322, // 958: api.GiftListResponse.gifts:type_name -> ptransaction.UserGift
+	1221, // 954: api.ProbabilityInfo.resourceType:type_name -> penum.ResourceType
+	1321, // 955: api.GachaAnimation.embeddedType:type_name -> penum.GachaAnimationEmbeddedType
+	1322, // 956: api.GiftListRequest.sortType:type_name -> penum.GiftSortType
+	1323, // 957: api.GiftListRequest.filters:type_name -> penum.GiftFilterType
+	1324, // 958: api.GiftListResponse.gifts:type_name -> ptransaction.UserGift
 	406,  // 959: api.GiftListResponse.commonResponse:type_name -> api.CommonResponse
-	1321, // 960: api.GiftCountRequest.filters:type_name -> penum.GiftFilterType
+	1323, // 960: api.GiftCountRequest.filters:type_name -> penum.GiftFilterType
 	406,  // 961: api.GiftCountResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 962: api.GiftReceiveResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 962: api.GiftReceiveResponse.results:type_name -> ptransaction.RewardResult
 	91,   // 963: api.GiftReceiveResponse.hierarchyChangeInfo:type_name -> api.HierarchyChangeInfo
 	406,  // 964: api.GiftReceiveResponse.commonResponse:type_name -> api.CommonResponse
-	1323, // 965: api.GiftHistoryListResponse.gifts:type_name -> ptransaction.UserGiftHistory
+	1325, // 965: api.GiftHistoryListResponse.gifts:type_name -> ptransaction.UserGiftHistory
 	406,  // 966: api.GiftHistoryListResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 967: api.GppReceiveRewardResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 967: api.GppReceiveRewardResponse.rewards:type_name -> ptransaction.Reward
 	406,  // 968: api.GppReceiveRewardResponse.commonResponse:type_name -> api.CommonResponse
 	85,   // 969: api.GuildListResponse.guilds:type_name -> api.GuildParam
 	406,  // 970: api.GuildListResponse.commonResponse:type_name -> api.CommonResponse
@@ -91977,13 +92103,13 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 984: api.GvgListOpponentResponse.commonResponse:type_name -> api.CommonResponse
 	131,  // 985: api.GvgListRankingResponse.rankingInfos:type_name -> api.LiveRankingInfo
 	406,  // 986: api.GvgListRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1324, // 987: api.GvgStartRequest.challengeConsumptionType:type_name -> penum.GvgChallengeConsumptionType
+	1326, // 987: api.GvgStartRequest.challengeConsumptionType:type_name -> penum.GvgChallengeConsumptionType
 	360,  // 988: api.GvgStartResponse.result:type_name -> api.LiveResult
-	1225, // 989: api.GvgStartResponse.musicMasteryRewards:type_name -> ptransaction.Reward
-	1209, // 990: api.GvgStartResponse.challengeRewards:type_name -> ptransaction.RewardResult
+	1227, // 989: api.GvgStartResponse.musicMasteryRewards:type_name -> ptransaction.Reward
+	1211, // 990: api.GvgStartResponse.challengeRewards:type_name -> ptransaction.RewardResult
 	379,  // 991: api.GvgStartResponse.profile:type_name -> api.AllProfileInfo
 	379,  // 992: api.GvgStartResponse.opponentProfile:type_name -> api.AllProfileInfo
-	1209, // 993: api.GvgStartResponse.winRewards:type_name -> ptransaction.RewardResult
+	1211, // 993: api.GvgStartResponse.winRewards:type_name -> ptransaction.RewardResult
 	406,  // 994: api.GvgStartResponse.commonResponse:type_name -> api.CommonResponse
 	128,  // 995: api.GvgListAssetResponse.characterAssets:type_name -> api.LiveCharacterAssetInfo
 	128,  // 996: api.GvgListAssetResponse.opponentCharacterAssets:type_name -> api.LiveCharacterAssetInfo
@@ -91995,12 +92121,12 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1002: api.HierarchyTopResponse.commonResponse:type_name -> api.CommonResponse
 	95,   // 1003: api.HierarchyRankingResponse.rankUserInfos:type_name -> api.HierarchyRankUserInfo
 	406,  // 1004: api.HierarchyRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1005: api.HierarchyRewardsReceiveResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 1005: api.HierarchyRewardsReceiveResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 1006: api.HierarchyRewardsReceiveResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1007: api.HierarchyDivisionRewardsReceiveResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 1007: api.HierarchyDivisionRewardsReceiveResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 1008: api.HierarchyDivisionRewardsReceiveResponse.commonResponse:type_name -> api.CommonResponse
 	635,  // 1009: api.HomeLoginRequest.settingInfo:type_name -> api.SettingInfo
-	1325, // 1010: api.SettingInfo.graphicType:type_name -> penum.GraphicType
+	1327, // 1010: api.SettingInfo.graphicType:type_name -> penum.GraphicType
 	382,  // 1011: api.HomeLoginResponse.paidJpy:type_name -> api.PaidJpy
 	662,  // 1012: api.HomeLoginResponse.purchasedLoginBonusShopInfos:type_name -> api.PurchasedLoginBonusShopInfo
 	402,  // 1013: api.HomeLoginResponse.birthdayAdvInfo:type_name -> api.BirthdayAdvInfo
@@ -92009,28 +92135,28 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1016: api.HomeReadTalkResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1017: api.HomeSetReviewResponse.commonResponse:type_name -> api.CommonResponse
 	641,  // 1018: api.HomeSetCharacterPositionRequest.positions:type_name -> api.HomeCharacterPosition
-	1326, // 1019: api.HomeCharacterPosition.type:type_name -> penum.HomePositionType
+	1328, // 1019: api.HomeCharacterPosition.type:type_name -> penum.HomePositionType
 	406,  // 1020: api.HomeSetCharacterPositionResponse.commonResponse:type_name -> api.CommonResponse
 	390,  // 1021: api.HomePvpInfo.latestPvpSeason:type_name -> api.PvpSeasonInfo
-	1327, // 1022: api.HomeLeagueInfo.statusType:type_name -> penum.LeagueStatusType
+	1329, // 1022: api.HomeLeagueInfo.statusType:type_name -> penum.LeagueStatusType
 	645,  // 1023: api.HomeLeagueInfo.deckInfos:type_name -> api.HomeLeagueDeckInfo
-	1231, // 1024: api.HomeLeagueDeckInfo.deckType:type_name -> penum.LeagueDeckType
-	1210, // 1025: api.HomeLeagueDeckInfo.deckPositions:type_name -> ptransaction.UserDeckPosition
-	1225, // 1026: api.PvpRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1233, // 1024: api.HomeLeagueDeckInfo.deckType:type_name -> penum.LeagueDeckType
+	1212, // 1025: api.HomeLeagueDeckInfo.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1227, // 1026: api.PvpRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
 	91,   // 1027: api.PvpRewardResultInfo.hierarchyChangeInfo:type_name -> api.HierarchyChangeInfo
-	1225, // 1028: api.GvgRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
-	1225, // 1029: api.GvgRewardResultInfo.guildRankingRewards:type_name -> ptransaction.Reward
+	1227, // 1028: api.GvgRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1227, // 1029: api.GvgRewardResultInfo.guildRankingRewards:type_name -> ptransaction.Reward
 	91,   // 1030: api.GvgRewardResultInfo.hierarchyChangeInfo:type_name -> api.HierarchyChangeInfo
-	1225, // 1031: api.TourRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
-	1225, // 1032: api.BacksideRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
-	1225, // 1033: api.PhotoContestRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
-	1225, // 1034: api.RaceRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
-	1225, // 1035: api.RaceDailyRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1227, // 1031: api.TourRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1227, // 1032: api.BacksideRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1227, // 1033: api.PhotoContestRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1227, // 1034: api.RaceRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
+	1227, // 1035: api.RaceDailyRewardResultInfo.rankingRewards:type_name -> ptransaction.Reward
 	195,  // 1036: api.RaceDailyRewardResultInfo.rankingUserInfos:type_name -> api.RaceDailyRankingUserInfo
-	1225, // 1037: api.BuddyUsedRewardResultInfo.rewards:type_name -> ptransaction.Reward
-	1205, // 1038: api.HomeActiveFanEvent.rankType:type_name -> penum.ResultRankType
+	1227, // 1037: api.BuddyUsedRewardResultInfo.rewards:type_name -> ptransaction.Reward
+	1207, // 1038: api.HomeActiveFanEvent.rankType:type_name -> penum.ResultRankType
 	378,  // 1039: api.HomeActivePromotion.rewards:type_name -> api.ActivityPromotionReward
-	1328, // 1040: api.FunctionMaintenanceInfo.type:type_name -> penum.FunctionMaintenanceType
+	1330, // 1040: api.FunctionMaintenanceInfo.type:type_name -> penum.FunctionMaintenanceType
 	19,   // 1041: api.BannerInfo.menuBanners:type_name -> api.Banner
 	19,   // 1042: api.BannerInfo.messageBanners:type_name -> api.Banner
 	19,   // 1043: api.BannerInfo.boardBanners:type_name -> api.Banner
@@ -92052,15 +92178,15 @@ var file_papi_proto_depIdxs = []int32{
 	358,  // 1059: api.PurchasedLoginBonusShopInfo.loginBonusPackageItem:type_name -> api.LoginBonusPackageItem
 	211,  // 1060: api.PurchasedConditionRewardShopInfo.shopInfo:type_name -> api.ShopInfo
 	359,  // 1061: api.PurchasedConditionRewardShopInfo.conditionRewardPackageItem:type_name -> api.ConditionRewardPackageItem
-	1329, // 1062: api.LeagueRewardResultInfo.seasonResultType:type_name -> penum.LeagueSeasonResultType
-	1225, // 1063: api.LeagueRewardResultInfo.rewards:type_name -> ptransaction.Reward
-	1225, // 1064: api.DiceRewardResultInfo.rewardResults:type_name -> ptransaction.Reward
-	1225, // 1065: api.ShowcaseLikedRewardResultInfo.rewards:type_name -> ptransaction.Reward
+	1331, // 1062: api.LeagueRewardResultInfo.seasonResultType:type_name -> penum.LeagueSeasonResultType
+	1227, // 1063: api.LeagueRewardResultInfo.rewards:type_name -> ptransaction.Reward
+	1227, // 1064: api.DiceRewardResultInfo.rewardResults:type_name -> ptransaction.Reward
+	1227, // 1065: api.ShowcaseLikedRewardResultInfo.rewards:type_name -> ptransaction.Reward
 	41,   // 1066: api.HomeFishHeavenInfo.dokanInfo:type_name -> api.DokanInfo
 	113,  // 1067: api.InviteTopResponse.guestInfos:type_name -> api.InviteGuestInfo
 	381,  // 1068: api.InviteTopResponse.noticeInfo:type_name -> api.NoticeInfo
 	406,  // 1069: api.InviteTopResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1070: api.InviteReceiveHostRewardsResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 1070: api.InviteReceiveHostRewardsResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 1071: api.InviteReceiveHostRewardsResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1072: api.InviteEnterCodeResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1073: api.ItemSellResponse.commonResponse:type_name -> api.CommonResponse
@@ -92068,7 +92194,7 @@ var file_papi_proto_depIdxs = []int32{
 	399,  // 1075: api.LadderTopResponse.progressInfo:type_name -> api.LadderProgressInfo
 	41,   // 1076: api.LadderTopResponse.dokanInfos:type_name -> api.DokanInfo
 	406,  // 1077: api.LadderTopResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1078: api.LadderPanelReachResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1078: api.LadderPanelReachResponse.rewardResults:type_name -> ptransaction.RewardResult
 	399,  // 1079: api.LadderPanelReachResponse.progressInfo:type_name -> api.LadderProgressInfo
 	406,  // 1080: api.LadderPanelReachResponse.commonResponse:type_name -> api.CommonResponse
 	682,  // 1081: api.LeagueTopResponse.seasonInfo:type_name -> api.LeagueSeasonInfo
@@ -92085,7 +92211,7 @@ var file_papi_proto_depIdxs = []int32{
 	125,  // 1092: api.LeagueSeasonInfo.nextSeasonDeckABattleQuestInfo:type_name -> api.LiveBattleQuestInfo
 	125,  // 1093: api.LeagueSeasonInfo.nextSeasonDeckBBattleQuestInfo:type_name -> api.LiveBattleQuestInfo
 	122,  // 1094: api.LeagueSeasonInfo.rewardInfo:type_name -> api.LeagueSeasonRewardInfo
-	1329, // 1095: api.LeagueSeasonResultInfo.seasonResultType:type_name -> penum.LeagueSeasonResultType
+	1331, // 1095: api.LeagueSeasonResultInfo.seasonResultType:type_name -> penum.LeagueSeasonResultType
 	117,  // 1096: api.LeagueSeasonCardResultInfo.cardInfo:type_name -> api.LeagueCardInfo
 	126,  // 1097: api.LeagueGetDailyDetailResponse.deckACards:type_name -> api.LiveCardInfo
 	126,  // 1098: api.LeagueGetDailyDetailResponse.deckBCards:type_name -> api.LiveCardInfo
@@ -92095,16 +92221,16 @@ var file_papi_proto_depIdxs = []int32{
 	126,  // 1102: api.LeagueBattleResultInfo.opponentDeckBCards:type_name -> api.LiveCardInfo
 	126,  // 1103: api.LeagueOpponentInfo.deckACards:type_name -> api.LiveCardInfo
 	126,  // 1104: api.LeagueOpponentInfo.deckBCards:type_name -> api.LiveCardInfo
-	1231, // 1105: api.LeagueGetLiveResultRequest.deckType:type_name -> penum.LeagueDeckType
+	1233, // 1105: api.LeagueGetLiveResultRequest.deckType:type_name -> penum.LeagueDeckType
 	360,  // 1106: api.LeagueGetLiveResultResponse.result:type_name -> api.LiveResult
 	406,  // 1107: api.LeagueGetLiveResultResponse.commonResponse:type_name -> api.CommonResponse
-	1231, // 1108: api.LeagueSaveDeckRequest.deckType:type_name -> penum.LeagueDeckType
-	1210, // 1109: api.LeagueSaveDeckRequest.deckPositions:type_name -> ptransaction.UserDeckPosition
-	1311, // 1110: api.LeagueSaveDeckRequest.deckEditType:type_name -> penum.DeckEditType
-	1210, // 1111: api.LeagueSaveDeckResponse.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1233, // 1108: api.LeagueSaveDeckRequest.deckType:type_name -> penum.LeagueDeckType
+	1212, // 1109: api.LeagueSaveDeckRequest.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1313, // 1110: api.LeagueSaveDeckRequest.deckEditType:type_name -> penum.DeckEditType
+	1212, // 1111: api.LeagueSaveDeckResponse.deckPositions:type_name -> ptransaction.UserDeckPosition
 	406,  // 1112: api.LeagueSaveDeckResponse.commonResponse:type_name -> api.CommonResponse
-	1231, // 1113: api.LeagueDeckInfo.deckType:type_name -> penum.LeagueDeckType
-	1210, // 1114: api.LeagueDeckInfo.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1233, // 1113: api.LeagueDeckInfo.deckType:type_name -> penum.LeagueDeckType
+	1212, // 1114: api.LeagueDeckInfo.deckPositions:type_name -> ptransaction.UserDeckPosition
 	126,  // 1115: api.LeagueDeckHistoryInfo.deckACards:type_name -> api.LiveCardInfo
 	126,  // 1116: api.LeagueDeckHistoryInfo.deckBCards:type_name -> api.LiveCardInfo
 	683,  // 1117: api.LeagueGetLastSeasonResultResponse.seasonResultInfo:type_name -> api.LeagueSeasonResultInfo
@@ -92121,13 +92247,13 @@ var file_papi_proto_depIdxs = []int32{
 	118,  // 1128: api.LeagueListCardMvpRankingResponse.rankings:type_name -> api.LeagueCardRanking
 	406,  // 1129: api.LeagueListCardMvpRankingResponse.commonResponse:type_name -> api.CommonResponse
 	705,  // 1130: api.LeagueRankExistInfo.cardRankExistInfos:type_name -> api.LeagueCardRankExistInfo
-	1330, // 1131: api.LeagueCardRankExistInfo.resultType:type_name -> penum.LeagueSeasonCardResultType
+	1332, // 1131: api.LeagueCardRankExistInfo.resultType:type_name -> penum.LeagueSeasonCardResultType
 	709,  // 1132: api.LoginBonusListResponse.infos:type_name -> api.LoginBonusInfo
 	406,  // 1133: api.LoginBonusListResponse.commonResponse:type_name -> api.CommonResponse
-	1331, // 1134: api.LoginBonusReceiveResponse.userLoginBonus:type_name -> ptransaction.UserLoginBonus
-	1209, // 1135: api.LoginBonusReceiveResponse.rewards:type_name -> ptransaction.RewardResult
+	1333, // 1134: api.LoginBonusReceiveResponse.userLoginBonus:type_name -> ptransaction.UserLoginBonus
+	1211, // 1135: api.LoginBonusReceiveResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1136: api.LoginBonusReceiveResponse.commonResponse:type_name -> api.CommonResponse
-	1331, // 1137: api.LoginBonusInfo.userLoginBonus:type_name -> ptransaction.UserLoginBonus
+	1333, // 1137: api.LoginBonusInfo.userLoginBonus:type_name -> ptransaction.UserLoginBonus
 	381,  // 1138: api.LoginBonusInfo.noticeInfo:type_name -> api.NoticeInfo
 	133,  // 1139: api.LoveTitleResponse.loveInfos:type_name -> api.LoveInfo
 	406,  // 1140: api.LoveTitleResponse.commonResponse:type_name -> api.CommonResponse
@@ -92135,7 +92261,7 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1142: api.LoveTitleExtraResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1143: api.LoveRegisterResponse.commonResponse:type_name -> api.CommonResponse
 	138,  // 1144: api.LoveSaveInfo.saveDataInfos:type_name -> api.LoveSaveDataInfo
-	1332, // 1145: api.LoveLevelInfo.unlockLoveHintType:type_name -> penum.LoveHintType
+	1334, // 1145: api.LoveLevelInfo.unlockLoveHintType:type_name -> penum.LoveHintType
 	724,  // 1146: api.LoveStartResponse.storyChoiceGroupInfos:type_name -> api.LoveStoryChoiceGroupInfo
 	726,  // 1147: api.LoveStartResponse.advBranchInfos:type_name -> api.LoveAdvBranchInfo
 	406,  // 1148: api.LoveStartResponse.commonResponse:type_name -> api.CommonResponse
@@ -92144,16 +92270,16 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1151: api.LoveRestartResponse.commonResponse:type_name -> api.CommonResponse
 	725,  // 1152: api.LoveStoryChoiceGroupInfo.storyChoiceInfos:type_name -> api.LoveStoryChoiceInfo
 	728,  // 1153: api.LoveFinishRequest.selectStoryChoiceInfos:type_name -> api.LoveSelectStoryChoiceInfo
-	1209, // 1154: api.LoveFinishResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1154: api.LoveFinishResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1155: api.LoveFinishResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1156: api.LoveResetReadingStoryStatusResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1157: api.LovePresentResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1158: api.LoveSaveResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1159: api.LoveUpdateSaveNameResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1160: api.LoveReceiveLessonRewardResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 1160: api.LoveReceiveLessonRewardResponse.rewards:type_name -> ptransaction.Reward
 	718,  // 1161: api.LoveReceiveLessonRewardResponse.lessonProgress:type_name -> api.LoveLessonProgress
 	406,  // 1162: api.LoveReceiveLessonRewardResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1163: api.LovePromoteLessonResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 1163: api.LovePromoteLessonResponse.rewards:type_name -> ptransaction.Reward
 	718,  // 1164: api.LovePromoteLessonResponse.lessonProgress:type_name -> api.LoveLessonProgress
 	406,  // 1165: api.LovePromoteLessonResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1166: api.LoveUpdateNameResponse.commonResponse:type_name -> api.CommonResponse
@@ -92167,8 +92293,8 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1174: api.MarathonTopResponse.commonResponse:type_name -> api.CommonResponse
 	145,  // 1175: api.MarathonQuestUnlockResponse.unlockedQuestInfo:type_name -> api.MarathonQuestInfo
 	406,  // 1176: api.MarathonQuestUnlockResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 1177: api.MarathonQuestStartRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
-	1210, // 1178: api.MarathonQuestListAssetRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1177: api.MarathonQuestStartRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1178: api.MarathonQuestListAssetRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
 	128,  // 1179: api.MarathonQuestListAssetResponse.characterAssets:type_name -> api.LiveCharacterAssetInfo
 	406,  // 1180: api.MarathonQuestListAssetResponse.commonResponse:type_name -> api.CommonResponse
 	788,  // 1181: api.MarathonUseQuestStaminaRecoveryItemResponse.userMarathonInfo:type_name -> api.UserMarathonInfo
@@ -92177,11 +92303,11 @@ var file_papi_proto_depIdxs = []int32{
 	790,  // 1184: api.MarathonListDeckResponse.deckInfos:type_name -> api.MarathonDeckInfo
 	790,  // 1185: api.MarathonListDeckResponse.buddyDeckInfos:type_name -> api.MarathonDeckInfo
 	406,  // 1186: api.MarathonListDeckResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 1187: api.MarathonDeckSaveRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1187: api.MarathonDeckSaveRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
 	790,  // 1188: api.MarathonDeckSaveResponse.deckInfo:type_name -> api.MarathonDeckInfo
 	406,  // 1189: api.MarathonDeckSaveResponse.commonResponse:type_name -> api.CommonResponse
 	762,  // 1190: api.MarathonBuddyDeckRequest.marathonBuddyDecks:type_name -> api.MarathonBuddyDeck
-	1210, // 1191: api.MarathonBuddyDeck.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1191: api.MarathonBuddyDeck.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
 	790,  // 1192: api.MarathonBuddyDeckResponse.buddyDeckInfos:type_name -> api.MarathonDeckInfo
 	406,  // 1193: api.MarathonBuddyDeckResponse.commonResponse:type_name -> api.CommonResponse
 	397,  // 1194: api.MarathonBoxGachaDrawResponse.drawResults:type_name -> api.BoxGachaDrawResult
@@ -92207,36 +92333,36 @@ var file_papi_proto_depIdxs = []int32{
 	790,  // 1214: api.MarathonListRaidDeckResponse.deckInfos:type_name -> api.MarathonDeckInfo
 	794,  // 1215: api.MarathonListRaidDeckResponse.rankedUsers:type_name -> api.MarathonRaidSimpleRankedUser
 	406,  // 1216: api.MarathonListRaidDeckResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 1217: api.MarathonRaidDeckSaveRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1217: api.MarathonRaidDeckSaveRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
 	790,  // 1218: api.MarathonRaidDeckSaveResponse.deckInfo:type_name -> api.MarathonDeckInfo
 	406,  // 1219: api.MarathonRaidDeckSaveResponse.commonResponse:type_name -> api.CommonResponse
 	143,  // 1220: api.UserMarathonInfo.liveBonusInfos:type_name -> api.MarathonLiveBonusInfo
 	399,  // 1221: api.UserMarathonInfo.ladderProgressInfo:type_name -> api.LadderProgressInfo
-	1205, // 1222: api.MarathonQuestDifficultyLevelInfo.rankType:type_name -> penum.ResultRankType
+	1207, // 1222: api.MarathonQuestDifficultyLevelInfo.rankType:type_name -> penum.ResultRankType
 	396,  // 1223: api.MarathonQuestDifficultyLevelInfo.opponentInfo:type_name -> api.QuestOpponentInfo
-	1206, // 1224: api.MarathonQuestDifficultyLevelInfo.liveSkipType:type_name -> penum.LiveSkipType
+	1208, // 1224: api.MarathonQuestDifficultyLevelInfo.liveSkipType:type_name -> penum.LiveSkipType
 	791,  // 1225: api.MarathonDeckInfo.cardDetailInfo:type_name -> api.MarathonDeckCardDetailInfo
 	140,  // 1226: api.MarathonDeckCardDetailInfo.accessoryInfos:type_name -> api.MarathonAccessoryInfo
 	792,  // 1227: api.MarathonDeckCardDetailInfo.photoInfos:type_name -> api.MarathonPhotoInfo
 	144,  // 1228: api.MarathonPhotoInfo.abilities:type_name -> api.MarathonPhotoAbilityInfo
-	1209, // 1229: api.MarathonRaidResult.mvpRewards:type_name -> ptransaction.RewardResult
+	1211, // 1229: api.MarathonRaidResult.mvpRewards:type_name -> ptransaction.RewardResult
 	151,  // 1230: api.MarathonRaidResult.rankedUsers:type_name -> api.MarathonRaidRankedUser
-	1209, // 1231: api.MarathonRaidResult.clearRewards:type_name -> ptransaction.RewardResult
+	1211, // 1231: api.MarathonRaidResult.clearRewards:type_name -> ptransaction.RewardResult
 	147,  // 1232: api.MarathonRaidQuestProgress.hostUser:type_name -> api.MarathonRaidHostUser
-	1333, // 1233: api.MarathonRaidQuestProgress.progressType:type_name -> penum.MarathonRaidProgressType
-	1206, // 1234: api.MarathonRaidQuestProgress.liveSkipType:type_name -> penum.LiveSkipType
+	1335, // 1233: api.MarathonRaidQuestProgress.progressType:type_name -> penum.MarathonRaidProgressType
+	1208, // 1234: api.MarathonRaidQuestProgress.liveSkipType:type_name -> penum.LiveSkipType
 	153,  // 1235: api.MarketListItemResponse.marketItems:type_name -> api.MarketItem
 	406,  // 1236: api.MarketListItemResponse.commonResponse:type_name -> api.CommonResponse
 	153,  // 1237: api.MarketResetResponse.marketItems:type_name -> api.MarketItem
 	406,  // 1238: api.MarketResetResponse.commonResponse:type_name -> api.CommonResponse
 	153,  // 1239: api.MarketPurchaseResponse.marketItems:type_name -> api.MarketItem
 	406,  // 1240: api.MarketPurchaseResponse.commonResponse:type_name -> api.CommonResponse
-	1334, // 1241: api.MasterGetResponse.masterTag:type_name -> ptransaction.MasterTag
-	1335, // 1242: api.MasterFaqResponse.helpCategories:type_name -> pmaster.HelpCategory
-	1336, // 1243: api.MasterRuleRequest.ruleType:type_name -> penum.RuleType
-	1337, // 1244: api.MasterGetInquiryTemplateRequest.templateType:type_name -> penum.InquiryTemplateType
-	1338, // 1245: api.MasterGetHelpCategoryRequest.helpType:type_name -> penum.HelpType
-	1335, // 1246: api.MasterGetHelpCategoryResponse.helpCategories:type_name -> pmaster.HelpCategory
+	1336, // 1241: api.MasterGetResponse.masterTag:type_name -> ptransaction.MasterTag
+	1337, // 1242: api.MasterFaqResponse.helpCategories:type_name -> pmaster.HelpCategory
+	1338, // 1243: api.MasterRuleRequest.ruleType:type_name -> penum.RuleType
+	1339, // 1244: api.MasterGetInquiryTemplateRequest.templateType:type_name -> penum.InquiryTemplateType
+	1340, // 1245: api.MasterGetHelpCategoryRequest.helpType:type_name -> penum.HelpType
+	1337, // 1246: api.MasterGetHelpCategoryResponse.helpCategories:type_name -> pmaster.HelpCategory
 	154,  // 1247: api.MessageListGroupResponse.infos:type_name -> api.MessageGroupInfo
 	406,  // 1248: api.MessageListGroupResponse.commonResponse:type_name -> api.CommonResponse
 	226,  // 1249: api.MessageTimelineResponse.infos:type_name -> api.TimelineInfo
@@ -92253,14 +92379,14 @@ var file_papi_proto_depIdxs = []int32{
 	831,  // 1260: api.MigrationMigrateGoogleRequest.info:type_name -> api.MigrationProviderGoogleInfo
 	836,  // 1261: api.MigrationLinkTwitterRequest.info:type_name -> api.MigrationProviderTwitterInfo
 	836,  // 1262: api.MigrationMigrateTwitterRequest.info:type_name -> api.MigrationProviderTwitterInfo
-	1261, // 1263: api.MigrationLinkResponse.linkedUser:type_name -> ptransaction.User
+	1263, // 1263: api.MigrationLinkResponse.linkedUser:type_name -> ptransaction.User
 	406,  // 1264: api.MigrationLinkResponse.commonResponse:type_name -> api.CommonResponse
-	1261, // 1265: api.MigrationMigrateResponse.linkedUser:type_name -> ptransaction.User
-	1339, // 1266: api.MigrationUnlinkRequest.providerType:type_name -> penum.ProviderType
+	1263, // 1265: api.MigrationMigrateResponse.linkedUser:type_name -> ptransaction.User
+	1341, // 1266: api.MigrationUnlinkRequest.providerType:type_name -> penum.ProviderType
 	406,  // 1267: api.MigrationUnlinkResponse.commonResponse:type_name -> api.CommonResponse
-	1218, // 1268: api.MissionListResponse.userMissions:type_name -> ptransaction.UserMission
+	1220, // 1268: api.MissionListResponse.userMissions:type_name -> ptransaction.UserMission
 	406,  // 1269: api.MissionListResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1270: api.MissionReceiveResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 1270: api.MissionReceiveResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 1271: api.MissionReceiveResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1272: api.MissionURLTransitionResponse.commonResponse:type_name -> api.CommonResponse
 	56,   // 1273: api.MissionEventResponse.info:type_name -> api.EventMissionInfo
@@ -92268,14 +92394,14 @@ var file_papi_proto_depIdxs = []int32{
 	155,  // 1275: api.MosaicTopResponse.mosaicInfo:type_name -> api.MosaicInfo
 	404,  // 1276: api.MosaicTopResponse.progressInfo:type_name -> api.MosaicProgressInfo
 	406,  // 1277: api.MosaicTopResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1278: api.MosaicExchangeResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1278: api.MosaicExchangeResponse.rewardResults:type_name -> ptransaction.RewardResult
 	404,  // 1279: api.MosaicExchangeResponse.progressInfo:type_name -> api.MosaicProgressInfo
 	156,  // 1280: api.MosaicExchangeResponse.afterPanelInfo:type_name -> api.MosaicPanelInfo
 	406,  // 1281: api.MosaicExchangeResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1282: api.MosaicReceiveTotalConsumptionRewardResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1282: api.MosaicReceiveTotalConsumptionRewardResponse.rewardResults:type_name -> ptransaction.RewardResult
 	404,  // 1283: api.MosaicReceiveTotalConsumptionRewardResponse.progressInfo:type_name -> api.MosaicProgressInfo
 	406,  // 1284: api.MosaicReceiveTotalConsumptionRewardResponse.commonResponse:type_name -> api.CommonResponse
-	1340, // 1285: api.ErrorOption.errorCodes:type_name -> penum.ErrorCode
+	1342, // 1285: api.ErrorOption.errorCodes:type_name -> penum.ErrorCode
 	381,  // 1286: api.NoticeListResponse.notices:type_name -> api.NoticeInfo
 	381,  // 1287: api.NoticeListResponse.malfunctionNotices:type_name -> api.NoticeInfo
 	381,  // 1288: api.NoticeListResponse.prNotices:type_name -> api.NoticeInfo
@@ -92285,20 +92411,20 @@ var file_papi_proto_depIdxs = []int32{
 	381,  // 1292: api.NoticeGetResponse.notice:type_name -> api.NoticeInfo
 	406,  // 1293: api.NoticeGetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1294: api.PhotoSwitchLockResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1295: api.PhotoDeleteResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1295: api.PhotoDeleteResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 1296: api.PhotoDeleteResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1297: api.PhotoEnhanceResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1298: api.PhotoRerollResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1299: api.PhotoRetouchResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1300: api.PhotoUpdateResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1301: api.PhotoReportResponse.commonResponse:type_name -> api.CommonResponse
-	1341, // 1302: api.PhotoGetImageUrlRequest.type:type_name -> penum.PhotoImageRequestType
+	1343, // 1302: api.PhotoGetImageUrlRequest.type:type_name -> penum.PhotoImageRequestType
 	878,  // 1303: api.PhotoGetImageUrlResponse.urlList:type_name -> api.PhotoImageUrl
-	1240, // 1304: api.PhotoCheckShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
+	1242, // 1304: api.PhotoCheckShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
 	406,  // 1305: api.PhotoCheckShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1240, // 1306: api.PhotoCreateShootingsRequest.actionType:type_name -> penum.PhotoShootingActionType
+	1242, // 1306: api.PhotoCreateShootingsRequest.actionType:type_name -> penum.PhotoShootingActionType
 	405,  // 1307: api.PhotoCreateShootingsRequest.createShootingParams:type_name -> api.PhotoCreateShootingParam
-	1204, // 1308: api.PhotoCreateShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1206, // 1308: api.PhotoCreateShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1309: api.PhotoCreateShootingsResponse.commonResponse:type_name -> api.CommonResponse
 	158,  // 1310: api.PhotoListShootingResponse.activities:type_name -> api.PhotoActivity
 	171,  // 1311: api.PhotoListShootingResponse.musics:type_name -> api.PhotoMusic
@@ -92307,13 +92433,13 @@ var file_papi_proto_depIdxs = []int32{
 	910,  // 1314: api.PhotoListShootingResponse.dokanInfo:type_name -> api.PhotoDokanInfo
 	406,  // 1315: api.PhotoListShootingResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1316: api.PhotoExtendLimitResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1317: api.PhotoSaleRecipeResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1317: api.PhotoSaleRecipeResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 1318: api.PhotoSaleRecipeResponse.commonResponse:type_name -> api.CommonResponse
-	1240, // 1319: api.PhotoCheckSpecialShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
+	1242, // 1319: api.PhotoCheckSpecialShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
 	406,  // 1320: api.PhotoCheckSpecialShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1240, // 1321: api.PhotoCreateSpecialShootingsRequest.actionType:type_name -> penum.PhotoShootingActionType
+	1242, // 1321: api.PhotoCreateSpecialShootingsRequest.actionType:type_name -> penum.PhotoShootingActionType
 	405,  // 1322: api.PhotoCreateSpecialShootingsRequest.createShootingParams:type_name -> api.PhotoCreateShootingParam
-	1204, // 1323: api.PhotoCreateSpecialShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1206, // 1323: api.PhotoCreateSpecialShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1324: api.PhotoCreateSpecialShootingsResponse.commonResponse:type_name -> api.CommonResponse
 	894,  // 1325: api.GetDreamBasePhotoEnhanceLevelInfosResponse.levelInfos:type_name -> api.DreamBasePhotoEnhanceLevelInfo
 	406,  // 1326: api.GetDreamBasePhotoEnhanceLevelInfosResponse.commonResponse:type_name -> api.CommonResponse
@@ -92322,21 +92448,21 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1329: api.PhotoCheckStoryEpisodeShootingResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1330: api.PhotoCheckCardStoryShootingResponse.commonResponse:type_name -> api.CommonResponse
 	405,  // 1331: api.PhotoCreateStoryEpisodeShootingsRequest.createShootingParams:type_name -> api.PhotoCreateShootingParam
-	1204, // 1332: api.PhotoCreateStoryEpisodeShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1206, // 1332: api.PhotoCreateStoryEpisodeShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1333: api.PhotoCreateStoryEpisodeShootingsResponse.commonResponse:type_name -> api.CommonResponse
 	405,  // 1334: api.PhotoCreateCardStoryShootingsRequest.createShootingParams:type_name -> api.PhotoCreateShootingParam
-	1204, // 1335: api.PhotoCreateCardStoryShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1206, // 1335: api.PhotoCreateCardStoryShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1336: api.PhotoCreateCardStoryShootingsResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1337: api.PhotoCheckExpressionShootingResponse.commonResponse:type_name -> api.CommonResponse
 	909,  // 1338: api.PhotoCreateExpressionShootingsRequest.createExpressionShootingParams:type_name -> api.PhotoCreateExpressionShootingParam
-	1204, // 1339: api.PhotoCreateExpressionShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1206, // 1339: api.PhotoCreateExpressionShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1340: api.PhotoCreateExpressionShootingsResponse.commonResponse:type_name -> api.CommonResponse
-	1342, // 1341: api.PhotoCreateExpressionShootingParam.photoLookingType:type_name -> penum.PhotoLookingType
-	1342, // 1342: api.PhotoCreateExpressionShootingParam.photoLookingTypes:type_name -> penum.PhotoLookingType
+	1344, // 1341: api.PhotoCreateExpressionShootingParam.photoLookingType:type_name -> penum.PhotoLookingType
+	1344, // 1342: api.PhotoCreateExpressionShootingParam.photoLookingTypes:type_name -> penum.PhotoLookingType
 	41,   // 1343: api.PhotoDokanInfo.expressions:type_name -> api.DokanInfo
 	406,  // 1344: api.PhotoCheckExcursionShootingResponse.commonResponse:type_name -> api.CommonResponse
 	915,  // 1345: api.PhotoCreateExcursionShootingsRequest.createExcursionShootingParams:type_name -> api.PhotoCreateExcursionShootingParam
-	1204, // 1346: api.PhotoCreateExcursionShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1206, // 1346: api.PhotoCreateExcursionShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1347: api.PhotoCreateExcursionShootingsResponse.commonResponse:type_name -> api.CommonResponse
 	160,  // 1348: api.PhotoContestTopResponse.photoContestInfo:type_name -> api.PhotoContestInfo
 	41,   // 1349: api.PhotoContestTopResponse.dokanInfos:type_name -> api.DokanInfo
@@ -92345,34 +92471,34 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1352: api.PhotoContestListPhotoResponse.commonResponse:type_name -> api.CommonResponse
 	164,  // 1353: api.PhotoContestRankingResponse.rankingInfos:type_name -> api.PhotoContestRankingInfo
 	406,  // 1354: api.PhotoContestRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1355: api.PhotoContestReceiveSectionRewardsResponse.results:type_name -> ptransaction.RewardResult
+	1211, // 1355: api.PhotoContestReceiveSectionRewardsResponse.results:type_name -> ptransaction.RewardResult
 	406,  // 1356: api.PhotoContestReceiveSectionRewardsResponse.commonResponse:type_name -> api.CommonResponse
-	1240, // 1357: api.PhotoContestCheckShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
+	1242, // 1357: api.PhotoContestCheckShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
 	406,  // 1358: api.PhotoContestCheckShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1240, // 1359: api.PhotoContestSubmitShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
-	1204, // 1360: api.PhotoContestCreateShootingResponse.photo:type_name -> ptransaction.UserPhoto
+	1242, // 1359: api.PhotoContestSubmitShootingRequest.actionType:type_name -> penum.PhotoShootingActionType
+	1206, // 1360: api.PhotoContestCreateShootingResponse.photo:type_name -> ptransaction.UserPhoto
 	406,  // 1361: api.PhotoContestCreateShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1343, // 1362: api.PhotoContestSectionBaseGuideInfo.baseEvaluationType:type_name -> penum.PhotoContestBaseEvaluationType
-	1344, // 1363: api.PhotoContestSectionBaseGuideInfo.baseGuideRankType:type_name -> penum.PhotoContestBaseGuideRankType
+	1345, // 1362: api.PhotoContestSectionBaseGuideInfo.baseEvaluationType:type_name -> penum.PhotoContestBaseEvaluationType
+	1346, // 1363: api.PhotoContestSectionBaseGuideInfo.baseGuideRankType:type_name -> penum.PhotoContestBaseGuideRankType
 	172,  // 1364: api.PhotoPanoramaListResponse.musics:type_name -> api.PhotoPanoramaMusic
 	41,   // 1365: api.PhotoPanoramaListResponse.dokanInfos:type_name -> api.DokanInfo
 	406,  // 1366: api.PhotoPanoramaListResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1367: api.PhotoPanoramaCheckShootingResponse.commonResponse:type_name -> api.CommonResponse
 	405,  // 1368: api.PhotoPanoramaCreateShootingsRequest.createShootingParams:type_name -> api.PhotoCreateShootingParam
-	1345, // 1369: api.PhotoPanoramaCreateShootingsRequest.cameraTypes:type_name -> penum.PanoramaCameraType
-	1204, // 1370: api.PhotoPanoramaCreateShootingsResponse.photos:type_name -> ptransaction.UserPhoto
+	1347, // 1369: api.PhotoPanoramaCreateShootingsRequest.cameraTypes:type_name -> penum.PanoramaCameraType
+	1206, // 1370: api.PhotoPanoramaCreateShootingsResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1371: api.PhotoPanoramaCreateShootingsResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1372: api.ProfileUpdateNameResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1373: api.ProfileUpdateMessageResponse.commonResponse:type_name -> api.CommonResponse
-	1235, // 1374: api.ProfileUpdateBackgroundRequest.backgroundType:type_name -> penum.ProfileBackgroundType
-	1222, // 1375: api.ProfileUpdateBackgroundRequest.favoriteCardDisplayType:type_name -> penum.CardDisplayType
+	1237, // 1374: api.ProfileUpdateBackgroundRequest.backgroundType:type_name -> penum.ProfileBackgroundType
+	1224, // 1375: api.ProfileUpdateBackgroundRequest.favoriteCardDisplayType:type_name -> penum.CardDisplayType
 	406,  // 1376: api.ProfileUpdateBackgroundResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1377: api.ProfileUpdateFavoriteCharactersResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1378: api.ProfileUpdateDecorationResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1379: api.ProfileUpdateEmblemResponse.commonResponse:type_name -> api.CommonResponse
-	1236, // 1380: api.ProfileUpdateLayoutRequest.layoutType:type_name -> penum.ProfileLayoutType
-	1237, // 1381: api.ProfileUpdateLayoutRequest.informationType:type_name -> penum.ProfileInformationType
-	1238, // 1382: api.ProfileUpdateLayoutRequest.colorType:type_name -> penum.ProfileColorType
+	1238, // 1380: api.ProfileUpdateLayoutRequest.layoutType:type_name -> penum.ProfileLayoutType
+	1239, // 1381: api.ProfileUpdateLayoutRequest.informationType:type_name -> penum.ProfileInformationType
+	1240, // 1382: api.ProfileUpdateLayoutRequest.colorType:type_name -> penum.ProfileColorType
 	406,  // 1383: api.ProfileUpdateLayoutResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1384: api.ProfileClearTwitterMissionResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1385: api.ProfileUpdateBuddyCardResponse.commonResponse:type_name -> api.CommonResponse
@@ -92391,8 +92517,8 @@ var file_papi_proto_depIdxs = []int32{
 	131,  // 1398: api.PvpListRankingResponse.rankingInfos:type_name -> api.LiveRankingInfo
 	406,  // 1399: api.PvpListRankingResponse.commonResponse:type_name -> api.CommonResponse
 	360,  // 1400: api.PvpStartResponse.result:type_name -> api.LiveResult
-	1225, // 1401: api.PvpStartResponse.musicMasteryRewards:type_name -> ptransaction.Reward
-	1209, // 1402: api.PvpStartResponse.challengeRewards:type_name -> ptransaction.RewardResult
+	1227, // 1401: api.PvpStartResponse.musicMasteryRewards:type_name -> ptransaction.Reward
+	1211, // 1402: api.PvpStartResponse.challengeRewards:type_name -> ptransaction.RewardResult
 	379,  // 1403: api.PvpStartResponse.profile:type_name -> api.AllProfileInfo
 	379,  // 1404: api.PvpStartResponse.opponentProfile:type_name -> api.AllProfileInfo
 	406,  // 1405: api.PvpStartResponse.commonResponse:type_name -> api.CommonResponse
@@ -92408,14 +92534,14 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1415: api.QuestListContestResponse.commonResponse:type_name -> api.CommonResponse
 	181,  // 1416: api.QuestListTowerResponse.area:type_name -> api.QuestAreaInfo
 	406,  // 1417: api.QuestListTowerResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 1418: api.QuestStartRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1418: api.QuestStartRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
 	184,  // 1419: api.QuestStartBulkDailyResponse.results:type_name -> api.QuestBulkDailyResultInfo
 	406,  // 1420: api.QuestStartBulkDailyResponse.commonResponse:type_name -> api.CommonResponse
 	186,  // 1421: api.QuestListContestRankingResponse.ranks:type_name -> api.QuestContestRankInfo
 	406,  // 1422: api.QuestListContestRankingResponse.commonResponse:type_name -> api.CommonResponse
 	185,  // 1423: api.QuestListLatestClearResponse.clears:type_name -> api.QuestClearInfo
 	406,  // 1424: api.QuestListLatestClearResponse.commonResponse:type_name -> api.CommonResponse
-	1210, // 1425: api.QuestListAssetRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1425: api.QuestListAssetRequest.userBuddyDeckPositions:type_name -> ptransaction.UserDeckPosition
 	128,  // 1426: api.QuestListAssetResponse.characterAssets:type_name -> api.LiveCharacterAssetInfo
 	406,  // 1427: api.QuestListAssetResponse.commonResponse:type_name -> api.CommonResponse
 	360,  // 1428: api.QuestGetLatestClearLiveResultResponse.result:type_name -> api.LiveResult
@@ -92435,12 +92561,12 @@ var file_papi_proto_depIdxs = []int32{
 	41,   // 1442: api.RaceTopResponse.dokanInfos:type_name -> api.DokanInfo
 	199,  // 1443: api.RaceTopResponse.opponentProgressInfos:type_name -> api.RaceOpponentProgressInfo
 	406,  // 1444: api.RaceTopResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1445: api.RaceMovePanelResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1445: api.RaceMovePanelResponse.rewardResults:type_name -> ptransaction.RewardResult
 	1014, // 1446: api.RaceMovePanelResponse.userRaceInfo:type_name -> api.UserRaceInfo
 	199,  // 1447: api.RaceMovePanelResponse.opponentProgressInfos:type_name -> api.RaceOpponentProgressInfo
 	198,  // 1448: api.RaceMovePanelResponse.liveQuestInfos:type_name -> api.RaceLiveQuestInfo
 	406,  // 1449: api.RaceMovePanelResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1450: api.RaceReceiveActivityLessonResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 1450: api.RaceReceiveActivityLessonResponse.rewards:type_name -> ptransaction.Reward
 	1014, // 1451: api.RaceReceiveActivityLessonResponse.userRaceInfo:type_name -> api.UserRaceInfo
 	406,  // 1452: api.RaceReceiveActivityLessonResponse.commonResponse:type_name -> api.CommonResponse
 	1014, // 1453: api.RaceEnhanceLiveBonusResponse.userRaceInfo:type_name -> api.UserRaceInfo
@@ -92459,7 +92585,7 @@ var file_papi_proto_depIdxs = []int32{
 	128,  // 1466: api.RaceQuestListAssetResponse.characterAssets:type_name -> api.LiveCharacterAssetInfo
 	406,  // 1467: api.RaceQuestListAssetResponse.commonResponse:type_name -> api.CommonResponse
 	1017, // 1468: api.RaceListDeckResponse.deckInfos:type_name -> api.RaceDeckInfo
-	1210, // 1469: api.RaceSaveDeckRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
+	1212, // 1469: api.RaceSaveDeckRequest.userDeckPositions:type_name -> ptransaction.UserDeckPosition
 	1017, // 1470: api.RaceSaveDeckResponse.deckInfo:type_name -> api.RaceDeckInfo
 	406,  // 1471: api.RaceSaveDeckResponse.commonResponse:type_name -> api.CommonResponse
 	1014, // 1472: api.RaceResetCardCoolTimeResponse.userRaceInfo:type_name -> api.UserRaceInfo
@@ -92473,49 +92599,49 @@ var file_papi_proto_depIdxs = []int32{
 	194,  // 1480: api.RaceDeckCardDetailInfo.accessoryInfos:type_name -> api.RaceAccessoryInfo
 	1019, // 1481: api.RaceDeckCardDetailInfo.photoInfos:type_name -> api.RacePhotoInfo
 	200,  // 1482: api.RacePhotoInfo.abilities:type_name -> api.RacePhotoAbilityInfo
-	1025, // 1483: api.RouletteTopResponse.displayRewardList:type_name -> api.RouletteReward
+	1027, // 1483: api.RouletteTopResponse.displayRewardList:type_name -> api.RouletteReward
 	406,  // 1484: api.RouletteTopResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1485: api.RouletteCheckResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1486: api.RouletteDrawResponse.rewardResults:type_name -> ptransaction.RewardResult
-	1346, // 1487: api.RouletteDrawResponse.rarityType:type_name -> penum.RouletteRarityType
-	1026, // 1488: api.RouletteDrawResponse.effectInfo:type_name -> api.RouletteEffectInfo
-	1025, // 1489: api.RouletteDrawResponse.rewardList:type_name -> api.RouletteReward
+	1211, // 1486: api.RouletteDrawResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1348, // 1487: api.RouletteDrawResponse.rarityType:type_name -> penum.RouletteRarityType
+	1028, // 1488: api.RouletteDrawResponse.effectInfo:type_name -> api.RouletteEffectInfo
+	1027, // 1489: api.RouletteDrawResponse.rewardList:type_name -> api.RouletteReward
 	406,  // 1490: api.RouletteDrawResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1491: api.RouletteReward.reward:type_name -> ptransaction.Reward
-	1346, // 1492: api.RouletteReward.rarityType:type_name -> penum.RouletteRarityType
-	1347, // 1493: api.RouletteEffectInfo.specialEffectType:type_name -> penum.RouletteSpecialEffectType
-	1348, // 1494: api.RouletteEffectInfo.characterType:type_name -> penum.RouletteCharacterType
-	1349, // 1495: api.RouletteEffectInfo.backgroundColorType:type_name -> penum.RouletteBackgroundColorType
-	1350, // 1496: api.RouletteEffectInfo.buttonColorType:type_name -> penum.RouletteButtonColorType
-	1351, // 1497: api.RouletteEffectInfo.obtainEffectType:type_name -> penum.RouletteObtainEffectType
-	1227, // 1498: api.SalaryGetPayslipResponse.payslips:type_name -> ptransaction.Payslip
+	1227, // 1491: api.RouletteReward.reward:type_name -> ptransaction.Reward
+	1348, // 1492: api.RouletteReward.rarityType:type_name -> penum.RouletteRarityType
+	1349, // 1493: api.RouletteEffectInfo.specialEffectType:type_name -> penum.RouletteSpecialEffectType
+	1350, // 1494: api.RouletteEffectInfo.characterType:type_name -> penum.RouletteCharacterType
+	1351, // 1495: api.RouletteEffectInfo.backgroundColorType:type_name -> penum.RouletteBackgroundColorType
+	1352, // 1496: api.RouletteEffectInfo.buttonColorType:type_name -> penum.RouletteButtonColorType
+	1353, // 1497: api.RouletteEffectInfo.obtainEffectType:type_name -> penum.RouletteObtainEffectType
+	1229, // 1498: api.SalaryGetPayslipResponse.payslips:type_name -> ptransaction.Payslip
 	406,  // 1499: api.SalaryGetPayslipResponse.commonResponse:type_name -> api.CommonResponse
-	1227, // 1500: api.SalaryPayResponse.payslip:type_name -> ptransaction.Payslip
+	1229, // 1500: api.SalaryPayResponse.payslip:type_name -> ptransaction.Payslip
 	406,  // 1501: api.SalaryPayResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1502: api.SatelliteInitCodeResponse.commonResponse:type_name -> api.CommonResponse
 	208,  // 1503: api.ShelfTopResponse.shelfInfo:type_name -> api.ShelfInfo
 	406,  // 1504: api.ShelfTopResponse.commonResponse:type_name -> api.CommonResponse
-	1052, // 1505: api.ShelfAlbumTopResponse.templateInfos:type_name -> api.ShelfTemplateInfo
+	1054, // 1505: api.ShelfAlbumTopResponse.templateInfos:type_name -> api.ShelfTemplateInfo
 	209,  // 1506: api.ShelfAlbumTopResponse.photoInfos:type_name -> api.ShelfPhotoInfo
 	206,  // 1507: api.ShelfAlbumTopResponse.episodeInfos:type_name -> api.ShelfAlbumEpisodeInfo
 	406,  // 1508: api.ShelfAlbumTopResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1509: api.ShelfCheckShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1054, // 1510: api.ShelfSavePhotoRequest.savePhotoParams:type_name -> api.ShelfSavePhotoParam
+	1056, // 1510: api.ShelfSavePhotoRequest.savePhotoParams:type_name -> api.ShelfSavePhotoParam
 	406,  // 1511: api.ShelfSavePhotoResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1512: api.ShelfSetPhotoResponse.commonResponse:type_name -> api.CommonResponse
-	1204, // 1513: api.ShelfCreatePhotoResponse.photo:type_name -> ptransaction.UserPhoto
+	1206, // 1513: api.ShelfCreatePhotoResponse.photo:type_name -> ptransaction.UserPhoto
 	406,  // 1514: api.ShelfCreatePhotoResponse.commonResponse:type_name -> api.CommonResponse
-	1204, // 1515: api.ShelfCreateAlbumPhotoResponse.photo:type_name -> ptransaction.UserPhoto
+	1206, // 1515: api.ShelfCreateAlbumPhotoResponse.photo:type_name -> ptransaction.UserPhoto
 	406,  // 1516: api.ShelfCreateAlbumPhotoResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1517: api.ShelfDeletePhotoResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1518: api.ShelfSwitchTemplateResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1519: api.ShelfUnsetPhotoResponse.commonResponse:type_name -> api.CommonResponse
-	1053, // 1520: api.ShelfTemplateInfo.slotInfos:type_name -> api.ShelfAlbumSlotInfo
-	1352, // 1521: api.ShelfTemplateInfo.templateType:type_name -> penum.ShelfTemplateType
+	1055, // 1520: api.ShelfTemplateInfo.slotInfos:type_name -> api.ShelfAlbumSlotInfo
+	1354, // 1521: api.ShelfTemplateInfo.templateType:type_name -> penum.ShelfTemplateType
 	211,  // 1522: api.ShopListResponse.shops:type_name -> api.ShopInfo
 	41,   // 1523: api.ShopListResponse.dokanInfos:type_name -> api.DokanInfo
-	1080, // 1524: api.ShopListResponse.bannerInfo:type_name -> api.ShopBannerInfo
-	1080, // 1525: api.ShopListResponse.topBannerInfo:type_name -> api.ShopBannerInfo
+	1082, // 1524: api.ShopListResponse.bannerInfo:type_name -> api.ShopBannerInfo
+	1082, // 1525: api.ShopListResponse.topBannerInfo:type_name -> api.ShopBannerInfo
 	406,  // 1526: api.ShopListResponse.commonResponse:type_name -> api.CommonResponse
 	212,  // 1527: api.ShopListItemResponse.shopItems:type_name -> api.ShopItem
 	406,  // 1528: api.ShopListItemResponse.commonResponse:type_name -> api.CommonResponse
@@ -92523,212 +92649,212 @@ var file_papi_proto_depIdxs = []int32{
 	406,  // 1530: api.ShopGetLoginBonusPackageItemResponse.commonResponse:type_name -> api.CommonResponse
 	359,  // 1531: api.ShopGetConditionRewardPackageItemResponse.conditionRewardPackageItem:type_name -> api.ConditionRewardPackageItem
 	406,  // 1532: api.ShopGetConditionRewardPackageItemResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1533: api.ShopPurchaseResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1533: api.ShopPurchaseResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1534: api.ShopPurchaseResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1535: api.ShopRegisterPurchaseTransactionResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1536: api.ShopCancelPurchaseTransactionResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1537: api.ShopPurchaseStoneResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1537: api.ShopPurchaseStoneResponse.rewards:type_name -> ptransaction.RewardResult
 	382,  // 1538: api.ShopPurchaseStoneResponse.paidJpy:type_name -> api.PaidJpy
 	406,  // 1539: api.ShopPurchaseStoneResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1540: api.ShopRecoverPurchaseStoneResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1540: api.ShopRecoverPurchaseStoneResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1541: api.ShopRecoverPurchaseStoneResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1542: api.ShopCheckPurchaseStoneResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1543: api.ShopRegisterBirthdayResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1544: api.ShopReceiveConditionRewardResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1544: api.ShopReceiveConditionRewardResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1545: api.ShopReceiveConditionRewardResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1546: api.ShopTryOnResponse.commonResponse:type_name -> api.CommonResponse
-	1113, // 1547: api.ShowcaseSaveRequest.layoutInfo:type_name -> api.ShowcaseLayoutInfo
+	1115, // 1547: api.ShowcaseSaveRequest.layoutInfo:type_name -> api.ShowcaseLayoutInfo
 	406,  // 1548: api.ShowcaseSaveResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1549: api.ShowcaseSaveDetailResponse.commonResponse:type_name -> api.CommonResponse
-	1113, // 1550: api.ShowcaseSaveMysetRequest.layoutInfo:type_name -> api.ShowcaseLayoutInfo
+	1115, // 1550: api.ShowcaseSaveMysetRequest.layoutInfo:type_name -> api.ShowcaseLayoutInfo
 	406,  // 1551: api.ShowcaseSaveMysetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1552: api.ShowcaseDeleteMysetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1553: api.ShowcaseRenameMysetResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1554: api.ShowcaseCheckThumbnailShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1555: api.ShowcaseLikeResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 1555: api.ShowcaseLikeResponse.rewards:type_name -> ptransaction.Reward
 	406,  // 1556: api.ShowcaseLikeResponse.commonResponse:type_name -> api.CommonResponse
-	1110, // 1557: api.ShowcaseGetResponse.showcaseInfos:type_name -> api.ShowcaseInfo
+	1112, // 1557: api.ShowcaseGetResponse.showcaseInfos:type_name -> api.ShowcaseInfo
 	406,  // 1558: api.ShowcaseGetResponse.commonResponse:type_name -> api.CommonResponse
-	1110, // 1559: api.ShowcaseGalleryTopResponse.showcaseInfos:type_name -> api.ShowcaseInfo
-	1111, // 1560: api.ShowcaseGalleryTopResponse.termInfo:type_name -> api.ShowcaseTermInfo
+	1112, // 1559: api.ShowcaseGalleryTopResponse.showcaseInfos:type_name -> api.ShowcaseInfo
+	1113, // 1560: api.ShowcaseGalleryTopResponse.termInfo:type_name -> api.ShowcaseTermInfo
 	406,  // 1561: api.ShowcaseGalleryTopResponse.commonResponse:type_name -> api.CommonResponse
-	1110, // 1562: api.ShowcaseSearchFriendRecommendListResponse.showcaseInfos:type_name -> api.ShowcaseInfo
-	1111, // 1563: api.ShowcaseSearchFriendRecommendListResponse.termInfo:type_name -> api.ShowcaseTermInfo
+	1112, // 1562: api.ShowcaseSearchFriendRecommendListResponse.showcaseInfos:type_name -> api.ShowcaseInfo
+	1113, // 1563: api.ShowcaseSearchFriendRecommendListResponse.termInfo:type_name -> api.ShowcaseTermInfo
 	406,  // 1564: api.ShowcaseSearchFriendRecommendListResponse.commonResponse:type_name -> api.CommonResponse
-	1110, // 1565: api.ShowcaseSearchHashtagListResponse.showcaseInfos:type_name -> api.ShowcaseInfo
-	1111, // 1566: api.ShowcaseSearchHashtagListResponse.termInfo:type_name -> api.ShowcaseTermInfo
+	1112, // 1565: api.ShowcaseSearchHashtagListResponse.showcaseInfos:type_name -> api.ShowcaseInfo
+	1113, // 1566: api.ShowcaseSearchHashtagListResponse.termInfo:type_name -> api.ShowcaseTermInfo
 	406,  // 1567: api.ShowcaseSearchHashtagListResponse.commonResponse:type_name -> api.CommonResponse
-	1110, // 1568: api.ShowcaseDisplayResponse.showcaseInfo:type_name -> api.ShowcaseInfo
-	1113, // 1569: api.ShowcaseDisplayResponse.layoutInfo:type_name -> api.ShowcaseLayoutInfo
+	1112, // 1568: api.ShowcaseDisplayResponse.showcaseInfo:type_name -> api.ShowcaseInfo
+	1115, // 1569: api.ShowcaseDisplayResponse.layoutInfo:type_name -> api.ShowcaseLayoutInfo
 	406,  // 1570: api.ShowcaseDisplayResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1571: api.ShowcaseCheckShootingResponse.commonResponse:type_name -> api.CommonResponse
-	1112, // 1572: api.ShowcaseCreatePhotoRequest.createPhotoParams:type_name -> api.ShowcaseCreatePhotoParam
-	1204, // 1573: api.ShowcaseCreatePhotoResponse.photos:type_name -> ptransaction.UserPhoto
+	1114, // 1572: api.ShowcaseCreatePhotoRequest.createPhotoParams:type_name -> api.ShowcaseCreatePhotoParam
+	1206, // 1573: api.ShowcaseCreatePhotoResponse.photos:type_name -> ptransaction.UserPhoto
 	406,  // 1574: api.ShowcaseCreatePhotoResponse.commonResponse:type_name -> api.CommonResponse
-	1300, // 1575: api.ShowcaseInfo.showcase:type_name -> ptransaction.UserShowcase
+	1302, // 1575: api.ShowcaseInfo.showcase:type_name -> ptransaction.UserShowcase
 	175,  // 1576: api.ShowcaseInfo.profileInfo:type_name -> api.ProfileInfo
-	1114, // 1577: api.ShowcaseLayoutInfo.showcaseToyAssetInfos:type_name -> api.ShowcaseToyAssetInfo
-	1115, // 1578: api.ShowcaseLayoutInfo.showcaseToyArrangementInfos:type_name -> api.ShowcaseToyArrangementInfo
-	1353, // 1579: api.StaffTrainRequest.parameterType:type_name -> penum.ParameterType
+	1116, // 1577: api.ShowcaseLayoutInfo.showcaseToyAssetInfos:type_name -> api.ShowcaseToyAssetInfo
+	1117, // 1578: api.ShowcaseLayoutInfo.showcaseToyArrangementInfos:type_name -> api.ShowcaseToyArrangementInfo
+	1355, // 1579: api.StaffTrainRequest.parameterType:type_name -> penum.ParameterType
 	406,  // 1580: api.StaffTrainResponse.commonResponse:type_name -> api.CommonResponse
-	1353, // 1581: api.StaffLevelLimitBreakRequest.parameterType:type_name -> penum.ParameterType
+	1355, // 1581: api.StaffLevelLimitBreakRequest.parameterType:type_name -> penum.ParameterType
 	406,  // 1582: api.StaffLevelLimitBreakResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1583: api.StaffResetResponse.rewardResults:type_name -> ptransaction.RewardResult
+	1211, // 1583: api.StaffResetResponse.rewardResults:type_name -> ptransaction.RewardResult
 	406,  // 1584: api.StaffResetResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1585: api.StoryReadResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1585: api.StoryReadResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1586: api.StoryReadResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1587: api.StoryReleaseEpisodeResponse.commonResponse:type_name -> api.CommonResponse
 	57,   // 1588: api.StoryListEventResponse.infos:type_name -> api.EventStoryInfo
 	406,  // 1589: api.StoryListEventResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1590: api.StoryReadEventResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1590: api.StoryReadEventResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1591: api.StoryReadEventResponse.commonResponse:type_name -> api.CommonResponse
 	67,   // 1592: api.StoryListExtraResponse.infos:type_name -> api.ExtraStoryPartInfo
 	406,  // 1593: api.StoryListExtraResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1594: api.StoryReadExtraResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1594: api.StoryReadExtraResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1595: api.StoryReadExtraResponse.commonResponse:type_name -> api.CommonResponse
-	1209, // 1596: api.StoryReadCharacterCompanyEnjoyStoryResponse.rewards:type_name -> ptransaction.RewardResult
+	1211, // 1596: api.StoryReadCharacterCompanyEnjoyStoryResponse.rewards:type_name -> ptransaction.RewardResult
 	406,  // 1597: api.StoryReadCharacterCompanyEnjoyStoryResponse.commonResponse:type_name -> api.CommonResponse
-	1136, // 1598: api.SystemCheckResponse.maintenanceInfo:type_name -> api.MaintenanceInfo
-	1137, // 1599: api.SystemCheckResponse.reviewInfo:type_name -> api.ReviewInfo
+	1138, // 1598: api.SystemCheckResponse.maintenanceInfo:type_name -> api.MaintenanceInfo
+	1139, // 1599: api.SystemCheckResponse.reviewInfo:type_name -> api.ReviewInfo
 	406,  // 1600: api.TelephoneReceiveResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1601: api.TelephoneFinishesResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1602: api.TelephoneCallHistoryResponse.commonResponse:type_name -> api.CommonResponse
-	1170, // 1603: api.TourTopResponse.tourInfo:type_name -> api.TourInfo
-	1171, // 1604: api.TourTopResponse.userTourInfo:type_name -> api.UserTourInfo
+	1172, // 1603: api.TourTopResponse.tourInfo:type_name -> api.TourInfo
+	1173, // 1604: api.TourTopResponse.userTourInfo:type_name -> api.UserTourInfo
 	41,   // 1605: api.TourTopResponse.dokanInfos:type_name -> api.DokanInfo
 	406,  // 1606: api.TourTopResponse.commonResponse:type_name -> api.CommonResponse
 	233,  // 1607: api.TourRankingResponse.rankingInfos:type_name -> api.TourRankingInfo
 	406,  // 1608: api.TourRankingResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1609: api.TourAreaTopResponse.areaInfo:type_name -> api.TourAreaInfo
+	1175, // 1609: api.TourAreaTopResponse.areaInfo:type_name -> api.TourAreaInfo
 	406,  // 1610: api.TourAreaTopResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1611: api.TourAreaActivityResponse.areaInfo:type_name -> api.TourAreaInfo
+	1175, // 1611: api.TourAreaActivityResponse.areaInfo:type_name -> api.TourAreaInfo
 	406,  // 1612: api.TourAreaActivityResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1613: api.TourAreaRefreshResponse.areaInfo:type_name -> api.TourAreaInfo
+	1175, // 1613: api.TourAreaRefreshResponse.areaInfo:type_name -> api.TourAreaInfo
 	406,  // 1614: api.TourAreaRefreshResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1615: api.TourAreaScoutResponse.areaInfo:type_name -> api.TourAreaInfo
+	1175, // 1615: api.TourAreaScoutResponse.areaInfo:type_name -> api.TourAreaInfo
 	406,  // 1616: api.TourAreaScoutResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1617: api.TourAreaLiveResponse.areaInfo:type_name -> api.TourAreaInfo
-	1180, // 1618: api.TourAreaLiveResponse.liveInfo:type_name -> api.TourLiveInfo
-	1182, // 1619: api.TourAreaLiveResponse.resultInfo:type_name -> api.TourResultInfo
+	1175, // 1617: api.TourAreaLiveResponse.areaInfo:type_name -> api.TourAreaInfo
+	1182, // 1618: api.TourAreaLiveResponse.liveInfo:type_name -> api.TourLiveInfo
+	1184, // 1619: api.TourAreaLiveResponse.resultInfo:type_name -> api.TourResultInfo
 	406,  // 1620: api.TourAreaLiveResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1621: api.TourAreaLiveBonusResponse.areaInfo:type_name -> api.TourAreaInfo
+	1175, // 1621: api.TourAreaLiveBonusResponse.areaInfo:type_name -> api.TourAreaInfo
 	406,  // 1622: api.TourAreaLiveBonusResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1623: api.TourAreaPvpResponse.areaInfo:type_name -> api.TourAreaInfo
-	1180, // 1624: api.TourAreaPvpResponse.liveInfo:type_name -> api.TourLiveInfo
-	1182, // 1625: api.TourAreaPvpResponse.resultInfo:type_name -> api.TourResultInfo
+	1175, // 1623: api.TourAreaPvpResponse.areaInfo:type_name -> api.TourAreaInfo
+	1182, // 1624: api.TourAreaPvpResponse.liveInfo:type_name -> api.TourLiveInfo
+	1184, // 1625: api.TourAreaPvpResponse.resultInfo:type_name -> api.TourResultInfo
 	406,  // 1626: api.TourAreaPvpResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1627: api.TourAreaClearResponse.areaInfo:type_name -> api.TourAreaInfo
-	1181, // 1628: api.TourAreaClearResponse.areaClearInfo:type_name -> api.TourAreaClearInfo
-	1182, // 1629: api.TourAreaClearResponse.resultInfo:type_name -> api.TourResultInfo
+	1175, // 1627: api.TourAreaClearResponse.areaInfo:type_name -> api.TourAreaInfo
+	1183, // 1628: api.TourAreaClearResponse.areaClearInfo:type_name -> api.TourAreaClearInfo
+	1184, // 1629: api.TourAreaClearResponse.resultInfo:type_name -> api.TourResultInfo
 	406,  // 1630: api.TourAreaClearResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1631: api.TourAreaNextResponse.areaInfo:type_name -> api.TourAreaInfo
+	1175, // 1631: api.TourAreaNextResponse.areaInfo:type_name -> api.TourAreaInfo
 	406,  // 1632: api.TourAreaNextResponse.commonResponse:type_name -> api.CommonResponse
-	1173, // 1633: api.TourAreaRetireResponse.areaInfo:type_name -> api.TourAreaInfo
-	1182, // 1634: api.TourAreaRetireResponse.resultInfo:type_name -> api.TourResultInfo
+	1175, // 1633: api.TourAreaRetireResponse.areaInfo:type_name -> api.TourAreaInfo
+	1184, // 1634: api.TourAreaRetireResponse.resultInfo:type_name -> api.TourResultInfo
 	406,  // 1635: api.TourAreaRetireResponse.commonResponse:type_name -> api.CommonResponse
-	1172, // 1636: api.TourDeckSaveRequest.deckInfos:type_name -> api.TourDeckInfo
+	1174, // 1636: api.TourDeckSaveRequest.deckInfos:type_name -> api.TourDeckInfo
 	406,  // 1637: api.TourDeckSaveResponse.commonResponse:type_name -> api.CommonResponse
-	1354, // 1638: api.TourInfo.type:type_name -> penum.TourType
-	1355, // 1639: api.TourInfo.enemyType:type_name -> penum.TourEnemyType
+	1356, // 1638: api.TourInfo.type:type_name -> penum.TourType
+	1357, // 1639: api.TourInfo.enemyType:type_name -> penum.TourEnemyType
 	57,   // 1640: api.TourInfo.eventStoryInfo:type_name -> api.EventStoryInfo
 	56,   // 1641: api.TourInfo.eventMissionInfo:type_name -> api.EventMissionInfo
 	389,  // 1642: api.TourInfo.eventExchangeBoothInfo:type_name -> api.EventExchangeBoothInfo
 	381,  // 1643: api.TourInfo.noticeInfo:type_name -> api.NoticeInfo
 	234,  // 1644: api.TourInfo.tourRankingRewardInfos:type_name -> api.TourRankingRewardInfo
 	227,  // 1645: api.TourInfo.tourDifficultyInfos:type_name -> api.TourDifficultyInfo
-	1174, // 1646: api.TourAreaInfo.stepInfos:type_name -> api.TourStepInfo
-	1225, // 1647: api.TourAreaInfo.areaRewards:type_name -> ptransaction.Reward
+	1176, // 1646: api.TourAreaInfo.stepInfos:type_name -> api.TourStepInfo
+	1227, // 1647: api.TourAreaInfo.areaRewards:type_name -> ptransaction.Reward
 	232,  // 1648: api.TourAreaInfo.liveBonusInfos:type_name -> api.TourLiveBonusInfo
-	1178, // 1649: api.TourAreaInfo.cardInfos:type_name -> api.TourCardInfo
-	1179, // 1650: api.TourAreaInfo.scoutInfos:type_name -> api.TourScoutInfo
-	1172, // 1651: api.TourAreaInfo.deckInfos:type_name -> api.TourDeckInfo
-	1354, // 1652: api.TourAreaInfo.tourType:type_name -> penum.TourType
-	1356, // 1653: api.TourAreaInfo.tourAreaType:type_name -> penum.TourAreaType
-	1175, // 1654: api.TourStepInfo.positionInfos:type_name -> api.TourPositionInfo
-	1357, // 1655: api.TourPositionInfo.type:type_name -> penum.TourStepType
+	1180, // 1649: api.TourAreaInfo.cardInfos:type_name -> api.TourCardInfo
+	1181, // 1650: api.TourAreaInfo.scoutInfos:type_name -> api.TourScoutInfo
+	1174, // 1651: api.TourAreaInfo.deckInfos:type_name -> api.TourDeckInfo
+	1356, // 1652: api.TourAreaInfo.tourType:type_name -> penum.TourType
+	1358, // 1653: api.TourAreaInfo.tourAreaType:type_name -> penum.TourAreaType
+	1177, // 1654: api.TourStepInfo.positionInfos:type_name -> api.TourPositionInfo
+	1359, // 1655: api.TourPositionInfo.type:type_name -> penum.TourStepType
 	228,  // 1656: api.TourPositionInfo.activityInfo:type_name -> api.TourEffectActivity
 	231,  // 1657: api.TourPositionInfo.refreshInfo:type_name -> api.TourEffectRefresh
-	1176, // 1658: api.TourPositionInfo.scoutInfo:type_name -> api.TourEffectScout
+	1178, // 1658: api.TourPositionInfo.scoutInfo:type_name -> api.TourEffectScout
 	229,  // 1659: api.TourPositionInfo.liveInfo:type_name -> api.TourEffectLive
 	230,  // 1660: api.TourPositionInfo.pvpInfo:type_name -> api.TourEffectPvp
 	232,  // 1661: api.TourPositionInfo.liveBonusInfos:type_name -> api.TourLiveBonusInfo
-	1179, // 1662: api.TourEffectScout.scoutInfos:type_name -> api.TourScoutInfo
+	1181, // 1662: api.TourEffectScout.scoutInfos:type_name -> api.TourScoutInfo
 	124,  // 1663: api.TourOpponentInfo.cardInfos:type_name -> api.LiveBattleCardInfo
 	360,  // 1664: api.TourLiveInfo.result:type_name -> api.LiveResult
-	1225, // 1665: api.TourLiveInfo.rewards:type_name -> ptransaction.Reward
-	1205, // 1666: api.TourLiveInfo.rankType:type_name -> penum.ResultRankType
+	1227, // 1665: api.TourLiveInfo.rewards:type_name -> ptransaction.Reward
+	1207, // 1666: api.TourLiveInfo.rankType:type_name -> penum.ResultRankType
 	377,  // 1667: api.TourLiveInfo.rankPatterns:type_name -> api.QuestRankPattern
-	1225, // 1668: api.TourAreaClearInfo.areaRewards:type_name -> ptransaction.Reward
-	1225, // 1669: api.TourAreaClearInfo.firstClearRewards:type_name -> ptransaction.Reward
+	1227, // 1668: api.TourAreaClearInfo.areaRewards:type_name -> ptransaction.Reward
+	1227, // 1669: api.TourAreaClearInfo.firstClearRewards:type_name -> ptransaction.Reward
 	406,  // 1670: api.TutorialInitResponse.commonResponse:type_name -> api.CommonResponse
-	1358, // 1671: api.TutorialProgressRequest.type:type_name -> penum.TutorialType
+	1360, // 1671: api.TutorialProgressRequest.type:type_name -> penum.TutorialType
 	406,  // 1672: api.TutorialProgressResponse.commonResponse:type_name -> api.CommonResponse
 	360,  // 1673: api.TutorialStartQuestResponse.result:type_name -> api.LiveResult
 	377,  // 1674: api.TutorialStartQuestResponse.rankPatterns:type_name -> api.QuestRankPattern
 	406,  // 1675: api.TutorialStartQuestResponse.commonResponse:type_name -> api.CommonResponse
 	70,   // 1676: api.TutorialActivityStartFanEventResponse.progress:type_name -> api.FanEventProgress
 	406,  // 1677: api.TutorialActivityStartFanEventResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1678: api.TutorialActivityReceivePromotionRewardResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 1678: api.TutorialActivityReceivePromotionRewardResponse.rewards:type_name -> ptransaction.Reward
 	384,  // 1679: api.TutorialActivityReceivePromotionRewardResponse.activityLevelProgress:type_name -> api.ActivityLevelProgress
 	406,  // 1680: api.TutorialActivityReceivePromotionRewardResponse.commonResponse:type_name -> api.CommonResponse
-	1225, // 1681: api.TutorialActivityReceiveLessonRewardResponse.rewards:type_name -> ptransaction.Reward
+	1227, // 1681: api.TutorialActivityReceiveLessonRewardResponse.rewards:type_name -> ptransaction.Reward
 	406,  // 1682: api.TutorialActivityReceiveLessonRewardResponse.commonResponse:type_name -> api.CommonResponse
-	1204, // 1683: api.TutorialPhotoCreateShootingResponse.photo:type_name -> ptransaction.UserPhoto
+	1206, // 1683: api.TutorialPhotoCreateShootingResponse.photo:type_name -> ptransaction.UserPhoto
 	406,  // 1684: api.TutorialPhotoCreateShootingResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1685: api.TutorialSkipResponse.commonResponse:type_name -> api.CommonResponse
-	1261, // 1686: api.UserGetResponse.user:type_name -> ptransaction.User
-	1262, // 1687: api.UserGetResponse.items:type_name -> ptransaction.UserItem
-	1263, // 1688: api.UserGetResponse.cards:type_name -> ptransaction.UserCard
-	1247, // 1689: api.UserGetResponse.characters:type_name -> ptransaction.UserCharacter
-	1264, // 1690: api.UserGetResponse.costumes:type_name -> ptransaction.UserCostume
-	1265, // 1691: api.UserGetResponse.accessories:type_name -> ptransaction.UserAccessory
-	1204, // 1692: api.UserGetResponse.photos:type_name -> ptransaction.UserPhoto
-	1266, // 1693: api.UserGetResponse.decks:type_name -> ptransaction.UserDeck
-	1210, // 1694: api.UserGetResponse.deckPositions:type_name -> ptransaction.UserDeckPosition
-	1267, // 1695: api.UserGetResponse.stories:type_name -> ptransaction.UserStory
-	1268, // 1696: api.UserGetResponse.points:type_name -> ptransaction.UserPoint
-	1269, // 1697: api.UserGetResponse.staffs:type_name -> ptransaction.UserStaff
-	1270, // 1698: api.UserGetResponse.messages:type_name -> ptransaction.UserMessage
-	1271, // 1699: api.UserGetResponse.telephones:type_name -> ptransaction.UserTelephone
-	1218, // 1700: api.UserGetResponse.missions:type_name -> ptransaction.UserMission
-	1272, // 1701: api.UserGetResponse.profile:type_name -> ptransaction.UserProfile
-	1273, // 1702: api.UserGetResponse.emblems:type_name -> ptransaction.UserEmblem
-	1274, // 1703: api.UserGetResponse.characterMusics:type_name -> ptransaction.UserCharacterMusic
-	1275, // 1704: api.UserGetResponse.balance:type_name -> ptransaction.UserBalance
-	1276, // 1705: api.UserGetResponse.totalCount:type_name -> ptransaction.UserTotalCount
-	1277, // 1706: api.UserGetResponse.areas:type_name -> ptransaction.UserArea
-	1278, // 1707: api.UserGetResponse.quests:type_name -> ptransaction.UserQuest
-	1279, // 1708: api.UserGetResponse.gachaButtons:type_name -> ptransaction.UserGachaButton
-	1280, // 1709: api.UserGetResponse.homeTalks:type_name -> ptransaction.UserHomeTalk
-	1281, // 1710: api.UserGetResponse.photoReport:type_name -> ptransaction.UserPhotoReport
-	1282, // 1711: api.UserGetResponse.cardSupports:type_name -> ptransaction.UserCardSupport
-	1283, // 1712: api.UserGetResponse.messageSchedules:type_name -> ptransaction.UserMessageSchedule
-	1284, // 1713: api.UserGetResponse.notifications:type_name -> ptransaction.UserNotification
-	1285, // 1714: api.UserGetResponse.hierarchy:type_name -> ptransaction.UserHierarchy
-	1286, // 1715: api.UserGetResponse.tutorials:type_name -> ptransaction.UserTutorial
-	1287, // 1716: api.UserGetResponse.homePositions:type_name -> ptransaction.UserHomePosition
-	1288, // 1717: api.UserGetResponse.musics:type_name -> ptransaction.UserMusic
-	1289, // 1718: api.UserGetResponse.decorations:type_name -> ptransaction.UserDecoration
-	1290, // 1719: api.UserGetResponse.photoRecipes:type_name -> ptransaction.UserPhotoRecipe
-	1291, // 1720: api.UserGetResponse.buddy:type_name -> ptransaction.UserBuddy
-	1292, // 1721: api.UserGetResponse.invite:type_name -> ptransaction.UserInvite
-	1293, // 1722: api.UserGetResponse.hairs:type_name -> ptransaction.UserHair
-	1294, // 1723: api.UserGetResponse.activityFanEventProgress:type_name -> ptransaction.UserActivityFanEventProgress
-	1295, // 1724: api.UserGetResponse.loves:type_name -> ptransaction.UserLove
-	1296, // 1725: api.UserGetResponse.leagueDeckPositions:type_name -> ptransaction.UserLeagueDeckPosition
-	1297, // 1726: api.UserGetResponse.duties:type_name -> ptransaction.UserDuty
-	1298, // 1727: api.UserGetResponse.dutyPoints:type_name -> ptransaction.UserDutyPoint
-	1299, // 1728: api.UserGetResponse.company:type_name -> ptransaction.UserCompany
-	1300, // 1729: api.UserGetResponse.showcases:type_name -> ptransaction.UserShowcase
-	1301, // 1730: api.UserGetResponse.showcaseLike:type_name -> ptransaction.UserShowcaseLike
-	1302, // 1731: api.UserGetResponse.showcaseMusics:type_name -> ptransaction.UserShowcaseMusic
-	1303, // 1732: api.UserGetResponse.showcaseToys:type_name -> ptransaction.UserShowcaseToy
-	1304, // 1733: api.UserGetResponse.showcaseMysets:type_name -> ptransaction.UserShowcaseMyset
-	1305, // 1734: api.UserGetResponse.tourAreas:type_name -> ptransaction.UserTourArea
-	1306, // 1735: api.UserGetResponse.photoPoses:type_name -> ptransaction.UserPhotoPose
-	1307, // 1736: api.UserGetResponse.staffTrainingReset:type_name -> ptransaction.UserStaffTrainingReset
-	1308, // 1737: api.UserGetResponse.excursionGazeReactions:type_name -> ptransaction.UserExcursionGazeReaction
-	1246, // 1738: api.UserGetResponse.userPublic:type_name -> ptransaction.UserPublic
+	1263, // 1686: api.UserGetResponse.user:type_name -> ptransaction.User
+	1264, // 1687: api.UserGetResponse.items:type_name -> ptransaction.UserItem
+	1265, // 1688: api.UserGetResponse.cards:type_name -> ptransaction.UserCard
+	1249, // 1689: api.UserGetResponse.characters:type_name -> ptransaction.UserCharacter
+	1266, // 1690: api.UserGetResponse.costumes:type_name -> ptransaction.UserCostume
+	1267, // 1691: api.UserGetResponse.accessories:type_name -> ptransaction.UserAccessory
+	1206, // 1692: api.UserGetResponse.photos:type_name -> ptransaction.UserPhoto
+	1268, // 1693: api.UserGetResponse.decks:type_name -> ptransaction.UserDeck
+	1212, // 1694: api.UserGetResponse.deckPositions:type_name -> ptransaction.UserDeckPosition
+	1269, // 1695: api.UserGetResponse.stories:type_name -> ptransaction.UserStory
+	1270, // 1696: api.UserGetResponse.points:type_name -> ptransaction.UserPoint
+	1271, // 1697: api.UserGetResponse.staffs:type_name -> ptransaction.UserStaff
+	1272, // 1698: api.UserGetResponse.messages:type_name -> ptransaction.UserMessage
+	1273, // 1699: api.UserGetResponse.telephones:type_name -> ptransaction.UserTelephone
+	1220, // 1700: api.UserGetResponse.missions:type_name -> ptransaction.UserMission
+	1274, // 1701: api.UserGetResponse.profile:type_name -> ptransaction.UserProfile
+	1275, // 1702: api.UserGetResponse.emblems:type_name -> ptransaction.UserEmblem
+	1276, // 1703: api.UserGetResponse.characterMusics:type_name -> ptransaction.UserCharacterMusic
+	1277, // 1704: api.UserGetResponse.balance:type_name -> ptransaction.UserBalance
+	1278, // 1705: api.UserGetResponse.totalCount:type_name -> ptransaction.UserTotalCount
+	1279, // 1706: api.UserGetResponse.areas:type_name -> ptransaction.UserArea
+	1280, // 1707: api.UserGetResponse.quests:type_name -> ptransaction.UserQuest
+	1281, // 1708: api.UserGetResponse.gachaButtons:type_name -> ptransaction.UserGachaButton
+	1282, // 1709: api.UserGetResponse.homeTalks:type_name -> ptransaction.UserHomeTalk
+	1283, // 1710: api.UserGetResponse.photoReport:type_name -> ptransaction.UserPhotoReport
+	1284, // 1711: api.UserGetResponse.cardSupports:type_name -> ptransaction.UserCardSupport
+	1285, // 1712: api.UserGetResponse.messageSchedules:type_name -> ptransaction.UserMessageSchedule
+	1286, // 1713: api.UserGetResponse.notifications:type_name -> ptransaction.UserNotification
+	1287, // 1714: api.UserGetResponse.hierarchy:type_name -> ptransaction.UserHierarchy
+	1288, // 1715: api.UserGetResponse.tutorials:type_name -> ptransaction.UserTutorial
+	1289, // 1716: api.UserGetResponse.homePositions:type_name -> ptransaction.UserHomePosition
+	1290, // 1717: api.UserGetResponse.musics:type_name -> ptransaction.UserMusic
+	1291, // 1718: api.UserGetResponse.decorations:type_name -> ptransaction.UserDecoration
+	1292, // 1719: api.UserGetResponse.photoRecipes:type_name -> ptransaction.UserPhotoRecipe
+	1293, // 1720: api.UserGetResponse.buddy:type_name -> ptransaction.UserBuddy
+	1294, // 1721: api.UserGetResponse.invite:type_name -> ptransaction.UserInvite
+	1295, // 1722: api.UserGetResponse.hairs:type_name -> ptransaction.UserHair
+	1296, // 1723: api.UserGetResponse.activityFanEventProgress:type_name -> ptransaction.UserActivityFanEventProgress
+	1297, // 1724: api.UserGetResponse.loves:type_name -> ptransaction.UserLove
+	1298, // 1725: api.UserGetResponse.leagueDeckPositions:type_name -> ptransaction.UserLeagueDeckPosition
+	1299, // 1726: api.UserGetResponse.duties:type_name -> ptransaction.UserDuty
+	1300, // 1727: api.UserGetResponse.dutyPoints:type_name -> ptransaction.UserDutyPoint
+	1301, // 1728: api.UserGetResponse.company:type_name -> ptransaction.UserCompany
+	1302, // 1729: api.UserGetResponse.showcases:type_name -> ptransaction.UserShowcase
+	1303, // 1730: api.UserGetResponse.showcaseLike:type_name -> ptransaction.UserShowcaseLike
+	1304, // 1731: api.UserGetResponse.showcaseMusics:type_name -> ptransaction.UserShowcaseMusic
+	1305, // 1732: api.UserGetResponse.showcaseToys:type_name -> ptransaction.UserShowcaseToy
+	1306, // 1733: api.UserGetResponse.showcaseMysets:type_name -> ptransaction.UserShowcaseMyset
+	1307, // 1734: api.UserGetResponse.tourAreas:type_name -> ptransaction.UserTourArea
+	1308, // 1735: api.UserGetResponse.photoPoses:type_name -> ptransaction.UserPhotoPose
+	1309, // 1736: api.UserGetResponse.staffTrainingReset:type_name -> ptransaction.UserStaffTrainingReset
+	1310, // 1737: api.UserGetResponse.excursionGazeReactions:type_name -> ptransaction.UserExcursionGazeReaction
+	1248, // 1738: api.UserGetResponse.userPublic:type_name -> ptransaction.UserPublic
 	406,  // 1739: api.UserUpdateResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1740: api.UserProvideExternalRewardResponse.commonResponse:type_name -> api.CommonResponse
 	406,  // 1741: api.WarningSetDisplayedResponse.commonResponse:type_name -> api.CommonResponse
@@ -92736,29 +92862,29 @@ var file_papi_proto_depIdxs = []int32{
 	238,  // 1743: api.Accessory.LimitBreak:input_type -> api.AccessoryLimitBreakRequest
 	240,  // 1744: api.Accessory.Sell:input_type -> api.AccessorySellRequest
 	242,  // 1745: api.Activity.StartFanEvent:input_type -> api.ActivityStartFanEventRequest
-	1202, // 1746: api.Activity.LoadFanEvent:input_type -> api.Empty
+	1204, // 1746: api.Activity.LoadFanEvent:input_type -> api.Empty
 	245,  // 1747: api.Activity.FetchFanEventSteps:input_type -> api.ActivityFetchFanEventStepsRequest
 	247,  // 1748: api.Activity.SaveFanEvent:input_type -> api.ActivitySaveFanEventRequest
-	1202, // 1749: api.Activity.FinishFanEvent:input_type -> api.Empty
+	1204, // 1749: api.Activity.FinishFanEvent:input_type -> api.Empty
 	250,  // 1750: api.Activity.GetFanEventRanking:input_type -> api.ActivityGetFanEventRankingRequest
 	252,  // 1751: api.Activity.StartPromotion:input_type -> api.ActivityStartPromotionRequest
-	1202, // 1752: api.Activity.LoadPromotion:input_type -> api.Empty
+	1204, // 1752: api.Activity.LoadPromotion:input_type -> api.Empty
 	255,  // 1753: api.Activity.UsePromotionItem:input_type -> api.ActivityUsePromotionItemRequest
-	1202, // 1754: api.Activity.ReceivePromotionReward:input_type -> api.Empty
+	1204, // 1754: api.Activity.ReceivePromotionReward:input_type -> api.Empty
 	258,  // 1755: api.Activity.FetchPromotionSteps:input_type -> api.ActivityFetchPromotionStepsRequest
-	1202, // 1756: api.Activity.FinishPromotion:input_type -> api.Empty
+	1204, // 1756: api.Activity.FinishPromotion:input_type -> api.Empty
 	261,  // 1757: api.Activity.StartRefresh:input_type -> api.ActivityStartRefreshRequest
-	1202, // 1758: api.Activity.LoadRefresh:input_type -> api.Empty
+	1204, // 1758: api.Activity.LoadRefresh:input_type -> api.Empty
 	264,  // 1759: api.Activity.UseRefreshItem:input_type -> api.ActivityUseRefreshItemRequest
-	1202, // 1760: api.Activity.FinishRefresh:input_type -> api.Empty
-	1202, // 1761: api.Activity.ReceiveLessonReward:input_type -> api.Empty
+	1204, // 1760: api.Activity.FinishRefresh:input_type -> api.Empty
+	1204, // 1761: api.Activity.ReceiveLessonReward:input_type -> api.Empty
 	268,  // 1762: api.Activity.PromoteLesson:input_type -> api.ActivityPromoteLessonRequest
 	277,  // 1763: api.Advertisement.Start:input_type -> api.AdvertisementStartRequest
 	279,  // 1764: api.Advertisement.End:input_type -> api.AdvertisementEndRequest
 	281,  // 1765: api.Anniversary.OutputTransitionLog:input_type -> api.AnniversaryOutputTransitionLogRequest
 	283,  // 1766: api.Auth.Create:input_type -> api.AuthCreateRequest
 	285,  // 1767: api.Auth.Login:input_type -> api.AuthLoginRequest
-	1202, // 1768: api.Auth.Delete:input_type -> api.Empty
+	1204, // 1768: api.Auth.Delete:input_type -> api.Empty
 	288,  // 1769: api.Auth.Recreate:input_type -> api.AuthRecreateRequest
 	290,  // 1770: api.Backside.Top:input_type -> api.BacksideTopRequest
 	292,  // 1771: api.Backside.Ranking:input_type -> api.BacksideRankingRequest
@@ -92769,11 +92895,11 @@ var file_papi_proto_depIdxs = []int32{
 	302,  // 1776: api.Backside.StageReset:input_type -> api.BacksideStageResetRequest
 	304,  // 1777: api.Backside.StageSurpriseFinish:input_type -> api.BacksideStageSurpriseFinishRequest
 	306,  // 1778: api.Backside.StageDeckPositionChange:input_type -> api.BacksideStageDeckPositionChangeRequest
-	1202, // 1779: api.Birthday.Top:input_type -> api.Empty
+	1204, // 1779: api.Birthday.Top:input_type -> api.Empty
 	330,  // 1780: api.Birthday.SetWatched:input_type -> api.BirthdaySetWatchedRequest
-	1202, // 1781: api.Birthday.ReceiveReward:input_type -> api.Empty
+	1204, // 1781: api.Birthday.ReceiveReward:input_type -> api.Empty
 	333,  // 1782: api.Birthday.OutputWatchedLog:input_type -> api.BirthdayOutputWatchedLogRequest
-	1202, // 1783: api.Birthday.SetWatchedRemindInfo:input_type -> api.Empty
+	1204, // 1783: api.Birthday.SetWatchedRemindInfo:input_type -> api.Empty
 	336,  // 1784: api.Card.Enhance:input_type -> api.CardEnhanceRequest
 	338,  // 1785: api.Card.LimitBreak:input_type -> api.CardLimitBreakRequest
 	340,  // 1786: api.Card.SkillEnhance:input_type -> api.CardSkillEnhanceRequest
@@ -92786,7 +92912,7 @@ var file_papi_proto_depIdxs = []int32{
 	354,  // 1793: api.Card.RankUp:input_type -> api.CardRankUpRequest
 	356,  // 1794: api.Card.UpdateDisplayType:input_type -> api.CardUpdateDisplayTypeRequest
 	409,  // 1795: api.Company.Top:input_type -> api.CompanyTopRequest
-	1202, // 1796: api.Company.ListRanking:input_type -> api.Empty
+	1204, // 1796: api.Company.ListRanking:input_type -> api.Empty
 	411,  // 1797: api.Company.ReceiveGradeRewards:input_type -> api.CompanyReceiveGradeRewardsRequest
 	413,  // 1798: api.Company.BulkReceiveMission:input_type -> api.CompanyBulkReceiveMissionRequest
 	415,  // 1799: api.Company.EnjoyCharacterTop:input_type -> api.CompanyEnjoyCharacterTopRequest
@@ -92794,7 +92920,7 @@ var file_papi_proto_depIdxs = []int32{
 	419,  // 1801: api.Company.ReceiveEnjoyCharacterLevelRewards:input_type -> api.CompanyReceiveEnjoyCharacterLevelRewardsRequest
 	421,  // 1802: api.Company.UseEnjoyObtainPointItem:input_type -> api.CompanyUseObtainEnjoyPointItemRequest
 	423,  // 1803: api.Company.BulkReceiveEnjoy:input_type -> api.CompanyBulkReceiveEnjoyRequest
-	1202, // 1804: api.Company.BulkReceiveEnjoyCharacterLevelRewards:input_type -> api.Empty
+	1204, // 1804: api.Company.BulkReceiveEnjoyCharacterLevelRewards:input_type -> api.Empty
 	426,  // 1805: api.Company.ReceiveTrustLevelRewards:input_type -> api.CompanyReceiveTrustLevelRewardsRequest
 	430,  // 1806: api.Costume.SetCostume:input_type -> api.CostumeSetRequest
 	432,  // 1807: api.Costume.SetLiveCostume:input_type -> api.CostumeLiveSetRequest
@@ -92802,30 +92928,30 @@ var file_papi_proto_depIdxs = []int32{
 	436,  // 1809: api.Costume.CheckBulk:input_type -> api.CostumeCheckBulkRequest
 	438,  // 1810: api.Deck.Save:input_type -> api.DeckSaveRequest
 	440,  // 1811: api.Deck.Delete:input_type -> api.DeckDeleteRequest
-	1202, // 1812: api.Deck.BuddyList:input_type -> api.Empty
-	1202, // 1813: api.Diary.GetInfos:input_type -> api.Empty
+	1204, // 1812: api.Deck.BuddyList:input_type -> api.Empty
+	1204, // 1813: api.Diary.GetInfos:input_type -> api.Empty
 	445,  // 1814: api.Diary.Read:input_type -> api.DiaryReadRequest
-	1202, // 1815: api.Dice.Top:input_type -> api.Empty
-	1202, // 1816: api.Dice.MovePanel:input_type -> api.Empty
+	1204, // 1815: api.Dice.Top:input_type -> api.Empty
+	1204, // 1816: api.Dice.MovePanel:input_type -> api.Empty
 	455,  // 1817: api.Dice.UseItem:input_type -> api.DiceUseItemRequest
 	464,  // 1818: api.Dice.DiscardItem:input_type -> api.DiceDiscardItemRequest
 	466,  // 1819: api.Dice.PurchaseItem:input_type -> api.DicePurchaseItemRequest
 	469,  // 1820: api.Dice.SellItem:input_type -> api.DiceSellItemRequest
-	1202, // 1821: api.Dice.FinishShopPanel:input_type -> api.Empty
+	1204, // 1821: api.Dice.FinishShopPanel:input_type -> api.Empty
 	472,  // 1822: api.Dice.FinishStoryPanel:input_type -> api.DiceFinishStoryPanelRequest
 	474,  // 1823: api.Dice.UseStaminaRecoveryItem:input_type -> api.DiceUseStaminaRecoveryItemRequest
 	480,  // 1824: api.Dice.ListDeck:input_type -> api.DiceListDeckRequest
 	476,  // 1825: api.Dice.StartQuest:input_type -> api.DiceStartQuestRequest
 	478,  // 1826: api.Dice.StartGoalQuest:input_type -> api.DiceStartGoalQuestRequest
 	482,  // 1827: api.Dice.ChooseLiveBonus:input_type -> api.DiceChooseLiveBonusRequest
-	1202, // 1828: api.Dice.ListRanking:input_type -> api.Empty
+	1204, // 1828: api.Dice.ListRanking:input_type -> api.Empty
 	485,  // 1829: api.Dice.SaveDeck:input_type -> api.DiceSaveDeckRequest
-	1202, // 1830: api.Division.List:input_type -> api.Empty
+	1204, // 1830: api.Division.List:input_type -> api.Empty
 	488,  // 1831: api.Division.Move:input_type -> api.DivisionMoveRequest
-	1202, // 1832: api.Dokan.List:input_type -> api.Empty
+	1204, // 1832: api.Dokan.List:input_type -> api.Empty
 	491,  // 1833: api.Dokan.SetWatched:input_type -> api.DokanSetWatchedRequest
 	493,  // 1834: api.Dokan.OutputWatchedLog:input_type -> api.DokanOutputWatchedLogRequest
-	1202, // 1835: api.Dream.Top:input_type -> api.Empty
+	1204, // 1835: api.Dream.Top:input_type -> api.Empty
 	498,  // 1836: api.Dream.ListMaterialPhoto:input_type -> api.DreamListMaterialPhotoRequest
 	501,  // 1837: api.Dream.ListQuest:input_type -> api.DreamListQuestRequest
 	503,  // 1838: api.Dream.GenerateArea:input_type -> api.DreamGenerateAreaRequest
@@ -92835,23 +92961,23 @@ var file_papi_proto_depIdxs = []int32{
 	511,  // 1842: api.Duty.Top:input_type -> api.DutyTopRequest
 	512,  // 1843: api.Duty.ExchangeReward:input_type -> api.DutyExchangeRewardRequest
 	514,  // 1844: api.Duty.ReceiveTotalObtainReward:input_type -> api.DutyReceiveTotalObtainRewardRequest
-	1202, // 1845: api.Exchange.List:input_type -> api.Empty
+	1204, // 1845: api.Exchange.List:input_type -> api.Empty
 	518,  // 1846: api.Exchange.Execute:input_type -> api.ExchangeExecuteRequest
 	520,  // 1847: api.Exchange.TryOn:input_type -> api.ExchangeTryOnRequest
 	522,  // 1848: api.Excursion.List:input_type -> api.ExcursionListRequest
 	523,  // 1849: api.Excursion.Start:input_type -> api.ExcursionStartRequest
 	525,  // 1850: api.Excursion.SetWatchedGazeReaction:input_type -> api.ExcursionSetWatchedGazeReactionRequest
 	527,  // 1851: api.Excursion.Finish:input_type -> api.ExcursionFinishRequest
-	1202, // 1852: api.Exercise.Top:input_type -> api.Empty
+	1204, // 1852: api.Exercise.Top:input_type -> api.Empty
 	530,  // 1853: api.Exercise.SaveDeck:input_type -> api.ExerciseSaveDeckRequest
 	532,  // 1854: api.Exercise.Start:input_type -> api.ExerciseStartRequest
 	533,  // 1855: api.Exercise.ListAsset:input_type -> api.ExerciseListAssetRequest
-	1202, // 1856: api.FishHeaven.Top:input_type -> api.Empty
-	1202, // 1857: api.FishHeaven.ClearMiniGameTutorial:input_type -> api.Empty
-	1202, // 1858: api.FishHeaven.StartMiniGame:input_type -> api.Empty
+	1204, // 1856: api.FishHeaven.Top:input_type -> api.Empty
+	1204, // 1857: api.FishHeaven.ClearMiniGameTutorial:input_type -> api.Empty
+	1204, // 1858: api.FishHeaven.StartMiniGame:input_type -> api.Empty
 	537,  // 1859: api.FishHeaven.FinishMiniGame:input_type -> api.FishHeavenFinishMiniGameRequest
-	1202, // 1860: api.FishHeaven.ListRanking:input_type -> api.Empty
-	1202, // 1861: api.Forum.ListThread:input_type -> api.Empty
+	1204, // 1860: api.FishHeaven.ListRanking:input_type -> api.Empty
+	1204, // 1861: api.Forum.ListThread:input_type -> api.Empty
 	541,  // 1862: api.Forum.ListThreadReply:input_type -> api.ForumListThreadReplyRequest
 	542,  // 1863: api.Forum.CreateThread:input_type -> api.ForumCreateThreadRequest
 	543,  // 1864: api.Forum.SendThreadReply:input_type -> api.ForumSendThreadReplyRequest
@@ -92860,17 +92986,17 @@ var file_papi_proto_depIdxs = []int32{
 	546,  // 1867: api.Forum.BookmarkThread:input_type -> api.ForumBookmarkThreadRequest
 	547,  // 1868: api.Forum.UnbookmarkThread:input_type -> api.ForumUnbookmarkThreadRequest
 	548,  // 1869: api.Forum.BlockUser:input_type -> api.ForumBlockUserRequest
-	1202, // 1870: api.Friend.List:input_type -> api.Empty
+	1204, // 1870: api.Friend.List:input_type -> api.Empty
 	561,  // 1871: api.Friend.Delete:input_type -> api.FriendDeleteRequest
 	563,  // 1872: api.Friend.Apply:input_type -> api.FriendApplyRequest
 	565,  // 1873: api.Friend.Approve:input_type -> api.FriendApproveRequest
 	567,  // 1874: api.Friend.Cancel:input_type -> api.FriendCancelRequest
-	1202, // 1875: api.Friend.CancelAll:input_type -> api.Empty
+	1204, // 1875: api.Friend.CancelAll:input_type -> api.Empty
 	570,  // 1876: api.Friend.Reject:input_type -> api.FriendRejectRequest
-	1202, // 1877: api.Friend.ListApplying:input_type -> api.Empty
-	1202, // 1878: api.Friend.ListApplied:input_type -> api.Empty
-	1202, // 1879: api.Friend.Search:input_type -> api.Empty
-	1202, // 1880: api.Gacha.List:input_type -> api.Empty
+	1204, // 1877: api.Friend.ListApplying:input_type -> api.Empty
+	1204, // 1878: api.Friend.ListApplied:input_type -> api.Empty
+	1204, // 1879: api.Friend.Search:input_type -> api.Empty
+	1204, // 1880: api.Gacha.List:input_type -> api.Empty
 	576,  // 1881: api.Gacha.Draw:input_type -> api.GachaDrawRequest
 	578,  // 1882: api.Gacha.Exchange:input_type -> api.GachaExchangeRequest
 	580,  // 1883: api.Gacha.Probability:input_type -> api.GachaProbabilityRequest
@@ -92879,45 +93005,45 @@ var file_papi_proto_depIdxs = []int32{
 	586,  // 1886: api.Gacha.ReceiveFreePremiumGachaTicket:input_type -> api.GachaReceiveFreePremiumGachaTicketRequest
 	593,  // 1887: api.Gift.List:input_type -> api.GiftListRequest
 	597,  // 1888: api.Gift.Receive:input_type -> api.GiftReceiveRequest
-	1202, // 1889: api.Gift.ListHistory:input_type -> api.Empty
+	1204, // 1889: api.Gift.ListHistory:input_type -> api.Empty
 	600,  // 1890: api.Gpp.ReceiveReward:input_type -> api.GppReceiveRewardRequest
-	1202, // 1891: api.Guild.List:input_type -> api.Empty
-	1202, // 1892: api.Guild.Top:input_type -> api.Empty
+	1204, // 1891: api.Guild.List:input_type -> api.Empty
+	1204, // 1892: api.Guild.Top:input_type -> api.Empty
 	606,  // 1893: api.Guild.Join:input_type -> api.GuildJoinRequest
-	1202, // 1894: api.Gvg.Top:input_type -> api.Empty
+	1204, // 1894: api.Gvg.Top:input_type -> api.Empty
 	611,  // 1895: api.Gvg.ListOpponent:input_type -> api.GvgListOpponentRequest
 	613,  // 1896: api.Gvg.ListRanking:input_type -> api.GvgListRankingRequest
 	615,  // 1897: api.Gvg.Start:input_type -> api.GvgStartRequest
 	617,  // 1898: api.Gvg.ListAsset:input_type -> api.GvgListAssetRequest
 	619,  // 1899: api.Hair.CheckHair:input_type -> api.HairCheckRequest
 	621,  // 1900: api.Health.Check:input_type -> api.HealthCheckRequest
-	1202, // 1901: api.Hierarchy.Top:input_type -> api.Empty
-	1202, // 1902: api.Hierarchy.ListRanking:input_type -> api.Empty
+	1204, // 1901: api.Hierarchy.Top:input_type -> api.Empty
+	1204, // 1902: api.Hierarchy.ListRanking:input_type -> api.Empty
 	623,  // 1903: api.Hierarchy.ReceiveRewards:input_type -> api.HierarchyRewardsReceiveRequest
 	624,  // 1904: api.Hierarchy.ReceiveDivisionRewards:input_type -> api.HierarchyDivisionRewardsReceiveRequest
 	629,  // 1905: api.Home.Enter:input_type -> api.HomeEnterRequest
 	634,  // 1906: api.Home.Login:input_type -> api.HomeLoginRequest
 	637,  // 1907: api.Home.ReadTalk:input_type -> api.HomeReadTalkRequest
-	1202, // 1908: api.Home.SetReview:input_type -> api.Empty
+	1204, // 1908: api.Home.SetReview:input_type -> api.Empty
 	640,  // 1909: api.Home.SetCharacterPosition:input_type -> api.HomeSetCharacterPositionRequest
-	1202, // 1910: api.Invite.Top:input_type -> api.Empty
+	1204, // 1910: api.Invite.Top:input_type -> api.Empty
 	671,  // 1911: api.Invite.ReceiveHostRewards:input_type -> api.InviteReceiveHostRewardsRequest
 	673,  // 1912: api.Invite.EnterCode:input_type -> api.InviteEnterCodeRequest
 	675,  // 1913: api.Item.Sell:input_type -> api.ItemSellRequest
 	677,  // 1914: api.Ladder.Top:input_type -> api.LadderTopRequest
 	679,  // 1915: api.Ladder.ReachPanel:input_type -> api.LadderPanelReachRequest
-	1202, // 1916: api.League.Top:input_type -> api.Empty
+	1204, // 1916: api.League.Top:input_type -> api.Empty
 	689,  // 1917: api.League.GetLiveResult:input_type -> api.LeagueGetLiveResultRequest
 	691,  // 1918: api.League.SaveDeck:input_type -> api.LeagueSaveDeckRequest
-	1202, // 1919: api.League.GetLastSeasonResult:input_type -> api.Empty
+	1204, // 1919: api.League.GetLastSeasonResult:input_type -> api.Empty
 	696,  // 1920: api.League.ListPointRanking:input_type -> api.LeagueListPointRankingRequest
 	698,  // 1921: api.League.ListCardHighestScoreRanking:input_type -> api.LeagueListCardHighestScoreRankingRequest
 	700,  // 1922: api.League.ListCardSkillRateRanking:input_type -> api.LeagueListCardSkillRateRankingRequest
 	702,  // 1923: api.League.ListCardMvpRanking:input_type -> api.LeagueListCardMvpRankingRequest
 	685,  // 1924: api.League.GetDailyDetail:input_type -> api.LeagueGetDailyDetailRequest
-	1202, // 1925: api.LoginBonus.List:input_type -> api.Empty
+	1204, // 1925: api.LoginBonus.List:input_type -> api.Empty
 	707,  // 1926: api.LoginBonus.Receive:input_type -> api.LoginBonusReceiveRequest
-	1202, // 1927: api.Love.Title:input_type -> api.Empty
+	1204, // 1927: api.Love.Title:input_type -> api.Empty
 	711,  // 1928: api.Love.TitleExtra:input_type -> api.LoveTitleExtraRequest
 	714,  // 1929: api.Love.Register:input_type -> api.LoveRegisterRequest
 	716,  // 1930: api.Love.Top:input_type -> api.LoveTopRequest
@@ -92955,21 +93081,21 @@ var file_papi_proto_depIdxs = []int32{
 	782,  // 1962: api.Marathon.UseRaidStaminaRecoveryItem:input_type -> api.MarathonUseRaidStaminaRecoveryItemRequest
 	784,  // 1963: api.Marathon.ListRaidDeck:input_type -> api.MarathonListRaidDeckRequest
 	786,  // 1964: api.Marathon.SaveRaidDeck:input_type -> api.MarathonRaidDeckSaveRequest
-	1202, // 1965: api.Market.ListItem:input_type -> api.Empty
+	1204, // 1965: api.Market.ListItem:input_type -> api.Empty
 	797,  // 1966: api.Market.Reset:input_type -> api.MarketResetRequest
 	799,  // 1967: api.Market.Purchase:input_type -> api.MarketPurchaseRequest
-	1202, // 1968: api.Master.Get:input_type -> api.Empty
+	1204, // 1968: api.Master.Get:input_type -> api.Empty
 	803,  // 1969: api.Master.Rule:input_type -> api.MasterRuleRequest
 	805,  // 1970: api.Master.GetInquiryTemplate:input_type -> api.MasterGetInquiryTemplateRequest
 	807,  // 1971: api.Master.GetHelpCategory:input_type -> api.MasterGetHelpCategoryRequest
 	809,  // 1972: api.Master.GetVersion:input_type -> api.MasterGetVersionRequest
-	1202, // 1973: api.Message.ListGroup:input_type -> api.Empty
+	1204, // 1973: api.Message.ListGroup:input_type -> api.Empty
 	812,  // 1974: api.Message.Timeline:input_type -> api.MessageTimelineRequest
 	814,  // 1975: api.Message.Receive:input_type -> api.MessageReceiveRequest
 	816,  // 1976: api.Message.Save:input_type -> api.MessageSaveRequest
 	818,  // 1977: api.Message.Finish:input_type -> api.MessageFinishRequest
 	820,  // 1978: api.Message.SaveHistory:input_type -> api.MessageSaveHistoryRequest
-	1202, // 1979: api.Migration.List:input_type -> api.Empty
+	1204, // 1979: api.Migration.List:input_type -> api.Empty
 	823,  // 1980: api.Migration.Execute:input_type -> api.MigrationExecuteRequest
 	825,  // 1981: api.Migration.SetPassword:input_type -> api.MigrationSetPasswordRequest
 	827,  // 1982: api.Migration.MigratePassword:input_type -> api.MigrationMigratePasswordRequest
@@ -92981,14 +93107,14 @@ var file_papi_proto_depIdxs = []int32{
 	837,  // 1988: api.Migration.LinkTwitter:input_type -> api.MigrationLinkTwitterRequest
 	838,  // 1989: api.Migration.MigrateTwitter:input_type -> api.MigrationMigrateTwitterRequest
 	841,  // 1990: api.Migration.Unlink:input_type -> api.MigrationUnlinkRequest
-	1202, // 1991: api.Mission.List:input_type -> api.Empty
+	1204, // 1991: api.Mission.List:input_type -> api.Empty
 	844,  // 1992: api.Mission.Receive:input_type -> api.MissionReceiveRequest
 	846,  // 1993: api.Mission.URLTransition:input_type -> api.MissionURLTransitionRequest
 	848,  // 1994: api.Mission.Event:input_type -> api.MissionEventRequest
 	850,  // 1995: api.Mosaic.Top:input_type -> api.MosaicTopRequest
 	852,  // 1996: api.Mosaic.Exchange:input_type -> api.MosaicExchangeRequest
 	854,  // 1997: api.Mosaic.ReceiveTotalConsumptionReward:input_type -> api.MosaicReceiveTotalConsumptionRewardRequest
-	1202, // 1998: api.Notice.List:input_type -> api.Empty
+	1204, // 1998: api.Notice.List:input_type -> api.Empty
 	859,  // 1999: api.Notice.FetchList:input_type -> api.NoticeFetchRequest
 	861,  // 2000: api.Notice.Get:input_type -> api.NoticeGetRequest
 	916,  // 2001: api.PhotoContest.Top:input_type -> api.PhotoContestTopRequest
@@ -93004,12 +93130,12 @@ var file_papi_proto_depIdxs = []int32{
 	869,  // 2011: api.Photo.Reroll:input_type -> api.PhotoRerollRequest
 	871,  // 2012: api.Photo.Retouch:input_type -> api.PhotoRetouchRequest
 	873,  // 2013: api.Photo.Update:input_type -> api.PhotoUpdateRequest
-	1202, // 2014: api.Photo.Report:input_type -> api.Empty
+	1204, // 2014: api.Photo.Report:input_type -> api.Empty
 	876,  // 2015: api.Photo.GetImageURL:input_type -> api.PhotoGetImageUrlRequest
 	879,  // 2016: api.Photo.CheckShooting:input_type -> api.PhotoCheckShootingRequest
 	881,  // 2017: api.Photo.CreateShootings:input_type -> api.PhotoCreateShootingsRequest
-	1202, // 2018: api.Photo.ListShooting:input_type -> api.Empty
-	1202, // 2019: api.Photo.ExtendLimit:input_type -> api.Empty
+	1204, // 2018: api.Photo.ListShooting:input_type -> api.Empty
+	1204, // 2019: api.Photo.ExtendLimit:input_type -> api.Empty
 	885,  // 2020: api.Photo.SaleRecipe:input_type -> api.PhotoSaleRecipeRequest
 	887,  // 2021: api.Photo.ListSpecialShooting:input_type -> api.PhotoListSpecialShootingRequest
 	888,  // 2022: api.Photo.CheckSpecialShooting:input_type -> api.PhotoCheckSpecialShootingRequest
@@ -93024,10 +93150,10 @@ var file_papi_proto_depIdxs = []int32{
 	907,  // 2031: api.Photo.CreateExpressionShootings:input_type -> api.PhotoCreateExpressionShootingsRequest
 	911,  // 2032: api.Photo.CheckExcursionShooting:input_type -> api.PhotoCheckExcursionShootingRequest
 	913,  // 2033: api.Photo.CreateExcursionShootings:input_type -> api.PhotoCreateExcursionShootingsRequest
-	1202, // 2034: api.PhotoPanorama.List:input_type -> api.Empty
+	1204, // 2034: api.PhotoPanorama.List:input_type -> api.Empty
 	932,  // 2035: api.PhotoPanorama.CheckShooting:input_type -> api.PhotoPanoramaCheckShootingRequest
 	934,  // 2036: api.PhotoPanorama.CreateShootings:input_type -> api.PhotoPanoramaCreateShootingsRequest
-	1202, // 2037: api.Profile.Top:input_type -> api.Empty
+	1204, // 2037: api.Profile.Top:input_type -> api.Empty
 	936,  // 2038: api.Profile.FindUser:input_type -> api.ProfileFindUserRequest
 	937,  // 2039: api.Profile.UpdateName:input_type -> api.ProfileUpdateNameRequest
 	939,  // 2040: api.Profile.UpdateMessage:input_type -> api.ProfileUpdateMessageRequest
@@ -93036,28 +93162,28 @@ var file_papi_proto_depIdxs = []int32{
 	945,  // 2043: api.Profile.UpdateDecoration:input_type -> api.ProfileUpdateDecorationRequest
 	947,  // 2044: api.Profile.UpdateEmblem:input_type -> api.ProfileUpdateEmblemRequest
 	949,  // 2045: api.Profile.UpdateLayout:input_type -> api.ProfileUpdateLayoutRequest
-	1202, // 2046: api.Profile.ClearTwitterMission:input_type -> api.Empty
+	1204, // 2046: api.Profile.ClearTwitterMission:input_type -> api.Empty
 	952,  // 2047: api.Profile.UpdateBuddyCard:input_type -> api.ProfileUpdateBuddyCardRequest
 	954,  // 2048: api.Profile.UpdateBirthday:input_type -> api.ProfileUpdateBirthdayRequest
-	1202, // 2049: api.Pvp.Top:input_type -> api.Empty
+	1204, // 2049: api.Pvp.Top:input_type -> api.Empty
 	959,  // 2050: api.Pvp.ListOpponent:input_type -> api.PvpListOpponentRequest
 	961,  // 2051: api.Pvp.ListRanking:input_type -> api.PvpListRankingRequest
 	963,  // 2052: api.Pvp.Start:input_type -> api.PvpStartRequest
 	965,  // 2053: api.Pvp.ListAsset:input_type -> api.PvpListAssetRequest
-	1202, // 2054: api.Quest.Top:input_type -> api.Empty
-	1202, // 2055: api.Quest.ListMain:input_type -> api.Empty
-	1202, // 2056: api.Quest.ListDaily:input_type -> api.Empty
-	1202, // 2057: api.Quest.ListContest:input_type -> api.Empty
-	1202, // 2058: api.Quest.ListTower:input_type -> api.Empty
+	1204, // 2054: api.Quest.Top:input_type -> api.Empty
+	1204, // 2055: api.Quest.ListMain:input_type -> api.Empty
+	1204, // 2056: api.Quest.ListDaily:input_type -> api.Empty
+	1204, // 2057: api.Quest.ListContest:input_type -> api.Empty
+	1204, // 2058: api.Quest.ListTower:input_type -> api.Empty
 	971,  // 2059: api.Quest.Start:input_type -> api.QuestStartRequest
-	1202, // 2060: api.Quest.StartBulkDaily:input_type -> api.Empty
+	1204, // 2060: api.Quest.StartBulkDaily:input_type -> api.Empty
 	973,  // 2061: api.Quest.ListTowerRanking:input_type -> api.QuestListTowerRankingRequest
 	974,  // 2062: api.Quest.ListContestRanking:input_type -> api.QuestListContestRankingRequest
 	976,  // 2063: api.Quest.ListLatestClear:input_type -> api.QuestListLatestClearRequest
 	978,  // 2064: api.Quest.ListAsset:input_type -> api.QuestListAssetRequest
 	980,  // 2065: api.Quest.GetLatestClearLiveResult:input_type -> api.QuestGetLatestClearLiveResultRequest
 	982,  // 2066: api.Quest.GetRankingLiveResult:input_type -> api.QuestGetRankingLiveResultRequest
-	1202, // 2067: api.Quest.TowerTop:input_type -> api.Empty
+	1204, // 2067: api.Quest.TowerTop:input_type -> api.Empty
 	986,  // 2068: api.Quest.OutputLiveResultDetailLog:input_type -> api.OutputLiveResultDetailLogRequest
 	988,  // 2069: api.Race.Top:input_type -> api.RaceTopRequest
 	990,  // 2070: api.Race.MovePanel:input_type -> api.RaceMovePanelRequest
@@ -93071,519 +93197,523 @@ var file_papi_proto_depIdxs = []int32{
 	1006, // 2078: api.Race.SaveDeck:input_type -> api.RaceSaveDeckRequest
 	1008, // 2079: api.Race.ResetCardCoolTime:input_type -> api.RaceResetCardCoolTimeRequest
 	1010, // 2080: api.Race.Ranking:input_type -> api.RaceRankingRequest
-	1202, // 2081: api.Roulette.Top:input_type -> api.Empty
-	1021, // 2082: api.Roulette.Check:input_type -> api.RouletteCheckRequest
-	1023, // 2083: api.Roulette.Draw:input_type -> api.RouletteDrawRequest
-	1027, // 2084: api.Salary.GetPayslip:input_type -> api.SalaryGetPayslipRequest
-	1029, // 2085: api.Salary.Pay:input_type -> api.SalaryPayRequest
-	1031, // 2086: api.Satellite.InitCode:input_type -> api.SatelliteInitCodeRequest
-	1202, // 2087: api.Shelf.Top:input_type -> api.Empty
-	1034, // 2088: api.Shelf.AlbumTop:input_type -> api.ShelfAlbumTopRequest
-	1036, // 2089: api.Shelf.CheckShooting:input_type -> api.ShelfCheckShootingRequest
-	1038, // 2090: api.Shelf.SavePhoto:input_type -> api.ShelfSavePhotoRequest
-	1040, // 2091: api.Shelf.SetPhoto:input_type -> api.ShelfSetPhotoRequest
-	1042, // 2092: api.Shelf.CreatePhoto:input_type -> api.ShelfCreatePhotoRequest
-	1044, // 2093: api.Shelf.CreateAlbumPhoto:input_type -> api.ShelfCreateAlbumPhotoRequest
-	1046, // 2094: api.Shelf.DeletePhoto:input_type -> api.ShelfDeletePhotoRequest
-	1048, // 2095: api.Shelf.SwitchTemplate:input_type -> api.ShelfSwitchTemplateRequest
-	1050, // 2096: api.Shelf.UnsetPhoto:input_type -> api.ShelfUnsetPhotoRequest
-	1202, // 2097: api.Shop.List:input_type -> api.Empty
-	1056, // 2098: api.Shop.ListItem:input_type -> api.ShopListItemRequest
-	1058, // 2099: api.Shop.GetLoginBonusPackageItem:input_type -> api.ShopGetLoginBonusPackageItemRequest
-	1060, // 2100: api.Shop.GetConditionRewardPackageItem:input_type -> api.ShopGetConditionRewardPackageItemRequest
-	1062, // 2101: api.Shop.Purchase:input_type -> api.ShopPurchaseRequest
-	1064, // 2102: api.Shop.RegisterPurchaseTransaction:input_type -> api.ShopRegisterPurchaseTransactionRequest
-	1066, // 2103: api.Shop.CancelPurchaseTransaction:input_type -> api.ShopCancelPurchaseTransactionRequest
-	1068, // 2104: api.Shop.PurchaseStone:input_type -> api.ShopPurchaseStoneRequest
-	1070, // 2105: api.Shop.RecoverPurchaseStone:input_type -> api.ShopRecoverPurchaseStoneRequest
-	1072, // 2106: api.Shop.CheckPurchaseStone:input_type -> api.ShopCheckPurchaseStoneRequest
-	1074, // 2107: api.Shop.RegisterBirthday:input_type -> api.ShopRegisterBirthdayRequest
-	1076, // 2108: api.Shop.ReceiveConditionReward:input_type -> api.ShopReceiveConditionRewardRequest
-	1078, // 2109: api.Shop.TryOn:input_type -> api.ShopTryOnRequest
-	1202, // 2110: api.Showcase.Top:input_type -> api.Empty
-	1081, // 2111: api.Showcase.Save:input_type -> api.ShowcaseSaveRequest
-	1083, // 2112: api.Showcase.SaveDetail:input_type -> api.ShowcaseSaveDetailRequest
-	1085, // 2113: api.Showcase.SaveMyset:input_type -> api.ShowcaseSaveMysetRequest
-	1087, // 2114: api.Showcase.DeleteMyset:input_type -> api.ShowcaseDeleteMysetRequest
-	1089, // 2115: api.Showcase.ApplyMyset:input_type -> api.ShowcaseApplyMysetRequest
-	1090, // 2116: api.Showcase.RenameMyset:input_type -> api.ShowcaseRenameMysetRequest
-	1092, // 2117: api.Showcase.CheckThumbnailShooting:input_type -> api.ShowcaseCheckThumbnailShootingRequest
-	1094, // 2118: api.Showcase.Like:input_type -> api.ShowcaseLikeRequest
-	1096, // 2119: api.Showcase.Get:input_type -> api.ShowcaseGetRequest
-	1202, // 2120: api.Showcase.GalleryTop:input_type -> api.Empty
-	1202, // 2121: api.Showcase.SearchFriendRecommendList:input_type -> api.Empty
-	1100, // 2122: api.Showcase.SearchHashtagList:input_type -> api.ShowcaseSearchHashtagListRequest
-	1102, // 2123: api.Showcase.Display:input_type -> api.ShowcaseDisplayRequest
-	1104, // 2124: api.Showcase.CheckShooting:input_type -> api.ShowcaseCheckShootingRequest
-	1106, // 2125: api.Showcase.CreatePhoto:input_type -> api.ShowcaseCreatePhotoRequest
-	1116, // 2126: api.Staff.Train:input_type -> api.StaffTrainRequest
-	1118, // 2127: api.Staff.LevelLimitBreak:input_type -> api.StaffLevelLimitBreakRequest
-	1202, // 2128: api.Staff.Reset:input_type -> api.Empty
-	1121, // 2129: api.Story.Read:input_type -> api.StoryReadRequest
-	1123, // 2130: api.Story.ReleaseEpisode:input_type -> api.StoryReleaseEpisodeRequest
-	1202, // 2131: api.Story.ListEvent:input_type -> api.Empty
-	1126, // 2132: api.Story.ReadEvent:input_type -> api.StoryReadEventRequest
-	1202, // 2133: api.Story.ListExtra:input_type -> api.Empty
-	1129, // 2134: api.Story.ReadExtra:input_type -> api.StoryReadExtraRequest
-	1131, // 2135: api.Story.ReadAnniversaryStory:input_type -> api.StoryReadAnniversaryStoryRequest
-	1132, // 2136: api.Story.ReadCharacterCompanyEnjoyStory:input_type -> api.StoryReadCharacterCompanyEnjoyStoryRequest
-	1134, // 2137: api.System.Check:input_type -> api.SystemCheckRequest
-	1202, // 2138: api.System.GetMetadata:input_type -> api.Empty
-	1202, // 2139: api.System.CheckApp:input_type -> api.Empty
-	1138, // 2140: api.Telephone.Receive:input_type -> api.TelephoneReceiveRequest
-	1140, // 2141: api.Telephone.Finishes:input_type -> api.TelephoneFinishesRequest
-	1142, // 2142: api.Telephone.CallHistory:input_type -> api.TelephoneCallHistoryRequest
-	1144, // 2143: api.Tour.Top:input_type -> api.TourTopRequest
-	1146, // 2144: api.Tour.Ranking:input_type -> api.TourRankingRequest
-	1148, // 2145: api.Tour.AreaTop:input_type -> api.TourAreaTopRequest
-	1150, // 2146: api.Tour.AreaActivity:input_type -> api.TourAreaActivityRequest
-	1152, // 2147: api.Tour.AreaRefresh:input_type -> api.TourAreaRefreshRequest
-	1154, // 2148: api.Tour.AreaScout:input_type -> api.TourAreaScoutRequest
-	1156, // 2149: api.Tour.AreaLive:input_type -> api.TourAreaLiveRequest
-	1158, // 2150: api.Tour.AreaLiveBonus:input_type -> api.TourAreaLiveBonusRequest
-	1160, // 2151: api.Tour.AreaPvp:input_type -> api.TourAreaPvpRequest
-	1162, // 2152: api.Tour.AreaClear:input_type -> api.TourAreaClearRequest
-	1164, // 2153: api.Tour.AreaNext:input_type -> api.TourAreaNextRequest
-	1166, // 2154: api.Tour.AreaRetire:input_type -> api.TourAreaRetireRequest
-	1168, // 2155: api.Tour.DeckSave:input_type -> api.TourDeckSaveRequest
-	1183, // 2156: api.Tutorial.Init:input_type -> api.TutorialInitRequest
-	1185, // 2157: api.Tutorial.Progress:input_type -> api.TutorialProgressRequest
-	1187, // 2158: api.Tutorial.StartQuest:input_type -> api.TutorialStartQuestRequest
-	1202, // 2159: api.Tutorial.StartFanEvent:input_type -> api.Empty
-	1202, // 2160: api.Tutorial.ReceivePromotionReward:input_type -> api.Empty
-	1202, // 2161: api.Tutorial.ReceiveLessonReward:input_type -> api.Empty
-	1192, // 2162: api.Tutorial.CreateShooting:input_type -> api.TutorialPhotoCreateShootingRequest
-	1202, // 2163: api.Tutorial.Skip:input_type -> api.Empty
-	1202, // 2164: api.User.Get:input_type -> api.Empty
-	1198, // 2165: api.User.ProvideExternalReward:input_type -> api.UserProvideExternalRewardRequest
-	1200, // 2166: api.Warning.SetDisplayed:input_type -> api.WarningSetDisplayedRequest
-	237,  // 2167: api.Accessory.Enhance:output_type -> api.AccessoryEnhanceResponse
-	239,  // 2168: api.Accessory.LimitBreak:output_type -> api.AccessoryLimitBreakResponse
-	241,  // 2169: api.Accessory.Sell:output_type -> api.AccessorySellResponse
-	243,  // 2170: api.Activity.StartFanEvent:output_type -> api.ActivityStartFanEventResponse
-	244,  // 2171: api.Activity.LoadFanEvent:output_type -> api.ActivityLoadFanEventResponse
-	246,  // 2172: api.Activity.FetchFanEventSteps:output_type -> api.ActivityFetchFanEventStepsResponse
-	248,  // 2173: api.Activity.SaveFanEvent:output_type -> api.ActivitySaveFanEventResponse
-	249,  // 2174: api.Activity.FinishFanEvent:output_type -> api.ActivityFinishFanEventResponse
-	251,  // 2175: api.Activity.GetFanEventRanking:output_type -> api.ActivityGetFanEventRankingResponse
-	253,  // 2176: api.Activity.StartPromotion:output_type -> api.ActivityStartPromotionResponse
-	254,  // 2177: api.Activity.LoadPromotion:output_type -> api.ActivityLoadPromotionResponse
-	256,  // 2178: api.Activity.UsePromotionItem:output_type -> api.ActivityUsePromotionItemResponse
-	257,  // 2179: api.Activity.ReceivePromotionReward:output_type -> api.ActivityReceivePromotionRewardResponse
-	259,  // 2180: api.Activity.FetchPromotionSteps:output_type -> api.ActivityFetchPromotionStepsResponse
-	260,  // 2181: api.Activity.FinishPromotion:output_type -> api.ActivityFinishPromotionResponse
-	262,  // 2182: api.Activity.StartRefresh:output_type -> api.ActivityStartRefreshResponse
-	263,  // 2183: api.Activity.LoadRefresh:output_type -> api.ActivityLoadRefreshResponse
-	265,  // 2184: api.Activity.UseRefreshItem:output_type -> api.ActivityUseRefreshItemResponse
-	266,  // 2185: api.Activity.FinishRefresh:output_type -> api.ActivityFinishRefreshResponse
-	267,  // 2186: api.Activity.ReceiveLessonReward:output_type -> api.ActivityReceiveLessonRewardResponse
-	269,  // 2187: api.Activity.PromoteLesson:output_type -> api.ActivityPromoteLessonResponse
-	278,  // 2188: api.Advertisement.Start:output_type -> api.AdvertisementStartResponse
-	280,  // 2189: api.Advertisement.End:output_type -> api.AdvertisementEndResponse
-	282,  // 2190: api.Anniversary.OutputTransitionLog:output_type -> api.AnniversaryOutputTransitionLogResponse
-	284,  // 2191: api.Auth.Create:output_type -> api.AuthCreateResponse
-	286,  // 2192: api.Auth.Login:output_type -> api.AuthLoginResponse
-	287,  // 2193: api.Auth.Delete:output_type -> api.AuthDeleteResponse
-	289,  // 2194: api.Auth.Recreate:output_type -> api.AuthRecreateResponse
-	291,  // 2195: api.Backside.Top:output_type -> api.BacksideTopResponse
-	293,  // 2196: api.Backside.Ranking:output_type -> api.BacksideRankingResponse
-	295,  // 2197: api.Backside.StageStart:output_type -> api.BacksideStageStartResponse
-	297,  // 2198: api.Backside.StageAction:output_type -> api.BacksideStageActionResponse
-	299,  // 2199: api.Backside.StageLiveBonus:output_type -> api.BacksideStageLiveBonusResponse
-	301,  // 2200: api.Backside.StagePracticeUpdate:output_type -> api.BacksideStagePracticeUpdateResponse
-	303,  // 2201: api.Backside.StageReset:output_type -> api.BacksideStageResetResponse
-	305,  // 2202: api.Backside.StageSurpriseFinish:output_type -> api.BacksideStageSurpriseFinishResponse
-	307,  // 2203: api.Backside.StageDeckPositionChange:output_type -> api.BacksideStageDeckPositionChangeResponse
-	329,  // 2204: api.Birthday.Top:output_type -> api.BirthdayTopResponse
-	331,  // 2205: api.Birthday.SetWatched:output_type -> api.BirthdaySetWatchedResponse
-	332,  // 2206: api.Birthday.ReceiveReward:output_type -> api.BirthdayReceiveRewardResponse
-	334,  // 2207: api.Birthday.OutputWatchedLog:output_type -> api.BirthdayOutputWatchedLogResponse
-	335,  // 2208: api.Birthday.SetWatchedRemindInfo:output_type -> api.BirthdaySetWatchedRemindInfoResponse
-	337,  // 2209: api.Card.Enhance:output_type -> api.CardEnhanceResponse
-	339,  // 2210: api.Card.LimitBreak:output_type -> api.CardLimitBreakResponse
-	341,  // 2211: api.Card.SkillEnhance:output_type -> api.CardSkillEnhanceResponse
-	343,  // 2212: api.Card.LiveAbilityEnhance:output_type -> api.CardLiveAbilityEnhanceResponse
-	345,  // 2213: api.Card.ActivityAbilityEnhance:output_type -> api.CardActivityAbilityEnhanceResponse
-	347,  // 2214: api.Card.Reset:output_type -> api.CardResetResponse
-	349,  // 2215: api.Card.SetSupport:output_type -> api.CardSetSupportResponse
-	351,  // 2216: api.Card.RemoveSupport:output_type -> api.CardRemoveSupportResponse
-	353,  // 2217: api.Card.ReleaseSupport:output_type -> api.CardReleaseSupportResponse
-	355,  // 2218: api.Card.RankUp:output_type -> api.CardRankUpResponse
-	357,  // 2219: api.Card.UpdateDisplayType:output_type -> api.CardUpdateDisplayTypeResponse
-	28,   // 2220: api.Company.Top:output_type -> api.CompanyTopResponse
-	410,  // 2221: api.Company.ListRanking:output_type -> api.CompanyListRankingResponse
-	412,  // 2222: api.Company.ReceiveGradeRewards:output_type -> api.CompanyReceiveGradeRewardsResponse
-	414,  // 2223: api.Company.BulkReceiveMission:output_type -> api.CompanyBulkReceiveMissionResponse
-	416,  // 2224: api.Company.EnjoyCharacterTop:output_type -> api.CompanyEnjoyCharacterTopResponse
-	418,  // 2225: api.Company.ListEnjoyCharacterRanking:output_type -> api.CompanyListEnjoyCharacterRankingResponse
-	420,  // 2226: api.Company.ReceiveEnjoyCharacterLevelRewards:output_type -> api.CompanyReceiveEnjoyCharacterLevelRewardsResponse
-	422,  // 2227: api.Company.UseEnjoyObtainPointItem:output_type -> api.CompanyUseObtainEnjoyPointItemResponse
-	424,  // 2228: api.Company.BulkReceiveEnjoy:output_type -> api.CompanyBulkReceiveEnjoyResponse
-	425,  // 2229: api.Company.BulkReceiveEnjoyCharacterLevelRewards:output_type -> api.CompanyBulkReceiveEnjoyCharacterLevelRewardsResponse
-	427,  // 2230: api.Company.ReceiveTrustLevelRewards:output_type -> api.CompanyReceiveTrustLevelRewardsResponse
-	431,  // 2231: api.Costume.SetCostume:output_type -> api.CostumeSetResponse
-	433,  // 2232: api.Costume.SetLiveCostume:output_type -> api.CostumeLiveSetResponse
-	435,  // 2233: api.Costume.CheckCostume:output_type -> api.CostumeCheckResponse
-	437,  // 2234: api.Costume.CheckBulk:output_type -> api.CostumeCheckBulkResponse
-	439,  // 2235: api.Deck.Save:output_type -> api.DeckSaveResponse
-	441,  // 2236: api.Deck.Delete:output_type -> api.DeckDeleteResponse
-	442,  // 2237: api.Deck.BuddyList:output_type -> api.DeckBuddyListResponse
-	444,  // 2238: api.Diary.GetInfos:output_type -> api.DiaryGetInfosResponse
-	446,  // 2239: api.Diary.Read:output_type -> api.DiaryReadResponse
-	448,  // 2240: api.Dice.Top:output_type -> api.DiceTopResponse
-	454,  // 2241: api.Dice.MovePanel:output_type -> api.DiceMovePanelResponse
-	456,  // 2242: api.Dice.UseItem:output_type -> api.DiceUseItemResponse
-	465,  // 2243: api.Dice.DiscardItem:output_type -> api.DiceDiscardItemResponse
-	467,  // 2244: api.Dice.PurchaseItem:output_type -> api.DicePurchaseItemResponse
-	470,  // 2245: api.Dice.SellItem:output_type -> api.DiceSellItemResponse
-	471,  // 2246: api.Dice.FinishShopPanel:output_type -> api.DiceFinishShopPanelResponse
-	473,  // 2247: api.Dice.FinishStoryPanel:output_type -> api.DiceFinishStoryPanelResponse
-	475,  // 2248: api.Dice.UseStaminaRecoveryItem:output_type -> api.DiceUseStaminaRecoveryItemResponse
-	481,  // 2249: api.Dice.ListDeck:output_type -> api.DiceListDeckResponse
-	477,  // 2250: api.Dice.StartQuest:output_type -> api.DiceStartQuestResponse
-	479,  // 2251: api.Dice.StartGoalQuest:output_type -> api.DiceStartGoalQuestResponse
-	483,  // 2252: api.Dice.ChooseLiveBonus:output_type -> api.DiceChooseLiveBonusResponse
-	484,  // 2253: api.Dice.ListRanking:output_type -> api.DiceListRankingResponse
-	486,  // 2254: api.Dice.SaveDeck:output_type -> api.DiceSaveDeckResponse
-	487,  // 2255: api.Division.List:output_type -> api.DivisionListResponse
-	489,  // 2256: api.Division.Move:output_type -> api.DivisionMoveResponse
-	490,  // 2257: api.Dokan.List:output_type -> api.DokanListResponse
-	492,  // 2258: api.Dokan.SetWatched:output_type -> api.DokanSetWathcedResponse
-	494,  // 2259: api.Dokan.OutputWatchedLog:output_type -> api.DokanOutputWatchedLogResponse
-	495,  // 2260: api.Dream.Top:output_type -> api.DreamTopResponse
-	499,  // 2261: api.Dream.ListMaterialPhoto:output_type -> api.DreamListMaterialPhotoResponse
-	502,  // 2262: api.Dream.ListQuest:output_type -> api.DreamListQuestResponse
-	504,  // 2263: api.Dream.GenerateArea:output_type -> api.DreamGenerateAreaResponse
-	506,  // 2264: api.Dream.StartQuest:output_type -> api.DreamStartQuestResponse
-	508,  // 2265: api.Dream.SkipQuest:output_type -> api.DreamSkipQuestResponse
-	510,  // 2266: api.Dream.ResetArea:output_type -> api.DreamResetAreaResponse
-	53,   // 2267: api.Duty.Top:output_type -> api.DutyTopResponse
-	513,  // 2268: api.Duty.ExchangeReward:output_type -> api.DutyExchangeRewardResponse
-	515,  // 2269: api.Duty.ReceiveTotalObtainReward:output_type -> api.DutyReceiveTotalObtainRewardResponse
-	517,  // 2270: api.Exchange.List:output_type -> api.ExchangeListResponse
-	519,  // 2271: api.Exchange.Execute:output_type -> api.ExchangeExecuteResponse
-	521,  // 2272: api.Exchange.TryOn:output_type -> api.ExchangeTryOnResponse
-	60,   // 2273: api.Excursion.List:output_type -> api.ExcursionListResponse
-	524,  // 2274: api.Excursion.Start:output_type -> api.ExcursionStartResponse
-	526,  // 2275: api.Excursion.SetWatchedGazeReaction:output_type -> api.ExcursionSetWatchedGazeReactionResponse
-	528,  // 2276: api.Excursion.Finish:output_type -> api.ExcursionFinishResponse
-	529,  // 2277: api.Exercise.Top:output_type -> api.ExerciseTopResponse
-	531,  // 2278: api.Exercise.SaveDeck:output_type -> api.ExerciseSaveDeckResponse
-	63,   // 2279: api.Exercise.Start:output_type -> api.ExerciseStartResponse
-	534,  // 2280: api.Exercise.ListAsset:output_type -> api.ExerciseListAssetResponse
-	535,  // 2281: api.FishHeaven.Top:output_type -> api.FishHeavenTopResponse
-	536,  // 2282: api.FishHeaven.ClearMiniGameTutorial:output_type -> api.FishHeavenClearMiniGameTutorialResponse
-	74,   // 2283: api.FishHeaven.StartMiniGame:output_type -> api.FishHeavenStartMiniGameResponse
-	538,  // 2284: api.FishHeaven.FinishMiniGame:output_type -> api.FishHeavenFinishMiniGameResponse
-	539,  // 2285: api.FishHeaven.ListRanking:output_type -> api.FishHeavenListRankingResponse
-	549,  // 2286: api.Forum.ListThread:output_type -> api.ForumListThreadResponse
-	550,  // 2287: api.Forum.ListThreadReply:output_type -> api.ForumListThreadReplyResponse
-	551,  // 2288: api.Forum.CreateThread:output_type -> api.ForumCreateThreadResponse
-	552,  // 2289: api.Forum.SendThreadReply:output_type -> api.ForumSendThreadReplyResponse
-	553,  // 2290: api.Forum.LikeReply:output_type -> api.ForumLikeReplyResponse
-	554,  // 2291: api.Forum.DislikeReply:output_type -> api.ForumDislikeReplyResponse
-	555,  // 2292: api.Forum.BookmarkThread:output_type -> api.ForumBookmarkThreadResponse
-	556,  // 2293: api.Forum.UnbookmarkThread:output_type -> api.ForumUnbookmarkThreadResponse
-	557,  // 2294: api.Forum.BlockUser:output_type -> api.ForumBlockUserResponse
-	560,  // 2295: api.Friend.List:output_type -> api.FriendListResponse
-	562,  // 2296: api.Friend.Delete:output_type -> api.FriendDeleteResponse
-	564,  // 2297: api.Friend.Apply:output_type -> api.FriendApplyResponse
-	566,  // 2298: api.Friend.Approve:output_type -> api.FriendApproveResponse
-	568,  // 2299: api.Friend.Cancel:output_type -> api.FriendCancelResponse
-	569,  // 2300: api.Friend.CancelAll:output_type -> api.FriendCancelAllResponse
-	571,  // 2301: api.Friend.Reject:output_type -> api.FriendRejectResponse
-	572,  // 2302: api.Friend.ListApplying:output_type -> api.FriendListApplyingResponse
-	573,  // 2303: api.Friend.ListApplied:output_type -> api.FriendListAppliedResponse
-	574,  // 2304: api.Friend.Search:output_type -> api.FriendSearchResponse
-	575,  // 2305: api.Gacha.List:output_type -> api.GachaListResponse
-	577,  // 2306: api.Gacha.Draw:output_type -> api.GachaDrawResponse
-	579,  // 2307: api.Gacha.Exchange:output_type -> api.GachaExchangeResponse
-	581,  // 2308: api.Gacha.Probability:output_type -> api.GachaProbabilityResponse
-	583,  // 2309: api.Gacha.History:output_type -> api.GachaHistoryResponse
-	585,  // 2310: api.Gacha.SelectCard:output_type -> api.GachaSelectCardResponse
-	587,  // 2311: api.Gacha.ReceiveFreePremiumGachaTicket:output_type -> api.GachaReceiveFreePremiumGachaTicketResponse
-	594,  // 2312: api.Gift.List:output_type -> api.GiftListResponse
-	598,  // 2313: api.Gift.Receive:output_type -> api.GiftReceiveResponse
-	599,  // 2314: api.Gift.ListHistory:output_type -> api.GiftHistoryListResponse
-	601,  // 2315: api.Gpp.ReceiveReward:output_type -> api.GppReceiveRewardResponse
-	602,  // 2316: api.Guild.List:output_type -> api.GuildListResponse
-	604,  // 2317: api.Guild.Top:output_type -> api.GuildTopResponse
-	607,  // 2318: api.Guild.Join:output_type -> api.GuildJoinResponse
-	608,  // 2319: api.Gvg.Top:output_type -> api.GvgTopResponse
-	612,  // 2320: api.Gvg.ListOpponent:output_type -> api.GvgListOpponentResponse
-	614,  // 2321: api.Gvg.ListRanking:output_type -> api.GvgListRankingResponse
-	616,  // 2322: api.Gvg.Start:output_type -> api.GvgStartResponse
-	618,  // 2323: api.Gvg.ListAsset:output_type -> api.GvgListAssetResponse
-	620,  // 2324: api.Hair.CheckHair:output_type -> api.HairCheckResponse
-	622,  // 2325: api.Health.Check:output_type -> api.HealthCheckResponse
-	625,  // 2326: api.Hierarchy.Top:output_type -> api.HierarchyTopResponse
-	626,  // 2327: api.Hierarchy.ListRanking:output_type -> api.HierarchyRankingResponse
-	627,  // 2328: api.Hierarchy.ReceiveRewards:output_type -> api.HierarchyRewardsReceiveResponse
-	628,  // 2329: api.Hierarchy.ReceiveDivisionRewards:output_type -> api.HierarchyDivisionRewardsReceiveResponse
-	101,  // 2330: api.Home.Enter:output_type -> api.HomeEnterResponse
-	636,  // 2331: api.Home.Login:output_type -> api.HomeLoginResponse
-	638,  // 2332: api.Home.ReadTalk:output_type -> api.HomeReadTalkResponse
-	639,  // 2333: api.Home.SetReview:output_type -> api.HomeSetReviewResponse
-	642,  // 2334: api.Home.SetCharacterPosition:output_type -> api.HomeSetCharacterPositionResponse
-	670,  // 2335: api.Invite.Top:output_type -> api.InviteTopResponse
-	672,  // 2336: api.Invite.ReceiveHostRewards:output_type -> api.InviteReceiveHostRewardsResponse
-	674,  // 2337: api.Invite.EnterCode:output_type -> api.InviteEnterCodeResponse
-	676,  // 2338: api.Item.Sell:output_type -> api.ItemSellResponse
-	678,  // 2339: api.Ladder.Top:output_type -> api.LadderTopResponse
-	680,  // 2340: api.Ladder.ReachPanel:output_type -> api.LadderPanelReachResponse
-	681,  // 2341: api.League.Top:output_type -> api.LeagueTopResponse
-	690,  // 2342: api.League.GetLiveResult:output_type -> api.LeagueGetLiveResultResponse
-	692,  // 2343: api.League.SaveDeck:output_type -> api.LeagueSaveDeckResponse
-	695,  // 2344: api.League.GetLastSeasonResult:output_type -> api.LeagueGetLastSeasonResultResponse
-	697,  // 2345: api.League.ListPointRanking:output_type -> api.LeagueListPointRankingResponse
-	699,  // 2346: api.League.ListCardHighestScoreRanking:output_type -> api.LeagueListCardHighestScoreRankingResponse
-	701,  // 2347: api.League.ListCardSkillRateRanking:output_type -> api.LeagueListCardSkillRateRankingResponse
-	703,  // 2348: api.League.ListCardMvpRanking:output_type -> api.LeagueListCardMvpRankingResponse
-	686,  // 2349: api.League.GetDailyDetail:output_type -> api.LeagueGetDailyDetailResponse
-	706,  // 2350: api.LoginBonus.List:output_type -> api.LoginBonusListResponse
-	708,  // 2351: api.LoginBonus.Receive:output_type -> api.LoginBonusReceiveResponse
-	710,  // 2352: api.Love.Title:output_type -> api.LoveTitleResponse
-	712,  // 2353: api.Love.TitleExtra:output_type -> api.LoveTitleExtraResponse
-	715,  // 2354: api.Love.Register:output_type -> api.LoveRegisterResponse
-	139,  // 2355: api.Love.Top:output_type -> api.LoveTopResponse
-	721,  // 2356: api.Love.Start:output_type -> api.LoveStartResponse
-	723,  // 2357: api.Love.Restart:output_type -> api.LoveRestartResponse
-	729,  // 2358: api.Love.Finish:output_type -> api.LoveFinishResponse
-	731,  // 2359: api.Love.ResetReadingStoryStatus:output_type -> api.LoveResetReadingStoryStatusResponse
-	733,  // 2360: api.Love.Present:output_type -> api.LovePresentResponse
-	735,  // 2361: api.Love.Save:output_type -> api.LoveSaveResponse
-	737,  // 2362: api.Love.UpdateSaveName:output_type -> api.LoveUpdateSaveNameResponse
-	135,  // 2363: api.Love.Load:output_type -> api.LoveLoadResponse
-	137,  // 2364: api.Love.Reset:output_type -> api.LoveResetResponse
-	741,  // 2365: api.Love.ReceiveLessonReward:output_type -> api.LoveReceiveLessonRewardResponse
-	743,  // 2366: api.Love.PromoteLesson:output_type -> api.LovePromoteLessonResponse
-	745,  // 2367: api.Love.UpdateName:output_type -> api.LoveUpdateNameResponse
-	747,  // 2368: api.Love.GetMainCharacter:output_type -> api.LoveGetMainCharacterResponse
-	749,  // 2369: api.Marathon.Top:output_type -> api.MarathonTopResponse
-	751,  // 2370: api.Marathon.UnlockQuest:output_type -> api.MarathonQuestUnlockResponse
-	146,  // 2371: api.Marathon.StartQuest:output_type -> api.MarathonQuestStartResponse
-	754,  // 2372: api.Marathon.ListQuestAsset:output_type -> api.MarathonQuestListAssetResponse
-	756,  // 2373: api.Marathon.UseQuestStaminaRecoveryItem:output_type -> api.MarathonUseQuestStaminaRecoveryItemResponse
-	758,  // 2374: api.Marathon.ListDeck:output_type -> api.MarathonListDeckResponse
-	760,  // 2375: api.Marathon.SaveDeck:output_type -> api.MarathonDeckSaveResponse
-	763,  // 2376: api.Marathon.BuddyDeck:output_type -> api.MarathonBuddyDeckResponse
-	765,  // 2377: api.Marathon.DrawBoxGacha:output_type -> api.MarathonBoxGachaDrawResponse
-	767,  // 2378: api.Marathon.ResetBoxGacha:output_type -> api.MarathonBoxGachaResetResponse
-	769,  // 2379: api.Marathon.ListRaid:output_type -> api.MarathonRaidListResponse
-	771,  // 2380: api.Marathon.CheckRaidProgress:output_type -> api.MarathonRaidCheckProgressResponse
-	773,  // 2381: api.Marathon.ListRaidHistory:output_type -> api.MarathonRaidListHistoryResponse
-	775,  // 2382: api.Marathon.GetRaidHistoryDetail:output_type -> api.MarathonRaidGetHistoryDetailResponse
-	777,  // 2383: api.Marathon.ListRaidRanking:output_type -> api.MarathonRaidListRankingResponse
-	152,  // 2384: api.Marathon.StartRaid:output_type -> api.MarathonRaidStartResponse
-	148,  // 2385: api.Marathon.JoinRaid:output_type -> api.MarathonRaidJoinResponse
-	781,  // 2386: api.Marathon.FinishRaid:output_type -> api.MarathonRaidFinishResponse
-	783,  // 2387: api.Marathon.UseRaidStaminaRecoveryItem:output_type -> api.MarathonUseRaidStaminaRecoveryItemResponse
-	785,  // 2388: api.Marathon.ListRaidDeck:output_type -> api.MarathonListRaidDeckResponse
-	787,  // 2389: api.Marathon.SaveRaidDeck:output_type -> api.MarathonRaidDeckSaveResponse
-	796,  // 2390: api.Market.ListItem:output_type -> api.MarketListItemResponse
-	798,  // 2391: api.Market.Reset:output_type -> api.MarketResetResponse
-	800,  // 2392: api.Market.Purchase:output_type -> api.MarketPurchaseResponse
-	801,  // 2393: api.Master.Get:output_type -> api.MasterGetResponse
-	804,  // 2394: api.Master.Rule:output_type -> api.MasterRuleResponse
-	806,  // 2395: api.Master.GetInquiryTemplate:output_type -> api.MasterGetInquiryTemplateResponse
-	808,  // 2396: api.Master.GetHelpCategory:output_type -> api.MasterGetHelpCategoryResponse
-	810,  // 2397: api.Master.GetVersion:output_type -> api.MasterGetVersionResponse
-	811,  // 2398: api.Message.ListGroup:output_type -> api.MessageListGroupResponse
-	813,  // 2399: api.Message.Timeline:output_type -> api.MessageTimelineResponse
-	815,  // 2400: api.Message.Receive:output_type -> api.MessageReceiveResponse
-	817,  // 2401: api.Message.Save:output_type -> api.MessageSaveResponse
-	819,  // 2402: api.Message.Finish:output_type -> api.MessageFinishResponse
-	821,  // 2403: api.Message.SaveHistory:output_type -> api.MessageSaveHistoryResponse
-	822,  // 2404: api.Migration.List:output_type -> api.MigrationListResponse
-	824,  // 2405: api.Migration.Execute:output_type -> api.MigrationExecuteResponse
-	826,  // 2406: api.Migration.SetPassword:output_type -> api.MigrationSetPasswordResponse
-	840,  // 2407: api.Migration.MigratePassword:output_type -> api.MigrationMigrateResponse
-	839,  // 2408: api.Migration.LinkApple:output_type -> api.MigrationLinkResponse
-	840,  // 2409: api.Migration.MigrateApple:output_type -> api.MigrationMigrateResponse
-	839,  // 2410: api.Migration.LinkGoogle:output_type -> api.MigrationLinkResponse
-	840,  // 2411: api.Migration.MigrateGoogle:output_type -> api.MigrationMigrateResponse
-	835,  // 2412: api.Migration.RequestTwitterOAuthToken:output_type -> api.RequestTwitterOAuthTokenResponse
-	839,  // 2413: api.Migration.LinkTwitter:output_type -> api.MigrationLinkResponse
-	840,  // 2414: api.Migration.MigrateTwitter:output_type -> api.MigrationMigrateResponse
-	842,  // 2415: api.Migration.Unlink:output_type -> api.MigrationUnlinkResponse
-	843,  // 2416: api.Mission.List:output_type -> api.MissionListResponse
-	845,  // 2417: api.Mission.Receive:output_type -> api.MissionReceiveResponse
-	847,  // 2418: api.Mission.URLTransition:output_type -> api.MissionURLTransitionResponse
-	849,  // 2419: api.Mission.Event:output_type -> api.MissionEventResponse
-	851,  // 2420: api.Mosaic.Top:output_type -> api.MosaicTopResponse
-	853,  // 2421: api.Mosaic.Exchange:output_type -> api.MosaicExchangeResponse
-	855,  // 2422: api.Mosaic.ReceiveTotalConsumptionReward:output_type -> api.MosaicReceiveTotalConsumptionRewardResponse
-	858,  // 2423: api.Notice.List:output_type -> api.NoticeListResponse
-	860,  // 2424: api.Notice.FetchList:output_type -> api.NoticeFetchResponse
-	862,  // 2425: api.Notice.Get:output_type -> api.NoticeGetResponse
-	917,  // 2426: api.PhotoContest.Top:output_type -> api.PhotoContestTopResponse
-	919,  // 2427: api.PhotoContest.ListPhoto:output_type -> api.PhotoContestListPhotoResponse
-	921,  // 2428: api.PhotoContest.Ranking:output_type -> api.PhotoContestRankingResponse
-	923,  // 2429: api.PhotoContest.ReceiveSectionRewards:output_type -> api.PhotoContestReceiveSectionRewardsResponse
-	925,  // 2430: api.PhotoContest.CheckShooting:output_type -> api.PhotoContestCheckShootingResponse
-	168,  // 2431: api.PhotoContest.SubmitShooting:output_type -> api.PhotoContestSubmitShootingResponse
-	928,  // 2432: api.PhotoContest.CreateShooting:output_type -> api.PhotoContestCreateShootingResponse
-	864,  // 2433: api.Photo.SwitchLock:output_type -> api.PhotoSwitchLockResponse
-	866,  // 2434: api.Photo.Delete:output_type -> api.PhotoDeleteResponse
-	868,  // 2435: api.Photo.Enhance:output_type -> api.PhotoEnhanceResponse
-	870,  // 2436: api.Photo.Reroll:output_type -> api.PhotoRerollResponse
-	872,  // 2437: api.Photo.Retouch:output_type -> api.PhotoRetouchResponse
-	874,  // 2438: api.Photo.Update:output_type -> api.PhotoUpdateResponse
-	875,  // 2439: api.Photo.Report:output_type -> api.PhotoReportResponse
-	877,  // 2440: api.Photo.GetImageURL:output_type -> api.PhotoGetImageUrlResponse
-	880,  // 2441: api.Photo.CheckShooting:output_type -> api.PhotoCheckShootingResponse
-	882,  // 2442: api.Photo.CreateShootings:output_type -> api.PhotoCreateShootingsResponse
-	883,  // 2443: api.Photo.ListShooting:output_type -> api.PhotoListShootingResponse
-	884,  // 2444: api.Photo.ExtendLimit:output_type -> api.PhotoExtendLimitResponse
-	886,  // 2445: api.Photo.SaleRecipe:output_type -> api.PhotoSaleRecipeResponse
-	170,  // 2446: api.Photo.ListSpecialShooting:output_type -> api.PhotoListSpecialShootingResponse
-	889,  // 2447: api.Photo.CheckSpecialShooting:output_type -> api.PhotoCheckSpecialShootingResponse
-	891,  // 2448: api.Photo.CreateSpecialShootings:output_type -> api.PhotoCreateSpecialShootingsResponse
-	893,  // 2449: api.Photo.GetDreamBasePhotoEnhanceLevelInfos:output_type -> api.GetDreamBasePhotoEnhanceLevelInfosResponse
-	896,  // 2450: api.Photo.ActivateStoryEpisodeShooting:output_type -> api.PhotoActivateStoryEpisodeShootingResponse
-	898,  // 2451: api.Photo.CheckStoryEpisodeShooting:output_type -> api.PhotoCheckStoryEpisodeShootingResponse
-	900,  // 2452: api.Photo.CheckCardStoryShooting:output_type -> api.PhotoCheckCardStoryShootingResponse
-	902,  // 2453: api.Photo.CreateStoryEpisodeShootings:output_type -> api.PhotoCreateStoryEpisodeShootingsResponse
-	904,  // 2454: api.Photo.CreateCardStoryShootings:output_type -> api.PhotoCreateCardStoryShootingsResponse
-	906,  // 2455: api.Photo.CheckExpressionShooting:output_type -> api.PhotoCheckExpressionShootingResponse
-	908,  // 2456: api.Photo.CreateExpressionShootings:output_type -> api.PhotoCreateExpressionShootingsResponse
-	912,  // 2457: api.Photo.CheckExcursionShooting:output_type -> api.PhotoCheckExcursionShootingResponse
-	914,  // 2458: api.Photo.CreateExcursionShootings:output_type -> api.PhotoCreateExcursionShootingsResponse
-	931,  // 2459: api.PhotoPanorama.List:output_type -> api.PhotoPanoramaListResponse
-	933,  // 2460: api.PhotoPanorama.CheckShooting:output_type -> api.PhotoPanoramaCheckShootingResponse
-	935,  // 2461: api.PhotoPanorama.CreateShootings:output_type -> api.PhotoPanoramaCreateShootingsResponse
-	176,  // 2462: api.Profile.Top:output_type -> api.ProfileTopResponse
-	174,  // 2463: api.Profile.FindUser:output_type -> api.ProfileFindUserResponse
-	938,  // 2464: api.Profile.UpdateName:output_type -> api.ProfileUpdateNameResponse
-	940,  // 2465: api.Profile.UpdateMessage:output_type -> api.ProfileUpdateMessageResponse
-	942,  // 2466: api.Profile.UpdateBackground:output_type -> api.ProfileUpdateBackgroundResponse
-	944,  // 2467: api.Profile.UpdateFavoriteCharacters:output_type -> api.ProfileUpdateFavoriteCharactersResponse
-	946,  // 2468: api.Profile.UpdateDecoration:output_type -> api.ProfileUpdateDecorationResponse
-	948,  // 2469: api.Profile.UpdateEmblem:output_type -> api.ProfileUpdateEmblemResponse
-	950,  // 2470: api.Profile.UpdateLayout:output_type -> api.ProfileUpdateLayoutResponse
-	951,  // 2471: api.Profile.ClearTwitterMission:output_type -> api.ProfileClearTwitterMissionResponse
-	953,  // 2472: api.Profile.UpdateBuddyCard:output_type -> api.ProfileUpdateBuddyCardResponse
-	955,  // 2473: api.Profile.UpdateBirthday:output_type -> api.ProfileUpdateBirthdayResponse
-	956,  // 2474: api.Pvp.Top:output_type -> api.PvpTopResponse
-	960,  // 2475: api.Pvp.ListOpponent:output_type -> api.PvpListOpponentResponse
-	962,  // 2476: api.Pvp.ListRanking:output_type -> api.PvpListRankingResponse
-	964,  // 2477: api.Pvp.Start:output_type -> api.PvpStartResponse
-	966,  // 2478: api.Pvp.ListAsset:output_type -> api.PvpListAssetResponse
-	191,  // 2479: api.Quest.Top:output_type -> api.QuestTopResponse
-	967,  // 2480: api.Quest.ListMain:output_type -> api.QuestListMainResponse
-	968,  // 2481: api.Quest.ListDaily:output_type -> api.QuestListDailyResponse
-	969,  // 2482: api.Quest.ListContest:output_type -> api.QuestListContestResponse
-	970,  // 2483: api.Quest.ListTower:output_type -> api.QuestListTowerResponse
-	190,  // 2484: api.Quest.Start:output_type -> api.QuestStartResponse
-	972,  // 2485: api.Quest.StartBulkDaily:output_type -> api.QuestStartBulkDailyResponse
-	188,  // 2486: api.Quest.ListTowerRanking:output_type -> api.QuestListTowerRankingResponse
-	975,  // 2487: api.Quest.ListContestRanking:output_type -> api.QuestListContestRankingResponse
-	977,  // 2488: api.Quest.ListLatestClear:output_type -> api.QuestListLatestClearResponse
-	979,  // 2489: api.Quest.ListAsset:output_type -> api.QuestListAssetResponse
-	981,  // 2490: api.Quest.GetLatestClearLiveResult:output_type -> api.QuestGetLatestClearLiveResultResponse
-	983,  // 2491: api.Quest.GetRankingLiveResult:output_type -> api.QuestGetRankingLiveResultResponse
-	984,  // 2492: api.Quest.TowerTop:output_type -> api.QuestTowerTopResponse
-	987,  // 2493: api.Quest.OutputLiveResultDetailLog:output_type -> api.OutputLiveResultDetailLogResponse
-	989,  // 2494: api.Race.Top:output_type -> api.RaceTopResponse
-	991,  // 2495: api.Race.MovePanel:output_type -> api.RaceMovePanelResponse
-	993,  // 2496: api.Race.ReceiveActivityLesson:output_type -> api.RaceReceiveActivityLessonResponse
-	995,  // 2497: api.Race.EnhanceLiveBonus:output_type -> api.RaceEnhanceLiveBonusResponse
-	997,  // 2498: api.Race.ResetLiveBonus:output_type -> api.RaceResetLiveBonusResponse
-	999,  // 2499: api.Race.StartLivePanelQuest:output_type -> api.RaceStartLivePanelQuestResponse
-	1001, // 2500: api.Race.StartLiveAreaQuest:output_type -> api.RaceStartLiveAreaQuestResponse
-	1003, // 2501: api.Race.ListQuestAsset:output_type -> api.RaceQuestListAssetResponse
-	1005, // 2502: api.Race.ListDeck:output_type -> api.RaceListDeckResponse
-	1007, // 2503: api.Race.SaveDeck:output_type -> api.RaceSaveDeckResponse
-	1009, // 2504: api.Race.ResetCardCoolTime:output_type -> api.RaceResetCardCoolTimeResponse
-	1011, // 2505: api.Race.Ranking:output_type -> api.RaceRankingResponse
-	1020, // 2506: api.Roulette.Top:output_type -> api.RouletteTopResponse
-	1022, // 2507: api.Roulette.Check:output_type -> api.RouletteCheckResponse
-	1024, // 2508: api.Roulette.Draw:output_type -> api.RouletteDrawResponse
-	1028, // 2509: api.Salary.GetPayslip:output_type -> api.SalaryGetPayslipResponse
-	1030, // 2510: api.Salary.Pay:output_type -> api.SalaryPayResponse
-	1032, // 2511: api.Satellite.InitCode:output_type -> api.SatelliteInitCodeResponse
-	1033, // 2512: api.Shelf.Top:output_type -> api.ShelfTopResponse
-	1035, // 2513: api.Shelf.AlbumTop:output_type -> api.ShelfAlbumTopResponse
-	1037, // 2514: api.Shelf.CheckShooting:output_type -> api.ShelfCheckShootingResponse
-	1039, // 2515: api.Shelf.SavePhoto:output_type -> api.ShelfSavePhotoResponse
-	1041, // 2516: api.Shelf.SetPhoto:output_type -> api.ShelfSetPhotoResponse
-	1043, // 2517: api.Shelf.CreatePhoto:output_type -> api.ShelfCreatePhotoResponse
-	1045, // 2518: api.Shelf.CreateAlbumPhoto:output_type -> api.ShelfCreateAlbumPhotoResponse
-	1047, // 2519: api.Shelf.DeletePhoto:output_type -> api.ShelfDeletePhotoResponse
-	1049, // 2520: api.Shelf.SwitchTemplate:output_type -> api.ShelfSwitchTemplateResponse
-	1051, // 2521: api.Shelf.UnsetPhoto:output_type -> api.ShelfUnsetPhotoResponse
-	1055, // 2522: api.Shop.List:output_type -> api.ShopListResponse
-	1057, // 2523: api.Shop.ListItem:output_type -> api.ShopListItemResponse
-	1059, // 2524: api.Shop.GetLoginBonusPackageItem:output_type -> api.ShopGetLoginBonusPackageItemResponse
-	1061, // 2525: api.Shop.GetConditionRewardPackageItem:output_type -> api.ShopGetConditionRewardPackageItemResponse
-	1063, // 2526: api.Shop.Purchase:output_type -> api.ShopPurchaseResponse
-	1065, // 2527: api.Shop.RegisterPurchaseTransaction:output_type -> api.ShopRegisterPurchaseTransactionResponse
-	1067, // 2528: api.Shop.CancelPurchaseTransaction:output_type -> api.ShopCancelPurchaseTransactionResponse
-	1069, // 2529: api.Shop.PurchaseStone:output_type -> api.ShopPurchaseStoneResponse
-	1071, // 2530: api.Shop.RecoverPurchaseStone:output_type -> api.ShopRecoverPurchaseStoneResponse
-	1073, // 2531: api.Shop.CheckPurchaseStone:output_type -> api.ShopCheckPurchaseStoneResponse
-	1075, // 2532: api.Shop.RegisterBirthday:output_type -> api.ShopRegisterBirthdayResponse
-	1077, // 2533: api.Shop.ReceiveConditionReward:output_type -> api.ShopReceiveConditionRewardResponse
-	1079, // 2534: api.Shop.TryOn:output_type -> api.ShopTryOnResponse
-	217,  // 2535: api.Showcase.Top:output_type -> api.ShowcaseTopResponse
-	1082, // 2536: api.Showcase.Save:output_type -> api.ShowcaseSaveResponse
-	1084, // 2537: api.Showcase.SaveDetail:output_type -> api.ShowcaseSaveDetailResponse
-	1086, // 2538: api.Showcase.SaveMyset:output_type -> api.ShowcaseSaveMysetResponse
-	1088, // 2539: api.Showcase.DeleteMyset:output_type -> api.ShowcaseDeleteMysetResponse
-	214,  // 2540: api.Showcase.ApplyMyset:output_type -> api.ShowcaseApplyMysetResponse
-	1091, // 2541: api.Showcase.RenameMyset:output_type -> api.ShowcaseRenameMysetResponse
-	1093, // 2542: api.Showcase.CheckThumbnailShooting:output_type -> api.ShowcaseCheckThumbnailShootingResponse
-	1095, // 2543: api.Showcase.Like:output_type -> api.ShowcaseLikeResponse
-	1097, // 2544: api.Showcase.Get:output_type -> api.ShowcaseGetResponse
-	1098, // 2545: api.Showcase.GalleryTop:output_type -> api.ShowcaseGalleryTopResponse
-	1099, // 2546: api.Showcase.SearchFriendRecommendList:output_type -> api.ShowcaseSearchFriendRecommendListResponse
-	1101, // 2547: api.Showcase.SearchHashtagList:output_type -> api.ShowcaseSearchHashtagListResponse
-	1103, // 2548: api.Showcase.Display:output_type -> api.ShowcaseDisplayResponse
-	1105, // 2549: api.Showcase.CheckShooting:output_type -> api.ShowcaseCheckShootingResponse
-	1107, // 2550: api.Showcase.CreatePhoto:output_type -> api.ShowcaseCreatePhotoResponse
-	1117, // 2551: api.Staff.Train:output_type -> api.StaffTrainResponse
-	1119, // 2552: api.Staff.LevelLimitBreak:output_type -> api.StaffLevelLimitBreakResponse
-	1120, // 2553: api.Staff.Reset:output_type -> api.StaffResetResponse
-	1122, // 2554: api.Story.Read:output_type -> api.StoryReadResponse
-	1124, // 2555: api.Story.ReleaseEpisode:output_type -> api.StoryReleaseEpisodeResponse
-	1125, // 2556: api.Story.ListEvent:output_type -> api.StoryListEventResponse
-	1127, // 2557: api.Story.ReadEvent:output_type -> api.StoryReadEventResponse
-	1128, // 2558: api.Story.ListExtra:output_type -> api.StoryListExtraResponse
-	1130, // 2559: api.Story.ReadExtra:output_type -> api.StoryReadExtraResponse
-	225,  // 2560: api.Story.ReadAnniversaryStory:output_type -> api.StoryReadAnniversaryStoryResponse
-	1133, // 2561: api.Story.ReadCharacterCompanyEnjoyStory:output_type -> api.StoryReadCharacterCompanyEnjoyStoryResponse
-	1135, // 2562: api.System.Check:output_type -> api.SystemCheckResponse
-	1202, // 2563: api.System.GetMetadata:output_type -> api.Empty
-	1202, // 2564: api.System.CheckApp:output_type -> api.Empty
-	1139, // 2565: api.Telephone.Receive:output_type -> api.TelephoneReceiveResponse
-	1141, // 2566: api.Telephone.Finishes:output_type -> api.TelephoneFinishesResponse
-	1143, // 2567: api.Telephone.CallHistory:output_type -> api.TelephoneCallHistoryResponse
-	1145, // 2568: api.Tour.Top:output_type -> api.TourTopResponse
-	1147, // 2569: api.Tour.Ranking:output_type -> api.TourRankingResponse
-	1149, // 2570: api.Tour.AreaTop:output_type -> api.TourAreaTopResponse
-	1151, // 2571: api.Tour.AreaActivity:output_type -> api.TourAreaActivityResponse
-	1153, // 2572: api.Tour.AreaRefresh:output_type -> api.TourAreaRefreshResponse
-	1155, // 2573: api.Tour.AreaScout:output_type -> api.TourAreaScoutResponse
-	1157, // 2574: api.Tour.AreaLive:output_type -> api.TourAreaLiveResponse
-	1159, // 2575: api.Tour.AreaLiveBonus:output_type -> api.TourAreaLiveBonusResponse
-	1161, // 2576: api.Tour.AreaPvp:output_type -> api.TourAreaPvpResponse
-	1163, // 2577: api.Tour.AreaClear:output_type -> api.TourAreaClearResponse
-	1165, // 2578: api.Tour.AreaNext:output_type -> api.TourAreaNextResponse
-	1167, // 2579: api.Tour.AreaRetire:output_type -> api.TourAreaRetireResponse
-	1169, // 2580: api.Tour.DeckSave:output_type -> api.TourDeckSaveResponse
-	1184, // 2581: api.Tutorial.Init:output_type -> api.TutorialInitResponse
-	1186, // 2582: api.Tutorial.Progress:output_type -> api.TutorialProgressResponse
-	1188, // 2583: api.Tutorial.StartQuest:output_type -> api.TutorialStartQuestResponse
-	1189, // 2584: api.Tutorial.StartFanEvent:output_type -> api.TutorialActivityStartFanEventResponse
-	1190, // 2585: api.Tutorial.ReceivePromotionReward:output_type -> api.TutorialActivityReceivePromotionRewardResponse
-	1191, // 2586: api.Tutorial.ReceiveLessonReward:output_type -> api.TutorialActivityReceiveLessonRewardResponse
-	1193, // 2587: api.Tutorial.CreateShooting:output_type -> api.TutorialPhotoCreateShootingResponse
-	1194, // 2588: api.Tutorial.Skip:output_type -> api.TutorialSkipResponse
-	1195, // 2589: api.User.Get:output_type -> api.UserGetResponse
-	1199, // 2590: api.User.ProvideExternalReward:output_type -> api.UserProvideExternalRewardResponse
-	1201, // 2591: api.Warning.SetDisplayed:output_type -> api.WarningSetDisplayedResponse
-	2167, // [2167:2592] is the sub-list for method output_type
-	1742, // [1742:2167] is the sub-list for method input_type
+	1204, // 2081: api.Refund.GetTerm:input_type -> api.Empty
+	1204, // 2082: api.Refund.GetPaidStone:input_type -> api.Empty
+	1204, // 2083: api.Roulette.Top:input_type -> api.Empty
+	1023, // 2084: api.Roulette.Check:input_type -> api.RouletteCheckRequest
+	1025, // 2085: api.Roulette.Draw:input_type -> api.RouletteDrawRequest
+	1029, // 2086: api.Salary.GetPayslip:input_type -> api.SalaryGetPayslipRequest
+	1031, // 2087: api.Salary.Pay:input_type -> api.SalaryPayRequest
+	1033, // 2088: api.Satellite.InitCode:input_type -> api.SatelliteInitCodeRequest
+	1204, // 2089: api.Shelf.Top:input_type -> api.Empty
+	1036, // 2090: api.Shelf.AlbumTop:input_type -> api.ShelfAlbumTopRequest
+	1038, // 2091: api.Shelf.CheckShooting:input_type -> api.ShelfCheckShootingRequest
+	1040, // 2092: api.Shelf.SavePhoto:input_type -> api.ShelfSavePhotoRequest
+	1042, // 2093: api.Shelf.SetPhoto:input_type -> api.ShelfSetPhotoRequest
+	1044, // 2094: api.Shelf.CreatePhoto:input_type -> api.ShelfCreatePhotoRequest
+	1046, // 2095: api.Shelf.CreateAlbumPhoto:input_type -> api.ShelfCreateAlbumPhotoRequest
+	1048, // 2096: api.Shelf.DeletePhoto:input_type -> api.ShelfDeletePhotoRequest
+	1050, // 2097: api.Shelf.SwitchTemplate:input_type -> api.ShelfSwitchTemplateRequest
+	1052, // 2098: api.Shelf.UnsetPhoto:input_type -> api.ShelfUnsetPhotoRequest
+	1204, // 2099: api.Shop.List:input_type -> api.Empty
+	1058, // 2100: api.Shop.ListItem:input_type -> api.ShopListItemRequest
+	1060, // 2101: api.Shop.GetLoginBonusPackageItem:input_type -> api.ShopGetLoginBonusPackageItemRequest
+	1062, // 2102: api.Shop.GetConditionRewardPackageItem:input_type -> api.ShopGetConditionRewardPackageItemRequest
+	1064, // 2103: api.Shop.Purchase:input_type -> api.ShopPurchaseRequest
+	1066, // 2104: api.Shop.RegisterPurchaseTransaction:input_type -> api.ShopRegisterPurchaseTransactionRequest
+	1068, // 2105: api.Shop.CancelPurchaseTransaction:input_type -> api.ShopCancelPurchaseTransactionRequest
+	1070, // 2106: api.Shop.PurchaseStone:input_type -> api.ShopPurchaseStoneRequest
+	1072, // 2107: api.Shop.RecoverPurchaseStone:input_type -> api.ShopRecoverPurchaseStoneRequest
+	1074, // 2108: api.Shop.CheckPurchaseStone:input_type -> api.ShopCheckPurchaseStoneRequest
+	1076, // 2109: api.Shop.RegisterBirthday:input_type -> api.ShopRegisterBirthdayRequest
+	1078, // 2110: api.Shop.ReceiveConditionReward:input_type -> api.ShopReceiveConditionRewardRequest
+	1080, // 2111: api.Shop.TryOn:input_type -> api.ShopTryOnRequest
+	1204, // 2112: api.Showcase.Top:input_type -> api.Empty
+	1083, // 2113: api.Showcase.Save:input_type -> api.ShowcaseSaveRequest
+	1085, // 2114: api.Showcase.SaveDetail:input_type -> api.ShowcaseSaveDetailRequest
+	1087, // 2115: api.Showcase.SaveMyset:input_type -> api.ShowcaseSaveMysetRequest
+	1089, // 2116: api.Showcase.DeleteMyset:input_type -> api.ShowcaseDeleteMysetRequest
+	1091, // 2117: api.Showcase.ApplyMyset:input_type -> api.ShowcaseApplyMysetRequest
+	1092, // 2118: api.Showcase.RenameMyset:input_type -> api.ShowcaseRenameMysetRequest
+	1094, // 2119: api.Showcase.CheckThumbnailShooting:input_type -> api.ShowcaseCheckThumbnailShootingRequest
+	1096, // 2120: api.Showcase.Like:input_type -> api.ShowcaseLikeRequest
+	1098, // 2121: api.Showcase.Get:input_type -> api.ShowcaseGetRequest
+	1204, // 2122: api.Showcase.GalleryTop:input_type -> api.Empty
+	1204, // 2123: api.Showcase.SearchFriendRecommendList:input_type -> api.Empty
+	1102, // 2124: api.Showcase.SearchHashtagList:input_type -> api.ShowcaseSearchHashtagListRequest
+	1104, // 2125: api.Showcase.Display:input_type -> api.ShowcaseDisplayRequest
+	1106, // 2126: api.Showcase.CheckShooting:input_type -> api.ShowcaseCheckShootingRequest
+	1108, // 2127: api.Showcase.CreatePhoto:input_type -> api.ShowcaseCreatePhotoRequest
+	1118, // 2128: api.Staff.Train:input_type -> api.StaffTrainRequest
+	1120, // 2129: api.Staff.LevelLimitBreak:input_type -> api.StaffLevelLimitBreakRequest
+	1204, // 2130: api.Staff.Reset:input_type -> api.Empty
+	1123, // 2131: api.Story.Read:input_type -> api.StoryReadRequest
+	1125, // 2132: api.Story.ReleaseEpisode:input_type -> api.StoryReleaseEpisodeRequest
+	1204, // 2133: api.Story.ListEvent:input_type -> api.Empty
+	1128, // 2134: api.Story.ReadEvent:input_type -> api.StoryReadEventRequest
+	1204, // 2135: api.Story.ListExtra:input_type -> api.Empty
+	1131, // 2136: api.Story.ReadExtra:input_type -> api.StoryReadExtraRequest
+	1133, // 2137: api.Story.ReadAnniversaryStory:input_type -> api.StoryReadAnniversaryStoryRequest
+	1134, // 2138: api.Story.ReadCharacterCompanyEnjoyStory:input_type -> api.StoryReadCharacterCompanyEnjoyStoryRequest
+	1136, // 2139: api.System.Check:input_type -> api.SystemCheckRequest
+	1204, // 2140: api.System.GetMetadata:input_type -> api.Empty
+	1204, // 2141: api.System.CheckApp:input_type -> api.Empty
+	1140, // 2142: api.Telephone.Receive:input_type -> api.TelephoneReceiveRequest
+	1142, // 2143: api.Telephone.Finishes:input_type -> api.TelephoneFinishesRequest
+	1144, // 2144: api.Telephone.CallHistory:input_type -> api.TelephoneCallHistoryRequest
+	1146, // 2145: api.Tour.Top:input_type -> api.TourTopRequest
+	1148, // 2146: api.Tour.Ranking:input_type -> api.TourRankingRequest
+	1150, // 2147: api.Tour.AreaTop:input_type -> api.TourAreaTopRequest
+	1152, // 2148: api.Tour.AreaActivity:input_type -> api.TourAreaActivityRequest
+	1154, // 2149: api.Tour.AreaRefresh:input_type -> api.TourAreaRefreshRequest
+	1156, // 2150: api.Tour.AreaScout:input_type -> api.TourAreaScoutRequest
+	1158, // 2151: api.Tour.AreaLive:input_type -> api.TourAreaLiveRequest
+	1160, // 2152: api.Tour.AreaLiveBonus:input_type -> api.TourAreaLiveBonusRequest
+	1162, // 2153: api.Tour.AreaPvp:input_type -> api.TourAreaPvpRequest
+	1164, // 2154: api.Tour.AreaClear:input_type -> api.TourAreaClearRequest
+	1166, // 2155: api.Tour.AreaNext:input_type -> api.TourAreaNextRequest
+	1168, // 2156: api.Tour.AreaRetire:input_type -> api.TourAreaRetireRequest
+	1170, // 2157: api.Tour.DeckSave:input_type -> api.TourDeckSaveRequest
+	1185, // 2158: api.Tutorial.Init:input_type -> api.TutorialInitRequest
+	1187, // 2159: api.Tutorial.Progress:input_type -> api.TutorialProgressRequest
+	1189, // 2160: api.Tutorial.StartQuest:input_type -> api.TutorialStartQuestRequest
+	1204, // 2161: api.Tutorial.StartFanEvent:input_type -> api.Empty
+	1204, // 2162: api.Tutorial.ReceivePromotionReward:input_type -> api.Empty
+	1204, // 2163: api.Tutorial.ReceiveLessonReward:input_type -> api.Empty
+	1194, // 2164: api.Tutorial.CreateShooting:input_type -> api.TutorialPhotoCreateShootingRequest
+	1204, // 2165: api.Tutorial.Skip:input_type -> api.Empty
+	1204, // 2166: api.User.Get:input_type -> api.Empty
+	1200, // 2167: api.User.ProvideExternalReward:input_type -> api.UserProvideExternalRewardRequest
+	1202, // 2168: api.Warning.SetDisplayed:input_type -> api.WarningSetDisplayedRequest
+	237,  // 2169: api.Accessory.Enhance:output_type -> api.AccessoryEnhanceResponse
+	239,  // 2170: api.Accessory.LimitBreak:output_type -> api.AccessoryLimitBreakResponse
+	241,  // 2171: api.Accessory.Sell:output_type -> api.AccessorySellResponse
+	243,  // 2172: api.Activity.StartFanEvent:output_type -> api.ActivityStartFanEventResponse
+	244,  // 2173: api.Activity.LoadFanEvent:output_type -> api.ActivityLoadFanEventResponse
+	246,  // 2174: api.Activity.FetchFanEventSteps:output_type -> api.ActivityFetchFanEventStepsResponse
+	248,  // 2175: api.Activity.SaveFanEvent:output_type -> api.ActivitySaveFanEventResponse
+	249,  // 2176: api.Activity.FinishFanEvent:output_type -> api.ActivityFinishFanEventResponse
+	251,  // 2177: api.Activity.GetFanEventRanking:output_type -> api.ActivityGetFanEventRankingResponse
+	253,  // 2178: api.Activity.StartPromotion:output_type -> api.ActivityStartPromotionResponse
+	254,  // 2179: api.Activity.LoadPromotion:output_type -> api.ActivityLoadPromotionResponse
+	256,  // 2180: api.Activity.UsePromotionItem:output_type -> api.ActivityUsePromotionItemResponse
+	257,  // 2181: api.Activity.ReceivePromotionReward:output_type -> api.ActivityReceivePromotionRewardResponse
+	259,  // 2182: api.Activity.FetchPromotionSteps:output_type -> api.ActivityFetchPromotionStepsResponse
+	260,  // 2183: api.Activity.FinishPromotion:output_type -> api.ActivityFinishPromotionResponse
+	262,  // 2184: api.Activity.StartRefresh:output_type -> api.ActivityStartRefreshResponse
+	263,  // 2185: api.Activity.LoadRefresh:output_type -> api.ActivityLoadRefreshResponse
+	265,  // 2186: api.Activity.UseRefreshItem:output_type -> api.ActivityUseRefreshItemResponse
+	266,  // 2187: api.Activity.FinishRefresh:output_type -> api.ActivityFinishRefreshResponse
+	267,  // 2188: api.Activity.ReceiveLessonReward:output_type -> api.ActivityReceiveLessonRewardResponse
+	269,  // 2189: api.Activity.PromoteLesson:output_type -> api.ActivityPromoteLessonResponse
+	278,  // 2190: api.Advertisement.Start:output_type -> api.AdvertisementStartResponse
+	280,  // 2191: api.Advertisement.End:output_type -> api.AdvertisementEndResponse
+	282,  // 2192: api.Anniversary.OutputTransitionLog:output_type -> api.AnniversaryOutputTransitionLogResponse
+	284,  // 2193: api.Auth.Create:output_type -> api.AuthCreateResponse
+	286,  // 2194: api.Auth.Login:output_type -> api.AuthLoginResponse
+	287,  // 2195: api.Auth.Delete:output_type -> api.AuthDeleteResponse
+	289,  // 2196: api.Auth.Recreate:output_type -> api.AuthRecreateResponse
+	291,  // 2197: api.Backside.Top:output_type -> api.BacksideTopResponse
+	293,  // 2198: api.Backside.Ranking:output_type -> api.BacksideRankingResponse
+	295,  // 2199: api.Backside.StageStart:output_type -> api.BacksideStageStartResponse
+	297,  // 2200: api.Backside.StageAction:output_type -> api.BacksideStageActionResponse
+	299,  // 2201: api.Backside.StageLiveBonus:output_type -> api.BacksideStageLiveBonusResponse
+	301,  // 2202: api.Backside.StagePracticeUpdate:output_type -> api.BacksideStagePracticeUpdateResponse
+	303,  // 2203: api.Backside.StageReset:output_type -> api.BacksideStageResetResponse
+	305,  // 2204: api.Backside.StageSurpriseFinish:output_type -> api.BacksideStageSurpriseFinishResponse
+	307,  // 2205: api.Backside.StageDeckPositionChange:output_type -> api.BacksideStageDeckPositionChangeResponse
+	329,  // 2206: api.Birthday.Top:output_type -> api.BirthdayTopResponse
+	331,  // 2207: api.Birthday.SetWatched:output_type -> api.BirthdaySetWatchedResponse
+	332,  // 2208: api.Birthday.ReceiveReward:output_type -> api.BirthdayReceiveRewardResponse
+	334,  // 2209: api.Birthday.OutputWatchedLog:output_type -> api.BirthdayOutputWatchedLogResponse
+	335,  // 2210: api.Birthday.SetWatchedRemindInfo:output_type -> api.BirthdaySetWatchedRemindInfoResponse
+	337,  // 2211: api.Card.Enhance:output_type -> api.CardEnhanceResponse
+	339,  // 2212: api.Card.LimitBreak:output_type -> api.CardLimitBreakResponse
+	341,  // 2213: api.Card.SkillEnhance:output_type -> api.CardSkillEnhanceResponse
+	343,  // 2214: api.Card.LiveAbilityEnhance:output_type -> api.CardLiveAbilityEnhanceResponse
+	345,  // 2215: api.Card.ActivityAbilityEnhance:output_type -> api.CardActivityAbilityEnhanceResponse
+	347,  // 2216: api.Card.Reset:output_type -> api.CardResetResponse
+	349,  // 2217: api.Card.SetSupport:output_type -> api.CardSetSupportResponse
+	351,  // 2218: api.Card.RemoveSupport:output_type -> api.CardRemoveSupportResponse
+	353,  // 2219: api.Card.ReleaseSupport:output_type -> api.CardReleaseSupportResponse
+	355,  // 2220: api.Card.RankUp:output_type -> api.CardRankUpResponse
+	357,  // 2221: api.Card.UpdateDisplayType:output_type -> api.CardUpdateDisplayTypeResponse
+	28,   // 2222: api.Company.Top:output_type -> api.CompanyTopResponse
+	410,  // 2223: api.Company.ListRanking:output_type -> api.CompanyListRankingResponse
+	412,  // 2224: api.Company.ReceiveGradeRewards:output_type -> api.CompanyReceiveGradeRewardsResponse
+	414,  // 2225: api.Company.BulkReceiveMission:output_type -> api.CompanyBulkReceiveMissionResponse
+	416,  // 2226: api.Company.EnjoyCharacterTop:output_type -> api.CompanyEnjoyCharacterTopResponse
+	418,  // 2227: api.Company.ListEnjoyCharacterRanking:output_type -> api.CompanyListEnjoyCharacterRankingResponse
+	420,  // 2228: api.Company.ReceiveEnjoyCharacterLevelRewards:output_type -> api.CompanyReceiveEnjoyCharacterLevelRewardsResponse
+	422,  // 2229: api.Company.UseEnjoyObtainPointItem:output_type -> api.CompanyUseObtainEnjoyPointItemResponse
+	424,  // 2230: api.Company.BulkReceiveEnjoy:output_type -> api.CompanyBulkReceiveEnjoyResponse
+	425,  // 2231: api.Company.BulkReceiveEnjoyCharacterLevelRewards:output_type -> api.CompanyBulkReceiveEnjoyCharacterLevelRewardsResponse
+	427,  // 2232: api.Company.ReceiveTrustLevelRewards:output_type -> api.CompanyReceiveTrustLevelRewardsResponse
+	431,  // 2233: api.Costume.SetCostume:output_type -> api.CostumeSetResponse
+	433,  // 2234: api.Costume.SetLiveCostume:output_type -> api.CostumeLiveSetResponse
+	435,  // 2235: api.Costume.CheckCostume:output_type -> api.CostumeCheckResponse
+	437,  // 2236: api.Costume.CheckBulk:output_type -> api.CostumeCheckBulkResponse
+	439,  // 2237: api.Deck.Save:output_type -> api.DeckSaveResponse
+	441,  // 2238: api.Deck.Delete:output_type -> api.DeckDeleteResponse
+	442,  // 2239: api.Deck.BuddyList:output_type -> api.DeckBuddyListResponse
+	444,  // 2240: api.Diary.GetInfos:output_type -> api.DiaryGetInfosResponse
+	446,  // 2241: api.Diary.Read:output_type -> api.DiaryReadResponse
+	448,  // 2242: api.Dice.Top:output_type -> api.DiceTopResponse
+	454,  // 2243: api.Dice.MovePanel:output_type -> api.DiceMovePanelResponse
+	456,  // 2244: api.Dice.UseItem:output_type -> api.DiceUseItemResponse
+	465,  // 2245: api.Dice.DiscardItem:output_type -> api.DiceDiscardItemResponse
+	467,  // 2246: api.Dice.PurchaseItem:output_type -> api.DicePurchaseItemResponse
+	470,  // 2247: api.Dice.SellItem:output_type -> api.DiceSellItemResponse
+	471,  // 2248: api.Dice.FinishShopPanel:output_type -> api.DiceFinishShopPanelResponse
+	473,  // 2249: api.Dice.FinishStoryPanel:output_type -> api.DiceFinishStoryPanelResponse
+	475,  // 2250: api.Dice.UseStaminaRecoveryItem:output_type -> api.DiceUseStaminaRecoveryItemResponse
+	481,  // 2251: api.Dice.ListDeck:output_type -> api.DiceListDeckResponse
+	477,  // 2252: api.Dice.StartQuest:output_type -> api.DiceStartQuestResponse
+	479,  // 2253: api.Dice.StartGoalQuest:output_type -> api.DiceStartGoalQuestResponse
+	483,  // 2254: api.Dice.ChooseLiveBonus:output_type -> api.DiceChooseLiveBonusResponse
+	484,  // 2255: api.Dice.ListRanking:output_type -> api.DiceListRankingResponse
+	486,  // 2256: api.Dice.SaveDeck:output_type -> api.DiceSaveDeckResponse
+	487,  // 2257: api.Division.List:output_type -> api.DivisionListResponse
+	489,  // 2258: api.Division.Move:output_type -> api.DivisionMoveResponse
+	490,  // 2259: api.Dokan.List:output_type -> api.DokanListResponse
+	492,  // 2260: api.Dokan.SetWatched:output_type -> api.DokanSetWathcedResponse
+	494,  // 2261: api.Dokan.OutputWatchedLog:output_type -> api.DokanOutputWatchedLogResponse
+	495,  // 2262: api.Dream.Top:output_type -> api.DreamTopResponse
+	499,  // 2263: api.Dream.ListMaterialPhoto:output_type -> api.DreamListMaterialPhotoResponse
+	502,  // 2264: api.Dream.ListQuest:output_type -> api.DreamListQuestResponse
+	504,  // 2265: api.Dream.GenerateArea:output_type -> api.DreamGenerateAreaResponse
+	506,  // 2266: api.Dream.StartQuest:output_type -> api.DreamStartQuestResponse
+	508,  // 2267: api.Dream.SkipQuest:output_type -> api.DreamSkipQuestResponse
+	510,  // 2268: api.Dream.ResetArea:output_type -> api.DreamResetAreaResponse
+	53,   // 2269: api.Duty.Top:output_type -> api.DutyTopResponse
+	513,  // 2270: api.Duty.ExchangeReward:output_type -> api.DutyExchangeRewardResponse
+	515,  // 2271: api.Duty.ReceiveTotalObtainReward:output_type -> api.DutyReceiveTotalObtainRewardResponse
+	517,  // 2272: api.Exchange.List:output_type -> api.ExchangeListResponse
+	519,  // 2273: api.Exchange.Execute:output_type -> api.ExchangeExecuteResponse
+	521,  // 2274: api.Exchange.TryOn:output_type -> api.ExchangeTryOnResponse
+	60,   // 2275: api.Excursion.List:output_type -> api.ExcursionListResponse
+	524,  // 2276: api.Excursion.Start:output_type -> api.ExcursionStartResponse
+	526,  // 2277: api.Excursion.SetWatchedGazeReaction:output_type -> api.ExcursionSetWatchedGazeReactionResponse
+	528,  // 2278: api.Excursion.Finish:output_type -> api.ExcursionFinishResponse
+	529,  // 2279: api.Exercise.Top:output_type -> api.ExerciseTopResponse
+	531,  // 2280: api.Exercise.SaveDeck:output_type -> api.ExerciseSaveDeckResponse
+	63,   // 2281: api.Exercise.Start:output_type -> api.ExerciseStartResponse
+	534,  // 2282: api.Exercise.ListAsset:output_type -> api.ExerciseListAssetResponse
+	535,  // 2283: api.FishHeaven.Top:output_type -> api.FishHeavenTopResponse
+	536,  // 2284: api.FishHeaven.ClearMiniGameTutorial:output_type -> api.FishHeavenClearMiniGameTutorialResponse
+	74,   // 2285: api.FishHeaven.StartMiniGame:output_type -> api.FishHeavenStartMiniGameResponse
+	538,  // 2286: api.FishHeaven.FinishMiniGame:output_type -> api.FishHeavenFinishMiniGameResponse
+	539,  // 2287: api.FishHeaven.ListRanking:output_type -> api.FishHeavenListRankingResponse
+	549,  // 2288: api.Forum.ListThread:output_type -> api.ForumListThreadResponse
+	550,  // 2289: api.Forum.ListThreadReply:output_type -> api.ForumListThreadReplyResponse
+	551,  // 2290: api.Forum.CreateThread:output_type -> api.ForumCreateThreadResponse
+	552,  // 2291: api.Forum.SendThreadReply:output_type -> api.ForumSendThreadReplyResponse
+	553,  // 2292: api.Forum.LikeReply:output_type -> api.ForumLikeReplyResponse
+	554,  // 2293: api.Forum.DislikeReply:output_type -> api.ForumDislikeReplyResponse
+	555,  // 2294: api.Forum.BookmarkThread:output_type -> api.ForumBookmarkThreadResponse
+	556,  // 2295: api.Forum.UnbookmarkThread:output_type -> api.ForumUnbookmarkThreadResponse
+	557,  // 2296: api.Forum.BlockUser:output_type -> api.ForumBlockUserResponse
+	560,  // 2297: api.Friend.List:output_type -> api.FriendListResponse
+	562,  // 2298: api.Friend.Delete:output_type -> api.FriendDeleteResponse
+	564,  // 2299: api.Friend.Apply:output_type -> api.FriendApplyResponse
+	566,  // 2300: api.Friend.Approve:output_type -> api.FriendApproveResponse
+	568,  // 2301: api.Friend.Cancel:output_type -> api.FriendCancelResponse
+	569,  // 2302: api.Friend.CancelAll:output_type -> api.FriendCancelAllResponse
+	571,  // 2303: api.Friend.Reject:output_type -> api.FriendRejectResponse
+	572,  // 2304: api.Friend.ListApplying:output_type -> api.FriendListApplyingResponse
+	573,  // 2305: api.Friend.ListApplied:output_type -> api.FriendListAppliedResponse
+	574,  // 2306: api.Friend.Search:output_type -> api.FriendSearchResponse
+	575,  // 2307: api.Gacha.List:output_type -> api.GachaListResponse
+	577,  // 2308: api.Gacha.Draw:output_type -> api.GachaDrawResponse
+	579,  // 2309: api.Gacha.Exchange:output_type -> api.GachaExchangeResponse
+	581,  // 2310: api.Gacha.Probability:output_type -> api.GachaProbabilityResponse
+	583,  // 2311: api.Gacha.History:output_type -> api.GachaHistoryResponse
+	585,  // 2312: api.Gacha.SelectCard:output_type -> api.GachaSelectCardResponse
+	587,  // 2313: api.Gacha.ReceiveFreePremiumGachaTicket:output_type -> api.GachaReceiveFreePremiumGachaTicketResponse
+	594,  // 2314: api.Gift.List:output_type -> api.GiftListResponse
+	598,  // 2315: api.Gift.Receive:output_type -> api.GiftReceiveResponse
+	599,  // 2316: api.Gift.ListHistory:output_type -> api.GiftHistoryListResponse
+	601,  // 2317: api.Gpp.ReceiveReward:output_type -> api.GppReceiveRewardResponse
+	602,  // 2318: api.Guild.List:output_type -> api.GuildListResponse
+	604,  // 2319: api.Guild.Top:output_type -> api.GuildTopResponse
+	607,  // 2320: api.Guild.Join:output_type -> api.GuildJoinResponse
+	608,  // 2321: api.Gvg.Top:output_type -> api.GvgTopResponse
+	612,  // 2322: api.Gvg.ListOpponent:output_type -> api.GvgListOpponentResponse
+	614,  // 2323: api.Gvg.ListRanking:output_type -> api.GvgListRankingResponse
+	616,  // 2324: api.Gvg.Start:output_type -> api.GvgStartResponse
+	618,  // 2325: api.Gvg.ListAsset:output_type -> api.GvgListAssetResponse
+	620,  // 2326: api.Hair.CheckHair:output_type -> api.HairCheckResponse
+	622,  // 2327: api.Health.Check:output_type -> api.HealthCheckResponse
+	625,  // 2328: api.Hierarchy.Top:output_type -> api.HierarchyTopResponse
+	626,  // 2329: api.Hierarchy.ListRanking:output_type -> api.HierarchyRankingResponse
+	627,  // 2330: api.Hierarchy.ReceiveRewards:output_type -> api.HierarchyRewardsReceiveResponse
+	628,  // 2331: api.Hierarchy.ReceiveDivisionRewards:output_type -> api.HierarchyDivisionRewardsReceiveResponse
+	101,  // 2332: api.Home.Enter:output_type -> api.HomeEnterResponse
+	636,  // 2333: api.Home.Login:output_type -> api.HomeLoginResponse
+	638,  // 2334: api.Home.ReadTalk:output_type -> api.HomeReadTalkResponse
+	639,  // 2335: api.Home.SetReview:output_type -> api.HomeSetReviewResponse
+	642,  // 2336: api.Home.SetCharacterPosition:output_type -> api.HomeSetCharacterPositionResponse
+	670,  // 2337: api.Invite.Top:output_type -> api.InviteTopResponse
+	672,  // 2338: api.Invite.ReceiveHostRewards:output_type -> api.InviteReceiveHostRewardsResponse
+	674,  // 2339: api.Invite.EnterCode:output_type -> api.InviteEnterCodeResponse
+	676,  // 2340: api.Item.Sell:output_type -> api.ItemSellResponse
+	678,  // 2341: api.Ladder.Top:output_type -> api.LadderTopResponse
+	680,  // 2342: api.Ladder.ReachPanel:output_type -> api.LadderPanelReachResponse
+	681,  // 2343: api.League.Top:output_type -> api.LeagueTopResponse
+	690,  // 2344: api.League.GetLiveResult:output_type -> api.LeagueGetLiveResultResponse
+	692,  // 2345: api.League.SaveDeck:output_type -> api.LeagueSaveDeckResponse
+	695,  // 2346: api.League.GetLastSeasonResult:output_type -> api.LeagueGetLastSeasonResultResponse
+	697,  // 2347: api.League.ListPointRanking:output_type -> api.LeagueListPointRankingResponse
+	699,  // 2348: api.League.ListCardHighestScoreRanking:output_type -> api.LeagueListCardHighestScoreRankingResponse
+	701,  // 2349: api.League.ListCardSkillRateRanking:output_type -> api.LeagueListCardSkillRateRankingResponse
+	703,  // 2350: api.League.ListCardMvpRanking:output_type -> api.LeagueListCardMvpRankingResponse
+	686,  // 2351: api.League.GetDailyDetail:output_type -> api.LeagueGetDailyDetailResponse
+	706,  // 2352: api.LoginBonus.List:output_type -> api.LoginBonusListResponse
+	708,  // 2353: api.LoginBonus.Receive:output_type -> api.LoginBonusReceiveResponse
+	710,  // 2354: api.Love.Title:output_type -> api.LoveTitleResponse
+	712,  // 2355: api.Love.TitleExtra:output_type -> api.LoveTitleExtraResponse
+	715,  // 2356: api.Love.Register:output_type -> api.LoveRegisterResponse
+	139,  // 2357: api.Love.Top:output_type -> api.LoveTopResponse
+	721,  // 2358: api.Love.Start:output_type -> api.LoveStartResponse
+	723,  // 2359: api.Love.Restart:output_type -> api.LoveRestartResponse
+	729,  // 2360: api.Love.Finish:output_type -> api.LoveFinishResponse
+	731,  // 2361: api.Love.ResetReadingStoryStatus:output_type -> api.LoveResetReadingStoryStatusResponse
+	733,  // 2362: api.Love.Present:output_type -> api.LovePresentResponse
+	735,  // 2363: api.Love.Save:output_type -> api.LoveSaveResponse
+	737,  // 2364: api.Love.UpdateSaveName:output_type -> api.LoveUpdateSaveNameResponse
+	135,  // 2365: api.Love.Load:output_type -> api.LoveLoadResponse
+	137,  // 2366: api.Love.Reset:output_type -> api.LoveResetResponse
+	741,  // 2367: api.Love.ReceiveLessonReward:output_type -> api.LoveReceiveLessonRewardResponse
+	743,  // 2368: api.Love.PromoteLesson:output_type -> api.LovePromoteLessonResponse
+	745,  // 2369: api.Love.UpdateName:output_type -> api.LoveUpdateNameResponse
+	747,  // 2370: api.Love.GetMainCharacter:output_type -> api.LoveGetMainCharacterResponse
+	749,  // 2371: api.Marathon.Top:output_type -> api.MarathonTopResponse
+	751,  // 2372: api.Marathon.UnlockQuest:output_type -> api.MarathonQuestUnlockResponse
+	146,  // 2373: api.Marathon.StartQuest:output_type -> api.MarathonQuestStartResponse
+	754,  // 2374: api.Marathon.ListQuestAsset:output_type -> api.MarathonQuestListAssetResponse
+	756,  // 2375: api.Marathon.UseQuestStaminaRecoveryItem:output_type -> api.MarathonUseQuestStaminaRecoveryItemResponse
+	758,  // 2376: api.Marathon.ListDeck:output_type -> api.MarathonListDeckResponse
+	760,  // 2377: api.Marathon.SaveDeck:output_type -> api.MarathonDeckSaveResponse
+	763,  // 2378: api.Marathon.BuddyDeck:output_type -> api.MarathonBuddyDeckResponse
+	765,  // 2379: api.Marathon.DrawBoxGacha:output_type -> api.MarathonBoxGachaDrawResponse
+	767,  // 2380: api.Marathon.ResetBoxGacha:output_type -> api.MarathonBoxGachaResetResponse
+	769,  // 2381: api.Marathon.ListRaid:output_type -> api.MarathonRaidListResponse
+	771,  // 2382: api.Marathon.CheckRaidProgress:output_type -> api.MarathonRaidCheckProgressResponse
+	773,  // 2383: api.Marathon.ListRaidHistory:output_type -> api.MarathonRaidListHistoryResponse
+	775,  // 2384: api.Marathon.GetRaidHistoryDetail:output_type -> api.MarathonRaidGetHistoryDetailResponse
+	777,  // 2385: api.Marathon.ListRaidRanking:output_type -> api.MarathonRaidListRankingResponse
+	152,  // 2386: api.Marathon.StartRaid:output_type -> api.MarathonRaidStartResponse
+	148,  // 2387: api.Marathon.JoinRaid:output_type -> api.MarathonRaidJoinResponse
+	781,  // 2388: api.Marathon.FinishRaid:output_type -> api.MarathonRaidFinishResponse
+	783,  // 2389: api.Marathon.UseRaidStaminaRecoveryItem:output_type -> api.MarathonUseRaidStaminaRecoveryItemResponse
+	785,  // 2390: api.Marathon.ListRaidDeck:output_type -> api.MarathonListRaidDeckResponse
+	787,  // 2391: api.Marathon.SaveRaidDeck:output_type -> api.MarathonRaidDeckSaveResponse
+	796,  // 2392: api.Market.ListItem:output_type -> api.MarketListItemResponse
+	798,  // 2393: api.Market.Reset:output_type -> api.MarketResetResponse
+	800,  // 2394: api.Market.Purchase:output_type -> api.MarketPurchaseResponse
+	801,  // 2395: api.Master.Get:output_type -> api.MasterGetResponse
+	804,  // 2396: api.Master.Rule:output_type -> api.MasterRuleResponse
+	806,  // 2397: api.Master.GetInquiryTemplate:output_type -> api.MasterGetInquiryTemplateResponse
+	808,  // 2398: api.Master.GetHelpCategory:output_type -> api.MasterGetHelpCategoryResponse
+	810,  // 2399: api.Master.GetVersion:output_type -> api.MasterGetVersionResponse
+	811,  // 2400: api.Message.ListGroup:output_type -> api.MessageListGroupResponse
+	813,  // 2401: api.Message.Timeline:output_type -> api.MessageTimelineResponse
+	815,  // 2402: api.Message.Receive:output_type -> api.MessageReceiveResponse
+	817,  // 2403: api.Message.Save:output_type -> api.MessageSaveResponse
+	819,  // 2404: api.Message.Finish:output_type -> api.MessageFinishResponse
+	821,  // 2405: api.Message.SaveHistory:output_type -> api.MessageSaveHistoryResponse
+	822,  // 2406: api.Migration.List:output_type -> api.MigrationListResponse
+	824,  // 2407: api.Migration.Execute:output_type -> api.MigrationExecuteResponse
+	826,  // 2408: api.Migration.SetPassword:output_type -> api.MigrationSetPasswordResponse
+	840,  // 2409: api.Migration.MigratePassword:output_type -> api.MigrationMigrateResponse
+	839,  // 2410: api.Migration.LinkApple:output_type -> api.MigrationLinkResponse
+	840,  // 2411: api.Migration.MigrateApple:output_type -> api.MigrationMigrateResponse
+	839,  // 2412: api.Migration.LinkGoogle:output_type -> api.MigrationLinkResponse
+	840,  // 2413: api.Migration.MigrateGoogle:output_type -> api.MigrationMigrateResponse
+	835,  // 2414: api.Migration.RequestTwitterOAuthToken:output_type -> api.RequestTwitterOAuthTokenResponse
+	839,  // 2415: api.Migration.LinkTwitter:output_type -> api.MigrationLinkResponse
+	840,  // 2416: api.Migration.MigrateTwitter:output_type -> api.MigrationMigrateResponse
+	842,  // 2417: api.Migration.Unlink:output_type -> api.MigrationUnlinkResponse
+	843,  // 2418: api.Mission.List:output_type -> api.MissionListResponse
+	845,  // 2419: api.Mission.Receive:output_type -> api.MissionReceiveResponse
+	847,  // 2420: api.Mission.URLTransition:output_type -> api.MissionURLTransitionResponse
+	849,  // 2421: api.Mission.Event:output_type -> api.MissionEventResponse
+	851,  // 2422: api.Mosaic.Top:output_type -> api.MosaicTopResponse
+	853,  // 2423: api.Mosaic.Exchange:output_type -> api.MosaicExchangeResponse
+	855,  // 2424: api.Mosaic.ReceiveTotalConsumptionReward:output_type -> api.MosaicReceiveTotalConsumptionRewardResponse
+	858,  // 2425: api.Notice.List:output_type -> api.NoticeListResponse
+	860,  // 2426: api.Notice.FetchList:output_type -> api.NoticeFetchResponse
+	862,  // 2427: api.Notice.Get:output_type -> api.NoticeGetResponse
+	917,  // 2428: api.PhotoContest.Top:output_type -> api.PhotoContestTopResponse
+	919,  // 2429: api.PhotoContest.ListPhoto:output_type -> api.PhotoContestListPhotoResponse
+	921,  // 2430: api.PhotoContest.Ranking:output_type -> api.PhotoContestRankingResponse
+	923,  // 2431: api.PhotoContest.ReceiveSectionRewards:output_type -> api.PhotoContestReceiveSectionRewardsResponse
+	925,  // 2432: api.PhotoContest.CheckShooting:output_type -> api.PhotoContestCheckShootingResponse
+	168,  // 2433: api.PhotoContest.SubmitShooting:output_type -> api.PhotoContestSubmitShootingResponse
+	928,  // 2434: api.PhotoContest.CreateShooting:output_type -> api.PhotoContestCreateShootingResponse
+	864,  // 2435: api.Photo.SwitchLock:output_type -> api.PhotoSwitchLockResponse
+	866,  // 2436: api.Photo.Delete:output_type -> api.PhotoDeleteResponse
+	868,  // 2437: api.Photo.Enhance:output_type -> api.PhotoEnhanceResponse
+	870,  // 2438: api.Photo.Reroll:output_type -> api.PhotoRerollResponse
+	872,  // 2439: api.Photo.Retouch:output_type -> api.PhotoRetouchResponse
+	874,  // 2440: api.Photo.Update:output_type -> api.PhotoUpdateResponse
+	875,  // 2441: api.Photo.Report:output_type -> api.PhotoReportResponse
+	877,  // 2442: api.Photo.GetImageURL:output_type -> api.PhotoGetImageUrlResponse
+	880,  // 2443: api.Photo.CheckShooting:output_type -> api.PhotoCheckShootingResponse
+	882,  // 2444: api.Photo.CreateShootings:output_type -> api.PhotoCreateShootingsResponse
+	883,  // 2445: api.Photo.ListShooting:output_type -> api.PhotoListShootingResponse
+	884,  // 2446: api.Photo.ExtendLimit:output_type -> api.PhotoExtendLimitResponse
+	886,  // 2447: api.Photo.SaleRecipe:output_type -> api.PhotoSaleRecipeResponse
+	170,  // 2448: api.Photo.ListSpecialShooting:output_type -> api.PhotoListSpecialShootingResponse
+	889,  // 2449: api.Photo.CheckSpecialShooting:output_type -> api.PhotoCheckSpecialShootingResponse
+	891,  // 2450: api.Photo.CreateSpecialShootings:output_type -> api.PhotoCreateSpecialShootingsResponse
+	893,  // 2451: api.Photo.GetDreamBasePhotoEnhanceLevelInfos:output_type -> api.GetDreamBasePhotoEnhanceLevelInfosResponse
+	896,  // 2452: api.Photo.ActivateStoryEpisodeShooting:output_type -> api.PhotoActivateStoryEpisodeShootingResponse
+	898,  // 2453: api.Photo.CheckStoryEpisodeShooting:output_type -> api.PhotoCheckStoryEpisodeShootingResponse
+	900,  // 2454: api.Photo.CheckCardStoryShooting:output_type -> api.PhotoCheckCardStoryShootingResponse
+	902,  // 2455: api.Photo.CreateStoryEpisodeShootings:output_type -> api.PhotoCreateStoryEpisodeShootingsResponse
+	904,  // 2456: api.Photo.CreateCardStoryShootings:output_type -> api.PhotoCreateCardStoryShootingsResponse
+	906,  // 2457: api.Photo.CheckExpressionShooting:output_type -> api.PhotoCheckExpressionShootingResponse
+	908,  // 2458: api.Photo.CreateExpressionShootings:output_type -> api.PhotoCreateExpressionShootingsResponse
+	912,  // 2459: api.Photo.CheckExcursionShooting:output_type -> api.PhotoCheckExcursionShootingResponse
+	914,  // 2460: api.Photo.CreateExcursionShootings:output_type -> api.PhotoCreateExcursionShootingsResponse
+	931,  // 2461: api.PhotoPanorama.List:output_type -> api.PhotoPanoramaListResponse
+	933,  // 2462: api.PhotoPanorama.CheckShooting:output_type -> api.PhotoPanoramaCheckShootingResponse
+	935,  // 2463: api.PhotoPanorama.CreateShootings:output_type -> api.PhotoPanoramaCreateShootingsResponse
+	176,  // 2464: api.Profile.Top:output_type -> api.ProfileTopResponse
+	174,  // 2465: api.Profile.FindUser:output_type -> api.ProfileFindUserResponse
+	938,  // 2466: api.Profile.UpdateName:output_type -> api.ProfileUpdateNameResponse
+	940,  // 2467: api.Profile.UpdateMessage:output_type -> api.ProfileUpdateMessageResponse
+	942,  // 2468: api.Profile.UpdateBackground:output_type -> api.ProfileUpdateBackgroundResponse
+	944,  // 2469: api.Profile.UpdateFavoriteCharacters:output_type -> api.ProfileUpdateFavoriteCharactersResponse
+	946,  // 2470: api.Profile.UpdateDecoration:output_type -> api.ProfileUpdateDecorationResponse
+	948,  // 2471: api.Profile.UpdateEmblem:output_type -> api.ProfileUpdateEmblemResponse
+	950,  // 2472: api.Profile.UpdateLayout:output_type -> api.ProfileUpdateLayoutResponse
+	951,  // 2473: api.Profile.ClearTwitterMission:output_type -> api.ProfileClearTwitterMissionResponse
+	953,  // 2474: api.Profile.UpdateBuddyCard:output_type -> api.ProfileUpdateBuddyCardResponse
+	955,  // 2475: api.Profile.UpdateBirthday:output_type -> api.ProfileUpdateBirthdayResponse
+	956,  // 2476: api.Pvp.Top:output_type -> api.PvpTopResponse
+	960,  // 2477: api.Pvp.ListOpponent:output_type -> api.PvpListOpponentResponse
+	962,  // 2478: api.Pvp.ListRanking:output_type -> api.PvpListRankingResponse
+	964,  // 2479: api.Pvp.Start:output_type -> api.PvpStartResponse
+	966,  // 2480: api.Pvp.ListAsset:output_type -> api.PvpListAssetResponse
+	191,  // 2481: api.Quest.Top:output_type -> api.QuestTopResponse
+	967,  // 2482: api.Quest.ListMain:output_type -> api.QuestListMainResponse
+	968,  // 2483: api.Quest.ListDaily:output_type -> api.QuestListDailyResponse
+	969,  // 2484: api.Quest.ListContest:output_type -> api.QuestListContestResponse
+	970,  // 2485: api.Quest.ListTower:output_type -> api.QuestListTowerResponse
+	190,  // 2486: api.Quest.Start:output_type -> api.QuestStartResponse
+	972,  // 2487: api.Quest.StartBulkDaily:output_type -> api.QuestStartBulkDailyResponse
+	188,  // 2488: api.Quest.ListTowerRanking:output_type -> api.QuestListTowerRankingResponse
+	975,  // 2489: api.Quest.ListContestRanking:output_type -> api.QuestListContestRankingResponse
+	977,  // 2490: api.Quest.ListLatestClear:output_type -> api.QuestListLatestClearResponse
+	979,  // 2491: api.Quest.ListAsset:output_type -> api.QuestListAssetResponse
+	981,  // 2492: api.Quest.GetLatestClearLiveResult:output_type -> api.QuestGetLatestClearLiveResultResponse
+	983,  // 2493: api.Quest.GetRankingLiveResult:output_type -> api.QuestGetRankingLiveResultResponse
+	984,  // 2494: api.Quest.TowerTop:output_type -> api.QuestTowerTopResponse
+	987,  // 2495: api.Quest.OutputLiveResultDetailLog:output_type -> api.OutputLiveResultDetailLogResponse
+	989,  // 2496: api.Race.Top:output_type -> api.RaceTopResponse
+	991,  // 2497: api.Race.MovePanel:output_type -> api.RaceMovePanelResponse
+	993,  // 2498: api.Race.ReceiveActivityLesson:output_type -> api.RaceReceiveActivityLessonResponse
+	995,  // 2499: api.Race.EnhanceLiveBonus:output_type -> api.RaceEnhanceLiveBonusResponse
+	997,  // 2500: api.Race.ResetLiveBonus:output_type -> api.RaceResetLiveBonusResponse
+	999,  // 2501: api.Race.StartLivePanelQuest:output_type -> api.RaceStartLivePanelQuestResponse
+	1001, // 2502: api.Race.StartLiveAreaQuest:output_type -> api.RaceStartLiveAreaQuestResponse
+	1003, // 2503: api.Race.ListQuestAsset:output_type -> api.RaceQuestListAssetResponse
+	1005, // 2504: api.Race.ListDeck:output_type -> api.RaceListDeckResponse
+	1007, // 2505: api.Race.SaveDeck:output_type -> api.RaceSaveDeckResponse
+	1009, // 2506: api.Race.ResetCardCoolTime:output_type -> api.RaceResetCardCoolTimeResponse
+	1011, // 2507: api.Race.Ranking:output_type -> api.RaceRankingResponse
+	1020, // 2508: api.Refund.GetTerm:output_type -> api.RefundGetTermResponse
+	1021, // 2509: api.Refund.GetPaidStone:output_type -> api.RefundGetPaidStoneResponse
+	1022, // 2510: api.Roulette.Top:output_type -> api.RouletteTopResponse
+	1024, // 2511: api.Roulette.Check:output_type -> api.RouletteCheckResponse
+	1026, // 2512: api.Roulette.Draw:output_type -> api.RouletteDrawResponse
+	1030, // 2513: api.Salary.GetPayslip:output_type -> api.SalaryGetPayslipResponse
+	1032, // 2514: api.Salary.Pay:output_type -> api.SalaryPayResponse
+	1034, // 2515: api.Satellite.InitCode:output_type -> api.SatelliteInitCodeResponse
+	1035, // 2516: api.Shelf.Top:output_type -> api.ShelfTopResponse
+	1037, // 2517: api.Shelf.AlbumTop:output_type -> api.ShelfAlbumTopResponse
+	1039, // 2518: api.Shelf.CheckShooting:output_type -> api.ShelfCheckShootingResponse
+	1041, // 2519: api.Shelf.SavePhoto:output_type -> api.ShelfSavePhotoResponse
+	1043, // 2520: api.Shelf.SetPhoto:output_type -> api.ShelfSetPhotoResponse
+	1045, // 2521: api.Shelf.CreatePhoto:output_type -> api.ShelfCreatePhotoResponse
+	1047, // 2522: api.Shelf.CreateAlbumPhoto:output_type -> api.ShelfCreateAlbumPhotoResponse
+	1049, // 2523: api.Shelf.DeletePhoto:output_type -> api.ShelfDeletePhotoResponse
+	1051, // 2524: api.Shelf.SwitchTemplate:output_type -> api.ShelfSwitchTemplateResponse
+	1053, // 2525: api.Shelf.UnsetPhoto:output_type -> api.ShelfUnsetPhotoResponse
+	1057, // 2526: api.Shop.List:output_type -> api.ShopListResponse
+	1059, // 2527: api.Shop.ListItem:output_type -> api.ShopListItemResponse
+	1061, // 2528: api.Shop.GetLoginBonusPackageItem:output_type -> api.ShopGetLoginBonusPackageItemResponse
+	1063, // 2529: api.Shop.GetConditionRewardPackageItem:output_type -> api.ShopGetConditionRewardPackageItemResponse
+	1065, // 2530: api.Shop.Purchase:output_type -> api.ShopPurchaseResponse
+	1067, // 2531: api.Shop.RegisterPurchaseTransaction:output_type -> api.ShopRegisterPurchaseTransactionResponse
+	1069, // 2532: api.Shop.CancelPurchaseTransaction:output_type -> api.ShopCancelPurchaseTransactionResponse
+	1071, // 2533: api.Shop.PurchaseStone:output_type -> api.ShopPurchaseStoneResponse
+	1073, // 2534: api.Shop.RecoverPurchaseStone:output_type -> api.ShopRecoverPurchaseStoneResponse
+	1075, // 2535: api.Shop.CheckPurchaseStone:output_type -> api.ShopCheckPurchaseStoneResponse
+	1077, // 2536: api.Shop.RegisterBirthday:output_type -> api.ShopRegisterBirthdayResponse
+	1079, // 2537: api.Shop.ReceiveConditionReward:output_type -> api.ShopReceiveConditionRewardResponse
+	1081, // 2538: api.Shop.TryOn:output_type -> api.ShopTryOnResponse
+	217,  // 2539: api.Showcase.Top:output_type -> api.ShowcaseTopResponse
+	1084, // 2540: api.Showcase.Save:output_type -> api.ShowcaseSaveResponse
+	1086, // 2541: api.Showcase.SaveDetail:output_type -> api.ShowcaseSaveDetailResponse
+	1088, // 2542: api.Showcase.SaveMyset:output_type -> api.ShowcaseSaveMysetResponse
+	1090, // 2543: api.Showcase.DeleteMyset:output_type -> api.ShowcaseDeleteMysetResponse
+	214,  // 2544: api.Showcase.ApplyMyset:output_type -> api.ShowcaseApplyMysetResponse
+	1093, // 2545: api.Showcase.RenameMyset:output_type -> api.ShowcaseRenameMysetResponse
+	1095, // 2546: api.Showcase.CheckThumbnailShooting:output_type -> api.ShowcaseCheckThumbnailShootingResponse
+	1097, // 2547: api.Showcase.Like:output_type -> api.ShowcaseLikeResponse
+	1099, // 2548: api.Showcase.Get:output_type -> api.ShowcaseGetResponse
+	1100, // 2549: api.Showcase.GalleryTop:output_type -> api.ShowcaseGalleryTopResponse
+	1101, // 2550: api.Showcase.SearchFriendRecommendList:output_type -> api.ShowcaseSearchFriendRecommendListResponse
+	1103, // 2551: api.Showcase.SearchHashtagList:output_type -> api.ShowcaseSearchHashtagListResponse
+	1105, // 2552: api.Showcase.Display:output_type -> api.ShowcaseDisplayResponse
+	1107, // 2553: api.Showcase.CheckShooting:output_type -> api.ShowcaseCheckShootingResponse
+	1109, // 2554: api.Showcase.CreatePhoto:output_type -> api.ShowcaseCreatePhotoResponse
+	1119, // 2555: api.Staff.Train:output_type -> api.StaffTrainResponse
+	1121, // 2556: api.Staff.LevelLimitBreak:output_type -> api.StaffLevelLimitBreakResponse
+	1122, // 2557: api.Staff.Reset:output_type -> api.StaffResetResponse
+	1124, // 2558: api.Story.Read:output_type -> api.StoryReadResponse
+	1126, // 2559: api.Story.ReleaseEpisode:output_type -> api.StoryReleaseEpisodeResponse
+	1127, // 2560: api.Story.ListEvent:output_type -> api.StoryListEventResponse
+	1129, // 2561: api.Story.ReadEvent:output_type -> api.StoryReadEventResponse
+	1130, // 2562: api.Story.ListExtra:output_type -> api.StoryListExtraResponse
+	1132, // 2563: api.Story.ReadExtra:output_type -> api.StoryReadExtraResponse
+	225,  // 2564: api.Story.ReadAnniversaryStory:output_type -> api.StoryReadAnniversaryStoryResponse
+	1135, // 2565: api.Story.ReadCharacterCompanyEnjoyStory:output_type -> api.StoryReadCharacterCompanyEnjoyStoryResponse
+	1137, // 2566: api.System.Check:output_type -> api.SystemCheckResponse
+	1204, // 2567: api.System.GetMetadata:output_type -> api.Empty
+	1204, // 2568: api.System.CheckApp:output_type -> api.Empty
+	1141, // 2569: api.Telephone.Receive:output_type -> api.TelephoneReceiveResponse
+	1143, // 2570: api.Telephone.Finishes:output_type -> api.TelephoneFinishesResponse
+	1145, // 2571: api.Telephone.CallHistory:output_type -> api.TelephoneCallHistoryResponse
+	1147, // 2572: api.Tour.Top:output_type -> api.TourTopResponse
+	1149, // 2573: api.Tour.Ranking:output_type -> api.TourRankingResponse
+	1151, // 2574: api.Tour.AreaTop:output_type -> api.TourAreaTopResponse
+	1153, // 2575: api.Tour.AreaActivity:output_type -> api.TourAreaActivityResponse
+	1155, // 2576: api.Tour.AreaRefresh:output_type -> api.TourAreaRefreshResponse
+	1157, // 2577: api.Tour.AreaScout:output_type -> api.TourAreaScoutResponse
+	1159, // 2578: api.Tour.AreaLive:output_type -> api.TourAreaLiveResponse
+	1161, // 2579: api.Tour.AreaLiveBonus:output_type -> api.TourAreaLiveBonusResponse
+	1163, // 2580: api.Tour.AreaPvp:output_type -> api.TourAreaPvpResponse
+	1165, // 2581: api.Tour.AreaClear:output_type -> api.TourAreaClearResponse
+	1167, // 2582: api.Tour.AreaNext:output_type -> api.TourAreaNextResponse
+	1169, // 2583: api.Tour.AreaRetire:output_type -> api.TourAreaRetireResponse
+	1171, // 2584: api.Tour.DeckSave:output_type -> api.TourDeckSaveResponse
+	1186, // 2585: api.Tutorial.Init:output_type -> api.TutorialInitResponse
+	1188, // 2586: api.Tutorial.Progress:output_type -> api.TutorialProgressResponse
+	1190, // 2587: api.Tutorial.StartQuest:output_type -> api.TutorialStartQuestResponse
+	1191, // 2588: api.Tutorial.StartFanEvent:output_type -> api.TutorialActivityStartFanEventResponse
+	1192, // 2589: api.Tutorial.ReceivePromotionReward:output_type -> api.TutorialActivityReceivePromotionRewardResponse
+	1193, // 2590: api.Tutorial.ReceiveLessonReward:output_type -> api.TutorialActivityReceiveLessonRewardResponse
+	1195, // 2591: api.Tutorial.CreateShooting:output_type -> api.TutorialPhotoCreateShootingResponse
+	1196, // 2592: api.Tutorial.Skip:output_type -> api.TutorialSkipResponse
+	1197, // 2593: api.User.Get:output_type -> api.UserGetResponse
+	1201, // 2594: api.User.ProvideExternalReward:output_type -> api.UserProvideExternalRewardResponse
+	1203, // 2595: api.Warning.SetDisplayed:output_type -> api.WarningSetDisplayedResponse
+	2169, // [2169:2596] is the sub-list for method output_type
+	1742, // [1742:2169] is the sub-list for method input_type
 	1742, // [1742:1742] is the sub-list for extension type_name
 	1742, // [1742:1742] is the sub-list for extension extendee
 	0,    // [0:1742] is the sub-list for field type_name
@@ -93600,9 +93730,9 @@ func file_papi_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_papi_proto_rawDesc), len(file_papi_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1203,
+			NumMessages:   1205,
 			NumExtensions: 0,
-			NumServices:   67,
+			NumServices:   68,
 		},
 		GoTypes:           file_papi_proto_goTypes,
 		DependencyIndexes: file_papi_proto_depIdxs,

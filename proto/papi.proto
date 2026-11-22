@@ -6321,6 +6321,15 @@ message RacePhotoInfo {
   int32 level = 2;
   repeated api.RacePhotoAbilityInfo abilities = 3;
 }
+message RefundGetTermResponse {
+  int64 endDatetime = 1;
+  int64 startDatetime = 2;
+  int64 shopInvalidStartDatetime = 3;
+}
+message RefundGetPaidStoneResponse {
+  string totalPaidStone = 1;
+  string refundRequestUrl = 2;
+}
 message RouletteTopResponse {
   string id = 1;
   int32 freeCountLimit = 2;
@@ -7693,6 +7702,10 @@ service Race {
   rpc SaveDeck(RaceSaveDeckRequest) returns (RaceSaveDeckResponse);
   rpc ResetCardCoolTime(RaceResetCardCoolTimeRequest) returns (RaceResetCardCoolTimeResponse);
   rpc Ranking(RaceRankingRequest) returns (RaceRankingResponse);
+}
+service Refund {
+  rpc GetTerm(Empty) returns (RefundGetTermResponse);
+  rpc GetPaidStone(Empty) returns (RefundGetPaidStoneResponse);
 }
 service Roulette {
   rpc Top(Empty) returns (RouletteTopResponse);

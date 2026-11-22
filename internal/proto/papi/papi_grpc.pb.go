@@ -16293,6 +16293,146 @@ var Race_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
+	Refund_GetTerm_FullMethodName      = "/api.Refund/GetTerm"
+	Refund_GetPaidStone_FullMethodName = "/api.Refund/GetPaidStone"
+)
+
+// RefundClient is the client API for Refund service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type RefundClient interface {
+	GetTerm(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*RefundGetTermResponse, error)
+	GetPaidStone(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*RefundGetPaidStoneResponse, error)
+}
+
+type refundClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewRefundClient(cc grpc.ClientConnInterface) RefundClient {
+	return &refundClient{cc}
+}
+
+func (c *refundClient) GetTerm(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*RefundGetTermResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RefundGetTermResponse)
+	err := c.cc.Invoke(ctx, Refund_GetTerm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *refundClient) GetPaidStone(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*RefundGetPaidStoneResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RefundGetPaidStoneResponse)
+	err := c.cc.Invoke(ctx, Refund_GetPaidStone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RefundServer is the server API for Refund service.
+// All implementations must embed UnimplementedRefundServer
+// for forward compatibility.
+type RefundServer interface {
+	GetTerm(context.Context, *Empty) (*RefundGetTermResponse, error)
+	GetPaidStone(context.Context, *Empty) (*RefundGetPaidStoneResponse, error)
+	mustEmbedUnimplementedRefundServer()
+}
+
+// UnimplementedRefundServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedRefundServer struct{}
+
+func (UnimplementedRefundServer) GetTerm(context.Context, *Empty) (*RefundGetTermResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTerm not implemented")
+}
+func (UnimplementedRefundServer) GetPaidStone(context.Context, *Empty) (*RefundGetPaidStoneResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPaidStone not implemented")
+}
+func (UnimplementedRefundServer) mustEmbedUnimplementedRefundServer() {}
+func (UnimplementedRefundServer) testEmbeddedByValue()                {}
+
+// UnsafeRefundServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to RefundServer will
+// result in compilation errors.
+type UnsafeRefundServer interface {
+	mustEmbedUnimplementedRefundServer()
+}
+
+func RegisterRefundServer(s grpc.ServiceRegistrar, srv RefundServer) {
+	// If the following call pancis, it indicates UnimplementedRefundServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&Refund_ServiceDesc, srv)
+}
+
+func _Refund_GetTerm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RefundServer).GetTerm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Refund_GetTerm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RefundServer).GetTerm(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Refund_GetPaidStone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RefundServer).GetPaidStone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Refund_GetPaidStone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RefundServer).GetPaidStone(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Refund_ServiceDesc is the grpc.ServiceDesc for Refund service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Refund_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "api.Refund",
+	HandlerType: (*RefundServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetTerm",
+			Handler:    _Refund_GetTerm_Handler,
+		},
+		{
+			MethodName: "GetPaidStone",
+			Handler:    _Refund_GetPaidStone_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "papi.proto",
+}
+
+const (
 	Roulette_Top_FullMethodName   = "/api.Roulette/Top"
 	Roulette_Check_FullMethodName = "/api.Roulette/Check"
 	Roulette_Draw_FullMethodName  = "/api.Roulette/Draw"
