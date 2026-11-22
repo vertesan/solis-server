@@ -16,6 +16,16 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+func TestInterceptorAuthCreateRegistrationClosed(t *testing.T) {
+	ctx, cancel := getBasicGrpcCtx()
+	defer cancel()
+
+	for _, requestCtx := range []context.Context{ctx, metadata.AppendToOutgoingContext(ctx, "x-app-request-id", "639230407163253360")} {
+		response := callGRPCWire(t, requestCtx, papi.Auth_Create_FullMethodName, &papi.AuthCreateRequest{})
+		assertGRPCWireAction(t, response, "title", "1003", "新規アカウントの登録は停止されています、右下から引継ぎを行ってください")
+	}
+}
+
 func TestInterceptorDailyRelogin(t *testing.T) {
 	setupTestUser(t)
 

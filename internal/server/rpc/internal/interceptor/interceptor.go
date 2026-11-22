@@ -44,6 +44,7 @@ var (
 
 	noNeedTokenSet = map[string]struct{}{
 		papi.Auth_Login_FullMethodName:                {},
+		papi.Auth_Create_FullMethodName:               {},
 		papi.System_Check_FullMethodName:              {},
 		papi.Health_Check_FullMethodName:              {},
 		papi.Refund_GetTerm_FullMethodName:            {},
@@ -133,6 +134,10 @@ func UnaryServerInterceptor(base *zap.SugaredLogger) grpc.UnaryServerInterceptor
 		if err := grpc.SetHeader(ctx, header); err != nil {
 			logger.Error("failed setting response header", zap.Error(err))
 			return nil, err
+		}
+
+		if info.FullMethod == papi.Auth_Create_FullMethodName {
+			return nil, grpc.SetHeader(ctx, titleActionHeader("新規アカウントの登録は停止されています、右下から引継ぎを行ってください"))
 		}
 
 		var requestId string

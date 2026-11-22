@@ -12,6 +12,7 @@ as missing are implemented. **All** means the service is not registered.
 This is handler coverage, not a guarantee of official behavior: social APIs
 may return empty/self-only results, and some live skills and Exercise battle
 lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
+`Auth/Create` redirects clients to the title screen for account transfer.
 
 | Service | Implemented / total | Missing methods |
 | --- | ---: | --- |

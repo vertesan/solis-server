@@ -48,6 +48,7 @@ func TestGRPCActionLifecycleScenario(t *testing.T) {
 		run  func(*testing.T)
 	}{
 		{"WireBodies", TestGRPCActionWireScenario},
+		{"RegistrationClosed", TestInterceptorAuthCreateRegistrationClosed},
 		{"DailyRelogin", TestInterceptorDailyRelogin},
 		{"Unimplemented", TestInterceptorUnimplementedService},
 		{"Idempotency", TestInterceptorAppRequestIdempotency},

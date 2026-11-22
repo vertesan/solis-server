@@ -224,7 +224,7 @@ generated stubs. The unary interceptor converts their `codes.Unimplemented`
 result into the client’s “return to title” response.
 
 - `Auth` (3 of 4):
-  - `/api.Auth/Create`
+  - `/api.Auth/Create` — registration is disabled; the interceptor redirects clients to the title screen for account transfer.
   - `/api.Auth/Delete`
   - `/api.Auth/Recreate`
 - `Card` (1 of 11):
