@@ -9,7 +9,8 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-type collection struct {
+// UserCollection describes the ownership key shared by deletion and backups.
+type UserCollection struct {
 	Name      string
 	SUIDField string
 }
@@ -22,7 +23,7 @@ const (
 // DeleteAllUserData removes every document owned by suid from the registered
 // user collections, relying on the caller's transaction for all-or-nothing deletion.
 func DeleteAllUserData(ctx context.Context, suid string) error {
-	for _, collection := range getUserCollection() {
+	for _, collection := range UserCollections() {
 		if err := ucommon.Delete(
 			ctx,
 			collection.Name,
@@ -34,9 +35,9 @@ func DeleteAllUserData(ctx context.Context, suid string) error {
 	return nil
 }
 
-// All user related collections
-func getUserCollection() []collection {
-	var collections = []collection{
+// UserCollections returns a fresh copy of the complete user-data registry.
+func UserCollections() []UserCollection {
+	var collections = []UserCollection{
 		{Name: uname.User, SUIDField: suidField},
 		{Name: uname.UserAuth, SUIDField: serverUserIDField},
 		{Name: uname.UserItem, SUIDField: suidField},

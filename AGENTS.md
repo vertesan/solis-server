@@ -46,7 +46,7 @@ solis-server/
 
 ## Key Technologies
 
-- **Go 1.26.5**
+- **Go 1.27.3**
 - **gRPC** (`google.golang.org/grpc`) with custom codec compression and protobuf serialization
 - **Fiber v3** (`github.com/gofiber/fiber/v3`) for HTTP
 - **MongoDB** (`go.mongodb.org/mongo-driver/v2`) as the primary datastore

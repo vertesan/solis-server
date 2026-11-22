@@ -192,8 +192,49 @@ See the [catalog guide](config/catalogs/README.md) for notices, shops, exchanges
 and gachas, or `./makino --help` for more commands. Bulk master exports require
 `--all --dir PATH`; avoid printing large exports directly to your terminal.
 
-User commands require the running server and `SOLIS_ADMIN_AUTH`. Catalog/master
+User create/god/delete require the running server and `SOLIS_ADMIN_AUTH`. Catalog/master
 commands require MongoDB; master operations must share Solis's resource directory.
 Imports coordinate with a running server, briefly pausing gameplay, or run offline
 when it is stopped. Keep your edited YAMLs: newer official master releases replace
 customizations.
+
+#### User backups and official imports
+
+Keep MongoDB running, but **stop Solis** for local user import/export. Use the
+same resource directory as the server. A local archive includes every registered
+user collection, credentials, and photo files in one private YAML file:
+
+```sh
+./makino user export --id ABCD1234 --file config/user-backup.yaml
+./makino user import --file config/user-backup.yaml --dry-run
+./makino user import --file config/user-backup.yaml
+```
+
+Imports never replace an existing account or photo directory. Local restores
+retain their IDs and credentials. `--force` only permits replacing an **export
+file**. Backups contain secrets: store them securely and never commit them.
+In Docker, stop `solis`, then replace `./makino` above with
+`docker compose run --rm --no-deps --entrypoint /app/makino solis`.
+
+For a minimal official snapshot, supply your own official Firebase credential:
+
+```sh
+./makino user export --official --credentials secrets/user.json --file config/official-user.yaml
+./makino user import --official --file config/official-user.yaml --dry-run
+./makino user import --official --file config/official-user.yaml
+```
+
+Official export performs at most one expired-token refresh, then `Auth/Login`,
+`Home/Enter`, and `User/Get`, without automatic retries. Login/home can have
+automatic account effects; no purchase, reward-receive, or feature-specific APIs
+are invoked. App/platform and original master-version defaults come from the
+local server profile; override them with `--app-version`, `--master-version`,
+`--platform`, and, for token refresh, `--firebase-api-key`. Supplying all three
+version/platform options avoids needing local MongoDB for official export.
+
+Official imports preserve IDs when available (`--id` / `--suid` can override
+conflicts) and generate a new local password, or accept `--password`. This is
+**not a complete official backup**: images, histories, Dream stages, Moshikoi
+routes/saves and other hidden state are missing. Possessions and supported
+progress are restored; unavailable state is initialized with reported warnings.
+Official authentication tokens are never included in the exported snapshot.

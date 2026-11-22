@@ -43,7 +43,8 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 			timeoutExplicit = true
 		}
 	})
-	if (args[0] == "master" || args[0] == "custom") && !timeoutExplicit {
+	userTransfer := args[0] == "user" && len(args) > 1 && (args[1] == "import" || args[1] == "export")
+	if (args[0] == "master" || args[0] == "custom" || userTransfer) && !timeoutExplicit {
 		*timeout = 10 * time.Minute
 	}
 	ctx, cancel := context.WithTimeout(ctx, *timeout)
@@ -66,8 +67,8 @@ func printUsage(out io.Writer) {
 	fmt.Fprintln(out, `Usage: makino [--server URL] [--timeout DURATION] <user|server|master|custom> <command> [flags]
 
 Global flags must precede user/server/master/custom. The timeout defaults to 30s,
-or 10m for master/custom commands. The .env file in the working directory
-is loaded by the binary. User commands require SOLIS_ADMIN_AUTH and use
+or 10m for master/custom and user import/export commands. The .env file in the working directory
+is loaded by the binary. User create/god/delete require SOLIS_ADMIN_AUTH and use
 MAKINO_SERVER_URL (default http://localhost:50052) unless --server is supplied.
 Use HTTPS when connecting to a remote admin server.
 
@@ -77,6 +78,14 @@ User commands:
   user god <--id PUBLIC_ID|--suid UUID> [--message all|enjoy|none]
     [--fan all|enjoy|none] [--bond all|enjoy|none]; omitted features default to all.
   user delete <--id PUBLIC_ID|--suid UUID>
+  user export <--id PUBLIC_ID|--suid UUID> --file backup.yaml [--force]
+  user import --file backup.yaml [--dry-run]
+    Lossless Solis archive, including photo files. Stop Solis; keep MongoDB running.
+  user export --official --file official.yaml [--credentials secrets/user.json]
+    Minimal official snapshot; use user export --help for version/credential options.
+  user import --official --file official.yaml [--id PUBLIC_ID] [--suid UUID]
+    [--password PASSWORD] [--dry-run]. Stop Solis; preserves source IDs by default.
+    Imports never overwrite an existing account. Backups contain sensitive data.
 
 Server catalogs:
   server <catalog> --help

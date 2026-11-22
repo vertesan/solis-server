@@ -2553,6 +2553,27 @@ Create a coverage.md, describe which gRPC APIs are implemented, which are not, l
 
 ---
 
+You don't need to edit files this time, just answer my question.
+I'm planning to add a feature to import an official server's user to our own server. To achieve this, what kind of data do we need? Is a `UserGetResponse.json` enough?
+
+---
+
+Add user `import` and `export` sub-commands to `makino` CLI.
+
+**import**
+Supports `--official` data and our own data.
+- official: import user data from official exported data (see below), keep user public ID and user server ID if possible.
+- (no `--official` option): import user data from our own exported data (see below).
+
+**export**
+Supports exporting `--official` data and our own data.
+- official: export user data from the official server. Require user to provide a valid official server login credential, use that credential to login, and invoke official gRPC APIs as needed to retrieve user data. Invoking official APIs is considered a high risk operation, so DO NOT call irrelevant APIs and keep a minimum invocations.
+- (no `--official` option): export all data of a specified user from our own server to a integrated yaml file for later `import`
+
+A user credential is located at `secrets/user.json`, pick the fields you need to achieve your goal.
+
+---
+
 
 
 ---

@@ -22,8 +22,11 @@ func runUser(ctx context.Context, serverURL string, args []string, stdout, stder
 		return nil
 	}
 	command := args[0]
+	if command == "import" || command == "export" {
+		return runUserTransfer(ctx, command, args[1:], stdout, stderr)
+	}
 	if command != "create" && command != "god" && command != "delete" {
-		return errors.New("unknown user command; expected create, god, or delete")
+		return errors.New("unknown user command; expected create, god, delete, import, or export")
 	}
 	flags := flag.NewFlagSet("makino user "+command, flag.ContinueOnError)
 	flags.SetOutput(stderr)
