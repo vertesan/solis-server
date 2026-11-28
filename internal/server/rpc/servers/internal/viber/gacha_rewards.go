@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"math"
-	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -61,12 +60,19 @@ func GrantGachaReward(
 		return nil, status.Error(codes.FailedPrecondition, "gacha reward must have a positive amount")
 	}
 	if reward.GetResourceType() != penum.ResourceType_ResourceType_Card {
-		return GrantExchangeRewards(ctx, suid, reward, updated)
+		return grantNonCardRewards(ctx, suid, reward, updated)
 	}
-	if reward.GetAmount() != 1 {
-		return nil, status.Error(codes.FailedPrecondition, "gacha card rewards must have amount one")
+	// Apply each copy to the post-image of the preceding one. A single
+	// two-copy reward can both acquire and awaken a previously unowned card.
+	var results []*ptransaction.RewardResult
+	for range reward.GetAmount() {
+		granted, err := grantGachaCard(ctx, suid, reward.GetResourceId(), overflowGifts, updated)
+		if err != nil {
+			return nil, err
+		}
+		results = append(results, granted...)
 	}
-	return grantGachaCard(ctx, suid, reward.GetResourceId(), overflowGifts, updated)
+	return results, nil
 }
 
 func grantGachaCard(
@@ -290,6 +296,11 @@ func grantGachaDuplicateCardExp(
 		}
 	}
 	if card.GetEvolutionLevel() > previousEvolutionLevel {
+		// Awakening grants the card's showcase gifts again, alongside its evolution rewards.
+		progress.additionalGifts, err = grantGachaCardShowcaseToys(ctx, suid, card.CardId, updated)
+		if err != nil {
+			return nil, err
+		}
 		progress.evolutionRewardResults, err = grantGachaEvolutionRewards(
 			ctx, suid, masterCard, previousEvolutionLevel, card.GetEvolutionLevel(), updated,
 		)
@@ -322,11 +333,11 @@ func grantGachaDuplicateCardExp(
 			return nil, err
 		}
 	}
-	progress.additionalGifts = []*ptransaction.Reward{{
+	progress.additionalGifts = append(progress.additionalGifts, &ptransaction.Reward{
 		ResourceType: penum.ResourceType_ResourceType_Item,
 		ResourceId:   gachaCardLimitBreakItemID,
 		Amount:       overflowExp,
-	}}
+	})
 	return progress, nil
 }
 
@@ -533,14 +544,16 @@ func grantGachaCardShowcaseToys(
 	cardID string,
 	updated *papi.UpdatedData,
 ) ([]*ptransaction.Reward, error) {
-	toys, err := opmaster.FindAllShowcaseToys(ctx)
-	if err != nil {
-		return nil, err
-	}
 	rewards := make([]*ptransaction.Reward, 0, 2)
-	for _, toy := range toys {
-		if !strings.HasSuffix(toy.GetId(), "_"+cardID) {
+	// Card acquisition and awakening award the two acrylic stands when
+	// available. Other merchandise for the same card belongs to the toy shop.
+	for _, prefix := range []string{"toy-goods-chracrylicbord_", "toy-goods-chracrylicsd_"} {
+		toy, err := opmaster.FindShowcaseToy(ctx, prefix+cardID)
+		if errors.Is(err, mongo.ErrNoDocuments) {
 			continue
+		}
+		if err != nil {
+			return nil, err
 		}
 		resource := &pmaster.RewardResource{
 			ResourceType: penum.ResourceType_ResourceType_ShowcaseToy,

@@ -108,6 +108,7 @@ func isSupportedExchangeCost(resourceType penum.ResourceType) bool {
 func isSupportedExchangeReward(resourceType penum.ResourceType) bool {
 	switch resourceType {
 	case penum.ResourceType_ResourceType_Item,
+		penum.ResourceType_ResourceType_Card,
 		penum.ResourceType_ResourceType_Accessory,
 		penum.ResourceType_ResourceType_Costume,
 		penum.ResourceType_ResourceType_Stone,
@@ -305,13 +306,11 @@ func ConsumeExchangeBalance(ctx context.Context, suid string, resourceType penum
 // unlocked by it. Most resources have one result, while a newly-owned costume
 // also grants its master-data default hair.
 func GrantExchangeRewards(ctx context.Context, suid string, reward *pmaster.RewardResource, updated *papi.UpdatedData) ([]*ptransaction.RewardResult, error) {
-	if reward == nil {
-		return nil, status.Error(codes.FailedPrecondition, "reward is required")
-	}
+	return GrantGachaReward(ctx, suid, reward, nil, updated)
+}
+
+func grantNonCardRewards(ctx context.Context, suid string, reward *pmaster.RewardResource, updated *papi.UpdatedData) ([]*ptransaction.RewardResult, error) {
 	amount := int64(reward.GetAmount())
-	if amount <= 0 {
-		return nil, status.Error(codes.FailedPrecondition, "reward amount must be positive")
-	}
 	if reward.GetResourceType() == penum.ResourceType_ResourceType_Costume {
 		return grantExchangeCostume(ctx, suid, reward.GetResourceId(), amount, updated)
 	}

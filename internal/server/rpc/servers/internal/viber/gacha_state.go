@@ -3,6 +3,7 @@ package viber
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
@@ -162,9 +163,28 @@ func ReconcileCurrentGachaInfos(ctx context.Context, suid string, now int64) ([]
 				return nil, err
 			}
 		}
+		if masterGacha.Id == smodel.PermanentSelectGachaID {
+			// Persist counts for previously redeemed pickups, but only send
+			// the player's current offers to Home/Enter and Gacha/List.
+			info.Exchanges = slices.DeleteFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool {
+				return !GachaExchangeAvailable(masterGacha, catalog.Exchanges[e.Id], info.SelectedCardIds)
+			})
+		}
 		visible = append(visible, info)
 	}
 	return visible, nil
+}
+
+func GachaExchangeAvailable(gacha *pmaster.Gacha, offer *pmaster.GachaExchange, selected []string) bool {
+	if gacha.Id != smodel.PermanentSelectGachaID || gacha.ExchangeResourceId != smodel.PermanentSelectPointID {
+		return true
+	}
+	for _, cardID := range selected {
+		if offer.GetRewardId() == "rd_auto;card;"+cardID+";1" {
+			return true
+		}
+	}
+	return false
 }
 
 func RenderCurrentGachaInfo(
@@ -228,6 +248,9 @@ func RenderCurrentGachaInfo(
 	for _, exchangeID := range masterGacha.GetExchangeIds() {
 		if catalog.Exchanges[exchangeID] == nil {
 			return nil, status.Errorf(codes.FailedPrecondition, "gacha exchange %q is missing from master data", exchangeID)
+		}
+		if previousExchanges[exchangeID].GetExchangedCount() == 0 && !GachaExchangeAvailable(masterGacha, catalog.Exchanges[exchangeID], info.SelectedCardIds) {
+			continue
 		}
 		exchange := &papi.GachaExchangeInfo{Id: exchangeID, ExchangedTime: now}
 		if old := previousExchanges[exchangeID]; old != nil {

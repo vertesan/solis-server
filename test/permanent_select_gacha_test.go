@@ -17,6 +17,8 @@ import (
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/proto/papi"
+	"github.com/vertesan/solis-server/internal/proto/penum"
+	"github.com/vertesan/solis-server/internal/proto/pmaster"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"github.com/vertesan/solis-server/internal/utils/crypto"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -68,6 +70,31 @@ func TestPermanentSelectGachaScenario(t *testing.T) {
 		t.Fatalf("unexpected buttons: %v", master.ButtonIds)
 	}
 	rows := map[string]map[string]proto.Message{"Gacha": {id: master}, "GachaButton": {}}
+	if master.ExchangeResourceType != penum.ResourceType_ResourceType_Item || master.ExchangeResourceId != smodel.PermanentSelectPointID || len(master.ExchangeIds) != len(eligible) {
+		t.Fatal("permanent banner lacks its point item or exchange offers")
+	}
+	point, err := opmaster.FindItem(ctx, master.ExchangeResourceId)
+	if err != nil || point.GetType() != penum.ItemType_ItemType_GachaPoint {
+		t.Fatalf("missing permanent gacha point item: %v", err)
+	}
+	rows["Item"] = map[string]proto.Message{point.Id: point}
+	rows["GachaExchange"] = map[string]proto.Message{}
+	offers, err := opmaster.FindAllGachaExchanges(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, offer := range offers {
+		if offer.GachaId == id {
+			rows["GachaExchange"][offer.Id] = offer
+		}
+	}
+	for i, cardID := range eligible {
+		exchangeID := smodel.PermanentSelectExchangeID(cardID)
+		offer, ok := rows["GachaExchange"][exchangeID].(*pmaster.GachaExchange)
+		if !ok || master.ExchangeIds[i] != exchangeID || offer.RequiredResourceAmount != 200 || offer.RewardId != "rd_auto;card;"+cardID+";1" {
+			t.Fatalf("missing or incorrect 200-point offer for %s", cardID)
+		}
+	}
 	for _, buttonID := range master.ButtonIds {
 		button, err := opmaster.FindGachaButton(ctx, buttonID)
 		if err != nil || button.GetGachaId() != id {
@@ -102,6 +129,10 @@ func TestPermanentSelectGachaScenario(t *testing.T) {
 	if err := opuser.UpsertUserBalance(ctx, testConfig.TestUserSuid, &ptransaction.UserBalance{FreeBalance: 3000}); err != nil {
 		t.Fatal(err)
 	}
+	// The single and ten draws below take this account from 189 to 200.
+	setCardTrainingItem(t, point.Id, 189)
+	target := &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(eligible[1]), Count: 1}
+	profileReject(t, codes.FailedPrecondition, client.Exchange, target)
 	for i, selection := range [][]string{eligible[:5], eligible[1:6]} {
 		profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: selection})
 		list := profileCall(t, client.List, &papi.Empty{})
@@ -109,6 +140,19 @@ func TestPermanentSelectGachaScenario(t *testing.T) {
 		if index < 0 || !list.Gachas[index].Unlocked || !slices.Equal(list.Gachas[index].SelectedCardIds, selection) {
 			t.Fatal("gacha list lost the user's current pickups")
 		}
+		var offerIDs []string
+		for _, offer := range list.Gachas[index].Exchanges {
+			offerIDs = append(offerIDs, offer.Id)
+		}
+		if len(offerIDs) != len(selection) {
+			t.Fatalf("got %d offers for %d pickups", len(offerIDs), len(selection))
+		}
+		for _, picked := range selection {
+			if !slices.Contains(offerIDs, smodel.PermanentSelectExchangeID(picked)) {
+				t.Fatalf("missing selected pickup offer for %s", picked)
+			}
+		}
+		profileReject(t, codes.ResourceExhausted, client.Exchange, target)
 		chances := profileCall(t, client.Probability, &papi.GachaProbabilityRequest{GachaId: id})
 		var pickups []string
 		for _, entry := range chances.ProbabilityInfos {
@@ -124,6 +168,50 @@ func TestPermanentSelectGachaScenario(t *testing.T) {
 		if len(draw.Rewards) != []int{1, 10}[i] {
 			t.Fatalf("unexpected number of rewards: %d", len(draw.Rewards))
 		}
+		earned := findTestGachaRewardResult(draw.DrawRewardResults, penum.ResourceType_ResourceType_Item, point.Id)
+		stack := findTestUpdatedGachaItem(draw.CommonResponse.UpdatedData, point.Id, 0)
+		if earned.GetAmountI64() != int64(len(draw.Rewards)) || stack.GetAmount() != []int64{190, 200}[i] || earned.GetAfterAmount() != stack.GetAmount() {
+			t.Fatal("permanent banner did not credit one point per drawn card")
+		}
+	}
+	profileReject(t, codes.FailedPrecondition, client.Exchange, &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(eligible[0]), Count: 1})
+	got := profileCall(t, client.Exchange, target)
+	if got.Exchange.GetExchangedCount() != 1 || len(got.ConsumptionResults) != 1 || got.ConsumptionResults[0].AfterAmount != 0 ||
+		findTestGachaRewardResult(got.RewardResults, penum.ResourceType_ResourceType_Card, eligible[1]) == nil {
+		t.Fatal("exchange did not deliver the selected card for 200 permanent points")
+	}
+	withoutTarget := append([]string{eligible[0]}, eligible[2:6]...)
+	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: withoutTarget})
+	profileReject(t, codes.FailedPrecondition, client.Exchange, target)
+	home = profileCall(t, papi.NewHomeClient(testConfig.GrpcConn).Enter, &papi.HomeEnterRequest{})
+	for _, info := range home.GachaInfos {
+		if info.Id == id && (len(info.Exchanges) != 5 || slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == target.GachaExchangeId })) {
+			t.Fatal("Home/Enter exposed a previously exchanged, deselected pickup")
+		}
+	}
+	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: eligible[:5]})
+	restored := profileCall(t, client.List, &papi.Empty{})
+	for _, info := range restored.Gachas {
+		if info.Id == id && !slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return proto.Equal(e, got.Exchange) }) {
+			t.Fatal("reselection lost the card's exchange history")
+		}
+	}
+	const kizuna = "card-suz-05-link-00"
+	selection := []string{kizuna}
+	for _, candidate := range eligible {
+		if candidate != kizuna {
+			selection = append(selection, candidate)
+		}
+		if len(selection) == 5 {
+			break
+		}
+	}
+	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: selection})
+	setCardTrainingItem(t, point.Id, 400)
+	pair := profileCall(t, client.Exchange, &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(kizuna), Count: 2})
+	awakened := pair.CommonResponse.UpdatedData.Cards
+	if len(awakened) != 1 || awakened[0].CardId != kizuna || awakened[0].EvolutionLevel != 1 || awakened[0].SkillId4 != "sk-suz-05-link-00-4" {
+		t.Fatal("exchanging two selected Kizuna copies did not awaken the card")
 	}
 	balance, err := opuser.FindUserBalance(ctx, testConfig.TestUserSuid)
 	if err != nil || balance.GetFreeBalance() != 0 {

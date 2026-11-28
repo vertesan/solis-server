@@ -1,9 +1,9 @@
 # gRPC API coverage
 
-Last checked: 2026-11-22.
+Last checked: 2026-11-26.
 
-**246/427 APIs implemented; 181 unimplemented.** Of 68 services,
-33 have all handlers, 12 have some, and 23 are unregistered.
+**249/427 APIs implemented; 178 unimplemented.** Of 68 services,
+36 have all handlers, 9 have some, and 23 are unregistered.
 
 Paths follow `/api.<Service>/<Method>`. Service links show the declared APIs;
 counts link to implementations. In each row, all methods except those listed
@@ -23,7 +23,7 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Auth](internal/proto/papi/papi_grpc.pb.go#L1257) | [1/4](internal/server/rpc/servers/auth) | `Create`, `Delete`, `Recreate` |
 | [Backside](internal/proto/papi/papi_grpc.pb.go#L1533) | 0/9 | **All** |
 | [Birthday](internal/proto/papi/papi_grpc.pb.go#L1891) | [5/5](internal/server/rpc/servers/birthday) | — |
-| [Card](internal/proto/papi/papi_grpc.pb.go#L2217) | [10/11](internal/server/rpc/servers/card) | `RankUp` |
+| [Card](internal/proto/papi/papi_grpc.pb.go#L2217) | [11/11](internal/server/rpc/servers/card) | — |
 | [Company](internal/proto/papi/papi_grpc.pb.go#L2699) | [11/11](internal/server/rpc/servers/company) | — |
 | [Costume](internal/proto/papi/papi_grpc.pb.go#L3097) | [4/4](internal/server/rpc/servers/costume) | — |
 | [Deck](internal/proto/papi/papi_grpc.pb.go#L3301) | [3/3](internal/server/rpc/servers/deck) | — |
@@ -34,12 +34,12 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Dream](internal/proto/papi/papi_grpc.pb.go#L4619) | [7/7](internal/server/rpc/servers/dream) | — |
 | [Duty](internal/proto/papi/papi_grpc.pb.go#L4901) | 0/3 | **All** |
 | [Exchange](internal/proto/papi/papi_grpc.pb.go#L5079) | [2/3](internal/server/rpc/servers/exchange) | `TryOn` |
-| [Excursion](internal/proto/papi/papi_grpc.pb.go#L5269) | [3/4](internal/server/rpc/servers/excursion) | `SetWatchedGazeReaction` |
+| [Excursion](internal/proto/papi/papi_grpc.pb.go#L5269) | [4/4](internal/server/rpc/servers/excursion) | — |
 | [Exercise](internal/proto/papi/papi_grpc.pb.go#L5485) | [4/4](internal/server/rpc/servers/exercise) | — |
 | [FishHeaven](internal/proto/papi/papi_grpc.pb.go#L5713) | 0/5 | **All** |
 | [Forum](internal/proto/papi/papi_grpc.pb.go#L6015) | 0/9 | **All** |
 | [Friend](internal/proto/papi/papi_grpc.pb.go#L6433) | [10/10](internal/server/rpc/servers/friend) | — |
-| [Gacha](internal/proto/papi/papi_grpc.pb.go#L6841) | [6/7](internal/server/rpc/servers/gacha) | `Exchange` |
+| [Gacha](internal/proto/papi/papi_grpc.pb.go#L6841) | [7/7](internal/server/rpc/servers/gacha) | — |
 | [Gift](internal/proto/papi/papi_grpc.pb.go#L7123) | [3/3](internal/server/rpc/servers/gift) | — |
 | [Gpp](internal/proto/papi/papi_grpc.pb.go#L7277) | 0/1 | **All** |
 | [Guild](internal/proto/papi/papi_grpc.pb.go#L7403) | [3/3](internal/server/rpc/servers/guild) | — |

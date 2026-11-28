@@ -116,6 +116,7 @@ func cardTrainingTierCost[T interface {
 const (
 	cardEnhanceItemID    = "item-card_enhance"
 	cardLimitBreakItemID = "item-card_limit_break"
+	cardRankItemID       = "item-card_rank"
 	cardSkillItemID      = "item-card_skill"
 	cardAbilityItemID    = "item-card_ability"
 )

@@ -235,6 +235,43 @@ func TestExcursionScenario(t *testing.T) {
 	}
 }
 
+func TestExcursionWatchedReactionScenario(t *testing.T) {
+	setupTestUser(t)
+	client := papi.NewExcursionClient(testConfig.GrpcConn)
+	watched := &papi.ExcursionSetWatchedGazeReactionRequest{CharacterId: "char-ai", ExcursionPlaceId: "ex-seaside", Number: 4}
+	profileReject(t, codes.PermissionDenied, client.SetWatchedGazeReaction, watched)
+	ctx, suid := t.Context(), testConfig.TestUserSuid
+	area, err := opmaster.FindArea(ctx, "area-main-013")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := opuser.UpsertUserArea(ctx, suid, &ptransaction.UserArea{AreaId: area.Id, ClearQuestCount: int32(len(area.QuestIds)), LastClearedTime: time.Now().UnixMilli()}); err != nil {
+		t.Fatal(err)
+	}
+	profileReject(t, codes.InvalidArgument, client.SetWatchedGazeReaction, &papi.ExcursionSetWatchedGazeReactionRequest{CharacterId: "char-ai", ExcursionPlaceId: "ex-seaside", Number: 99})
+	profileReject(t, codes.PermissionDenied, client.SetWatchedGazeReaction, watched)
+	if err := opuser.UpsertUserCostume(ctx, suid, &ptransaction.UserCostume{CostumeId: "cos-ai-casl-04"}); err != nil {
+		t.Fatal(err)
+	}
+	result := profileCall(t, client.SetWatchedGazeReaction, watched)
+	delta := result.CommonResponse.UpdatedData
+	if len(delta.ExcursionGazeReactions) != 1 || len(delta.Missions) != 0 || len(delta.Items) != 0 {
+		t.Fatal("watching a reaction must only record its watched state")
+	}
+	want := &ptransaction.UserExcursionGazeReaction{CharacterId: watched.CharacterId, ExcursionPlaceId: watched.ExcursionPlaceId, GazeReactionNumber: int64(watched.Number)}
+	if !proto.Equal(want, delta.ExcursionGazeReactions[0]) {
+		t.Fatalf("unexpected watched reaction: %v", delta.ExcursionGazeReactions[0])
+	}
+	replay := profileCall(t, client.SetWatchedGazeReaction, watched)
+	if len(replay.CommonResponse.UpdatedData.ExcursionGazeReactions) != 0 {
+		t.Fatal("replaying a watched reaction returned a second update")
+	}
+	user := profileCall(t, papi.NewUserClient(testConfig.GrpcConn).Get, &papi.Empty{})
+	if !slices.ContainsFunc(user.ExcursionGazeReactions, func(r *ptransaction.UserExcursionGazeReaction) bool { return proto.Equal(r, want) }) {
+		t.Fatal("watched reaction is missing from User/Get")
+	}
+}
+
 func findExcursionCharacter(t *testing.T) string {
 	t.Helper()
 	characters, err := opuser.FindAllUserCharacters(context.Background(), testConfig.TestUserSuid)

@@ -61,7 +61,7 @@ func (s *CardServer) Reset(ctx context.Context, req *papi.CardResetRequest) (*pa
 		}
 		rewards = append(rewards, trainingRefunds...)
 		if rankRefund > 0 {
-			rewards = append(rewards, &ptransaction.Reward{ResourceType: penum.ResourceType_ResourceType_Item, ResourceId: "item-card_rank", Amount: rankRefund})
+			rewards = append(rewards, &ptransaction.Reward{ResourceType: penum.ResourceType_ResourceType_Item, ResourceId: cardRankItemID, Amount: rankRefund})
 		}
 		settingID, err := config.GetGameSettingId()
 		if err != nil {

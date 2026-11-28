@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/vertesan/solis-server/internal/db/internal/update"
+	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 
@@ -34,6 +35,15 @@ func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 		zap.L().Info("database initialization completed")
 	} else if err := update.DataUpdateCheck(); err != nil {
 		return err
+	}
+
+	if migrationFlag < 2 {
+		if err := upgradeSelectGachaExchange(ctx, owner); err != nil {
+			return fmt.Errorf("upgrade select gacha exchange: %w", err)
+		}
+		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 2}); err != nil {
+			return err
+		}
 	}
 
 	// Existing level-1 installations receive only missing managed catalogs,

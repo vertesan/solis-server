@@ -1,6 +1,6 @@
 # Unimplemented gRPC APIs
 
-Last audited: 2026-11-22
+Last audited: 2026-11-26
 
 This inventory uses the generated API declarations in
 `internal/proto/papi/papi_grpc.pb.go` as the source of truth. It compares them
@@ -31,13 +31,13 @@ zero-target-score battles must not be treated as automatic score-live clears.
 | --- | ---: | ---: |
 | Generated API surface | 68 | 427 |
 | Registered services | 45 | 279 |
-| Concrete handlers | 45 | 246 |
+| Concrete handlers | 45 | 249 |
 | Entirely unregistered services | 23 | 148 |
-| Missing methods on registered services | 12 | 33 |
-| Total unimplemented RPCs | 35 | 181 |
+| Missing methods on registered services | 9 | 30 |
+| Total unimplemented RPCs | 32 | 178 |
 
 The “Total unimplemented RPCs” service count is the 23 entirely unregistered
-services plus 12 registered services that are only partially implemented.
+services plus 9 registered services that are only partially implemented.
 
 ## Entirely unregistered services
 
@@ -227,16 +227,10 @@ result into the client’s “return to title” response.
   - `/api.Auth/Create` — registration is disabled; the interceptor redirects clients to the title screen for account transfer.
   - `/api.Auth/Delete`
   - `/api.Auth/Recreate`
-- `Card` (1 of 11):
-  - `/api.Card/RankUp`
 - `Division` (1 of 2):
   - `/api.Division/Move`
 - `Exchange` (1 of 3):
   - `/api.Exchange/TryOn`
-- `Excursion` (1 of 4):
-  - `/api.Excursion/SetWatchedGazeReaction`
-- `Gacha` (1 of 7):
-  - `/api.Gacha/Exchange`
 - `Home` (1 of 5):
   - `/api.Home/SetReview`
 - `Migration` (8 of 12):

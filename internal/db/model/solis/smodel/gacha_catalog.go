@@ -4,6 +4,11 @@ import "fmt"
 
 // PermanentSelectGachaID is owned by Solis, outside the official gacha-* namespace.
 const PermanentSelectGachaID = "solis-gacha-select"
+const PermanentSelectPointID = "solis-item-gacha-point-select"
+
+func PermanentSelectExchangeID(cardID string) string {
+	return "solis-exchange-select-" + cardID
+}
 
 // GachaCatalog selects the ongoing rotation without altering official master
 // data. Explicit rosters may reopen past events while retaining prerequisites.

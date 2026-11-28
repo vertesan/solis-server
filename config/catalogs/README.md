@@ -130,6 +130,11 @@ from the initial-rarity ★5 cards in the installed master. Remove the ID from
 `gachaIds` to hide it, even with `useMasterCatalog: true`. Once migration 1 is
 complete, restarts preserve that choice and any removal of the master entry.
 
+Each draw earns one permanent セレクトガチャPt. A player can exchange 200 points
+for any one of their five current pickups. Changing pickups preserves points
+and per-card exchange counts. Migration 2 adds the point item and offers to
+an existing point-free banner. Points accrue on draws made after the upgrade.
+
 ```yaml
 useMasterCatalog: false
 ignoreOfficialDates: true

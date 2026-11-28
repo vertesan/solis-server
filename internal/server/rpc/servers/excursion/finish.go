@@ -74,26 +74,9 @@ func (s *ExcursionServer) Finish(ctx context.Context, req *papi.ExcursionFinishR
 			if !excursionReactionAvailable(reaction, costume.GetId()) {
 				return nil, status.Error(codes.PermissionDenied, "gaze reaction is unavailable for costume")
 			}
-			if _, err := opuser.FindUserExcursionGazeReaction(
-				ctx,
-				suid,
-				state.ActiveCharacter,
-				state.ActivePlaceId,
-				int64(number),
-			); err == nil {
-				continue
-			} else if !errors.Is(err, mongo.ErrNoDocuments) {
+			if err := recordWatchedReaction(ctx, suid, reaction, updated); err != nil {
 				return nil, err
 			}
-			userReaction := &ptransaction.UserExcursionGazeReaction{
-				CharacterId:        state.ActiveCharacter,
-				ExcursionPlaceId:   state.ActivePlaceId,
-				GazeReactionNumber: int64(number),
-			}
-			if err := opuser.UpsertUserExcursionGazeReaction(ctx, suid, userReaction); err != nil {
-				return nil, err
-			}
-			updated.ExcursionGazeReactions = append(updated.ExcursionGazeReactions, userReaction)
 		}
 
 		giftItem, err := opmaster.FindExcursionGiftItem(ctx, state.ActiveCharacter)

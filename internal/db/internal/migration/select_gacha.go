@@ -16,7 +16,6 @@ import (
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
-	"google.golang.org/protobuf/proto"
 )
 
 func seedSelectGacha(ctx context.Context, owner *masterdata.Ownership) error {
@@ -37,7 +36,7 @@ func seedSelectGacha(ctx context.Context, owner *masterdata.Ownership) error {
 	if err := unmarshalMigrationYAML("initdata/select_gacha.yaml", &seed); err != nil {
 		return err
 	}
-	rows := make(map[string][]proto.Message)
+	rows := make(map[string][]masterdata.IdentifiedMasterRow)
 	gacha, err := opmaster.FindGacha(ctx, id)
 	if errors.Is(err, mongo.ErrNoDocuments) {
 		source, err := opmaster.FindGacha(ctx, seed.AssetSource)
@@ -67,7 +66,7 @@ func seedSelectGacha(ctx context.Context, owner *masterdata.Ownership) error {
 		for _, button := range seed.Buttons {
 			gacha.ButtonIds = append(gacha.ButtonIds, button.ID)
 		}
-		rows[mname.Gacha] = []proto.Message{gacha}
+		addSelectExchangeRows(rows, gacha)
 	} else if err != nil {
 		return err
 	}
@@ -99,7 +98,7 @@ func seedSelectGacha(ctx context.Context, owner *masterdata.Ownership) error {
 		})
 	}
 	if len(rows) != 0 {
-		if err := owner.AppendMasterRows(ctx, rows); err != nil {
+		if err := owner.UpsertMasterRows(ctx, rows); err != nil {
 			return err
 		}
 	}
@@ -110,4 +109,41 @@ func seedSelectGacha(ctx context.Context, owner *masterdata.Ownership) error {
 		return errors.New("ongoing gacha catalog is missing")
 	}
 	return err
+}
+
+// Upgrade only the old point-free banner. A deleted banner stays deleted,
+// and the administrator's rotation and existing exchange configuration survive.
+func upgradeSelectGachaExchange(ctx context.Context, owner *masterdata.Ownership) error {
+	gacha, err := opmaster.FindGacha(ctx, smodel.PermanentSelectGachaID)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if len(gacha.SelectCardIds) == 0 || len(gacha.ExchangeIds) != 0 || gacha.ExchangeResourceId != "" ||
+		gacha.ExchangeResourceType != penum.ResourceType_ResourceType_Unknown || gacha.ExchangeBoothId != "" {
+		return nil
+	}
+	rows := make(map[string][]masterdata.IdentifiedMasterRow)
+	addSelectExchangeRows(rows, gacha)
+	return owner.UpsertMasterRows(ctx, rows)
+}
+
+func addSelectExchangeRows(rows map[string][]masterdata.IdentifiedMasterRow, gacha *pmaster.Gacha) {
+	gacha.ExchangeResourceType = penum.ResourceType_ResourceType_Item
+	gacha.ExchangeResourceId = smodel.PermanentSelectPointID
+	rows[mname.Item] = []masterdata.IdentifiedMasterRow{&pmaster.Item{
+		Id: smodel.PermanentSelectPointID, Name: "セレクトガチャPt", AssetId: "gacha-point",
+		Description: "200Ptで選択中のピックアップアイドル1人と交換できます。",
+		Type:        penum.ItemType_ItemType_GachaPoint, Value: 1, Order: 140,
+	}}
+	for i, cardID := range gacha.SelectCardIds {
+		id := smodel.PermanentSelectExchangeID(cardID)
+		gacha.ExchangeIds = append(gacha.ExchangeIds, id)
+		rows[mname.GachaExchange] = append(rows[mname.GachaExchange], &pmaster.GachaExchange{
+			Id: id, GachaId: gacha.Id, RewardId: "rd_auto;card;" + cardID + ";1", RequiredResourceAmount: 200, Order: int32(i + 1),
+		})
+	}
+	rows[mname.Gacha] = []masterdata.IdentifiedMasterRow{gacha}
 }

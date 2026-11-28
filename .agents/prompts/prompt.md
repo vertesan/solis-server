@@ -2588,6 +2588,25 @@ Implement remaining rpcs for `Master` service. For `GetInquiryTemplate` and `Rul
 
 ---
 
+Implement `/api.Card/RankUp`, `/api.Gacha/Exchange`, `/api.Excursion/SetWatchedGazeReaction`, and check `/api.Gacha/Draw`'s implementation for a specific situation when a kizuna-card is aquired.
+The official help document for kizuna card is as follows.
+
+> 絆覚醒限定アイドルは、対象のアイドルを2回獲得すると絆覚醒する特別なアイドルです。絆覚醒するとイラストが変化し、2着目の衣装の獲得や4つ目のスキルを解放することができます。
+
+The captured traffic is located in `traffic/mixed/kizuna-rankup`, covers the entire process for a kizuna-card from acquisition to upgrading it to the maximum level.
+
+There's no traffic for `/api.Gacha/Exchange` and `/api.Excursion/SetWatchedGazeReaction`.
+`/api.Gacha/Exchange` is a gacha guarantee. Users can use 200 gacha pts to exchange one of the pick-up cards.
+I don't know what is `/api.Excursion/SetWatchedGazeReaction` used for, you'll have to check it on your own.
+
+---
+
+Check if `Gacha/Exchange` supports our previously added custom permanent select gacha. If not, fix it.
+Check if there are other ways to get a card and if it supports Kizuna card.
+
+---
+
+
 
 
 
