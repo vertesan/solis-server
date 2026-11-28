@@ -323,7 +323,7 @@ func TestShowcaseScenario(t *testing.T) {
 		t.Fatalf("Showcase.DeleteMyset left layout behind: %v", err)
 	}
 
-	assertEmptyShowcaseGallery(t, client)
+	assertPublicShowcaseGallery(t, client)
 	createShowcasePhoto(
 		t, dbCtx, client, selectedCase.GetNumber(), showcaseName, focusCharacterID,
 	)
@@ -549,7 +549,7 @@ func showcaseSelfInfo(infos []*papi.ShowcaseSelfInfo, number int32) *papi.Showca
 	return nil
 }
 
-func assertEmptyShowcaseGallery(t *testing.T, client papi.ShowcaseClient) {
+func assertPublicShowcaseGallery(t *testing.T, client papi.ShowcaseClient) {
 	t.Helper()
 	galleryCtx, galleryCancel := showcaseGRPCCallContext(t)
 	gallery, err := client.GalleryTop(galleryCtx, &papi.Empty{})
@@ -558,8 +558,8 @@ func assertEmptyShowcaseGallery(t *testing.T, client papi.ShowcaseClient) {
 		t.Fatalf("Showcase.GalleryTop failed: %v", err)
 	}
 	assertShowcaseCommonResponse(t, "Showcase.GalleryTop", gallery.GetCommonResponse())
-	if len(gallery.GetShowcaseInfos()) != 0 {
-		t.Fatalf("private Showcase.GalleryTop returned multiplayer entries: %v", gallery.GetShowcaseInfos())
+	if len(gallery.GetShowcaseInfos()) > 30 {
+		t.Fatal("gallery page exceeds official page size")
 	}
 
 	friendsCtx, friendsCancel := showcaseGRPCCallContext(t)
@@ -569,8 +569,10 @@ func assertEmptyShowcaseGallery(t *testing.T, client papi.ShowcaseClient) {
 		t.Fatalf("Showcase.SearchFriendRecommendList failed: %v", err)
 	}
 	assertShowcaseCommonResponse(t, "Showcase.SearchFriendRecommendList", friends.GetCommonResponse())
-	if len(friends.GetShowcaseInfos()) != 0 {
-		t.Fatalf("private Showcase.SearchFriendRecommendList returned multiplayer entries: %v", friends.GetShowcaseInfos())
+	for _, info := range friends.GetShowcaseInfos() {
+		if info.GetProfileInfo().GetUserId() == testConfig.TestUserPublicId || !info.GetShowcase().GetIsOpen() {
+			t.Fatal("private or own showcase recommended")
+		}
 	}
 
 	hashtagCtx, hashtagCancel := showcaseGRPCCallContext(t)
@@ -583,8 +585,10 @@ func assertEmptyShowcaseGallery(t *testing.T, client papi.ShowcaseClient) {
 		t.Fatalf("Showcase.SearchHashtagList failed: %v", err)
 	}
 	assertShowcaseCommonResponse(t, "Showcase.SearchHashtagList", hashtag.GetCommonResponse())
-	if len(hashtag.GetShowcaseInfos()) != 0 || !hashtag.GetIsEndHashtagSearchList() || !hashtag.GetIsAlwaysEmpty() {
-		t.Fatalf("private Showcase.SearchHashtagList returned a nonempty/nonterminal result: %v", hashtag)
+	for _, info := range hashtag.GetShowcaseInfos() {
+		if !slices.Contains(info.GetShowcase().GetHashTagIds(), "hashtag-char-skr") {
+			t.Fatal("hashtag result mismatched")
+		}
 	}
 
 	getCtx, getCancel := showcaseGRPCCallContext(t)

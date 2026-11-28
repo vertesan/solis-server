@@ -2,6 +2,8 @@ package opuser
 
 import (
 	"context"
+	"github.com/vertesan/solis-server/internal/db/internal/depot"
+	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opuser/internal/ucommon"
@@ -23,6 +25,21 @@ const (
 // DeleteAllUserData removes every document owned by suid from the registered
 // user collections, relying on the caller's transaction for all-or-nothing deletion.
 func DeleteAllUserData(ctx context.Context, suid string) error {
+	if err := opsolis.ForgetGvgUser(ctx, suid); err != nil {
+		return err
+	}
+	if err := opsolis.ForgetForumUser(ctx, suid); err != nil {
+		return err
+	}
+	if err := DeleteSocialReferences(ctx, suid); err != nil {
+		return err
+	}
+	if _, err := depot.User.Collection(uname.UserLeagueReplay).DeleteMany(ctx, bson.M{"opponentSUID": suid}); err != nil {
+		return err
+	}
+	if _, err := depot.Solis.Collection(opsolis.HierarchyFirstCollection).UpdateMany(ctx, bson.M{"SUID": suid}, bson.M{"$unset": bson.M{"SUID": ""}}); err != nil {
+		return err
+	}
 	for _, collection := range UserCollections() {
 		if err := ucommon.Delete(
 			ctx,
@@ -40,6 +57,13 @@ func UserCollections() []UserCollection {
 	var collections = []UserCollection{
 		{Name: uname.User, SUIDField: suidField},
 		{Name: uname.UserAuth, SUIDField: serverUserIDField},
+		{Name: uname.UserGvgSeason, SUIDField: suidField},
+		{Name: uname.UserPvpSeason, SUIDField: suidField},
+		{Name: uname.UserLeagueSeason, SUIDField: suidField},
+		{Name: uname.UserLeagueDay, SUIDField: suidField},
+		{Name: uname.UserLeagueReplay, SUIDField: suidField},
+		{Name: uname.UserLeagueCardStat, SUIDField: suidField},
+
 		{Name: uname.UserItem, SUIDField: suidField},
 		{Name: uname.UserCard, SUIDField: suidField},
 		{Name: uname.UserCharacter, SUIDField: suidField},

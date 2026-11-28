@@ -1,17 +1,15 @@
 # gRPC API coverage
 
-Last checked: 2026-11-26.
+Last checked: 2026-11-28.
 
-**249/427 APIs implemented; 178 unimplemented.** Of 68 services,
-36 have all handlers, 9 have some, and 23 are unregistered.
+**281/427 APIs implemented, with 146 remaining.** Of 68 services,
+42 have all handlers, 8 have some, and 18 are unregistered.
 
 Paths follow `/api.<Service>/<Method>`. Service links show the declared APIs;
 counts link to implementations. In each row, all methods except those listed
 as missing are implemented. **All** means the service is not registered.
 
-This is handler coverage, not a guarantee of official behavior: social APIs
-may return empty/self-only results, and some live skills and Exercise battle
-lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
+Some live skills and Exercise battle lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 `Auth/Create` redirects clients to the title screen for account transfer.
 
 | Service | Implemented / total | Missing methods |
@@ -29,7 +27,7 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Deck](internal/proto/papi/papi_grpc.pb.go#L3301) | [3/3](internal/server/rpc/servers/deck) | — |
 | [Diary](internal/proto/papi/papi_grpc.pb.go#L3467) | [2/2](internal/server/rpc/servers/diary) | — |
 | [Dice](internal/proto/papi/papi_grpc.pb.go#L3763) | 0/15 | **All** |
-| [Division](internal/proto/papi/papi_grpc.pb.go#L4241) | [1/2](internal/server/rpc/servers/division) | `Move` |
+| [Division](internal/proto/papi/papi_grpc.pb.go#L4241) | [2/2](internal/server/rpc/servers/division) | — |
 | [Dokan](internal/proto/papi/papi_grpc.pb.go#L4393) | [3/3](internal/server/rpc/servers/dokan) | — |
 | [Dream](internal/proto/papi/papi_grpc.pb.go#L4619) | [7/7](internal/server/rpc/servers/dream) | — |
 | [Duty](internal/proto/papi/papi_grpc.pb.go#L4901) | 0/3 | **All** |
@@ -37,21 +35,21 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Excursion](internal/proto/papi/papi_grpc.pb.go#L5269) | [4/4](internal/server/rpc/servers/excursion) | — |
 | [Exercise](internal/proto/papi/papi_grpc.pb.go#L5485) | [4/4](internal/server/rpc/servers/exercise) | — |
 | [FishHeaven](internal/proto/papi/papi_grpc.pb.go#L5713) | 0/5 | **All** |
-| [Forum](internal/proto/papi/papi_grpc.pb.go#L6015) | 0/9 | **All** |
+| [Forum](internal/proto/papi/papi_grpc.pb.go#L6015) | [9/9](internal/server/rpc/servers/forum) | — |
 | [Friend](internal/proto/papi/papi_grpc.pb.go#L6433) | [10/10](internal/server/rpc/servers/friend) | — |
 | [Gacha](internal/proto/papi/papi_grpc.pb.go#L6841) | [7/7](internal/server/rpc/servers/gacha) | — |
 | [Gift](internal/proto/papi/papi_grpc.pb.go#L7123) | [3/3](internal/server/rpc/servers/gift) | — |
 | [Gpp](internal/proto/papi/papi_grpc.pb.go#L7277) | 0/1 | **All** |
 | [Guild](internal/proto/papi/papi_grpc.pb.go#L7403) | [3/3](internal/server/rpc/servers/guild) | — |
-| [Gvg](internal/proto/papi/papi_grpc.pb.go#L7605) | 0/5 | **All** |
+| [Gvg](internal/proto/papi/papi_grpc.pb.go#L7605) | [5/5](internal/server/rpc/servers/gvg) | — |
 | [Hair](internal/proto/papi/papi_grpc.pb.go#L7811) | [1/1](internal/server/rpc/servers/hair) | — |
 | [Health](internal/proto/papi/papi_grpc.pb.go#L7913) | [1/1](internal/server/rpc/servers/health) | — |
 | [Hierarchy](internal/proto/papi/papi_grpc.pb.go#L8051) | [4/4](internal/server/rpc/servers/hierarchy) | — |
 | [Home](internal/proto/papi/papi_grpc.pb.go#L8279) | [4/5](internal/server/rpc/servers/home) | `SetReview` |
-| [Invite](internal/proto/papi/papi_grpc.pb.go#L8509) | 0/3 | **All** |
+| [Invite](internal/proto/papi/papi_grpc.pb.go#L8509) | [3/3](internal/server/rpc/servers/invite) | — |
 | [Item](internal/proto/papi/papi_grpc.pb.go#L8663) | [1/1](internal/server/rpc/servers/item) | — |
 | [Ladder](internal/proto/papi/papi_grpc.pb.go#L8777) | 0/2 | **All** |
-| [League](internal/proto/papi/papi_grpc.pb.go#L9001) | 0/9 | **All** |
+| [League](internal/proto/papi/papi_grpc.pb.go#L9001) | [9/9](internal/server/rpc/servers/league) | — |
 | [LoginBonus](internal/proto/papi/papi_grpc.pb.go#L9323) | [2/2](internal/server/rpc/servers/login_bonus) | — |
 | [Love](internal/proto/papi/papi_grpc.pb.go#L9643) | [17/17](internal/server/rpc/servers/love) | — |
 | [Marathon](internal/proto/papi/papi_grpc.pb.go#L10401) | 0/21 | **All** |
@@ -62,11 +60,11 @@ lessons remain unsupported. `Mission/URLTransition` is an intentional no-op.
 | [Mission](internal/proto/papi/papi_grpc.pb.go#L12303) | [4/4](internal/server/rpc/servers/mission) | — |
 | [Mosaic](internal/proto/papi/papi_grpc.pb.go#L12507) | 0/3 | **All** |
 | [Notice](internal/proto/papi/papi_grpc.pb.go#L12685) | [3/3](internal/server/rpc/servers/notice) | — |
-| [Photo](internal/proto/papi/papi_grpc.pb.go#L13469) | [21/26](internal/server/rpc/servers/photo) | `Report`, `ListSpecialShooting`, `CheckSpecialShooting`, `CreateSpecialShootings`, `ActivateStoryEpisodeShooting` |
 | [PhotoContest](internal/proto/papi/papi_grpc.pb.go#L12911) | 0/7 | **All** |
+| [Photo](internal/proto/papi/papi_grpc.pb.go#L13469) | [21/26](internal/server/rpc/servers/photo) | `Report`, `ListSpecialShooting`, `CheckSpecialShooting`, `CreateSpecialShootings`, `ActivateStoryEpisodeShooting` |
 | [PhotoPanorama](internal/proto/papi/papi_grpc.pb.go#L14245) | [3/3](internal/server/rpc/servers/photo_panorama) | — |
 | [Profile](internal/proto/papi/papi_grpc.pb.go#L14531) | [12/12](internal/server/rpc/servers/profile) | — |
-| [Pvp](internal/proto/papi/papi_grpc.pb.go#L14967) | 0/5 | **All** |
+| [Pvp](internal/proto/papi/papi_grpc.pb.go#L14967) | [5/5](internal/server/rpc/servers/pvp) | — |
 | [Quest](internal/proto/papi/papi_grpc.pb.go#L15341) | [15/15](internal/server/rpc/servers/quest) | — |
 | [Race](internal/proto/papi/papi_grpc.pb.go#L15939) | 0/12 | **All** |
 | [Refund](internal/proto/papi/papi_grpc.pb.go#L16339) | [2/2](internal/server/rpc/servers/refund) | — |

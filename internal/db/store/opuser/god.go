@@ -180,9 +180,13 @@ func UnlockUserQuestsForGod(
 	suid string,
 	quests []*ptransaction.UserQuest,
 ) error {
+	user, err := FindUser(ctx, suid)
+	if err != nil {
+		return err
+	}
 	models := make([]mongo.WriteModel, 0, len(quests))
 	for _, quest := range quests {
-		set := bson.M{"dailyClearCount": quest.GetDailyClearCount(), "highestRank": quest.GetHighestRank()}
+		set := bson.M{"rankDivision": user.DivisionId, "dailyClearCount": quest.GetDailyClearCount(), "highestRank": quest.GetHighestRank()}
 		if quest.GetHighestRank() == 0 {
 			// Clear legacy god-created ranking fields on non-contest quests.
 			// Personal best scores and score grades below remain untouched.
@@ -204,7 +208,10 @@ func UnlockUserQuestsForGod(
 			}).
 			SetUpsert(true))
 	}
-	return bulkWriteGodData(ctx, uname.UserQuest, models)
+	if err := bulkWriteGodData(ctx, uname.UserQuest, models); err != nil {
+		return err
+	}
+	return updateTowerFloors(ctx, suid, quests)
 }
 
 func bulkWriteGodData(ctx context.Context, collection string, models []mongo.WriteModel) error {

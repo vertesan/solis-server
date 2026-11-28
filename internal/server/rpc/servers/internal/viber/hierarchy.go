@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"math"
 	"sort"
 
@@ -19,6 +20,8 @@ import (
 // rank. Reward eligibility is kept separate from receipt state so callers can
 // expose both flags faithfully.
 type HierarchyOverview struct {
+	StrongestGrade        *pmaster.HierarchyDetailGrade
+	First                 map[string]string
 	Hierarchy             *ptransaction.UserHierarchy
 	HierarchyChanged      bool
 	CurrentGrade          *pmaster.HierarchyDetailGrade
@@ -53,7 +56,10 @@ func ResolveHierarchyDetailGrade(
 	point int64,
 	rank int32,
 ) (*pmaster.HierarchyDetailGrade, error) {
-	if point < 0 || rank <= 0 {
+	if rank == 0 {
+		rank = math.MaxInt32
+	}
+	if point < 0 || rank < 0 {
 		return nil, fmt.Errorf("hierarchy point or rank is invalid")
 	}
 	ordered, err := orderedHierarchyDetailGrades(grades)
@@ -147,6 +153,12 @@ func LoadHierarchyOverview(
 	if err != nil {
 		return nil, err
 	}
+	if rank <= 0 {
+		rank, err = DivisionRank(ctx, opuser.HierarchyBoard, "", suid, point)
+		if err != nil {
+			return nil, err
+		}
+	}
 	currentGrade, err := ResolveHierarchyDetailGrade(grades, point, rank)
 	if err != nil {
 		return nil, err
@@ -196,6 +208,14 @@ func LoadHierarchyOverview(
 	if err != nil {
 		return nil, err
 	}
+	user, err := opuser.FindUser(ctx, suid)
+	if err != nil {
+		return nil, err
+	}
+	first, err := opsolis.HierarchyFirsts(ctx, user.DivisionId)
+	if err != nil {
+		return nil, err
+	}
 	divisionRewardReached := make(map[string]bool, len(divisionRewards))
 	for _, reward := range divisionRewards {
 		if reward.GetDetailGradeId() == "" {
@@ -204,17 +224,34 @@ func LoadHierarchyOverview(
 				reward.GetId(),
 			)
 		}
+		if _, ok := first[reward.Id]; ok {
+			divisionRewardReached[reward.Id] = true
+			continue
+		}
 		divisionRewardReached[reward.GetId()], err = HierarchyDetailGradeReached(
 			grades,
-			achievedGradeID,
+			currentGrade.Id,
 			reward.GetDetailGradeId(),
 		)
 		if err != nil {
 			return nil, err
 		}
+		if rank == 0 {
+			divisionRewardReached[reward.Id] = false
+		}
+		if divisionRewardReached[reward.Id] {
+			if err := opsolis.RecordHierarchyFirst(ctx, user.DivisionId, reward.Id, suid); err != nil {
+				return nil, err
+			}
+			first[reward.Id] = suid
+		}
 	}
 
-	return &HierarchyOverview{
+	ordered, err := orderedHierarchyDetailGrades(grades)
+	if err != nil {
+		return nil, err
+	}
+	return &HierarchyOverview{First: first, StrongestGrade: ordered[0],
 		Hierarchy:             hierarchy,
 		HierarchyChanged:      hierarchyChanged,
 		CurrentGrade:          currentGrade,
@@ -234,7 +271,7 @@ func PersistHierarchyNotification(
 	suid string,
 	overview *HierarchyOverview,
 ) (*papi.HierarchyNotiInfo, error) {
-	if overview == nil || overview.Hierarchy == nil || overview.CurrentGrade == nil || overview.CurrentRank <= 0 {
+	if overview == nil || overview.Hierarchy == nil || overview.CurrentGrade == nil || overview.CurrentRank < 0 {
 		return nil, FailedPreconditionf("Hierarchy overview is missing")
 	}
 	receivedRewards := hierarchyStringSet(overview.Hierarchy.GetReceivedRewardIds())
@@ -353,5 +390,3 @@ func orderedHierarchyDetailGrades(
 	})
 	return ordered, nil
 }
-
-const HierarchyPrivateServerRank int32 = 1

@@ -3,6 +3,7 @@ package photo
 import (
 	"context"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
@@ -28,32 +29,58 @@ func (s *PhotoServer) GetImageURL(
 		return nil, viber.GameplayError(err)
 	}
 
-	names := make([]string, len(req.GetAssetIds()))
-	lookupNames := make([]string, 0, 2*len(names))
-	for index, assetID := range req.GetAssetIds() {
-		if !isPhotoAssetID(assetID) {
-			return nil, viber.InvalidArgumentf("invalid photo assetId %q", assetID)
+	names := map[string]string{}
+	var lookupNames []string
+	for _, id := range req.GetAssetIds() {
+		if !isPhotoAssetID(id) {
+			return nil, viber.InvalidArgumentf("invalid photo assetId %q", id)
 		}
-		names[index] = photoObjectPrefix + "/" + public.GetPublicUserId() + "/" + assetID
-		lookupNames = append(lookupNames, names[index])
-		if req.GetType() != penum.PhotoImageRequestType_PhotoImageRequestType_Original {
-			lookupNames = append(lookupNames, names[index]+"_t")
+		if _, seen := names[id]; seen {
+			continue
+		}
+		name := photoObjectPrefix + "/" + public.PublicUserId + "/" + id
+		names[id] = name
+		lookupNames = append(lookupNames, name)
+		if req.Type != penum.PhotoImageRequestType_PhotoImageRequestType_Original {
+			lookupNames = append(lookupNames, name+"_t")
 		}
 	}
-	metadata, err := opuser.FindFinalizedUserPhotoImageMetadataByNames(ctx, suid, lookupNames)
+	metadataByName := map[string]*umodel.UserPhotoImageMetadata{}
+	for batch := range slices.Chunk(lookupNames, 256) {
+		entries, err := opuser.FindFinalizedUserPhotoImageMetadataByNames(ctx, suid, batch)
+		if err != nil {
+			return nil, viber.GameplayError(err)
+		}
+		for _, entry := range entries {
+			if entry.Generation != "" && entry.PublicUserId == public.PublicUserId {
+				metadataByName[entry.Name] = entry
+			}
+		}
+	}
+	// Prioritize the caller's object when accounts use the same asset ID;
+	// resolve foreign owners only through their opt-in public surfaces.
+	var missing []string
+	for id, name := range names {
+		if metadataByName[name] == nil && metadataByName[name+"_t"] == nil {
+			missing = append(missing, id)
+		}
+	}
+	shared, err := opuser.SharedPhotoImages(ctx, missing)
 	if err != nil {
 		return nil, viber.GameplayError(err)
 	}
-	metadataByName := make(map[string]*umodel.UserPhotoImageMetadata, len(metadata))
-	for _, entry := range metadata {
-		if entry.Generation != "" &&
-			entry.PublicUserId == public.GetPublicUserId() {
-			metadataByName[entry.Name] = entry
+	for id, other := range shared {
+		if other.Original == nil && other.Thumbnail == nil {
+			continue
 		}
+		names[id] = other.Name
+		metadataByName[other.Name] = other.Original
+		metadataByName[other.Name+"_t"] = other.Thumbnail
 	}
 
-	urls := make([]*papi.PhotoImageUrl, 0, len(names))
-	for index, name := range names {
+	urls := make([]*papi.PhotoImageUrl, 0, len(req.AssetIds))
+	for _, id := range req.AssetIds {
+		name := names[id]
 		downloadURL := photoFirebaseDownloadURL(name, metadataByName[name])
 		thumbnailURL := downloadURL
 		if thumbnail := metadataByName[name+"_t"]; thumbnail != nil {
@@ -61,7 +88,7 @@ func (s *PhotoServer) GetImageURL(
 		}
 		// Older single-image photos have no separately uploaded thumbnail.
 		// Retain their original-image fallback until a published _t exists.
-		entry := &papi.PhotoImageUrl{AssetId: req.AssetIds[index]}
+		entry := &papi.PhotoImageUrl{AssetId: id}
 		switch req.GetType() {
 		case penum.PhotoImageRequestType_PhotoImageRequestType_Original:
 			entry.OrigUrl = downloadURL

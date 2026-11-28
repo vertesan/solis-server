@@ -1,14 +1,13 @@
 # Unimplemented gRPC APIs
 
-Last audited: 2026-11-26
+Last audited: 2026-11-28
 
 This inventory uses the generated API declarations in
 `internal/proto/papi/papi_grpc.pb.go` as the source of truth. It compares them
 with registrations in `internal/server/rpc/rpc.go` and concrete methods on the
 server types in `internal/server/rpc/servers/<server>/*.go`, searched
-recursively. Each server has its own package, with one file per RPC. Helpers
-shared by that server's RPCs live in its `common.go`; helpers shared across
-servers live in `internal/server/rpc/servers/internal/viber`.
+recursively. Each service has its own package. Shared gameplay helpers live in
+`internal/server/rpc/servers/internal/viber`.
 
 An RPC is classified as unimplemented when either:
 
@@ -30,14 +29,11 @@ zero-target-score battles must not be treated as automatic score-live clears.
 | Category | Services | RPCs |
 | --- | ---: | ---: |
 | Generated API surface | 68 | 427 |
-| Registered services | 45 | 279 |
-| Concrete handlers | 45 | 249 |
-| Entirely unregistered services | 23 | 148 |
-| Missing methods on registered services | 9 | 30 |
-| Total unimplemented RPCs | 32 | 178 |
-
-The “Total unimplemented RPCs” service count is the 23 entirely unregistered
-services plus 9 registered services that are only partially implemented.
+| Registered services | 50 | 310 |
+| Concrete handlers | 50 | 281 |
+| Entirely unregistered services | 18 | 117 |
+| Missing methods on registered services | 8 | 29 |
+| Total unimplemented RPCs | 26 | 146 |
 
 ## Entirely unregistered services
 
@@ -86,41 +82,11 @@ unknown-service handler.
   - `/api.FishHeaven/StartMiniGame`
   - `/api.FishHeaven/FinishMiniGame`
   - `/api.FishHeaven/ListRanking`
-- `Forum` (9):
-  - `/api.Forum/ListThread`
-  - `/api.Forum/ListThreadReply`
-  - `/api.Forum/CreateThread`
-  - `/api.Forum/SendThreadReply`
-  - `/api.Forum/LikeReply`
-  - `/api.Forum/DislikeReply`
-  - `/api.Forum/BookmarkThread`
-  - `/api.Forum/UnbookmarkThread`
-  - `/api.Forum/BlockUser`
 - `Gpp` (1):
   - `/api.Gpp/ReceiveReward`
-- `Gvg` (5):
-  - `/api.Gvg/Top`
-  - `/api.Gvg/ListOpponent`
-  - `/api.Gvg/ListRanking`
-  - `/api.Gvg/Start`
-  - `/api.Gvg/ListAsset`
-- `Invite` (3):
-  - `/api.Invite/Top`
-  - `/api.Invite/ReceiveHostRewards`
-  - `/api.Invite/EnterCode`
 - `Ladder` (2):
   - `/api.Ladder/Top`
   - `/api.Ladder/ReachPanel`
-- `League` (9):
-  - `/api.League/Top`
-  - `/api.League/GetLiveResult`
-  - `/api.League/SaveDeck`
-  - `/api.League/GetLastSeasonResult`
-  - `/api.League/ListPointRanking`
-  - `/api.League/ListCardHighestScoreRanking`
-  - `/api.League/ListCardSkillRateRanking`
-  - `/api.League/ListCardMvpRanking`
-  - `/api.League/GetDailyDetail`
 - `Marathon` (21):
   - `/api.Marathon/Top`
   - `/api.Marathon/UnlockQuest`
@@ -155,12 +121,6 @@ unknown-service handler.
   - `/api.PhotoContest/CheckShooting`
   - `/api.PhotoContest/SubmitShooting`
   - `/api.PhotoContest/CreateShooting`
-- `Pvp` (5):
-  - `/api.Pvp/Top`
-  - `/api.Pvp/ListOpponent`
-  - `/api.Pvp/ListRanking`
-  - `/api.Pvp/Start`
-  - `/api.Pvp/ListAsset`
 - `Race` (12):
   - `/api.Race/Top`
   - `/api.Race/MovePanel`
@@ -224,11 +184,9 @@ generated stubs. The unary interceptor converts their `codes.Unimplemented`
 result into the client’s “return to title” response.
 
 - `Auth` (3 of 4):
-  - `/api.Auth/Create` — registration is disabled; the interceptor redirects clients to the title screen for account transfer.
+  - `/api.Auth/Create` — the interceptor redirects clients to the title screen for account transfer.
   - `/api.Auth/Delete`
   - `/api.Auth/Recreate`
-- `Division` (1 of 2):
-  - `/api.Division/Move`
 - `Exchange` (1 of 3):
   - `/api.Exchange/TryOn`
 - `Home` (1 of 5):
@@ -265,8 +223,10 @@ result into the client’s “return to title” response.
 
 ## Fully implemented registered service surfaces
 
-For comparison, every generated RPC currently has a concrete handler for these
-registered services: `Accessory`, `Activity`, `Birthday`, `Company`, `Costume`, `Deck`, `Diary`,
-`Dokan`, `Dream`, `Exercise`, `Friend`, `Gift`, `Guild`, `Hair`, `Health`, `Hierarchy`, `Item`, `LoginBonus`,
-`Love`, `Market`, `Message`, `Mission`, `Notice`, `PhotoPanorama`, `Profile`, `Quest`, `Refund`, `Salary`, `Showcase`,
-`Staff`, `System`, and `Telephone`.
+Every declared RPC has a concrete handler for `Accessory`, `Activity`,
+`Birthday`, `Card`, `Company`, `Costume`, `Deck`, `Diary`, `Division`,
+`Dokan`, `Dream`, `Excursion`, `Exercise`, `Forum`, `Friend`, `Gacha`,
+`Gift`, `Guild`, `Gvg`, `Hair`, `Health`, `Hierarchy`, `Invite`,
+`Item`, `League`, `LoginBonus`, `Love`, `Market`, `Master`, `Message`,
+`Mission`, `Notice`, `PhotoPanorama`, `Profile`, `Pvp`, `Quest`,
+`Refund`, `Salary`, `Showcase`, `Staff`, `System`, and `Telephone`.

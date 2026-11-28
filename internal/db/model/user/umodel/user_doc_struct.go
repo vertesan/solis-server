@@ -110,10 +110,9 @@ type UserActivityLessonDailyState struct {
 	Day  string `bson:"day"`
 }
 
-// UserFanEventRanking stores a user's best score for one fan-event type.  The
-// private server deliberately exposes a self-only ranking, but the score still
-// needs to survive completed runs.
+// UserFanEventRanking stores the personal best used by the division leaderboard.
 type UserFanEventRanking struct {
+	Division           string   `bson:"rankDivision"`
 	SUID               string   `bson:"SUID"`
 	ActivityFanEventId string   `bson:"activityFanEventId"`
 	BestScore          int64    `bson:"bestScore"`

@@ -2,6 +2,7 @@ package test
 
 import (
 	"context"
+	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"slices"
 	"testing"
 	"time"
@@ -96,7 +97,7 @@ func TestQuestMainProgressionScenario(t *testing.T) {
 			t.Fatal("Top and ListMain disagree on main progression")
 		}
 	}
-	assertQuestOfflineTop(t, top)
+	assertQuestInitialTop(t, top, false)
 	first := questFindMainArea(t, listed.GetAreaGroups(), main[0].GetId())
 	if !first.GetUnlocked() || len(first.GetQuests()) != len(main[0].GetQuestIds()) {
 		t.Fatal("fresh first area is not completely listed and unlocked")
@@ -421,7 +422,7 @@ func TestQuestGodCatalogScenario(t *testing.T) {
 	client := papi.NewQuestClient(testConfig.GrpcConn)
 	areas, _ := questCatalogFixture(t)
 	top := profileCall(t, client.Top, &papi.Empty{})
-	assertQuestOfflineTop(t, top)
+	assertQuestInitialTop(t, top, true)
 	main := questAreasOfType(areas, penum.AreaType_AreaType_Main)
 	for _, master := range main {
 		area := questFindMainArea(t, top.GetMainAreaGroups(), master.GetId())
@@ -630,11 +631,32 @@ func assertQuestNoScore(t *testing.T, quest *papi.QuestInfo) {
 	}
 }
 
-func assertQuestOfflineTop(t *testing.T, top *papi.QuestTopResponse) {
+func assertQuestInitialTop(t *testing.T, top *papi.QuestTopResponse, unlocked bool) {
 	t.Helper()
-	if top.GetPvpInfo().GetLatestPvpSeason() != nil || top.GetGvgInfo() != nil || len(top.GetBulkDailyInfos()) != 0 {
-		t.Fatal("quest top advertised multiplayer events or fabricated bulk live history")
+	if len(top.GetBulkDailyInfos()) != 0 {
+		t.Fatal("quest top fabricated bulk live history")
 	}
+	var want string
+	if unlocked {
+		battle, err := opsolis.ActivePvpBattle(t.Context(), time.Now().UnixMilli())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if battle != nil {
+			want = battle.Season.Id
+		}
+	}
+	if top.GetPvpInfo().GetLatestPvpSeason().GetId() != want {
+		t.Fatalf("incorrect battle schedule: want %q", want)
+	}
+	u, err := opuser.FindUser(t.Context(), testConfig.TestUserSuid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if u.GuildId == "" && top.GvgInfo != nil {
+		t.Fatal("quest top advertised guild battle to an unaffiliated user")
+	}
+
 }
 
 func assertQuestDailyAreas(t *testing.T, got []*papi.QuestAreaInfo, want []*pmaster.Area) {

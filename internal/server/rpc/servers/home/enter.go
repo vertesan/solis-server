@@ -34,6 +34,16 @@ func (s *HomeServer) Enter(ctx context.Context, req *papi.HomeEnterRequest) (*pa
 	err := transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
 		now := time.Now().UnixMilli()
 		updatedData := &papi.UpdatedData{}
+
+		gvgInfo, err := viber.CurrentGvgInfo(ctx, suid, now)
+		if err != nil {
+			return nil, err
+		}
+		gvgReward, err := viber.ReceiveEndedGvgSeason(ctx, suid, now, updatedData)
+		if err != nil {
+			return nil, err
+		}
+
 		gachaInfos, err := viber.ReconcileCurrentGachaInfos(ctx, suid, now)
 		if err != nil {
 			return nil, err
@@ -110,7 +120,7 @@ func (s *HomeServer) Enter(ctx context.Context, req *papi.HomeEnterRequest) (*pa
 		hierarchyNotiInfo, hierarchy, hierarchyChanged, err := viber.ReconcileHierarchyNotification(
 			ctx,
 			suid,
-			viber.HierarchyPrivateServerRank,
+			0,
 		)
 		if err != nil {
 			return nil, err
@@ -244,7 +254,35 @@ func (s *HomeServer) Enter(ctx context.Context, req *papi.HomeEnterRequest) (*pa
 			unlockHomeEventInfo(eventInfo.ProtoReflect())
 		}
 
+		pvpInfo, err := viber.HomePvp(ctx, suid, time.UnixMilli(now))
+		if err != nil {
+			return nil, err
+		}
+		pvpReward, err := viber.ReceiveEndedPvpSeason(ctx, suid, now, updatedData)
+		if err != nil {
+			return nil, err
+		}
+		incoming, err := opuser.FriendCount(ctx, suid, opuser.IncomingOffers)
+		if err != nil {
+			return nil, err
+		}
+		approvedTime, err := opuser.FriendApprovalTime(ctx, suid)
+		if err != nil {
+			return nil, err
+		}
+		leagueInfo, err := viber.CurrentLeagueInfo(ctx, suid, now)
+		if err != nil {
+			return nil, err
+		}
+		leagueReward, err := viber.ReceiveEndedLeagueSeason(ctx, suid, now, updatedData)
+		if err != nil {
+			return nil, err
+		}
 		response = &papi.HomeEnterResponse{
+			LeagueInfo: leagueInfo, LeagueRewardResultInfo: leagueReward, FriendAppliedCount: int32(incoming), LastFriendApprovedTime: approvedTime,
+			PvpRewardResultInfo: pvpReward,
+			GvgInfo:             gvgInfo, GvgRewardResultInfo: gvgReward,
+			PvpInfo:                 pvpInfo,
 			GachaInfos:              gachaInfos,
 			FanEventInfo:            fanEventInfoForResponse,
 			PromotionInfo:           promotionInfoForResponse,
@@ -272,6 +310,9 @@ func (s *HomeServer) Enter(ctx context.Context, req *papi.HomeEnterRequest) (*pa
 			CompanyInfo:             companyInfo,
 			Payslip:                 payslip,
 			CommonResponse:          viber.NewCommonResponse(updatedData),
+		}
+		if err := viber.CollectSocialLoginRewards(ctx, suid, response, time.Now()); err != nil {
+			return nil, err
 		}
 		return response, nil
 	})

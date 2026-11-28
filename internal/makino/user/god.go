@@ -1463,11 +1463,31 @@ func applyGodProgress(
 	}
 	counts[uname.UserArea] = len(areas)
 
+	owner, err := opuser.FindUser(ctx, suid)
+	if err != nil {
+		return err
+	}
+	storedQuests, err := opuser.FindAllUserQuests(ctx, suid)
+	if err != nil {
+		return err
+	}
+	best := make(map[string]*ptransaction.UserQuest, len(storedQuests))
+	for _, q := range storedQuests {
+		best[q.QuestId] = q
+	}
 	quests := make([]*ptransaction.UserQuest, 0, len(data.quests))
 	for _, master := range data.quests {
 		highestRank := int64(0)
 		if areaTypes[master.GetAreaId()] == penum.AreaType_AreaType_Contest {
-			highestRank = 1
+			old := best[master.Id]
+			rank, err := opuser.ContestBoard.Position(ctx, owner.DivisionId, master.Id, suid, max(master.ClearScore, old.GetHighestScore()), nil)
+			if err != nil {
+				return err
+			}
+			highestRank = int64(rank)
+			if old.GetHighestRank() > 0 {
+				highestRank = min(highestRank, old.HighestRank)
+			}
 		}
 		quests = append(quests, &ptransaction.UserQuest{
 			QuestId: master.Id, LastClearedTime: now, HighestScore: master.ClearScore,

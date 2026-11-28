@@ -35,6 +35,11 @@ func FindAllUserFanEventRankings(ctx context.Context, suid string) ([]*umodel.Us
 }
 
 func UpsertUserFanEventRanking(ctx context.Context, ranking *umodel.UserFanEventRanking) error {
+	user, err := FindUser(ctx, ranking.SUID)
+	if err != nil {
+		return err
+	}
+	ranking.Division = user.DivisionId
 	return ucommon.UpsertOne(
 		ctx,
 		uname.UserFanEventRanking,

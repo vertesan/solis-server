@@ -21,6 +21,7 @@ import (
 
 func TestProfileCustomizationScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 	promoteTestUser(t)
 	ctx := context.Background()
 	client := papi.NewProfileClient(testConfig.GrpcConn)
@@ -131,7 +132,7 @@ func TestProfileCustomizationScenario(t *testing.T) {
 	assertProfileUserNotFound(t, profileCall(t, client.FindUser, &papi.ProfileFindUserRequest{UserId: "ZZZZZZZZ"}))
 	top := profileCall(t, client.Top, &papi.Empty{})
 	if len(top.GetFriendProfiles()) != 0 || top.GetHierarchyCurrentRank() != 1 || top.GetHierarchyCurrentDetailGradeId() == "" {
-		t.Fatalf("Profile.Top has inconsistent private-server hierarchy/social state: %v", top)
+		t.Fatalf("Profile.Top has inconsistent isolated-division hierarchy/social state: %v", top)
 	}
 	assertProfileHierarchyPreview(t, expected, expectedUser.GetBuddyCardId())
 
@@ -385,11 +386,11 @@ func assertProfileHierarchyPreview(t *testing.T, expected *ptransaction.UserProf
 	previews := 0
 	for _, reward := range top.GetDivisionRewardInfos() {
 		info := reward.GetFirstUserInfo()
-		if info == nil {
+		if info.GetUserId() != testConfig.TestUserPublicId {
 			continue
 		}
 		previews++
-		if info.GetUserId() != testConfig.TestUserPublicId || info.GetBackgroundType() != expected.GetBackgroundType() ||
+		if info.GetBackgroundType() != expected.GetBackgroundType() ||
 			info.GetFavoriteCard().GetCardId() != expected.GetFavoriteCardId() ||
 			info.GetFavoritePhoto().GetPhotoId() != expected.GetFavoritePhotoId() ||
 			info.GetBuddyCardInfo().GetCardId() != buddyID || info.GetBuddyCardInfo().GetLevel() != buddy.GetLevel() ||
@@ -398,7 +399,7 @@ func assertProfileHierarchyPreview(t *testing.T, expected *ptransaction.UserProf
 		}
 	}
 	if previews == 0 {
-		t.Fatal("god user has no reached hierarchy division reward to verify its profile preview")
+		t.Fatal("fixture user was not the first achiever for any reward in its isolated division")
 	}
 }
 

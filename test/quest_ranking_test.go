@@ -15,8 +15,9 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func TestQuestSelfRankingScenario(t *testing.T) {
+func TestQuestRankingScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 	ctx := context.Background()
 	client := papi.NewQuestClient(testConfig.GrpcConn)
 	areas, err := opmaster.FindAllAreas(ctx)
@@ -45,16 +46,16 @@ func TestQuestSelfRankingScenario(t *testing.T) {
 	}
 	towerRequest := &papi.QuestListTowerRankingRequest{AreaId: tower.GetId()}
 	initialTower := profileCall(t, client.ListTowerRanking, towerRequest)
-	if initialTower.GetSelfHighestRank() != 1 || initialTower.GetSelfQuestId() != "" || initialTower.GetTotalQuestNum() != int32(len(tower.GetQuestIds())) {
+	if initialTower.GetSelfHighestRank() != 0 || initialTower.GetSelfQuestId() != "" || initialTower.GetTotalQuestNum() != int32(len(tower.GetQuestIds())) {
 		t.Fatalf("fresh tower ranking has fabricated progress or incorrect catalog size: %v", initialTower)
 	}
-	if len(initialTower.GetRanks()) != 1 || initialTower.GetRanks()[0].GetUserId() != public.GetPublicUserId() {
-		t.Fatalf("tower ranking must expose only the requesting user: %v", initialTower.GetRanks())
+	if len(initialTower.GetRanks()) != 0 {
+		t.Fatalf("fresh tower should have no ranked clears: %v", initialTower.GetRanks())
 	}
 	contestID := contest.GetQuestIds()[0]
 	contestRequest := &papi.QuestListContestRankingRequest{QuestId: contestID}
 	initialContest := profileCall(t, client.ListContestRanking, contestRequest)
-	if initialContest.GetSelfHighestRank() != 1 || initialContest.GetSelfScore() != 0 || len(initialContest.GetRanks()) != 1 {
+	if initialContest.GetSelfHighestRank() != 0 || initialContest.GetSelfScore() != 0 || len(initialContest.GetRanks()) != 0 {
 		t.Fatalf("fresh contest ranking has fabricated score or other users: %v", initialContest)
 	}
 	const score int64 = 1234567890

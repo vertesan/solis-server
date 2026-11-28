@@ -29,6 +29,9 @@ func level1Migration(ctx context.Context, owner *masterdata.Ownership) error {
 	if err := seedSelectGacha(ctx, owner); err != nil {
 		return fmt.Errorf("seed select gacha: %w", err)
 	}
+	if err := seedPermanentPvp(ctx); err != nil {
+		return fmt.Errorf("seed permanent Venus battle: %w", err)
+	}
 	return opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 1})
 }
 
@@ -144,6 +147,11 @@ func ensureUserIndexes(ctx context.Context) error {
 		collection string
 		keys       bson.D
 	}{
+		{uname.UserInvite, bson.D{{Key: "SUID", Value: 1}}},
+		{uname.UserProfile, bson.D{{Key: "SUID", Value: 1}}},
+		{uname.UserHierarchy, bson.D{{Key: "SUID", Value: 1}}},
+		{uname.UserCompany, bson.D{{Key: "SUID", Value: 1}}},
+		{uname.User, bson.D{{Key: "SUID", Value: 1}}},
 		{uname.UserCard, bson.D{{Key: "SUID", Value: 1}, {Key: "cardId", Value: 1}}},
 		{uname.UserCharacter, bson.D{{Key: "SUID", Value: 1}, {Key: "characterId", Value: 1}}},
 		{uname.UserCostume, bson.D{{Key: "SUID", Value: 1}, {Key: "costumeId", Value: 1}}},

@@ -107,6 +107,9 @@ func TestCommerceAPIs(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to read current division data: %v", err)
 	}
+	if err := opuser.DivisionAverageLevels(t.Context(), storedDivisions); err != nil {
+		t.Fatal(err)
+	}
 	assertStringRoster(t, "Division.List", divisionIds(divisionResponse.GetDivisions()), divisionIds(storedDivisions))
 	assertProtoRoster(t, "Division.List", divisionResponse.GetDivisions(), storedDivisions, func(division *papi.DivisionInfo) string {
 		return division.GetId()

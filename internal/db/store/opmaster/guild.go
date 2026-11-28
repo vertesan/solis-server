@@ -37,3 +37,7 @@ func FindAllGuilds(ctx context.Context) ([]*pmaster.Guild, error) {
 	})
 	return guilds, nil
 }
+
+func FindDivision(ctx context.Context, id string) (*pmaster.Division, error) {
+	return mcommon.FindOne[mmodel.Division, pmaster.Division](ctx, mname.Division, bson.M{"Id": id})
+}

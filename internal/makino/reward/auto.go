@@ -33,6 +33,7 @@ func ParseAuto(rewardID string) ([]*pmaster.RewardResource, error) {
 }
 
 var autoResourceTypes = map[string]penum.ResourceType{
+	"pvp_medal":                            penum.ResourceType_ResourceType_PvpMedal,
 	"card":                                 penum.ResourceType_ResourceType_Card,
 	"item":                                 penum.ResourceType_ResourceType_Item,
 	"accessory":                            penum.ResourceType_ResourceType_Accessory,

@@ -17,6 +17,7 @@ import (
 // ranking promotion; it is not an unconditional popup flag or the new rank.
 func TestQuestContestRankPopupScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 	ctx := context.Background()
 	client := papi.NewQuestClient(testConfig.GrpcConn)
 	areas, quests := questCatalogFixture(t)

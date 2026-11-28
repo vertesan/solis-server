@@ -142,8 +142,12 @@ func TestDeckEditingScenario(t *testing.T) {
 	}
 	profileCall(t, papi.NewProfileClient(testConfig.GrpcConn).UpdateBuddyCard, &papi.ProfileUpdateBuddyCardRequest{CardId: fixture.cards[0].GetId()})
 	buddies := profileCall(t, client.BuddyList, &papi.Empty{})
-	if len(buddies.GetFriendBuddyUserCardInfos()) != 0 || len(buddies.GetNotFriendBuddyUserCardInfos()) != 0 {
-		t.Fatal("private-server buddy listing exposed another manager or self as a friend")
+	for _, list := range [][]*papi.DeckBuddyUserCardInfo{buddies.FriendBuddyUserCardInfos, buddies.NotFriendBuddyUserCardInfos} {
+		for _, c := range list {
+			if c.UserId == testConfig.TestUserPublicId {
+				t.Fatal("own card listed as a buddy")
+			}
+		}
 	}
 	assertDeckInventory(t, before, deckInventory(t, fixture))
 }

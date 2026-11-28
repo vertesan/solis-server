@@ -10,6 +10,9 @@ import (
 )
 
 type hierarchyOverview struct {
+	strongest             *pmaster.HierarchyDetailGrade
+	currentRank           int32
+	first                 map[string]string
 	hierarchy             *ptransaction.UserHierarchy
 	hierarchyChanged      bool
 	currentGrade          *pmaster.HierarchyDetailGrade
@@ -21,15 +24,17 @@ type hierarchyOverview struct {
 }
 
 func loadHierarchyOverview(ctx context.Context, suid string) (*hierarchyOverview, error) {
-	shared, err := viber.LoadHierarchyOverview(ctx, suid, viber.HierarchyPrivateServerRank)
+	shared, err := viber.LoadHierarchyOverview(ctx, suid, 0)
 	if err != nil {
 		return nil, err
 	}
 	return &hierarchyOverview{
-		hierarchy:             shared.Hierarchy,
-		hierarchyChanged:      shared.HierarchyChanged,
-		currentGrade:          shared.CurrentGrade,
-		currentPoint:          shared.CurrentPoint,
+		hierarchy:        shared.Hierarchy,
+		hierarchyChanged: shared.HierarchyChanged,
+		currentGrade:     shared.CurrentGrade,
+		currentPoint:     shared.CurrentPoint,
+		currentRank:      shared.CurrentRank, first: shared.First,
+		strongest:             shared.StrongestGrade,
 		rewards:               shared.Rewards,
 		divisionRewards:       shared.DivisionRewards,
 		rewardReached:         shared.RewardReached,
@@ -63,7 +68,7 @@ func persistHierarchyNotification(ctx context.Context, suid string, overview *hi
 		Hierarchy:             overview.hierarchy,
 		HierarchyChanged:      overview.hierarchyChanged,
 		CurrentGrade:          overview.currentGrade,
-		CurrentRank:           viber.HierarchyPrivateServerRank,
+		CurrentRank:           overview.currentRank,
 		CurrentPoint:          overview.currentPoint,
 		Rewards:               overview.rewards,
 		DivisionRewards:       overview.divisionRewards,

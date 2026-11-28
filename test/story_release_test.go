@@ -13,83 +13,143 @@ import (
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 func TestStoryReleaseEpisodeScenario(t *testing.T) {
 	setupTestUser(t)
 	ctx := context.Background()
 	client := papi.NewStoryClient(testConfig.GrpcConn)
-	// Coordinates are from feature-0912. Cost and story IDs come from master.
-	part, err := opmaster.FindStoryPart(ctx, "st-part-group-05")
+	// The captured episodes became free in later official master releases.
+	// Verify that those episodes cannot be bought, then exercise the paid
+	// flow with an actual, currently eligible pair if the installed pack has one.
+	parts, err := opmaster.FindAllStoryParts(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	ids := make([]string, 0, 2)
-	for _, chapter := range part.GetChapters() {
-		if chapter.GetChapter() == 5 && chapter.GetRoute() == 1 {
-			for _, episode := range chapter.GetEpisodes() {
-				if episode.GetEpisode() == 1 || episode.GetEpisode() == 2 {
-					ids = append(ids, episode.GetStoryId())
+	for _, part := range parts {
+		if part.Id != "st-part-group-05" {
+			continue
+		}
+		for _, chapter := range part.Chapters {
+			if chapter.Chapter != 5 || chapter.Route != 1 {
+				continue
+			}
+			for _, ep := range chapter.Episodes {
+				if ep.Episode == 1 && ep.IsReleased {
+					if err := opuser.DeleteUserStory(ctx, testConfig.TestUserSuid, ep.StoryId); err != nil {
+						t.Fatal(err)
+					}
+					profileReject(t, codes.FailedPrecondition, client.ReleaseEpisode, &papi.StoryReleaseEpisodeRequest{StoryPartId: part.Id, Chapter: 5, Route: 1, Episode: 1})
 				}
 			}
 		}
 	}
-	if len(ids) != 2 {
-		t.Fatal("captured story episodes are not in master")
-	}
-	for _, id := range ids {
-		if err := opuser.DeleteUserStory(ctx, testConfig.TestUserSuid, id); err != nil {
+	t.Run("paid release followed by a read-gated episode", func(t *testing.T) {
+		var part *pmaster.StoryPart
+		var request *papi.StoryReleaseEpisodeRequest
+		var cost *pmaster.StoryEpisodeConsumption
+		var ids []string
+		var nextEpisode int32
+	search:
+		for _, p := range parts {
+			if p.StoryEpisodeConsumptionId == "" || p.PointType == penum.PointType_PointType_Unknown {
+				continue
+			}
+			for _, ch := range p.Chapters {
+				for i := 1; i < len(ch.Episodes); i++ {
+					first, next := ch.Episodes[i-1], ch.Episodes[i]
+					if first.IsReleased || next.IsReleased || first.StoryId == "" || next.StoryId == "" {
+						continue
+					}
+					// A read-story condition connects the two releases; unrelated
+					// chapters can have independent manager-level and quest gates.
+					requiresFirst := false
+					for _, id := range []string{next.ViewConditionId, next.UnlockConditionId} {
+						if id == "" {
+							continue
+						}
+						cond, err := opmaster.FindCondition(ctx, id)
+						if err != nil {
+							t.Fatal(err)
+						}
+						for _, setting := range cond.Settings {
+							if setting.GetReadStory().GetStoryId() == first.StoryId {
+								requiresFirst = true
+							}
+						}
+					}
+					if !requiresFirst {
+						continue
+					}
+					for _, id := range []string{first.StoryId, next.StoryId} {
+						if err := opuser.DeleteUserStory(ctx, testConfig.TestUserSuid, id); err != nil {
+							t.Fatal(err)
+						}
+					}
+					baseCost, err := opmaster.FindStoryEpisodeConsumption(ctx, p.StoryEpisodeConsumptionId, 1)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := opuser.UpsertUserPoint(ctx, testConfig.TestUserSuid, &ptransaction.UserPoint{PointType: p.PointType, Amount: int64(baseCost.RequiredStoryPoint) - 1}); err != nil {
+						t.Fatal(err)
+					}
+					probe := &papi.StoryReleaseEpisodeRequest{StoryPartId: p.Id, Chapter: ch.Chapter, Route: ch.Route, Episode: first.Episode}
+					_, err = profileInvoke(t, client.ReleaseEpisode, probe)
+					if status.Code(err) == codes.FailedPrecondition {
+						continue
+					}
+					if status.Code(err) != codes.ResourceExhausted {
+						t.Fatalf("insufficient points for %v: %v", probe, err)
+					}
+					part, request, cost, ids, nextEpisode = p, probe, baseCost, []string{first.StoryId, next.StoryId}, next.Episode
+					break search
+				}
+			}
+		}
+		if part == nil {
+			t.Skip("installed master has no accessible paid episode followed by a read-gated paid episode")
+		}
+		if err := opuser.UpsertUserPoint(ctx, testConfig.TestUserSuid, &ptransaction.UserPoint{PointType: part.GetPointType(), Amount: 1000}); err != nil {
 			t.Fatal(err)
 		}
-	}
-	cost, err := opmaster.FindStoryEpisodeConsumption(ctx, part.GetStoryEpisodeConsumptionId(), 1)
-	if err != nil {
-		t.Fatal(err)
-	}
-	request := &papi.StoryReleaseEpisodeRequest{StoryPartId: part.GetId(), Chapter: 5, Route: 1, Episode: 1}
-	if err := opuser.UpsertUserPoint(ctx, testConfig.TestUserSuid, &ptransaction.UserPoint{PointType: part.GetPointType(), Amount: int64(cost.GetRequiredStoryPoint()) - 1}); err != nil {
-		t.Fatal(err)
-	}
-	profileReject(t, codes.ResourceExhausted, client.ReleaseEpisode, request)
-	if err := opuser.UpsertUserPoint(ctx, testConfig.TestUserSuid, &ptransaction.UserPoint{PointType: part.GetPointType(), Amount: 1000}); err != nil {
-		t.Fatal(err)
-	}
-	first := profileCall(t, client.ReleaseEpisode, request)
-	if len(first.GetCommonResponse().GetUpdatedData().GetStories()) != 1 || first.GetCommonResponse().GetUpdatedData().GetStories()[0].GetStoryId() != ids[0] ||
-		first.GetCommonResponse().GetUpdatedData().GetStories()[0].GetStatusType() != penum.StoryStatusType_StoryStatusType_Unread {
-		t.Fatalf("release did not unlock the captured story as unread: %v", first)
-	}
-	point, err := opuser.FindUserPoint(ctx, testConfig.TestUserSuid, part.GetPointType())
-	if err != nil || point.GetAmount() != 1000-int64(cost.GetRequiredStoryPoint()) {
-		t.Fatalf("release charged an incorrect master cost: %v", err)
-	}
-	profileReject(t, codes.FailedPrecondition, client.ReleaseEpisode, request)
-	request.Episode = 2
-	profileReject(t, codes.FailedPrecondition, client.ReleaseEpisode, request)
-	profileCall(t, client.Read, &papi.StoryReadRequest{StoryId: ids[0]})
-	second := profileCall(t, client.ReleaseEpisode, request)
-	if len(second.GetCommonResponse().GetUpdatedData().GetStories()) != 1 || second.GetCommonResponse().GetUpdatedData().GetStories()[0].GetStoryId() != ids[1] {
-		t.Fatalf("reading the first episode did not permit unlocking the next: %v", second)
-	}
-	get := profileCall(t, papi.NewUserClient(testConfig.GrpcConn).Get, &papi.Empty{})
-	for i, id := range ids {
-		found := false
-		for _, story := range get.GetStories() {
-			if story.GetStoryId() == id {
-				found = true
-				want := penum.StoryStatusType_StoryStatusType_Unread
-				if i == 0 {
-					want = penum.StoryStatusType_StoryStatusType_Read
-				}
-				if story.GetStatusType() != want {
-					t.Fatalf("User.Get story state = %s, want %s", story.GetStatusType(), want)
+		first := profileCall(t, client.ReleaseEpisode, request)
+		if len(first.GetCommonResponse().GetUpdatedData().GetStories()) != 1 || first.GetCommonResponse().GetUpdatedData().GetStories()[0].GetStoryId() != ids[0] ||
+			first.GetCommonResponse().GetUpdatedData().GetStories()[0].GetStatusType() != penum.StoryStatusType_StoryStatusType_Unread {
+			t.Fatalf("release did not unlock the captured story as unread: %v", first)
+		}
+		point, err := opuser.FindUserPoint(ctx, testConfig.TestUserSuid, part.GetPointType())
+		if err != nil || point.GetAmount() != 1000-int64(cost.GetRequiredStoryPoint()) {
+			t.Fatalf("release charged an incorrect master cost: %v", err)
+		}
+		profileReject(t, codes.FailedPrecondition, client.ReleaseEpisode, request)
+		request.Episode = nextEpisode
+		profileReject(t, codes.FailedPrecondition, client.ReleaseEpisode, request)
+		profileCall(t, client.Read, &papi.StoryReadRequest{StoryId: ids[0]})
+		second := profileCall(t, client.ReleaseEpisode, request)
+		if len(second.GetCommonResponse().GetUpdatedData().GetStories()) != 1 || second.GetCommonResponse().GetUpdatedData().GetStories()[0].GetStoryId() != ids[1] {
+			t.Fatalf("reading the first episode did not permit unlocking the next: %v", second)
+		}
+		get := profileCall(t, papi.NewUserClient(testConfig.GrpcConn).Get, &papi.Empty{})
+		for i, id := range ids {
+			found := false
+			for _, story := range get.GetStories() {
+				if story.GetStoryId() == id {
+					found = true
+					want := penum.StoryStatusType_StoryStatusType_Unread
+					if i == 0 {
+						want = penum.StoryStatusType_StoryStatusType_Read
+					}
+					if story.GetStatusType() != want {
+						t.Fatalf("User.Get story state = %s, want %s", story.GetStatusType(), want)
+					}
 				}
 			}
+			if !found {
+				t.Fatalf("User.Get omitted unlocked story %s", id)
+			}
 		}
-		if !found {
-			t.Fatalf("User.Get omitted unlocked story %s", id)
-		}
-	}
+	})
 }
 
 func TestStoryReleaseEscalatingCostScenario(t *testing.T) {

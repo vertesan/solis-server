@@ -22,25 +22,6 @@ import (
 
 const companyEnjoyStoryItemPrefix = "item-enjoy-story-bond-"
 
-func companyRankingUser(
-	ctx context.Context,
-	suid string,
-) (*ptransaction.User, *ptransaction.UserPublic, *ptransaction.UserCompany, error) {
-	user, err := opuser.FindUser(ctx, suid)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-	public, err := opuser.FindUserPublic(ctx, suid)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-	company, err := opuser.FindUserCompany(ctx, suid)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-	return user, public, company, nil
-}
-
 func companyTotalPoint(company *ptransaction.UserCompany) (int64, error) {
 	if company.GetEnjoyPoint() < 0 || company.GetTrustPoint() < 0 || company.GetSalaryPoint() < 0 {
 		return 0, viber.FailedPreconditionf("company point is invalid")

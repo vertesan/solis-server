@@ -43,6 +43,12 @@ func (s *HomeServer) Login(ctx context.Context, req *papi.HomeLoginRequest) (*pa
 
 		isFirstOfDay := !viber.SameJSTDay(user.LastLoginTime, now.UnixMilli())
 
+		if user.LastLoginTime > 0 && now.UnixMilli()-user.LastLoginTime >= 30*24*time.Hour.Milliseconds() {
+			user.ComebackStartTime = now.UnixMilli()
+			if _, err := opuser.FindAndUpdateUser(ctx, suid, bson.M{"$set": bson.M{"comebackStartTime": user.ComebackStartTime}}); err != nil {
+				return nil, err
+			}
+		}
 		user.LastLoginTime = now.UnixMilli()
 		updatedData.User = user
 
@@ -82,6 +88,9 @@ func (s *HomeServer) Login(ctx context.Context, req *papi.HomeLoginRequest) (*pa
 		response = &papi.HomeLoginResponse{
 			PurchasedLoginBonusShopInfos: purchasedLoginBonusShopInfos,
 			CommonResponse:               viber.NewCommonResponse(updatedData),
+		}
+		if err := opuser.MarkSocialLogin(ctx, suid, viber.JSTDayNumber(now)); err != nil {
+			return nil, err
 		}
 		profile, err := opuser.FindUserProfile(ctx, suid)
 		if err != nil {

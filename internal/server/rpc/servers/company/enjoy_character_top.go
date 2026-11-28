@@ -2,6 +2,7 @@ package company
 
 import (
 	"context"
+	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"sort"
 
 	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
@@ -47,10 +48,14 @@ func (s *CompanyServer) EnjoyCharacterTop(
 		if err != nil {
 			return nil, err
 		}
+		rank, err := viber.DivisionRank(ctx, opuser.CharacterBoard, req.CharacterId, suid, character.CompanyEnjoyPoint)
+		if err != nil {
+			return nil, err
+		}
 		response = &papi.CompanyEnjoyCharacterTopResponse{
 			EnjoyLevelInfos: levelInfos,
 			MissionInfos:    missionInfos,
-			CurrentRank:     1,
+			CurrentRank:     rank,
 			CommonResponse:  viber.NewCommonResponse(updated),
 		}
 		return nil, nil

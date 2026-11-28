@@ -2,7 +2,7 @@ package opuser
 
 import (
 	"context"
-	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
+
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opuser/internal/ucommon"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
@@ -27,18 +27,7 @@ func FindAllUserCharacters(ctx context.Context, suid string) ([]*ptransaction.Us
 }
 
 func UpsertUserCharacter(ctx context.Context, suid string, character *ptransaction.UserCharacter) error {
-	return ucommon.UpsertOne(
-		ctx,
-		uname.UserCharacter,
-		bson.M{
-			"SUID":        suid,
-			"characterId": character.CharacterId,
-		},
-		&umodel.UserStruct[*ptransaction.UserCharacter]{
-			SUID: suid,
-			Data: character,
-		},
-	)
+	return upsertRanked(ctx, uname.UserCharacter, suid, bson.M{"SUID": suid, "characterId": character.CharacterId}, character, character.CompanyEnjoyPoint)
 }
 
 func UpsertManyUserCharacters(ctx context.Context, suid string, characters []*ptransaction.UserCharacter) error {

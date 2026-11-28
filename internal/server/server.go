@@ -14,6 +14,7 @@ import (
 	"github.com/vertesan/solis-server/internal/server/depot"
 	"github.com/vertesan/solis-server/internal/server/http"
 	"github.com/vertesan/solis-server/internal/server/rpc"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/league"
 	"go.uber.org/zap"
 	"golang.org/x/sync/errgroup"
 )
@@ -57,6 +58,7 @@ func StartServers(base *zap.Logger) (retErr error) {
 	signalCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	group, ctx := errgroup.WithContext(signalCtx)
+	group.Go(func() error { return league.Run(ctx) })
 	masterdata.Default.Start(ctx)
 	defer masterdata.Default.Wait()
 

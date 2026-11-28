@@ -2,6 +2,8 @@ package test
 
 import (
 	"context"
+	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
+	"slices"
 	"testing"
 	"time"
 
@@ -31,7 +33,24 @@ func TestHomeGachaDailyResetScenario(t *testing.T) {
 	}
 	seed := proto.Clone(info).(*papi.GachaInfo)
 	if master != nil {
-		seed.SelectedCardIds = append([]string(nil), master.GetSelectCardIds()[:master.GetSelectPickupAmount()]...)
+		selected := master.GetSelectCardIds()[:master.GetSelectPickupAmount()]
+		profileCall(t, papi.NewGachaClient(testConfig.GrpcConn).SelectCard, &papi.GachaSelectCardRequest{GachaId: info.Id, SelectedCardIds: selected})
+		var err error
+		seed, err = opuser.FindUserGachaInfo(t.Context(), testConfig.TestUserSuid, info.Id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !slices.Equal(seed.SelectedCardIds, selected) {
+			t.Fatal("selection was not persisted")
+		}
+		if master.Id == smodel.PermanentSelectGachaID {
+			for _, card := range selected {
+				id := smodel.PermanentSelectExchangeID(card)
+				if !slices.ContainsFunc(seed.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == id }) {
+					t.Fatalf("selection omitted exchange %s", id)
+				}
+			}
+		}
 	}
 	seed.StampInfo = &papi.GachaStampInfo{CurrentSheetNumber: 1, CurrentStampNumber: 3}
 	seed.Buttons[0].TodayCount = 7

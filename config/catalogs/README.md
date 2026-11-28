@@ -165,3 +165,37 @@ aliases. Normal card gachas keep equal probabilities within each rarity tier.
 
 Changes take effect on the next API request; a client may need to reopen its
 page. Already-running draws finish using their transaction's configuration.
+
+
+## Venus Battle
+
+A fresh level-1 installation inserts `solis-pvp-permanent` into
+`solis.pvpBattleCatalog`. PvP serves the stage and reward definitions directly
+in its RPC responses. The permanent battle uses the captured Venus Battle stage
+and three daily free challenges. Removing its document closes the slot when no
+scheduled event is active. Restarts preserve removals, and existing installations
+that have completed level 1 keep their own catalog.
+
+To schedule an event in any installation, run this from the repository root in
+an authenticated `mongosh` session. The example reuses the public stage and
+reward definitions in the checked-in catalog.
+
+```js
+const battles = db.getSiblingDB("solis").pvpBattleCatalog
+const catalog = JSON.parse(require("fs").readFileSync("internal/makino/competition/catalog.json", "utf8"))
+const id = "pvp-weekend-01"
+const millis = s => NumberLong(String(Date.parse(s)))
+battles.insertOne({
+  _id: id, permanent: false, quest: catalog.pvpQuest, rewards: catalog.pvpRewards,
+  season: {
+    id, name: "週末VENUSバトル", challengeCount: 3,
+    startTime: millis("2026-12-05T00:00:00+09:00"),
+    endTime: millis("2026-12-06T23:59:59+09:00"),
+    aggregateEndTime: millis("2026-12-07T01:00:00+09:00")
+  }
+})
+```
+
+A currently active scheduled event takes priority over the permanent battle.
+Overlapping events use the latest start time, breaking ties by document ID.
+Keep ended event definitions available for pending season rewards.

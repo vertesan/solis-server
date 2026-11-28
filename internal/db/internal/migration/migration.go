@@ -9,6 +9,7 @@ import (
 	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
+	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -65,5 +66,19 @@ func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 		return fmt.Errorf("failed to ensure user indexes: %w", err)
 	}
 
+	if err := ensureMultiplayerIndexes(ctx); err != nil {
+		return err
+	}
+	if migrationFlag < 3 {
+		if err := opuser.BackfillLeaderboards(ctx); err != nil {
+			return fmt.Errorf("backfill division leaderboards: %w", err)
+		}
+		if err := backfillHierarchyFirsts(ctx); err != nil {
+			return fmt.Errorf("initialize division achievements: %w", err)
+		}
+		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 3}); err != nil {
+			return err
+		}
+	}
 	return nil
 }

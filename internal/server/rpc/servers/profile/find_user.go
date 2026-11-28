@@ -2,6 +2,8 @@ package profile
 
 import (
 	"context"
+	"errors"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
@@ -13,34 +15,32 @@ func (s *ProfileServer) FindUser(ctx context.Context, req *papi.ProfileFindUserR
 	if req.GetUserId() == "" {
 		return nil, viber.InvalidArgumentf("userId is required")
 	}
-	suid := viber.GetSuid(ctx).String()
+
 	var response *papi.ProfileFindUserResponse
 	err := transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
-		public, err := opuser.FindUserPublic(ctx, suid)
-		if err != nil {
-			return nil, err
+		public, err := opuser.FindSocialPublic(ctx, req.UserId)
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			public, err = opuser.FindUserPublic(ctx, req.UserId)
 		}
-		// The private server never looks up or exposes another account.
-		if req.GetUserId() != public.GetPublicUserId() && req.GetUserId() != suid {
-			// Official missing-user searches succeed with a default profile and
-			// a present commonResponse. A gRPC NotFound error has no message body
-			// and does not take the client's normal "no matching user" path.
+		if errors.Is(err, mongo.ErrNoDocuments) {
 			response = &papi.ProfileFindUserResponse{CommonResponse: viber.NewCommonResponse(nil)}
 			return nil, nil
 		}
-		self, err := viber.LoadSelfProfileInfo(ctx, suid)
 		if err != nil {
 			return nil, err
 		}
-		user, err := opuser.FindUser(ctx, suid)
+		suid := public.ServerUserId
+		rows, err := opuser.SocialProfiles(ctx, []string{suid})
 		if err != nil {
 			return nil, err
 		}
-		profile, err := opuser.FindUserProfile(ctx, suid)
-		if err != nil {
-			return nil, err
+		row := rows[suid]
+		if row == nil {
+			response = &papi.ProfileFindUserResponse{CommonResponse: viber.NewCommonResponse(nil)}
+			return nil, nil
 		}
-		gradeID, err := profileHierarchyGrade(ctx, suid)
+		self, user, profile := viber.PublicProfileInfo(row), row.User, row.Profile
+		gradeID, rank, err := profileHierarchyGrade(ctx, suid)
 		if err != nil {
 			return nil, err
 		}
@@ -61,7 +61,7 @@ func (s *ProfileServer) FindUser(ctx context.Context, req *papi.ProfileFindUserR
 			BackgroundType:                profile.GetBackgroundType(),
 			LayoutType:                    profile.GetLayoutType(),
 			HierarchyCurrentDetailGradeId: gradeID,
-			HierarchyCurrentRank:          viber.HierarchyPrivateServerRank,
+			HierarchyCurrentRank:          rank,
 			DecorationId:                  profile.GetDecorationId(),
 			InformationType:               profile.GetInformationType(),
 			ColorType:                     profile.GetColorType(),

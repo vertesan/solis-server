@@ -7,12 +7,14 @@ import (
 
 // UserQuestLiveHistory keeps at most three distinct cold replay payloads per quest.
 type UserQuestLiveHistory struct {
-	Key           string `bson:"_id"`
-	SUID          string `bson:"SUID"`
-	QuestID       string `bson:"questId"`
-	LatestID      string `bson:"latestId"`
-	BestID        string `bson:"bestId"`
-	LatestClearID string `bson:"latestClearId"`
+	Division        string `bson:"rankDivision"`
+	LatestClearTime int64  `bson:"latestClearTime"`
+	Key             string `bson:"_id"`
+	SUID            string `bson:"SUID"`
+	QuestID         string `bson:"questId"`
+	LatestID        string `bson:"latestId"`
+	BestID          string `bson:"bestId"`
+	LatestClearID   string `bson:"latestClearId"`
 }
 
 // UserQuestLiveReplay is small metadata; ranking reads never decode the trace.

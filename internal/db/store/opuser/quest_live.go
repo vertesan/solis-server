@@ -206,6 +206,12 @@ func SaveQuestLiveResult(ctx context.Context, suid, questID string, result *papi
 			history.BestID = id
 		}
 		if result.GetCleared() {
+			user, err := FindUser(ctx, suid)
+			if err != nil {
+				return nil, err
+			}
+			history.Division = user.DivisionId
+			history.LatestClearTime = metadata.CreatedAt
 			history.LatestClearID = id
 		}
 		chunks := make([]any, 0, metadata.ChunkCount)

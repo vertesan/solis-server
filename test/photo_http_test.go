@@ -245,6 +245,57 @@ func TestPhotoImageStorageScenario(t *testing.T) {
 		t.Fatalf("stored photo session metadata is inconsistent: %+v", storedMetadata)
 	}
 
+	t.Run("public-photo-sharing", func(t *testing.T) {
+		viewer, _, _ := socialTestAccount(t)
+		other, err := opuser.GetUserAuthByServerId(t.Context(), viewer)
+		if err != nil {
+			t.Fatal(err)
+		}
+		auth := "Firebase " + getPhotoFirebaseIdToken(t, other)
+		readMetadata := func(want int) *umodel.UserPhotoImageMetadata {
+			t.Helper()
+			response, err := testConfig.HttpClient.Get(objectURL, client.Config{Header: map[string]string{"Authorization": auth}, DisablePathNormalizing: true})
+			if err != nil || response.StatusCode() != want {
+				t.Fatalf("peer metadata status %v, want %d: %v", response.StatusCode(), want, err)
+			}
+			if want == 200 {
+				return decodePhotoMetadata(t, response.Body())
+			}
+			return nil
+		}
+		readMetadata(403)
+		shelf, err := opuser.FindUserShowcase(t.Context(), testConfig.TestUserSuid, 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		shelf.IsOpen = true
+		shelf.ThumbnailAssetId = filename
+		if err := opuser.UpsertUserShowcase(t.Context(), testConfig.TestUserSuid, shelf); err != nil {
+			t.Fatal(err)
+		}
+		shared := readMetadata(200).DownloadTokens
+		if shared == "" || shared == metadata.DownloadTokens {
+			t.Fatal("peer received invalid shared token")
+		}
+		media := func(want int) {
+			t.Helper()
+			res, err := testConfig.HttpClient.Get(objectURL, client.Config{Param: map[string]string{"alt": "media", "token": shared}, DisablePathNormalizing: true})
+			if err != nil || res.StatusCode() != want {
+				t.Fatalf("shared photo: got %d want %d: %v", res.StatusCode(), want, err)
+			}
+			if want == 200 && (!bytes.Equal(res.Body(), jpegBody) || res.Header("x-goog-meta-firebaseStorageDownloadTokens") != shared) {
+				t.Fatal("shared image or scoped media token mismatch")
+			}
+		}
+		media(200)
+		shelf.IsOpen = false
+		if err := opuser.UpsertUserShowcase(t.Context(), testConfig.TestUserSuid, shelf); err != nil {
+			t.Fatal(err)
+		}
+		readMetadata(403)
+		media(403)
+	})
+
 	repeatedFinalize, err := testConfig.HttpClient.Post(finalizeURL, client.Config{Header: finalizeHeaders, Body: jpegBody})
 	if err != nil {
 		t.Fatalf("repeated photo finalization failed: %v", err)

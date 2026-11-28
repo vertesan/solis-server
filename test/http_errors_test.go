@@ -1,6 +1,7 @@
 package test
 
 import (
+	"bufio"
 	"context"
 	"fmt"
 	"io"
@@ -68,7 +69,7 @@ func TestHTTPErrorHandlingScenario(t *testing.T) {
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	transport := &http.Transport{ExpectContinueTimeout: time.Second}
+	transport := &http.Transport{}
 	defer transport.CloseIdleConnections()
 	client := &http.Client{Transport: transport, Timeout: 5 * time.Second}
 	baseURL := "http://" + address
@@ -122,8 +123,8 @@ func TestHTTPErrorHandlingScenario(t *testing.T) {
 		},
 		{
 			name: "body-size limit", method: http.MethodPost, path: "/admin/user/create",
-			body: strings.Repeat("x", 4*1024*1024+1), authorization: "Bearer " + adminSecret,
-			status: http.StatusRequestEntityTooLarge, details: []string{"large"},
+			authorization: "Bearer " + adminSecret,
+			status:        http.StatusRequestEntityTooLarge, details: []string{"large"},
 		},
 	}
 	for _, tc := range cases {
@@ -138,10 +139,29 @@ func TestHTTPErrorHandlingScenario(t *testing.T) {
 			}
 			request.Header.Set("Content-Type", "application/json")
 			request.Header.Set("Authorization", tc.authorization)
+			var response *http.Response
 			if tc.status == http.StatusRequestEntityTooLarge {
-				request.Header.Set("Expect", "100-continue")
+				// The server rejects an oversized Content-Length at headers.
+				// Concurrently uploading megabytes can reset the TCP writer
+				// before net/http delivers the already-sent 413 response.
+				conn, err := net.DialTimeout("tcp", address, time.Second)
+				if err != nil {
+					t.Fatal(err)
+				}
+				defer conn.Close()
+				if err := conn.SetDeadline(time.Now().Add(5 * time.Second)); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := fmt.Fprintf(conn, "POST %s HTTP/1.1\r\nHost: %s\r\nAuthorization: %s\r\nContent-Length: %d\r\nConnection: close\r\n\r\n", tc.path, address, tc.authorization, 4*1024*1024+1); err != nil {
+					t.Fatal(err)
+				}
+				response, err = http.ReadResponse(bufio.NewReader(conn), request)
+				if err != nil {
+					t.Fatal(err)
+				}
+			} else {
+				response, err = client.Do(request)
 			}
-			response, err := client.Do(request)
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -2,6 +2,7 @@ package game
 
 import (
 	"bytes"
+	"crypto/hmac"
 	"crypto/md5"
 	"crypto/rand"
 	"encoding/base64"
@@ -297,7 +298,7 @@ var GetPhoto fiber.Handler = func(c fiber.Ctx) error {
 	}
 	var userAuth *umodel.UserAuth
 	if responseType == "" {
-		userAuth, err = authenticatePhotoOwner(c, name.PublicUserId)
+		userAuth, err = authenticatePhotoReader(c)
 		if err != nil {
 			return err
 		}
@@ -316,14 +317,38 @@ var GetPhoto fiber.Handler = func(c fiber.Ctx) error {
 		return fiber.NewError(fiber.StatusNotFound, "photo not found")
 	}
 
+	if metadata.PublicUserId != name.PublicUserId {
+		return fiber.ErrForbidden
+	}
 	if responseType == "media" {
-		if token := c.Query("token"); token == "" || token != metadata.DownloadTokens {
-			return fiber.NewError(fiber.StatusForbidden, "invalid download token")
+		token := c.Query("token")
+		if token == "" || metadata.DownloadTokens == "" {
+			return fiber.ErrForbidden
+		}
+		if !hmac.Equal([]byte(token), []byte(metadata.DownloadTokens)) {
+			if !hmac.Equal([]byte(token), []byte(metadata.SharedDownloadToken())) {
+				return fiber.ErrForbidden
+			}
+			allowed, err := opuser.IsSocialPhotoShared(c, metadata.SUID, name.PublicUserId, name.Filename)
+			if err != nil {
+				return err
+			}
+			if !allowed {
+				return fiber.ErrForbidden
+			}
+			metadata.DownloadTokens = token
 		}
 		return sendPhotoImage(c, name, metadata)
 	}
-	if metadata.SUID != userAuth.ServerUserId || metadata.PublicUserId != userAuth.PublicUserId {
-		return fiber.NewError(fiber.StatusForbidden, "photo owner mismatch")
+	if userAuth.ServerUserId != metadata.SUID {
+		allowed, err := opuser.IsSocialPhotoShared(c, metadata.SUID, name.PublicUserId, name.Filename)
+		if err != nil {
+			return err
+		}
+		if !allowed || metadata.DownloadTokens == "" {
+			return fiber.ErrForbidden
+		}
+		metadata.DownloadTokens = metadata.SharedDownloadToken()
 	}
 
 	uploadId, err := newFirebaseUploadID()
@@ -335,6 +360,17 @@ var GetPhoto fiber.Handler = func(c fiber.Ctx) error {
 }
 
 func authenticatePhotoOwner(c fiber.Ctx, publicUserId string) (*umodel.UserAuth, error) {
+	user, err := authenticatePhotoReader(c)
+	if err != nil {
+		return nil, err
+	}
+	if user.PublicUserId != publicUserId {
+		return nil, fiber.NewError(fiber.StatusUnauthorized, "photo owner mismatch")
+	}
+	return user, nil
+}
+
+func authenticatePhotoReader(c fiber.Ctx) (*umodel.UserAuth, error) {
 	parts := strings.Fields(c.Get(fiber.HeaderAuthorization))
 	if len(parts) != 2 || !strings.EqualFold(parts[0], "Firebase") || parts[1] == "" {
 		return nil, fiber.NewError(fiber.StatusUnauthorized, "invalid Firebase authorization")
@@ -352,7 +388,7 @@ func authenticatePhotoOwner(c fiber.Ctx, publicUserId string) (*umodel.UserAuth,
 	if issuerErr != nil || issuer != "https://securetoken.google.com/"+firebaseStorageProject ||
 		audienceErr != nil || !containsString(audience, firebaseStorageProject) ||
 		subjectErr != nil || subject == "" || subject != userId || !userIdOK ||
-		!publicUserIdOK || tokenPublicUserId != publicUserId {
+		!publicUserIdOK || tokenPublicUserId == "" {
 		return nil, fiber.NewError(fiber.StatusUnauthorized, "invalid Firebase token claims")
 	}
 
@@ -360,7 +396,7 @@ func authenticatePhotoOwner(c fiber.Ctx, publicUserId string) (*umodel.UserAuth,
 	if err != nil {
 		return nil, fiber.NewError(fiber.StatusUnauthorized, fmt.Sprintf("retrieve photo owner by Firebase identity: %v", err))
 	}
-	if userAuth.PublicUserId != publicUserId || userAuth.PublicUserId != tokenPublicUserId {
+	if userAuth.PublicUserId != tokenPublicUserId {
 		return nil, fiber.NewError(fiber.StatusForbidden, "photo owner mismatch")
 	}
 	return userAuth, nil

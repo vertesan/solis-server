@@ -87,6 +87,7 @@ func TestOfficialUserImportScenario(t *testing.T) {
 	user.BuddyCardId = selected[0].CardId
 	profile.FavoriteCardId = selected[0].CardId
 	user.DivisionId, user.FirstDivisionId = "official-division", "official-division"
+	user.GuildId = "guild-02"
 	characters[0].InActivity = true
 	snapshot := &usertransfer.OfficialSnapshot{
 		CapturedAt: time.Now(), UserPublic: &ptransaction.UserPublic{PublicUserId: auth.PublicUserId, ServerUserId: auth.ServerUserId},
@@ -174,7 +175,7 @@ func TestOfficialUserImportScenario(t *testing.T) {
 		t.Fatalf("missing love runtime was not initialized: %v", err)
 	}
 	importedUser, err := opuser.FindUser(ctx, testConfig.TestUserSuid)
-	if err != nil || importedUser.DivisionId == "official-division" || importedUser.InviteHostUserId != "00000000" {
+	if err != nil || importedUser.GuildId != "guild-02" || importedUser.DivisionId == "official-division" || importedUser.InviteHostUserId != "" {
 		t.Fatalf("private-server user policy not applied: %v", err)
 	}
 	importedCharacters, err := opuser.FindAllUserCharacters(ctx, testConfig.TestUserSuid)

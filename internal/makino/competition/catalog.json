@@ -1,0 +1,236 @@
+{
+  "pvpQuest": {
+    "id": "pvp-quest-180",
+    "stageId": "stage-live-dome-03-00",
+    "musicId": "music-hsm-017",
+    "musicChartPatternId": "chart-hsm-017-001",
+    "position1AttributeType": 3,
+    "position2AttributeType": 3,
+    "position3AttributeType": 1,
+    "position4AttributeType": 3,
+    "position5AttributeType": 1,
+    "activeSkillWeightPermil": 1500,
+    "specialSkillWeightPermil": 1500,
+    "skillStaminaWeightPermil": 1000,
+    "staminaRecoveryWeightPermil": 1000,
+    "beatDanceWeightPermil": 400,
+    "beatVocalWeightPermil": 200,
+    "beatVisualWeightPermil": 400,
+    "maxCapacity": 17500,
+    "mentalThreshold": 50,
+    "questPressureId": "quest_pressure-2",
+    "questAudienceAdvantageId": "quest_audience_advantage_1",
+    "liveBonusGroupId": "live-bonus-group-077",
+    "liveSkipType": 2,
+    "questCharacterAdvantageId": "",
+    "moodType": 0
+  },
+  "pvpRewards": [
+    {
+      "rankFrom": 1,
+      "rankingRewardId": "rd-pvp-180-1",
+      "challengeRewardId": "rd_auto;pvp_medal;;135",
+      "hierarchyVariablePoint": 135
+    },
+    {
+      "rankFrom": 10,
+      "rankingRewardId": "rd-pvp-180-10",
+      "challengeRewardId": "rd_auto;pvp_medal;;135",
+      "hierarchyVariablePoint": 105
+    },
+    {
+      "rankFrom": 50,
+      "rankingRewardId": "rd-pvp-180-50",
+      "challengeRewardId": "rd_auto;pvp_medal;;135",
+      "hierarchyVariablePoint": 75
+    },
+    {
+      "rankFrom": 100,
+      "rankingRewardId": "rd-pvp-180-100",
+      "challengeRewardId": "rd_auto;pvp_medal;;135",
+      "hierarchyVariablePoint": 53
+    },
+    {
+      "rankFrom": 200,
+      "rankingRewardId": "rd-pvp-001-200",
+      "challengeRewardId": "rd_auto;pvp_medal;;120",
+      "hierarchyVariablePoint": 5
+    },
+    {
+      "rankFrom": 300,
+      "rankingRewardId": "rd-pvp-001-300",
+      "challengeRewardId": "rd_auto;pvp_medal;;120",
+      "hierarchyVariablePoint": -25
+    },
+    {
+      "rankFrom": 400,
+      "rankingRewardId": "rd-pvp-001-400",
+      "challengeRewardId": "rd_auto;pvp_medal;;120",
+      "hierarchyVariablePoint": -65
+    },
+    {
+      "rankFrom": 500,
+      "rankingRewardId": "rd-pvp-001-500",
+      "challengeRewardId": "rd_auto;pvp_medal;;120",
+      "hierarchyVariablePoint": -95
+    },
+    {
+      "rankFrom": 1000,
+      "rankingRewardId": "rd-pvp-001-1000",
+      "challengeRewardId": "rd_auto;pvp_medal;;110",
+      "hierarchyVariablePoint": -125
+    },
+    {
+      "rankFrom": 2000,
+      "rankingRewardId": "rd-pvp-001-2000",
+      "challengeRewardId": "rd_auto;pvp_medal;;110",
+      "hierarchyVariablePoint": -155
+    },
+    {
+      "rankFrom": 3000,
+      "rankingRewardId": "rd-pvp-001-3000",
+      "challengeRewardId": "rd_auto;pvp_medal;;110",
+      "hierarchyVariablePoint": -165
+    },
+    {
+      "rankFrom": 4000,
+      "rankingRewardId": "rd-pvp-001-4000",
+      "challengeRewardId": "rd_auto;pvp_medal;;100",
+      "hierarchyVariablePoint": -195
+    },
+    {
+      "rankFrom": 5000,
+      "rankingRewardId": "rd-pvp-001-5000",
+      "challengeRewardId": "rd_auto;pvp_medal;;100",
+      "hierarchyVariablePoint": -204
+    },
+    {
+      "rankFrom": 8000,
+      "rankingRewardId": "rd-pvp-001-8000",
+      "challengeRewardId": "rd_auto;pvp_medal;;100",
+      "hierarchyVariablePoint": -217
+    },
+    {
+      "rankFrom": 10000,
+      "rankingRewardId": "rd-pvp-001-10000",
+      "challengeRewardId": "rd_auto;pvp_medal;;70",
+      "hierarchyVariablePoint": -234
+    },
+    {
+      "rankFrom": 30000,
+      "rankingRewardId": "rd-pvp-001-15000",
+      "challengeRewardId": "rd_auto;pvp_medal;;50",
+      "hierarchyVariablePoint": -265
+    }
+  ],
+  "leagueQuests": [
+    [
+      {
+        "id": "league-quest-season-049-a",
+        "stageId": "stage-live-unique-01-00",
+        "musicId": "music-clb-006",
+        "musicChartPatternId": "chart-clb-006-001",
+        "position1AttributeType": 3,
+        "position2AttributeType": 2,
+        "position3AttributeType": 2,
+        "position4AttributeType": 2,
+        "position5AttributeType": 3,
+        "activeSkillWeightPermil": 2000,
+        "specialSkillWeightPermil": 1000,
+        "skillStaminaWeightPermil": 2000,
+        "staminaRecoveryWeightPermil": 1000,
+        "beatDanceWeightPermil": 200,
+        "beatVocalWeightPermil": 400,
+        "beatVisualWeightPermil": 400,
+        "maxCapacity": 38000,
+        "mentalThreshold": 10,
+        "questPressureId": "quest_pressure-1",
+        "questAudienceAdvantageId": "quest_audience_advantage_1",
+        "liveBonusGroupId": "live-bonus-group-083",
+        "liveSkipType": 1,
+        "questCharacterAdvantageId": "",
+        "moodType": 0
+      },
+      {
+        "id": "league-quest-season-049-b",
+        "stageId": "stage-live-hall-03-02",
+        "musicId": "music-tri-001",
+        "musicChartPatternId": "chart-tri-001-001",
+        "position1AttributeType": 3,
+        "position2AttributeType": 1,
+        "position3AttributeType": 3,
+        "position4AttributeType": 1,
+        "position5AttributeType": 1,
+        "activeSkillWeightPermil": 2000,
+        "specialSkillWeightPermil": 1000,
+        "skillStaminaWeightPermil": 2000,
+        "staminaRecoveryWeightPermil": 1000,
+        "beatDanceWeightPermil": 400,
+        "beatVocalWeightPermil": 200,
+        "beatVisualWeightPermil": 400,
+        "maxCapacity": 6000,
+        "mentalThreshold": 50,
+        "questPressureId": "quest_pressure-2",
+        "questAudienceAdvantageId": "quest_audience_advantage_1",
+        "liveBonusGroupId": "live-bonus-group-083",
+        "liveSkipType": 1,
+        "questCharacterAdvantageId": "",
+        "moodType": 0
+      }
+    ],
+    [
+      {
+        "id": "league-quest-season-048-a",
+        "stageId": "stage-live-hall-01-03",
+        "musicId": "music-liz-009",
+        "musicChartPatternId": "chart-liz-009-001",
+        "position1AttributeType": 3,
+        "position2AttributeType": 3,
+        "position3AttributeType": 1,
+        "position4AttributeType": 1,
+        "position5AttributeType": 1,
+        "activeSkillWeightPermil": 2500,
+        "specialSkillWeightPermil": 1000,
+        "skillStaminaWeightPermil": 1500,
+        "staminaRecoveryWeightPermil": 1000,
+        "beatDanceWeightPermil": 400,
+        "beatVocalWeightPermil": 200,
+        "beatVisualWeightPermil": 400,
+        "maxCapacity": 3300,
+        "mentalThreshold": 50,
+        "questPressureId": "quest_pressure-2",
+        "questAudienceAdvantageId": "quest_audience_advantage_1",
+        "liveBonusGroupId": "live-bonus-group-036",
+        "liveSkipType": 1,
+        "questCharacterAdvantageId": "",
+        "moodType": 0
+      },
+      {
+        "id": "league-quest-season-048-b",
+        "stageId": "stage-live-hall-01-03",
+        "musicId": "music-hsm-002",
+        "musicChartPatternId": "chart-hsm-002-001",
+        "position1AttributeType": 2,
+        "position2AttributeType": 3,
+        "position3AttributeType": 3,
+        "position4AttributeType": 2,
+        "position5AttributeType": 2,
+        "activeSkillWeightPermil": 2500,
+        "specialSkillWeightPermil": 1000,
+        "skillStaminaWeightPermil": 1500,
+        "staminaRecoveryWeightPermil": 1000,
+        "beatDanceWeightPermil": 200,
+        "beatVocalWeightPermil": 400,
+        "beatVisualWeightPermil": 400,
+        "maxCapacity": 3300,
+        "mentalThreshold": 50,
+        "questPressureId": "quest_pressure-2",
+        "questAudienceAdvantageId": "quest_audience_advantage_1",
+        "liveBonusGroupId": "live-bonus-group-036",
+        "liveSkipType": 1,
+        "questCharacterAdvantageId": "",
+        "moodType": 0
+      }
+    ]
+  ]
+}

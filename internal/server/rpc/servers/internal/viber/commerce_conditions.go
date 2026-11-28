@@ -3,6 +3,8 @@ package viber
 import (
 	"context"
 	"errors"
+	"github.com/vertesan/solis-server/internal/db/store/opsolis"
+
 	"math"
 	"time"
 
@@ -24,6 +26,10 @@ const (
 )
 
 var supportedCommerceConditionFields = map[string]struct{}{
+	"division":                      {},
+	"contestQuestHighestRank":       {},
+	"pvpOpen":                       {},
+	"forumCreateReplyCount":         {},
 	"satisfyCondition":              {},
 	"notSatisfyCondition":           {},
 	"startHours":                    {},
@@ -60,6 +66,8 @@ var supportedCommerceConditionFields = map[string]struct{}{
 }
 
 type CommerceConditionEvaluator struct {
+	pvpOpen             *bool
+	division            *pmaster.Division
 	ctx                 context.Context
 	suid                string
 	now                 int64
@@ -583,7 +591,11 @@ func (e *CommerceConditionEvaluator) evaluateSetting(setting *pmaster.ConditionS
 		if err != nil {
 			return commerceConditionIndeterminate, err
 		}
-		currentGrade, err := ResolveHierarchyDetailGrade(grades, point, 1)
+		rank, err := DivisionRank(e.ctx, opuser.HierarchyBoard, "", e.suid, point)
+		if err != nil {
+			return commerceConditionIndeterminate, err
+		}
+		currentGrade, err := ResolveHierarchyDetailGrade(grades, point, rank)
 		if err != nil {
 			return commerceConditionIndeterminate, nil
 		}
@@ -744,6 +756,64 @@ func (e *CommerceConditionEvaluator) evaluateSetting(setting *pmaster.ConditionS
 			return commerceConditionIndeterminate, err
 		}
 		if _, ok := emblems[value.GetEmblemId()]; !ok {
+			merge(commerceConditionUnsatisfied)
+		}
+	}
+	if value := setting.GetDivision(); value != nil {
+		hasKnownField = true
+		u, err := e.loadUser()
+		if err != nil {
+			return commerceConditionIndeterminate, err
+		}
+		if e.division == nil {
+			division, err := opmaster.FindDivision(e.ctx, u.DivisionId)
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				return commerceConditionIndeterminate, nil
+			}
+			if err != nil {
+				return commerceConditionIndeterminate, err
+			}
+			e.division = division
+		}
+		if e.division.Order < value.DivisionOrderGte || value.DivisionOrderLte > 0 && e.division.Order > value.DivisionOrderLte {
+			merge(commerceConditionUnsatisfied)
+		}
+	}
+	if value := setting.GetContestQuestHighestRank(); value != nil {
+		hasKnownField = true
+		if value.QuestId == "" || value.RankLte <= 0 {
+			return commerceConditionIndeterminate, nil
+		}
+		qs, err := e.loadQuests()
+		if err != nil {
+			return commerceConditionIndeterminate, err
+		}
+		best := qs[value.QuestId].GetHighestRank()
+		if best <= 0 || best > int64(value.RankLte) {
+			merge(commerceConditionUnsatisfied)
+		}
+	}
+	if value := setting.GetPvpOpen(); value != nil {
+		hasKnownField = true
+		if e.pvpOpen == nil {
+			battle, err := opsolis.ActivePvpBattle(e.ctx, e.now)
+			if err != nil {
+				return commerceConditionIndeterminate, err
+			}
+			open := battle != nil
+			e.pvpOpen = &open
+		}
+		if *e.pvpOpen != value.IsPvpOpen {
+			merge(commerceConditionUnsatisfied)
+		}
+	}
+	if value := setting.GetForumCreateReplyCount(); value != nil {
+		hasKnownField = true
+		total, err := e.loadTotalCount()
+		if err != nil {
+			return commerceConditionIndeterminate, err
+		}
+		if total.GetForumCreateReplyCount() < value.GetCreateReplyCount() {
 			merge(commerceConditionUnsatisfied)
 		}
 	}

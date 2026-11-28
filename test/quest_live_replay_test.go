@@ -25,6 +25,7 @@ import (
 
 func TestQuestLiveReplayRetentionScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 	ctx := context.Background()
 	areas, err := opmaster.FindAllAreas(ctx)
 	if err != nil {

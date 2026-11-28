@@ -17,6 +17,7 @@ import (
 
 func TestQuestContestRewardScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 	ctx := context.Background()
 	q := questStartContestFixture(t)
 	number := questStartDeck(t, 1000000)

@@ -243,6 +243,7 @@ func TestActivityBeginnerCampaignScenario(t *testing.T) {
 
 func TestActivityFanEventScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 	promoteTestUser(t)
 
 	dbCtx := context.Background()

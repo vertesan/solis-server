@@ -79,6 +79,15 @@ func RecordAttendance(ctx context.Context, suid string, now time.Time) error {
 // day. Closed measurement periods and paid records are never recalculated from
 // newer user data.
 func RefreshSnapshot(ctx context.Context, suid string, now time.Time) error {
+	return refreshSnapshot(ctx, suid, now, 0)
+}
+
+// RecordGvgPoint incorporates the best Union score in the open salary month.
+func RecordGvgPoint(ctx context.Context, suid string, now time.Time, point int64) error {
+	return refreshSnapshot(ctx, suid, now, point)
+}
+
+func refreshSnapshot(ctx context.Context, suid string, now time.Time, point int64) error {
 	if err := CloseMeasurements(ctx, suid, now); err != nil {
 		return err
 	}
@@ -93,6 +102,7 @@ func RefreshSnapshot(ctx context.Context, suid string, now time.Time) error {
 	if state.PaidAt != 0 || state.ClosedAt != 0 {
 		return nil
 	}
+	state.Payslip.GvgHighestPoint = max(state.Payslip.GvgHighestPoint, point)
 	if err := snapshot(ctx, suid, state, now); err != nil {
 		return err
 	}
@@ -214,7 +224,14 @@ func snapshot(ctx context.Context, suid string, state *umodel.UserSalary, now ti
 		return fmt.Errorf("salary hierarchy point overflows")
 	}
 	p.HierarchyPoint = hierarchy.GetCurrentFixedPoint() + hierarchy.GetCurrentVariablePoint()
-	p.HierarchyRank = 1
+	p.HierarchyRank = 0
+	if user.DivisionMovedTime <= now.Add(-opuser.VenusMoveDelay).UnixMilli() {
+		rank, err := opuser.HierarchyBoard.Position(ctx, user.DivisionId, "", suid, p.HierarchyPoint, nil)
+		if err != nil {
+			return err
+		}
+		p.HierarchyRank = rank
+	}
 	p.ActivityHours = int32(min(int64(math.MaxInt32), state.ActivityMillis/int64(time.Hour/time.Millisecond)))
 	return Calculate(ctx, p)
 }

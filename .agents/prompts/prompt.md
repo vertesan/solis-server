@@ -2606,6 +2606,53 @@ Check if there are other ways to get a card and if it supports Kizuna card.
 
 ---
 
+Implement multiplayer features.
+We deliberately avoided this feature before, but now it's time to make changes.
+
+Please check all features we previously implemented, find anything related to multiplayer and do the fix, including but not limited to friends, name card, showcase, venus battle (PvP), venus union (GvG), high score live (ranking), venus rank, card borrow, various rankings, etc.
+You can find most of the official API response samples in `traffic` directory that we previously captured.
+Remember to harden stability and performance. There might be users are deleted, and we may have a lot of users.
+
+Once you're finished, tell me what you have implemented and which parts you don't feel very confident about if any.
+
+---
+
+By the way, add a custom permanent venus battle in level-1 migration just like we added the permanent select gacha before.
+
+---
+
+Your task was interrupted due to heavy workload, the OS had become almost unresponsive.
+Please continue your previous work, but be careful this time.
+
+---
+
+
+
+- The client may stop response after touching "mission" button in Character Company page. I checked 2 cases, one is a newbie account another is a god account. There was no problem for the the god account when touching mission button but the newbie account stopped response, both account didn't send any requests on touching "mission" button, the closest requests they sent is `Company/EnjoyCharacterTop`. I captured the responses of both cases in ``
+- Looks like there is no venus battle ongoing in live database, so I can't test it. Since the live database already has level 1 migration flag, the migration won't run. Can you directly do the venus battle migration to the live database?
+- When entering venus union page `/api.Guild/Top`, previous day's result should only show once for the first time the user enters the page
+- In High Score Live, when a player updates their high score, the updated ranking shown on the screen always appears to be 1st instead of their actual updated ranking
+- Click "like" button in Forum to the user's own post cases the following error, but such actions should be permitted
+```
+{"level":"INFO","ts":1795855996.737229,"logger":"GRPC","msg":"[gRPC]","layer":"grpc","api":"/api.Forum/LikeReply"}
+{"level":"ERROR","ts":1795855996.7434258,"logger":"GRPC","msg":"RPC failed with error{error 26 0  transaction failed: rpc error: code = FailedPrecondition desc = cannot react to own or deleted reply}","layer":"grpc","api":"/api.Forum/LikeReply","suid":"dcf66c07-2aab-4274-892a-f51407629a19"}
+```
+- Try if you can remove "Roulette" button from home screen (maybe related to `Home/Enter`?)
+
+---
+
+Our previously added permanent select gacha worked well, but it turned out put all cards into a single gacha select list is a bad idea. Because too many cards rendered at the same time will cause the UI to become very laggy.
+Let's separate the selectable cards into 3 gachas, they are:
+
+1. All cards of サニーピース and TRINITYAiLE members
+2. All cards of 月のテンペスト and LizNoir members
+3. All other cards
+
+Remove our previously added permanent select gacha in level 1 migration, add these 3 new permanent select gachas. Reflect these changes to the live database.
+Don't forget to pick proper existing assets for each gacha.
+
+---
+
 
 
 

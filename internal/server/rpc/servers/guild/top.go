@@ -9,6 +9,7 @@ import (
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	"github.com/vertesan/solis-server/internal/makino/union"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/proto/penum"
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
@@ -86,9 +87,13 @@ func (s *GuildServer) Top(ctx context.Context, _ *papi.Empty) (*papi.GuildTopRes
 			updated.Missions = appendUniqueGuildMissions(checkInMissions, totalMissions)
 		}
 
+		season, err := seasonPanel(ctx, suid, user, now)
+		if err != nil {
+			return nil, err
+		}
 		response = &papi.GuildTopResponse{
 			RewardGuildMedalAmount: rewardAmount,
-			GvgSeasonInfo:          nil,
+			GvgSeasonInfo:          season,
 			ExchangeBoothId:        "",
 			CommonResponse:         viber.NewCommonResponse(updated),
 		}
@@ -149,4 +154,55 @@ func appendUniqueGuildMissions(groups ...[]*ptransaction.UserMission) []*ptransa
 		}
 	}
 	return result
+}
+
+func seasonPanel(ctx context.Context, suid string, u *ptransaction.User, now int64) (*papi.GuildGvgSeasonInfo, error) {
+	s := union.At(now)
+	if u.GuildId == "" || now >= s.AggregateEnd() {
+		return nil, nil
+	}
+	b, err := union.Standings(ctx, s, u.DivisionId)
+	if err != nil {
+		return nil, err
+	}
+	guild := b.Results[u.GuildId]
+	if guild == nil {
+		return nil, viber.FailedPreconditionf("union is missing")
+	}
+	cur := min(s.Match, int32(7))
+	info := &papi.GuildGvgSeasonInfo{Name: s.Info().Name, MatchNumber: cur, MatchEndTime: s.Start + int64(cur)*union.Day, GuildRank: guild.SeasonRank, AggregateEndTime: s.AggregateEnd(), IsAggregate: !s.Active(), WinRewardId: s.Info().WinRewardId}
+	self, err := opuser.FindGvgSeason(ctx, suid, s.Number)
+	if err != nil {
+		return nil, err
+	}
+	info.IsRemainingChallenge = s.Active() && (self == nil || !self.Challenged[cur-1])
+	info.IsCurrentMatchWin = self != nil && self.Won[cur-1]
+	leaders, err := opuser.GvgLeaders(ctx, s.Number, u.DivisionId, u.GuildId, 10)
+	if err != nil {
+		return nil, err
+	}
+	for i, row := range leaders {
+		if row.Ranking != nil {
+			info.Ranks = append(info.Ranks, &papi.GuildGvgRankInfo{Name: row.Ranking.Name, Point: row.TotalPoint, Rank: int32(i + 1)})
+		}
+	}
+	if previous, ok := union.MatchFor(b.Matches, u.GuildId, s.Match-1); ok {
+		m := b.Info(s, previous, u.GuildId)
+		info.PreMatchResult = &papi.GuildGvgSeasonMatchResult{MatchNumber: m.MatchNumber, OpponentGuildId: m.OpponentGuildId, Point: m.Point, OpponentPoint: m.OpponentPoint, ResultType: m.ResultType}
+		doc := b.Scores[previous]
+		mvp, id := doc.MVPA, doc.MvpSuidA
+		if previous.B == u.GuildId {
+			mvp, id = doc.MVPB, doc.MvpSuidB
+		}
+		if mvp != nil {
+			manager, err := opuser.FindUser(ctx, id)
+			if err == nil {
+				info.PreMatchResult.MvpInfo = &papi.GuildGvgMatchRankInfo{Name: manager.Name, EmblemId: manager.EmblemId, ManagerLevel: manager.ManagerLevel, Point: mvp.Point, Rank: 1}
+			} else if !errors.Is(err, mongo.ErrNoDocuments) {
+				return nil, err
+			}
+		}
+
+	}
+	return info, nil
 }

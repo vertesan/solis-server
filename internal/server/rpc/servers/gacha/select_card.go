@@ -49,6 +49,10 @@ func (s *GachaServer) SelectCard(ctx context.Context, req *papi.GachaSelectCardR
 			return nil, status.Error(codes.PermissionDenied, "gacha is locked")
 		}
 		state.SelectedCardIds = append([]string(nil), req.GetSelectedCardIds()...)
+		state.Exchanges, err = catalog.ExchangeInfos(masterGacha, state.SelectedCardIds, state.Exchanges, now)
+		if err != nil {
+			return nil, err
+		}
 		return nil, opuser.UpsertUserGachaInfo(ctx, suid, state)
 	})
 	if err != nil {

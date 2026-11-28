@@ -21,9 +21,7 @@ func (s *DreamServer) StartQuest(ctx context.Context, req *papi.DreamStartQuestR
 	if req.GetBasePhotoId() == "" || req.GetDeckNumber() <= 0 {
 		return nil, viber.InvalidArgumentf("basePhotoId and a positive deckNumber are required")
 	}
-	if len(req.GetUserBuddyDeckPositions()) > 0 {
-		return nil, viber.FailedPreconditionf("friend rental is unavailable in this private server")
-	}
+
 	var err error
 	ctx, err = mcontext.WithLiveRequest(ctx)
 	if err != nil {
@@ -75,6 +73,15 @@ func (s *DreamServer) StartQuest(ctx context.Context, req *papi.DreamStartQuestR
 		if err != nil {
 			return nil, err
 		}
+		formation, err = viber.PrepareBuddyFormation(ctx, suid, formation, req.UserBuddyDeckPositions, req.BuddyDeckName)
+		if err != nil {
+			return nil, err
+		}
+		if formation.Buddy != nil {
+			if err := viber.CheckBuddyQuestArea(ctx, suid, 0); err != nil {
+				return nil, err
+			}
+		}
 		input, err := viber.PrepareLiveInput(ctx, suid, &papi.QuestStartRequest{
 			QuestId: quest.GetId(), DeckNumber: req.GetDeckNumber(), PlayCount: 1, IsSkip: req.GetIsSkip(),
 		}, quest, seed, formation)
@@ -116,7 +123,11 @@ func (s *DreamServer) StartQuest(ctx context.Context, req *papi.DreamStartQuestR
 				return nil, err
 			}
 		}
-		response = &papi.DreamStartQuestResponse{
+		buddyInfo, err := viber.ConsumeBuddyRental(ctx, suid, formation.Buddy, 1, started, updated)
+		if err != nil {
+			return nil, err
+		}
+		response = &papi.DreamStartQuestResponse{FriendApplyToBuddyInfo: buddyInfo,
 			Result: result, ClearedQuestNumber: area.Data.GetClearQuestNumber(), MaxQuestNumber: area.Data.GetMaxQuestNumber(),
 			DreamUserPhoto: area.Data, AbilityChangeInfos: changes, MusicMasteryRewards: reward.GetMusicMasteryRewards(),
 			RankPatterns: viber.LiveClearRankPatterns(quest.GetClearScore()), CommonResponse: viber.NewCommonResponse(updated),

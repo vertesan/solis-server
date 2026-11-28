@@ -15,6 +15,7 @@ import (
 
 func TestCompanyScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 
 	dbCtx := context.Background()
 	client := papi.NewCompanyClient(testConfig.GrpcConn)

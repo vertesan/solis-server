@@ -2,13 +2,12 @@ package hierarchy
 
 import (
 	"context"
-	"sort"
 
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
 	"github.com/vertesan/solis-server/internal/proto/papi"
-	"github.com/vertesan/solis-server/internal/proto/ptransaction"
+
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/internal/viber"
 )
 
@@ -20,15 +19,15 @@ func (s *HierarchyServer) ListRanking(ctx context.Context, _ *papi.Empty) (*papi
 		if err != nil {
 			return nil, err
 		}
-		public, err := opuser.FindUserPublic(ctx, suid)
+		rows, err := opuser.HierarchyBoard.Leaders(ctx, user.DivisionId, "", 0, 100, nil)
 		if err != nil {
 			return nil, err
 		}
-		hierarchy, err := opuser.FindUserHierarchy(ctx, suid)
-		if err != nil {
-			return nil, err
+		ids := make([]string, len(rows))
+		for i, r := range rows {
+			ids[i] = r.SUID
 		}
-		point, err := viber.HierarchyTotalPoint(hierarchy)
+		decks, err := opuser.RankingDecks(ctx, ids)
 		if err != nil {
 			return nil, err
 		}
@@ -36,28 +35,19 @@ func (s *HierarchyServer) ListRanking(ctx context.Context, _ *papi.Empty) (*papi
 		if err != nil {
 			return nil, err
 		}
-		grade, err := viber.ResolveHierarchyDetailGrade(grades, point, viber.HierarchyPrivateServerRank)
-		if err != nil {
-			return nil, err
-		}
-
-		deckName, cardInfos, err := hierarchyRankingDeck(ctx, suid)
-		if err != nil {
-			return nil, err
-		}
-		response = &papi.HierarchyRankingResponse{
-			RankUserInfos: []*papi.HierarchyRankUserInfo{{
-				UserId:               public.GetPublicUserId(),
-				CurrentRank:          viber.HierarchyPrivateServerRank,
-				ManagerName:          user.GetName(),
-				ManagerLevel:         user.GetManagerLevel(),
-				CurrentDetailGradeId: grade.GetId(),
-				CurrentPoint:         point,
-				EmblemId:             user.GetEmblemId(),
-				DeckName:             deckName,
-				CardInfos:            cardInfos,
-			}},
-			CommonResponse: viber.NewCommonResponse(nil),
+		response = &papi.HierarchyRankingResponse{CommonResponse: viber.NewCommonResponse(nil)}
+		for i, r := range rows {
+			rank := int32(i + 1)
+			grade, err := viber.ResolveHierarchyDetailGrade(grades, r.Score, rank)
+			if err != nil {
+				return nil, err
+			}
+			row := &papi.HierarchyRankUserInfo{CurrentRank: rank, CurrentDetailGradeId: grade.Id, CurrentPoint: r.Score, UserId: r.PublicID, ManagerName: r.Name, ManagerLevel: r.ManagerLevel, EmblemId: r.EmblemID}
+			if d := decks[r.SUID]; d != nil {
+				row.DeckName = d.Name
+				row.CardInfos = d.Cards
+			}
+			response.RankUserInfos = append(response.RankUserInfos, row)
 		}
 		return nil, nil
 	})
@@ -65,43 +55,4 @@ func (s *HierarchyServer) ListRanking(ctx context.Context, _ *papi.Empty) (*papi
 		return nil, viber.GameplayError(err)
 	}
 	return response, nil
-}
-
-func hierarchyRankingDeck(ctx context.Context, suid string) (string, []*papi.LastCardInfo, error) {
-	decks, err := opuser.FindAllUserDecks(ctx, suid)
-	if err != nil {
-		return "", nil, err
-	}
-	if len(decks) == 0 {
-		return "", []*papi.LastCardInfo{}, nil
-	}
-	deck := decks[0]
-	positions, err := opuser.FindUserDeckPositions(ctx, suid, deck.GetNumber())
-	if err != nil {
-		return "", nil, err
-	}
-	sort.SliceStable(positions, func(i, j int) bool { return positions[i].GetPosition() < positions[j].GetPosition() })
-	cards, err := opuser.FindAllUserCards(ctx, suid)
-	if err != nil {
-		return "", nil, err
-	}
-	cardsByID := make(map[string]*ptransaction.UserCard, len(cards))
-	for _, card := range cards {
-		cardsByID[card.GetCardId()] = card
-	}
-	infos := make([]*papi.LastCardInfo, 0, len(positions))
-	for _, position := range positions {
-		card := cardsByID[position.GetCardId()]
-		if card == nil {
-			continue
-		}
-		infos = append(infos, &papi.LastCardInfo{
-			Position:       position.GetPosition(),
-			CardId:         card.GetCardId(),
-			Level:          card.GetLevel(),
-			Rarity:         card.GetRarity(),
-			EvolutionLevel: card.GetEvolutionLevel(),
-		})
-	}
-	return deck.GetName(), infos, nil
 }

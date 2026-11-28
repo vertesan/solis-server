@@ -163,6 +163,7 @@ func questCharacterAsset(ctx context.Context, character *ptransaction.UserCharac
 // Bulk plays revalidate these IDs against current possessions without altering a
 // saved user deck. Ordinary Start reads its deck fresh on each transaction retry.
 type LiveFormation struct {
+	Buddy     *LiveBuddy
 	Name      string
 	Positions []*ptransaction.UserDeckPosition
 }
@@ -213,6 +214,9 @@ func LiveResultCharacterIDs(input *live.Input, result *papi.LiveResult) []string
 		return ids
 	}
 	for _, card := range result.GetUserInfos()[0].GetUserDeck().GetCards() {
+		if card.GetIsBuddy() {
+			continue
+		}
 		id := input.Cards[card.GetIndex()].CharacterID
 		if id != "" && !slices.Contains(ids, id) {
 			ids = append(ids, id)
@@ -372,12 +376,14 @@ func NewLiveInput(ctx context.Context, q *pmaster.Quest, seed uint64) (*live.Inp
 // PrepareLiveInput resolves all user/master references within the caller's
 // snapshot transaction. It performs no writes and no simulator-time DB lookups.
 func PrepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequest, q *pmaster.Quest, seed uint64, formation *LiveFormation) (*live.Input, error) {
+	return prepareLiveInput(ctx, suid, req, q, seed, formation, true)
+}
+
+func prepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequest, q *pmaster.Quest, seed uint64, formation *LiveFormation, includeNPC bool) (*live.Input, error) {
 	if q == nil || req == nil || req.GetDeckNumber() <= 0 {
 		return nil, InvalidArgumentf("a quest and saved deck are required")
 	}
-	if len(req.GetUserBuddyDeckPositions()) > 0 {
-		return nil, status.Error(codes.Unimplemented, "friend buddy live units are not supported")
-	}
+
 	input, music, err := NewLiveInput(ctx, q, seed)
 	if err != nil {
 		return nil, err
@@ -405,7 +411,7 @@ func PrepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequ
 		cardIDs[p.GetCardId()] = true
 	}
 	var npc *papi.QuestOpponentInfo
-	if q.GetClearScore() == 0 {
+	if includeNPC && q.GetClearScore() == 0 {
 		npc, err = live.NPCRoster(q.GetId())
 		if err != nil {
 			return nil, status.Error(codes.Unimplemented, err.Error())
@@ -485,7 +491,11 @@ func PrepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequ
 	for i, p := range positions {
 		originalIDs[i] = byCard[p.GetCardId()].GetCharacterId()
 	}
-	appearances, err := LiveDeckCharacterAssets(ctx, positions, originalIDs, characters, byMasterCharacter)
+	appearanceCharacters := characters
+	if b := formation.Buddy; b != nil && byCharacter[b.Character.CharacterId] == nil {
+		appearanceCharacters = append(appearanceCharacters, b.Character)
+	}
+	appearances, err := LiveDeckCharacterAssets(ctx, positions, originalIDs, appearanceCharacters, byMasterCharacter)
 	if err != nil {
 		return nil, err
 	}
@@ -500,14 +510,23 @@ func PrepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequ
 		}
 		seenCards[p.GetCardId()] = true
 		u, m := ownedByID[p.GetCardId()], byCard[p.GetCardId()]
+		isBuddy := formation.Buddy != nil && formation.Buddy.Position == p.Position
+		if isBuddy {
+			u = formation.Buddy.Card
+		}
 		if u == nil || m == nil {
 			return nil, FailedPreconditionf("live card %q is not owned or not in master", p.GetCardId())
 		}
 		uc, mc := byCharacter[m.GetCharacterId()], byMasterCharacter[m.GetCharacterId()]
+		if isBuddy {
+			uc = formation.Buddy.Character
+		}
 		if uc == nil || mc == nil {
 			return nil, FailedPreconditionf("live character is missing")
 		}
 		c := &papi.LiveDeckCard{Index: int32(i + 1), CardId: u.GetCardId(), Level: u.GetLevel(), Rarity: u.GetRarity(), EvolutionLevel: u.GetEvolutionLevel(), Vocal: u.GetVocal(), Dance: u.GetDance(), Visual: u.GetVisual(), Stamina: u.GetStamina(), Mental: int64(setting.GetCardDefaultMental()), Technique: int64(setting.GetCardDefaultTechnique())}
+		c.IsBuddy = isBuddy
+		c.IsFriendBuddy = isBuddy && formation.Buddy.Friend
 		if c.GetLevel() <= 0 {
 			return nil, FailedPreconditionf("live card has no effective level")
 		}

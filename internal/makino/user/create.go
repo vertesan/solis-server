@@ -67,6 +67,12 @@ func CreateUser(ctx context.Context, publicUserId string, suid string, password 
 		if err != nil {
 			return nil, err
 		}
+		if len(divisions) > 1 {
+			// Use current group levels when the operator offers multiple divisions.
+			if err := opuser.DivisionAverageLevels(ctx, divisions); err != nil {
+				return nil, err
+			}
+		}
 		if len(divisions) < 1 {
 			return nil, errors.New("no available divisions")
 		}
@@ -95,7 +101,7 @@ func CreateUser(ctx context.Context, publicUserId string, suid string, password 
 			TutorialClearedTime:                milliNow,
 			ComebackStartTime:                  0,
 			PhotoLimitExtendedCount:            0,
-			InviteHostUserId:                   "00000000",
+			InviteHostUserId:                   "",
 			BuddyCardId:                        "card-ai-03-schl-00",
 			NextPhotoImageIds: []string{
 				uuid.NewString(),

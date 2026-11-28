@@ -5,7 +5,8 @@ HTTP, and MongoDB.
 
 Approximately 90% of the code was written by LLMs. I recorded all the prompts I used in [.agent/prompts/prompt.md](.agents/prompts/prompt.md), feel free to check it.
 
-Many multiplayer features are intentionally single-player: you see only yourself.
+Managers on the same server can exchange name cards, borrow idols, visit
+showcases, and compete in Venus Battle, Venus Union, and live rankings.
 
 The included `makino` CLI lets you manage users, edit shops and gachas, and
 customize master data without rebuilding the server.

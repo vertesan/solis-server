@@ -2,7 +2,7 @@ package opuser
 
 import (
 	"context"
-	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
+
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opuser/internal/ucommon"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
@@ -15,8 +15,7 @@ func FindUserQuest(ctx context.Context, suid, id string) (*ptransaction.UserQues
 }
 
 func UpsertUserQuest(ctx context.Context, suid string, quest *ptransaction.UserQuest) error {
-	return ucommon.UpsertOne(ctx, uname.UserQuest, bson.M{"SUID": suid, "questId": quest.GetQuestId()},
-		&umodel.UserStruct[*ptransaction.UserQuest]{SUID: suid, Data: quest})
+	return upsertRanked(ctx, uname.UserQuest, suid, bson.M{"SUID": suid, "questId": quest.QuestId}, quest, 0)
 }
 
 func FindAllUserQuests(ctx context.Context, suid string) ([]*ptransaction.UserQuest, error) {

@@ -24,15 +24,19 @@ import (
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/exchange"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/excursion"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/exercise"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/forum"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/friend"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/gacha"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/gift"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/guild"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/gvg"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/hair"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/health"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/hierarchy"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/home"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/invite"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/item"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/league"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/login_bonus"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/love"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/market"
@@ -44,6 +48,7 @@ import (
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/photo"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/photo_panorama"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/profile"
+	"github.com/vertesan/solis-server/internal/server/rpc/servers/pvp"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/quest"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/refund"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/salary"
@@ -138,6 +143,7 @@ func initServer(base *zap.SugaredLogger) (*grpc.Server, error) {
 	papi.RegisterNoticeServer(server, &notice.NoticeServer{})
 	papi.RegisterStoryServer(server, &story.StoryServer{})
 	papi.RegisterAccessoryServer(server, &accessory.AccessoryServer{})
+	papi.RegisterInviteServer(server, &invite.InviteServer{})
 	papi.RegisterItemServer(server, &item.ItemServer{})
 	papi.RegisterCardServer(server, &card.CardServer{})
 	papi.RegisterDeckServer(server, &deck.DeckServer{})
@@ -167,6 +173,10 @@ func initServer(base *zap.SugaredLogger) (*grpc.Server, error) {
 	papi.RegisterPhotoPanoramaServer(server, &photopanorama.PhotoPanoramaServer{})
 	papi.RegisterShowcaseServer(server, &showcase.ShowcaseServer{})
 	papi.RegisterProfileServer(server, &profile.ProfileServer{})
+	papi.RegisterPvpServer(server, &pvp.PvpServer{})
+	papi.RegisterGvgServer(server, &gvg.GvgServer{})
+	papi.RegisterLeagueServer(server, &league.LeagueServer{})
+	papi.RegisterForumServer(server, &forum.ForumServer{})
 	papi.RegisterFriendServer(server, &friend.FriendServer{})
 	papi.RegisterLoveServer(server, &love.LoveServer{})
 	papi.RegisterHealthServer(server, &health.HealthServer{})

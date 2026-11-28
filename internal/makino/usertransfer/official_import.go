@@ -25,6 +25,7 @@ import (
 	"github.com/vertesan/solis-server/internal/proto/penum"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -162,7 +163,7 @@ func ImportOfficial(ctx context.Context, snapshot *OfficialSnapshot, opts Offici
 	}
 	result := &ImportResult{PublicUserID: publicID, ServerUserID: serverID, Warnings: []string{
 		"Minimal official snapshot: photo image bytes, gifts, histories, market stock, salary/birthday accounting and login-bonus claims are not included; missing runtime state uses local defaults.",
-		"Official shop/gacha/event rotation and multiplayer affiliation are replaced by private-server configuration.",
+		"Shop, gacha, event rotation, division and competitive records use local server state. Union membership is retained when the guild exists locally.",
 		"Company rewards through imported progress are treated as already claimed because official claim history is unavailable.",
 	}}
 	if snapshot.MasterVersion != "" {
@@ -176,6 +177,15 @@ func ImportOfficial(ctx context.Context, snapshot *OfficialSnapshot, opts Offici
 	}
 	now := time.Now().UnixMilli()
 	normalizeOfficialState(data, home, now, result)
+	if data.User.GuildId != "" {
+		if _, err := opmaster.FindGuild(ctx, data.User.GuildId); errors.Is(err, mongo.ErrNoDocuments) {
+			result.Warnings = append(result.Warnings, "The source guild is absent from the local master; the account can choose a local union.")
+			data.User.GuildId = ""
+			data.User.LastGuildCheckTime = 0
+		} else if err != nil {
+			return nil, fmt.Errorf("check imported union membership: %w", err)
+		}
+	}
 	divisions, err := opsolis.FindAllDivisions(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("read local division: %w", err)
@@ -252,6 +262,9 @@ func ImportOfficial(ctx context.Context, snapshot *OfficialSnapshot, opts Offici
 			}); err != nil {
 				return nil, err
 			}
+		}
+		if err := opuser.RestoreUserRankings(ctx, serverID); err != nil {
+			return nil, err
 		}
 		return nil, initializeOfficialCompanyClaims(ctx, serverID, data)
 	})
@@ -339,12 +352,9 @@ func officialDocuments(suid string, source proto.Message, mapping map[string]str
 }
 
 func normalizeOfficialState(data *papi.UserGetResponse, home *papi.HomeEnterResponse, now int64, result *ImportResult) {
-	data.User.InviteHostUserId = "00000000"
-	data.User.GuildId, data.User.DivisionMovedTime = "", 0
+	data.User.InviteHostUserId = ""
+	data.User.DivisionMovedTime = 0
 	data.User.LastLoginTime = now
-	if data.ShowcaseLike != nil {
-		data.ShowcaseLike.RewardLikeCount = 0
-	}
 	if data.StaffTrainingReset != nil {
 		data.StaffTrainingReset.StaffTrainingResetCount = 0
 	}

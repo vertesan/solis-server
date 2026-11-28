@@ -17,6 +17,7 @@ import (
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/internal/viber"
 	"github.com/vertesan/solis-server/internal/utils/config"
 	"github.com/vertesan/solis-server/internal/utils/mcontext"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -406,15 +407,6 @@ func isTutorialArea(areas []*pmaster.Area, id string) bool {
 	return false
 }
 
-func rankingUser(ctx context.Context, suid string) (*ptransaction.User, *ptransaction.UserPublic, error) {
-	user, err := opuser.FindUser(ctx, suid)
-	if err != nil {
-		return nil, nil, err
-	}
-	public, err := opuser.FindUserPublic(ctx, suid)
-	return user, public, err
-}
-
 func questNow() int64 { return time.Now().UnixMilli() }
 
 // Contest Splus uses the player-fitted recurrence with a uniform authored
@@ -496,7 +488,7 @@ func questReplayRankPatterns(ctx context.Context, id string, patterns []*papi.Qu
 	return questStartRankPatterns(q, area.GetType()), nil
 }
 
-func reconcileQuestContestSeason(ctx context.Context, quest *ptransaction.UserQuest, now int64) error {
+func reconcileQuestContestSeason(ctx context.Context, suid string, quest *ptransaction.UserQuest, now int64) error {
 	seasons, err := opmaster.FindAllQuestContestRankingSeasons(ctx)
 	if err != nil {
 		return err
@@ -529,7 +521,15 @@ func reconcileQuestContestSeason(ctx context.Context, quest *ptransaction.UserQu
 	quest.CurrentRankingHighestScore, quest.CurrentRankingHighestScoreTime = score, scoreTime
 	quest.CurrentRankingHighestRank = 0
 	if score > 0 {
-		quest.CurrentRankingHighestRank = 1
+		user, err := opuser.FindUser(ctx, suid)
+		if err != nil {
+			return err
+		}
+		rank, err := opuser.SeasonContestBoard.Position(ctx, user.DivisionId, quest.QuestId, suid, score, bson.M{"currentRankingSeasonID": active.Id})
+		if err != nil {
+			return err
+		}
+		quest.CurrentRankingHighestRank = int64(rank)
 	}
 	return nil
 }
@@ -548,9 +548,7 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 	if req.GetQuestId() == "" || req.GetDeckNumber() <= 0 || req.GetPlayCount() <= 0 {
 		return nil, viber.InvalidArgumentf("questId, deckNumber and a positive playCount are required")
 	}
-	if len(req.GetUserBuddyDeckPositions()) != 0 {
-		return nil, viber.FailedPreconditionf("friend rental is unavailable in this private server")
-	}
+
 	var err error
 	ctx, err = mcontext.WithLiveRequest(ctx)
 	if err != nil {
@@ -622,7 +620,7 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 		previousHighestRank := int32(0)
 		if area.GetType() == penum.AreaType_AreaType_Contest {
 			previousHighestRank = int32(min(int64(math.MaxInt32), max(int64(0), old.GetHighestRank())))
-			if err := reconcileQuestContestSeason(ctx, old, now); err != nil {
+			if err := reconcileQuestContestSeason(ctx, suid, old, now); err != nil {
 				return nil, err
 			}
 		} else {
@@ -642,6 +640,15 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 		if attemptFormation == nil {
 			attemptFormation, err = viber.LoadLiveFormation(ctx, suid, req.GetDeckNumber())
 			if err != nil {
+				return nil, err
+			}
+		}
+		if len(req.UserBuddyDeckPositions) > 0 {
+			attemptFormation, err = viber.PrepareBuddyFormation(ctx, suid, attemptFormation, req.UserBuddyDeckPositions, req.BuddyDeckName)
+			if err != nil {
+				return nil, err
+			}
+			if err := viber.CheckBuddyQuestArea(ctx, suid, area.GetType()); err != nil {
 				return nil, err
 			}
 		}
@@ -726,11 +733,14 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 				old.HighestScore, old.HighestScoreTime, old.HighestScoreRank = score, now, rank
 			}
 			if area.GetType() == penum.AreaType_AreaType_Contest {
-				if old.GetHighestRank() != 1 {
-					// There is only one ranked manager. Award the master rank-1
-					// bracket once; higher-numbered brackets are not separate wins.
+				placing, err := opuser.ContestBoard.Position(ctx, user.DivisionId, q.Id, suid, old.HighestScore, nil)
+				if err != nil {
+					return nil, err
+				}
+				if old.HighestRank == 0 || int64(placing) < old.HighestRank {
+					oldBracket := old.HighestRank
 					for _, r := range q.GetAchievedRankRewards() {
-						if r.GetHighRank() > 1 || r.GetLowRank() < 1 {
+						if r.GetHighRank() > placing || r.GetLowRank() < placing || (oldBracket > 0 && oldBracket <= int64(r.GetLowRank())) {
 							continue
 						}
 						resources, err := viber.ResolveRewardResources(ctx, r.GetRewardId(), 1)
@@ -744,11 +754,25 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 							reward.AchievedRankRewards = append(reward.AchievedRankRewards, &ptransaction.Reward{ResourceType: resource.GetResourceType(), ResourceId: resource.GetResourceId(), Amount: int64(resource.GetAmount())})
 						}
 					}
+					old.HighestRank = int64(placing)
 				}
-				old.HighestRank = 1
-				old.CurrentRankingHighestRank = 1
 				if score > old.GetCurrentRankingHighestScore() {
 					old.CurrentRankingHighestScore, old.CurrentRankingHighestScoreTime = score, now
+				}
+				seasonRank, err := opuser.SeasonContestBoard.Position(ctx, user.DivisionId, q.Id, suid, old.CurrentRankingHighestScore, bson.M{"currentRankingSeasonID": old.CurrentRankingSeasonID})
+				if err != nil {
+					return nil, err
+				}
+				if old.CurrentRankingHighestRank == 0 || int64(seasonRank) < old.CurrentRankingHighestRank {
+					old.CurrentRankingHighestRank = int64(seasonRank)
+				}
+			}
+			if area.Type == penum.AreaType_AreaType_Tower || area.Type == penum.AreaType_AreaType_SubTower {
+				floor := slices.Index(area.QuestIds, q.Id) + 1
+				if floor > 0 {
+					if err := opuser.RecordTowerFloor(ctx, suid, area.Id, int32(floor)); err != nil {
+						return nil, err
+					}
 				}
 			}
 			if err := opuser.UpsertUserArea(ctx, suid, areaState); err != nil {
@@ -814,7 +838,11 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 			opuser.QuestLiveResultInfo{RankPatterns: patterns, RulesetVersion: ruleset, MasterVersion: version, DeckNumber: req.GetDeckNumber(), DeckPositions: attemptFormation.Positions}); err != nil {
 			return nil, err
 		}
-		response = &papi.QuestStartResponse{QuestId: q.GetId(), Result: result, Reward: reward,
+		buddyInfo, err := viber.ConsumeBuddyRental(ctx, suid, attemptFormation.Buddy, req.PlayCount, started, updated)
+		if err != nil {
+			return nil, err
+		}
+		response = &papi.QuestStartResponse{FriendApplyToBuddyInfo: buddyInfo, QuestId: q.GetId(), Result: result, Reward: reward,
 			RankType: rank, RankPlus: plus, RankPatterns: patterns, HighestScore: old.GetHighestScore(),
 			HighestRank: previousHighestRank, CommonResponse: viber.NewCommonResponse(updated)}
 		return nil, nil
@@ -1051,6 +1079,9 @@ func settleQuestCharacters(ctx context.Context, suid string, req *papi.QuestStar
 		}
 	}
 	for _, card := range result.GetUserInfos()[0].GetUserDeck().GetCards() {
+		if card.GetIsBuddy() {
+			continue
+		}
 		gain := fanGains[input.Cards[card.GetIndex()].CharacterID]
 		var exp int32
 		var truncated bool

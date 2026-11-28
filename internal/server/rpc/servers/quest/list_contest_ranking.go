@@ -3,6 +3,7 @@ package quest
 import (
 	"context"
 	"errors"
+	"github.com/vertesan/solis-server/internal/db/transaction"
 
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
@@ -13,49 +14,64 @@ import (
 )
 
 func (s *QuestServer) ListContestRanking(ctx context.Context, req *papi.QuestListContestRankingRequest) (*papi.QuestListContestRankingResponse, error) {
-	if req.GetQuestId() == "" {
-		return nil, viber.InvalidArgumentf("questId is required")
-	}
-	master, err := opmaster.FindQuest(ctx, req.GetQuestId())
-	if err != nil {
-		return nil, viber.GameplayError(err)
-	}
-	area, err := opmaster.FindArea(ctx, master.GetAreaId())
-	if err != nil {
-		return nil, viber.GameplayError(err)
-	}
-	if area.GetType() != penum.AreaType_AreaType_Contest {
-		return nil, viber.InvalidArgumentf("quest is not a contest")
-	}
-	suid := viber.GetSuid(ctx).String()
-	quest, err := opuser.FindUserQuest(ctx, suid, master.GetId())
-	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
-		return nil, err
-	}
-	score := quest.GetHighestScore()
-	user, public, err := rankingUser(ctx, suid)
-	if err != nil {
-		return nil, viber.GameplayError(err)
-	}
-	rank := &papi.QuestContestRankInfo{
-		Rank: 1, Score: score, UserId: public.GetPublicUserId(),
-		UserName: user.GetName(), EmblemId: user.GetEmblemId(), Cards: []*papi.LiveCardInfo{},
-	}
-	replay, err := opuser.FindQuestLiveReplayInfo(ctx, suid, master.GetId(), opuser.QuestLiveReplayBest)
-	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
-		return nil, err
-	}
-	// God-created high scores have no replay. Also do not advertise a historical
-	// deck as belonging to a score that has since been replaced independently.
-	if replay != nil && replay.Score == score {
-		rank.DeckName = replay.DeckName
-		rank.Cards = replay.Cards
-		rank.IsLiveResultDetailAvailable = true
-	}
-	return &papi.QuestListContestRankingResponse{
-		SelfHighestRank: 1,
-		SelfScore:       score,
-		Ranks:           []*papi.QuestContestRankInfo{rank},
-		CommonResponse:  viber.NewCommonResponse(nil),
-	}, nil
+	return transaction.ReadSnapshot(ctx, func(ctx context.Context) (*papi.QuestListContestRankingResponse, error) {
+		if req.GetQuestId() == "" {
+			return nil, viber.InvalidArgumentf("questId is required")
+		}
+		master, err := opmaster.FindQuest(ctx, req.GetQuestId())
+		if err != nil {
+			return nil, viber.GameplayError(err)
+		}
+		area, err := opmaster.FindArea(ctx, master.GetAreaId())
+		if err != nil {
+			return nil, viber.GameplayError(err)
+		}
+		if area.GetType() != penum.AreaType_AreaType_Contest {
+			return nil, viber.InvalidArgumentf("quest is not a contest")
+		}
+		suid := viber.GetSuid(ctx).String()
+		quest, err := opuser.FindUserQuest(ctx, suid, master.GetId())
+		if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+			return nil, err
+		}
+		score := quest.GetHighestScore()
+		user, err := opuser.FindUser(ctx, suid)
+		if err != nil {
+			return nil, err
+		}
+		response := &papi.QuestListContestRankingResponse{SelfScore: score, CommonResponse: viber.NewCommonResponse(nil)}
+		if score > 0 {
+			response.SelfHighestRank, err = opuser.ContestBoard.Position(ctx, user.DivisionId, master.Id, suid, score, nil)
+			if err != nil {
+				return nil, err
+			}
+		}
+		setting, err := opmaster.GameSetting(ctx)
+		if err != nil {
+			return nil, err
+		}
+		rows, err := opuser.ContestBoard.Leaders(ctx, user.DivisionId, master.Id, 1, int(setting.QuestRankingDisplayNum), nil)
+		if err != nil {
+			return nil, err
+		}
+		owners := make(map[string]string, len(rows))
+		for _, r := range rows {
+			owners[r.SUID] = master.Id
+		}
+		replays, err := opuser.RankReplays(ctx, owners, true)
+		if err != nil {
+			return nil, err
+		}
+		for i, r := range rows {
+			row := &papi.QuestContestRankInfo{Rank: int32(i + 1), Score: r.Score, UserId: r.PublicID, UserName: r.Name, EmblemId: r.EmblemID}
+			if replay := replays[r.SUID]; replay != nil && replay.Score == r.Score {
+				row.Cards = replay.Cards
+				row.DeckName = replay.DeckName
+				row.IsLiveResultDetailAvailable = int32(i) < setting.QuestRankingLiveReplayableNum
+			}
+			response.Ranks = append(response.Ranks, row)
+		}
+		return response, nil
+
+	})
 }

@@ -66,22 +66,26 @@ func updateProfileUser(ctx context.Context, mutate func(context.Context, string,
 	return response, nil
 }
 
-func profileHierarchyGrade(ctx context.Context, suid string) (string, error) {
+func profileHierarchyGrade(ctx context.Context, suid string) (string, int32, error) {
 	hierarchy, err := opuser.FindUserHierarchy(ctx, suid)
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
 	point, err := viber.HierarchyTotalPoint(hierarchy)
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
 	grades, err := opmaster.FindAllHierarchyDetailGrades(ctx)
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
-	grade, err := viber.ResolveHierarchyDetailGrade(grades, point, viber.HierarchyPrivateServerRank)
+	rank, err := viber.CurrentHierarchyRank(ctx, suid)
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
-	return grade.GetId(), nil
+	grade, err := viber.ResolveHierarchyDetailGrade(grades, point, rank)
+	if err != nil {
+		return "", 0, err
+	}
+	return grade.GetId(), rank, nil
 }

@@ -1,0 +1,113 @@
+{
+  "gvgQuest": {
+    "id": "gvg-quest-063",
+    "stageId": "stage-live-dome-03-00",
+    "musicId": "music-hsm-017",
+    "musicChartPatternId": "chart-hsm-017-001",
+    "position1AttributeType": 2,
+    "position2AttributeType": 2,
+    "position3AttributeType": 2,
+    "position4AttributeType": 2,
+    "position5AttributeType": 2,
+    "activeSkillWeightPermil": 2500,
+    "specialSkillWeightPermil": 1500,
+    "skillStaminaWeightPermil": 2000,
+    "staminaRecoveryWeightPermil": 2000,
+    "beatDanceWeightPermil": 200,
+    "beatVocalWeightPermil": 600,
+    "beatVisualWeightPermil": 200,
+    "maxCapacity": 17500,
+    "mentalThreshold": 50,
+    "questPressureId": "quest_pressure-2",
+    "questAudienceAdvantageId": "quest_audience_advantage_1",
+    "liveBonusGroupId": "live-bonus-group-152",
+    "liveSkipType": 2,
+    "questCharacterAdvantageId": "",
+    "moodType": 0
+  },
+  "rankingRewards": [
+    {
+      "order": 1,
+      "rankRateFromPercent": 5,
+      "rankFrom": 1,
+      "rewardId": "rd-gvg-001-5-001-s063",
+      "hierarchyVariablePoint": "123"
+    },
+    {
+      "order": 2,
+      "rankRateFromPercent": 5,
+      "rankFrom": 10,
+      "rewardId": "rd-gvg-001-5-010-s063",
+      "hierarchyVariablePoint": "123"
+    },
+    {
+      "order": 3,
+      "rankRateFromPercent": 5,
+      "rewardId": "rd-gvg-001-5",
+      "hierarchyVariablePoint": "123",
+      "rankFrom": 0
+    },
+    {
+      "order": 4,
+      "rankRateFromPercent": 10,
+      "rewardId": "rd-gvg-001-10",
+      "hierarchyVariablePoint": "75",
+      "rankFrom": 0
+    },
+    {
+      "order": 5,
+      "rankRateFromPercent": 20,
+      "rewardId": "rd-gvg-001-20",
+      "hierarchyVariablePoint": "35",
+      "rankFrom": 0
+    },
+    {
+      "order": 6,
+      "rankRateFromPercent": 30,
+      "rewardId": "rd-gvg-001-30",
+      "hierarchyVariablePoint": "23",
+      "rankFrom": 0
+    },
+    {
+      "order": 7,
+      "rankRateFromPercent": 50,
+      "rewardId": "rd-gvg-001-50",
+      "hierarchyVariablePoint": "-95",
+      "rankFrom": 0
+    }
+  ],
+  "guildRankingRewards": [
+    {
+      "rankFrom": 1,
+      "rewardId": "rd_auto;guild_medal;;500"
+    },
+    {
+      "rankFrom": 2,
+      "rewardId": "rd_auto;guild_medal;;460"
+    },
+    {
+      "rankFrom": 3,
+      "rewardId": "rd_auto;guild_medal;;420"
+    },
+    {
+      "rankFrom": 4,
+      "rewardId": "rd_auto;guild_medal;;380"
+    },
+    {
+      "rankFrom": 5,
+      "rewardId": "rd_auto;guild_medal;;340"
+    },
+    {
+      "rankFrom": 6,
+      "rewardId": "rd_auto;guild_medal;;310"
+    },
+    {
+      "rankFrom": 7,
+      "rewardId": "rd_auto;guild_medal;;280"
+    },
+    {
+      "rankFrom": 8,
+      "rewardId": "rd_auto;guild_medal;;250"
+    }
+  ]
+}

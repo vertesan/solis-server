@@ -90,11 +90,15 @@ func (s *CompanyServer) Top(ctx context.Context, _ *papi.CompanyTopRequest) (*pa
 		if err != nil {
 			return nil, err
 		}
+		rank, err := viber.DivisionRank(ctx, opuser.CompanyBoard, "", suid, totalPoint)
+		if err != nil {
+			return nil, err
+		}
 		response = &papi.CompanyTopResponse{
 			CompanyGradeInfos:                      gradeInfos,
 			TrustMissionInfos:                      trustMissionInfos,
 			TrustLevelInfos:                        trustLevelInfos,
-			CurrentRank:                            1,
+			CurrentRank:                            rank,
 			ReceivableLevelRewardEnjoyCharacterIds: receivableCharacterIDs,
 			ThisMonthSalaryPoint:                   thisMonthSalaryPoint,
 			DokanInfos:                             []*papi.DokanInfo{},

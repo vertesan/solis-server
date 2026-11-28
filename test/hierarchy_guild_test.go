@@ -85,19 +85,21 @@ func TestGuildScenario(t *testing.T) {
 	if otherMaster.GetId() == joinMaster.GetId() {
 		otherMaster = masters[1]
 	}
-	switchStarted := time.Now().UnixMilli()
-	hierarchyGuildCall(t, func(ctx context.Context) (*papi.GuildJoinResponse, error) {
-		return client.Join(ctx, &papi.GuildJoinRequest{
-			GuildId:       otherMaster.GetId(),
-			IsRecommended: true,
+	if afterJoinTop.GetGvgSeasonInfo() != nil && !afterJoinTop.GetGvgSeasonInfo().GetIsAggregate() {
+		profileReject(t, codes.FailedPrecondition, client.Join, &papi.GuildJoinRequest{GuildId: otherMaster.Id})
+		otherMaster = joinMaster
+	} else {
+		switchStarted := time.Now().UnixMilli()
+		hierarchyGuildCall(t, func(ctx context.Context) (*papi.GuildJoinResponse, error) {
+			return client.Join(ctx, &papi.GuildJoinRequest{GuildId: otherMaster.Id, IsRecommended: true})
 		})
-	})
-	switchFinished := time.Now().UnixMilli()
-	storedUser, err = opuser.FindUser(dbCtx, testConfig.TestUserSuid)
-	if err != nil {
-		t.Fatal(err)
+		switchFinished := time.Now().UnixMilli()
+		storedUser, err = opuser.FindUser(dbCtx, testConfig.TestUserSuid)
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertGuildMembership(t, storedUser, otherMaster.Id, switchStarted, switchFinished)
 	}
-	assertGuildMembership(t, storedUser, otherMaster.GetId(), switchStarted, switchFinished)
 
 	storedUser.LastGuildCheckTime = time.Now().Add(-24 * time.Hour).UnixMilli()
 	if err := opuser.UpsertUser(dbCtx, testConfig.TestUserSuid, storedUser); err != nil {
@@ -154,6 +156,7 @@ func TestGuildScenario(t *testing.T) {
 
 func TestHierarchyScenario(t *testing.T) {
 	setupTestUser(t)
+	isolateRankingTest(t)
 
 	dbCtx := context.Background()
 	client := papi.NewHierarchyClient(testConfig.GrpcConn)

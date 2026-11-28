@@ -1,6 +1,11 @@
 package umodel
 
-import "time"
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
+	"time"
+)
 
 const (
 	UserPhotoImageUploadActive     = "active"
@@ -37,4 +42,12 @@ type UserPhotoImageMetadata struct {
 	CRC32C             string `bson:"crc32c" json:"crc32c"`
 	ETag               string `bson:"etag" json:"etag"`
 	DownloadTokens     string `bson:"downloadTokens" json:"downloadTokens"`
+}
+
+// SharedDownloadToken is a revocable read capability for a published social
+// image. Its owner capability must never be included in peer responses.
+func (m *UserPhotoImageMetadata) SharedDownloadToken() string {
+	mac := hmac.New(sha256.New, []byte(m.DownloadTokens))
+	mac.Write([]byte(m.ID))
+	return base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
 }

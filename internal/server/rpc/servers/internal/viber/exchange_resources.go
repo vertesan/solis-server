@@ -246,6 +246,16 @@ func consumeExchangePoint(ctx context.Context, suid string, pointType penum.Poin
 		return err
 	}
 	updated.Points = append(updated.Points, point)
+	if pointType == penum.PointType_PointType_PvpMedal {
+		missions, err := AdvanceUserMissions(ctx, suid, penum.MissionType_MissionType_PvpMedalUsedAmount, amount)
+		if err != nil {
+			return err
+		}
+		for _, mission := range missions {
+			PutUpdatedMission(updated, mission)
+		}
+	}
+
 	return nil
 }
 
@@ -900,7 +910,7 @@ func grantHierarchyPoint(
 	if err := opuser.UpsertUserHierarchy(ctx, suid, hierarchy); err != nil {
 		return nil, err
 	}
-	_, reconciled, _, err := ReconcileHierarchyNotification(ctx, suid, 1)
+	_, reconciled, _, err := ReconcileHierarchyNotification(ctx, suid, 0)
 	if err != nil {
 		return nil, err
 	}

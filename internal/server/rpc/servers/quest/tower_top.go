@@ -14,7 +14,7 @@ func (s *QuestServer) TowerTop(ctx context.Context, _ *papi.Empty) (*papi.QuestT
 		if err != nil {
 			return nil, err
 		}
-		hierarchy, _, _, err := viber.ReconcileHierarchyNotification(ctx, viber.GetSuid(ctx).String(), viber.HierarchyPrivateServerRank)
+		hierarchy, _, _, err := viber.ReconcileHierarchyNotification(ctx, viber.GetSuid(ctx).String(), 0)
 		if err != nil {
 			return nil, err
 		}

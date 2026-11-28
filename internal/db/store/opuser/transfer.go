@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 
 	"github.com/vertesan/solis-server/internal/db/internal/depot"
 	"github.com/vertesan/solis-server/internal/db/store/opuser/internal/ucommon"
@@ -147,7 +148,7 @@ func CheckUnregisteredUserCollections(ctx context.Context, suid string) error {
 	if err != nil {
 		return fmt.Errorf("list user collections: %w", err)
 	}
-	known := make(map[string]bool)
+	known := map[string]bool{uname.SocialFriend: true, uname.ShowcaseVote: true, uname.ShowcaseCursor: true, uname.SocialDaily: true}
 	for _, collection := range UserCollections() {
 		known[collection.Name] = true
 	}

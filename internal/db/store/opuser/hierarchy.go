@@ -2,7 +2,7 @@ package opuser
 
 import (
 	"context"
-	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
+
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opuser/internal/ucommon"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
@@ -19,15 +19,11 @@ func FindUserHierarchy(ctx context.Context, suid string) (*ptransaction.UserHier
 }
 
 func UpsertUserHierarchy(ctx context.Context, suid string, hierarchy *ptransaction.UserHierarchy) error {
-	return ucommon.UpsertOne(
-		ctx,
-		uname.UserHierarchy,
-		bson.M{"SUID": suid},
-		&umodel.UserStruct[*ptransaction.UserHierarchy]{
-			SUID: suid,
-			Data: hierarchy,
-		},
-	)
+	score, err := rankSum(hierarchy.CurrentFixedPoint, hierarchy.CurrentVariablePoint)
+	if err != nil {
+		return err
+	}
+	return upsertRanked(ctx, uname.UserHierarchy, suid, bson.M{"SUID": suid}, hierarchy, score)
 }
 
 func DeleteUserHierarchy(ctx context.Context, suid string) error {

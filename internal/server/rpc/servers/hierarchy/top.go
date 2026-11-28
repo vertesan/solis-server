@@ -17,7 +17,13 @@ func (s *HierarchyServer) Top(ctx context.Context, _ *papi.Empty) (*papi.Hierarc
 		if err != nil {
 			return nil, err
 		}
-		profile, err := viber.LoadSelfProfileInfo(ctx, suid)
+		ids := []string{}
+		for _, id := range overview.first {
+			if id != "" {
+				ids = append(ids, id)
+			}
+		}
+		profiles, err := viber.LoadPublicProfiles(ctx, ids)
 		if err != nil {
 			return nil, err
 		}
@@ -40,7 +46,7 @@ func (s *HierarchyServer) Top(ctx context.Context, _ *papi.Empty) (*papi.Hierarc
 			_, received := receivedDivisionRewards[reward.GetId()]
 			var firstUserInfo *papi.ProfileInfo
 			if reached {
-				firstUserInfo = profile
+				firstUserInfo = profiles[overview.first[reward.Id]]
 			}
 			divisionRewardInfos = append(divisionRewardInfos, &papi.HierarchyDivisionRewardInfo{
 				HierarchyDivisionRewardId: reward.GetId(),
@@ -60,15 +66,33 @@ func (s *HierarchyServer) Top(ctx context.Context, _ *papi.Empty) (*papi.Hierarc
 		if err := persistHierarchyNotification(ctx, suid, overview); err != nil {
 			return nil, err
 		}
+		user, err := opuser.FindUser(ctx, suid)
+		if err != nil {
+			return nil, err
+		}
+		var names []string
+		if grade := overview.strongest; grade != nil {
+			limit := 100
+			if grade.RequiredHierarchyRank > 0 {
+				limit = min(limit, int(grade.RequiredHierarchyRank))
+			}
+			leaders, err := opuser.HierarchyBoard.Leaders(ctx, user.DivisionId, "", grade.RequiredHierarchyPoint, limit, nil)
+			if err != nil {
+				return nil, err
+			}
+			for _, leader := range leaders {
+				names = append(names, leader.Name)
+			}
+		}
 		response = &papi.HierarchyTopResponse{
 			UserHierarchyInfo: &papi.UserHierarchyInfo{
 				CurrentDetailGradeId: overview.currentGrade.GetId(),
-				CurrentRank:          viber.HierarchyPrivateServerRank,
+				CurrentRank:          overview.currentRank,
 				CurrentPoint:         overview.currentPoint,
 			},
 			RewardInfos:           rewardInfos,
 			DivisionRewardInfos:   divisionRewardInfos,
-			HighestGradeUserNames: []string{},
+			HighestGradeUserNames: names,
 			CommonResponse:        viber.NewCommonResponse(updated),
 		}
 		return nil, nil

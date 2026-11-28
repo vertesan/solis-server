@@ -187,12 +187,13 @@ func ExportLocal(ctx context.Context, publicID, serverID, filename string, force
 }
 
 type preparedNative struct {
-	header *archiveHeader
-	auth   umodel.UserAuth
-	stage  string
-	spool  string
-	photos string
-	result *ImportResult
+	rebuildRankings bool
+	header          *archiveHeader
+	auth            umodel.UserAuth
+	stage           string
+	spool           string
+	photos          string
+	result          *ImportResult
 }
 
 // ImportLocal validates the complete archive before publishing files or data.
@@ -256,6 +257,9 @@ func ImportLocal(ctx context.Context, filename string, dryRun bool) (*ImportResu
 				return nil, err
 			}
 		}
+		if prepared.rebuildRankings {
+			return nil, opuser.RestoreUserRankings(ctx, prepared.header.ServerUserID)
+		}
 		return nil, nil
 	})
 	if err != nil && published {
@@ -275,7 +279,15 @@ func prepareNative(ctx context.Context, filename string) (prepared *preparedNati
 	names := collectionNames()
 	exported := slices.Clone(header.Collections)
 	slices.Sort(exported)
-	if !slices.Equal(exported, names) {
+	// Older archives predate competitive seasons. Their absent history is empty.
+	legacy := slices.DeleteFunc(slices.Clone(names), func(n string) bool {
+		switch n {
+		case uname.UserGvgSeason, uname.UserPvpSeason, uname.UserLeagueSeason, uname.UserLeagueDay, uname.UserLeagueReplay, uname.UserLeagueCardStat:
+			return true
+		}
+		return false
+	})
+	if !slices.Equal(exported, names) && !slices.Equal(exported, legacy) {
 		return nil, errors.New("archive collection list does not match this server build")
 	}
 	// Stage on the resource filesystem so photo publication is one rename.
@@ -292,7 +304,7 @@ func prepareNative(ctx context.Context, filename string) (prepared *preparedNati
 			os.RemoveAll(stage)
 		}
 	}()
-	prepared = &preparedNative{header: header, stage: stage, spool: filepath.Join(stage, "documents.bson"), photos: filepath.Join(stage, "photos"), result: &ImportResult{PublicUserID: header.PublicUserID, ServerUserID: header.ServerUserID}}
+	prepared = &preparedNative{rebuildRankings: slices.Equal(exported, legacy), header: header, stage: stage, spool: filepath.Join(stage, "documents.bson"), photos: filepath.Join(stage, "photos"), result: &ImportResult{PublicUserID: header.PublicUserID, ServerUserID: header.ServerUserID}}
 	if err := os.Mkdir(prepared.photos, 0700); err != nil {
 		return nil, err
 	}
@@ -329,6 +341,18 @@ func prepareNative(ctx context.Context, filename string) (prepared *preparedNati
 			}
 			if err = opuser.ValidateUserDocument(record.Collection, header.ServerUserID, raw); err != nil {
 				return nil, err
+			}
+			// Current native backups preserve every BSON value, including derived
+			// ranking keys. Older servers and offline pre-migration exports need a backfill.
+			switch record.Collection {
+			case uname.UserHierarchy, uname.UserCompany, uname.UserCharacter:
+				if raw.Lookup("rankDivision").Type == 0 || raw.Lookup("rankScore").Type == 0 {
+					prepared.rebuildRankings = true
+				}
+			case uname.UserQuest, uname.UserFanEventRanking:
+				if raw.Lookup("rankDivision").Type == 0 {
+					prepared.rebuildRankings = true
+				}
 			}
 			id := raw.Lookup("_id")
 			if id.Type == 0 {

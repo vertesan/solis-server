@@ -2,6 +2,7 @@ package quest
 
 import (
 	"context"
+	"github.com/vertesan/solis-server/internal/proto/penum"
 	"slices"
 
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
@@ -17,9 +18,7 @@ func (s *QuestServer) ListAsset(ctx context.Context, req *papi.QuestListAssetReq
 	if req.GetDeckNumber() <= 0 {
 		return nil, viber.InvalidArgumentf("a saved deck number is required")
 	}
-	if len(req.GetUserBuddyDeckPositions()) != 0 {
-		return nil, viber.FailedPreconditionf("friend buddy decks are unavailable on this server")
-	}
+
 	suid := viber.GetSuid(ctx).String()
 	var assets []*papi.LiveCharacterAssetInfo
 	err := transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
@@ -31,13 +30,28 @@ func (s *QuestServer) ListAsset(ctx context.Context, req *papi.QuestListAssetReq
 				return nil, err
 			}
 		}
-		if _, err := opuser.FindUserDeck(ctx, suid, req.GetDeckNumber()); err != nil {
-			return nil, err
-		}
-		positions, err := opuser.FindUserDeckPositions(ctx, suid, req.GetDeckNumber())
+		formation, err := viber.LoadLiveFormation(ctx, suid, req.DeckNumber)
 		if err != nil {
 			return nil, err
 		}
+		formation, err = viber.PrepareBuddyFormation(ctx, suid, formation, req.UserBuddyDeckPositions, req.BuddyDeckName)
+		if err != nil {
+			return nil, err
+		}
+		if formation.Buddy != nil {
+			var typ penum.AreaType
+			if quest != nil {
+				area, err := opmaster.FindArea(ctx, quest.AreaId)
+				if err != nil {
+					return nil, err
+				}
+				typ = area.Type
+			}
+			if err := viber.CheckBuddyQuestArea(ctx, suid, typ); err != nil {
+				return nil, err
+			}
+		}
+		positions := formation.Positions
 		slices.SortFunc(positions, func(a, b *ptransaction.UserDeckPosition) int {
 			return int(a.GetPosition() - b.GetPosition())
 		})
@@ -45,9 +59,16 @@ func (s *QuestServer) ListAsset(ctx context.Context, req *papi.QuestListAssetReq
 		if err != nil {
 			return nil, err
 		}
+		if b := formation.Buddy; b != nil && !slices.ContainsFunc(characters, func(c *ptransaction.UserCharacter) bool { return c.CharacterId == b.Character.CharacterId }) {
+			characters = append(characters, b.Character)
+		}
 		cardCharacters := make([]string, len(positions))
 		for index, position := range positions {
-			card, err := opuser.FindUserCard(ctx, suid, position.GetCardId())
+			owner := suid
+			if b := formation.Buddy; b != nil && b.Position == position.Position {
+				owner = b.Owner
+			}
+			card, err := opuser.FindUserCard(ctx, owner, position.GetCardId())
 			if err != nil {
 				return nil, err
 			}

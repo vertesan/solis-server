@@ -26,6 +26,7 @@ func (s *UserServer) Get(ctx context.Context, _ *papi.Empty) (*papi.UserGetRespo
 		if err != nil {
 			return nil, err
 		}
+
 		if _, err := viber.ReconcileCardSupportLevel(ctx, suid, user, &papi.UpdatedData{}); err != nil {
 			return nil, err
 		}
@@ -211,7 +212,7 @@ func (s *UserServer) Get(ctx context.Context, _ *papi.Empty) (*papi.UserGetRespo
 		if err != nil {
 			return nil, err
 		}
-		buddy, err := opuser.FindUserBuddy(ctx, suid)
+		buddy, err := opuser.CurrentBuddyRental(ctx, suid, viber.JSTDayNumber(time.Now()))
 		if err != nil {
 			return nil, err
 		}
@@ -262,17 +263,9 @@ func (s *UserServer) Get(ctx context.Context, _ *papi.Empty) (*papi.UserGetRespo
 		if err != nil {
 			return nil, err
 		}
-		showcaseLike, err := opuser.FindUserShowcaseLike(ctx, suid)
+		showcaseLike, err := viber.ShowcaseWallet(ctx, suid, time.Now())
 		if err != nil {
 			return nil, err
-		}
-		// The private server has no multiplayer likes or daily heart recovery.
-		// Clear balances from older users so the client does not prompt them to spend hearts.
-		if showcaseLike.GetRewardLikeCount() != 0 {
-			showcaseLike.RewardLikeCount = 0
-			if err := opuser.UpsertUserShowcaseLike(ctx, suid, showcaseLike); err != nil {
-				return nil, err
-			}
 		}
 		showcaseMusics, err := opuser.FindAllUserShowcaseMusics(ctx, suid)
 		if err != nil {
@@ -317,6 +310,17 @@ func (s *UserServer) Get(ctx context.Context, _ *papi.Empty) (*papi.UserGetRespo
 			return nil, err
 		}
 
+		// Referral edges are local to this installation. Preserve a native
+		// backup's redemption marker while hiding a detached or absent inviter.
+		if user.InviteHostUserId != "" {
+			link, err := opuser.InvitedBy(ctx, suid)
+			if err != nil {
+				return nil, err
+			}
+			if link == nil || link.Host == "" {
+				user.InviteHostUserId = ""
+			}
+		}
 		response = &papi.UserGetResponse{
 			User:                     user,
 			Items:                    items,

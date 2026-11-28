@@ -8,6 +8,7 @@ import (
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	"github.com/vertesan/solis-server/internal/makino/union"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/server/rpc/servers/internal/viber"
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -30,6 +31,17 @@ func (s *GuildServer) Join(ctx context.Context, req *papi.GuildJoinRequest) (*pa
 	now := time.Now().UnixMilli()
 	var response *papi.GuildJoinResponse
 	err := transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
+		previous, err := opuser.FindUser(ctx, suid)
+		if err != nil {
+			return nil, err
+		}
+		if previous.GuildId == req.GuildId {
+			response = &papi.GuildJoinResponse{CommonResponse: viber.NewCommonResponse(nil)}
+			return nil, nil
+		}
+		if previous.GuildId != "" && union.At(now).Active() {
+			return nil, viber.FailedPreconditionf("cannot transfer unions during a season")
+		}
 		user, err := opuser.FindAndUpdateUser(
 			ctx,
 			suid,

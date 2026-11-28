@@ -187,6 +187,30 @@ func GachaExchangeAvailable(gacha *pmaster.Gacha, offer *pmaster.GachaExchange, 
 	return false
 }
 
+// ExchangeInfos projects the current offers and retains redeemed offers across
+// reselections so a later return to that pickup restores its exchange count.
+func (catalog *GachaMasterCatalog) ExchangeInfos(masterGacha *pmaster.Gacha, selected []string, previous []*papi.GachaExchangeInfo, now int64) ([]*papi.GachaExchangeInfo, error) {
+	prior := make(map[string]*papi.GachaExchangeInfo, len(previous))
+	for _, exchange := range previous {
+		prior[exchange.GetId()] = exchange
+	}
+	var next []*papi.GachaExchangeInfo
+	for _, exchangeID := range masterGacha.GetExchangeIds() {
+		if catalog.Exchanges[exchangeID] == nil {
+			return nil, status.Errorf(codes.FailedPrecondition, "gacha exchange %q is missing from master data", exchangeID)
+		}
+		if prior[exchangeID].GetExchangedCount() == 0 && !GachaExchangeAvailable(masterGacha, catalog.Exchanges[exchangeID], selected) {
+			continue
+		}
+		exchange := &papi.GachaExchangeInfo{Id: exchangeID, ExchangedTime: now}
+		if old := prior[exchangeID]; old != nil {
+			exchange = proto.Clone(old).(*papi.GachaExchangeInfo)
+		}
+		next = append(next, exchange)
+	}
+	return next, nil
+}
+
 func RenderCurrentGachaInfo(
 	ctx context.Context,
 	evaluator *CommerceConditionEvaluator,
@@ -239,24 +263,9 @@ func RenderCurrentGachaInfo(
 		info.Buttons = append(info.Buttons, button)
 	}
 
-	previousExchanges := make(map[string]*papi.GachaExchangeInfo)
-	if previous != nil {
-		for _, exchange := range previous.GetExchanges() {
-			previousExchanges[exchange.GetId()] = exchange
-		}
-	}
-	for _, exchangeID := range masterGacha.GetExchangeIds() {
-		if catalog.Exchanges[exchangeID] == nil {
-			return nil, status.Errorf(codes.FailedPrecondition, "gacha exchange %q is missing from master data", exchangeID)
-		}
-		if previousExchanges[exchangeID].GetExchangedCount() == 0 && !GachaExchangeAvailable(masterGacha, catalog.Exchanges[exchangeID], info.SelectedCardIds) {
-			continue
-		}
-		exchange := &papi.GachaExchangeInfo{Id: exchangeID, ExchangedTime: now}
-		if old := previousExchanges[exchangeID]; old != nil {
-			exchange = proto.Clone(old).(*papi.GachaExchangeInfo)
-		}
-		info.Exchanges = append(info.Exchanges, exchange)
+	info.Exchanges, err = catalog.ExchangeInfos(masterGacha, info.SelectedCardIds, previous.GetExchanges(), now)
+	if err != nil {
+		return nil, err
 	}
 
 	noticeID := rules.NoticeID(masterGacha.GetId())
