@@ -43,7 +43,7 @@ func TestHomeGachaDailyResetScenario(t *testing.T) {
 		if !slices.Equal(seed.SelectedCardIds, selected) {
 			t.Fatal("selection was not persisted")
 		}
-		if master.Id == smodel.PermanentSelectGachaID {
+		if smodel.IsPermanentSelectGacha(master.Id) {
 			for _, card := range selected {
 				id := smodel.PermanentSelectExchangeID(card)
 				if !slices.ContainsFunc(seed.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == id }) {

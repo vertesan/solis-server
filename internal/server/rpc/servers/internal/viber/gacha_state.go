@@ -74,7 +74,7 @@ func LoadGachaMasterCatalog(ctx context.Context) (*GachaMasterCatalog, error) {
 	}
 	if rotation.UseMasterCatalog {
 		for _, gacha := range gachas {
-			if gacha.GetId() != smodel.PermanentSelectGachaID && IsGachaEnabled(gacha) {
+			if !smodel.IsPermanentSelectGacha(gacha.GetId()) && IsGachaEnabled(gacha) {
 				catalog.Ordered = append(catalog.Ordered, gacha)
 				catalog.enabledGachaIds[gacha.GetId()] = struct{}{}
 			}
@@ -84,7 +84,7 @@ func LoadGachaMasterCatalog(ctx context.Context) (*GachaMasterCatalog, error) {
 		gacha := catalog.Gachas[id]
 		if gacha == nil {
 			// A master reset or official update may remove the one-time seed.
-			if id == smodel.PermanentSelectGachaID {
+			if smodel.IsPermanentSelectGacha(id) {
 				continue
 			}
 			return nil, status.Errorf(codes.FailedPrecondition, "configured gacha %q is missing from master data", id)
@@ -163,7 +163,7 @@ func ReconcileCurrentGachaInfos(ctx context.Context, suid string, now int64) ([]
 				return nil, err
 			}
 		}
-		if masterGacha.Id == smodel.PermanentSelectGachaID {
+		if smodel.IsPermanentSelectGacha(masterGacha.Id) {
 			// Persist counts for previously redeemed pickups, but only send
 			// the player's current offers to Home/Enter and Gacha/List.
 			info.Exchanges = slices.DeleteFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool {
@@ -176,7 +176,7 @@ func ReconcileCurrentGachaInfos(ctx context.Context, suid string, now int64) ([]
 }
 
 func GachaExchangeAvailable(gacha *pmaster.Gacha, offer *pmaster.GachaExchange, selected []string) bool {
-	if gacha.Id != smodel.PermanentSelectGachaID || gacha.ExchangeResourceId != smodel.PermanentSelectPointID {
+	if !smodel.IsPermanentSelectGacha(gacha.Id) || gacha.ExchangeResourceId != smodel.PermanentSelectPointID {
 		return true
 	}
 	for _, cardID := range selected {

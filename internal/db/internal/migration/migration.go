@@ -38,15 +38,6 @@ func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 		return err
 	}
 
-	if migrationFlag < 2 {
-		if err := upgradeSelectGachaExchange(ctx, owner); err != nil {
-			return fmt.Errorf("upgrade select gacha exchange: %w", err)
-		}
-		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 2}); err != nil {
-			return err
-		}
-	}
-
 	// Existing level-1 installations receive only missing managed catalogs,
 	// never a replay of the initial shop/notice data or an additional level.
 	seedCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
@@ -80,5 +71,16 @@ func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 			return err
 		}
 	}
+	if migrationFlag < 4 {
+		if migrationFlag >= 1 {
+			if err := migrateCatalogSplit(ctx, owner, false); err != nil {
+				return fmt.Errorf("migrate split select gachas: %w", err)
+			}
+		}
+		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 4}); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }

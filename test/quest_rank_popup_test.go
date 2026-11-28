@@ -2,6 +2,7 @@ package test
 
 import (
 	"context"
+	"math"
 	"testing"
 
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
@@ -12,12 +13,11 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// HighestRank at the response root is the pre-attempt lifetime rank. The
-// client compares it with updatedData.quests to decide whether to show a
-// ranking promotion; it is not an unconditional popup flag or the new rank.
+// The root rank and updatedData rank are the live placements of the old and
+// new high scores. Historical reward eligibility survives leaderboard changes.
 func TestQuestContestRankPopupScenario(t *testing.T) {
 	setupTestUser(t)
-	isolateRankingTest(t)
+	division := isolateRankingTest(t)
 	ctx := context.Background()
 	client := papi.NewQuestClient(testConfig.GrpcConn)
 	areas, quests := questCatalogFixture(t)
@@ -162,6 +162,33 @@ func TestQuestContestRankPopupScenario(t *testing.T) {
 	assertQuestRankTransition(t, failed, 1, 1)
 	if failed.GetResult().GetCleared() || len(failed.GetReward().GetAchievedRankRewards()) != 0 || !proto.Equal(beforeFailure, questRankStored(t, q.GetId())) {
 		t.Fatal("failed contest changed prior rank/score or granted milestone rewards")
+	}
+
+	// A former first-place player is now behind two peers. Their next high
+	// score overtakes one peer, so the result popup must show third → second.
+	previous := questRankStored(t, q.Id)
+	previous.HighestScore, previous.CurrentRankingHighestScore = 1, 1
+	if err := opuser.UpsertUserQuest(ctx, testConfig.TestUserSuid, previous); err != nil {
+		t.Fatal(err)
+	}
+	for _, peerScore := range []int64{2, math.MaxInt64} {
+		peer, _, _ := socialTestAccount(t)
+		putRankingTestUser(t, peer, division)
+		if err := opuser.UpsertUserQuest(ctx, peer, &ptransaction.UserQuest{
+			QuestId: q.Id, HighestScore: peerScore, CurrentRankingHighestScore: peerScore, CurrentRankingSeasonID: activeSeason,
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	questRankSetAttributes(t, number, 1000000)
+	promoted := questStartMeasured(t, client, request)
+	assertQuestRankTransition(t, promoted, 3, 2)
+	listing := profileCall(t, client.ListContestRanking, &papi.QuestListContestRankingRequest{QuestId: q.Id})
+	if listing.SelfHighestRank != 2 || listing.SelfScore != promoted.HighestScore {
+		t.Fatal("result popup disagrees with high-score leaderboard")
+	}
+	if saved := questRankStored(t, q.Id); saved.HighestRank != 1 || saved.CurrentRankingHighestRank != 1 || len(promoted.Reward.AchievedRankRewards) != 0 {
+		t.Fatal("result display lost the previously earned rank or paid its reward twice")
 	}
 }
 

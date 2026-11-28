@@ -26,7 +26,7 @@ func level1Migration(ctx context.Context, owner *masterdata.Ownership) error {
 	if err := update.DataUpdateCheck(); err != nil {
 		return err
 	}
-	if err := seedSelectGacha(ctx, owner); err != nil {
+	if err := migrateCatalogSplit(ctx, owner, true); err != nil {
 		return fmt.Errorf("seed select gacha: %w", err)
 	}
 	if err := seedPermanentPvp(ctx); err != nil {

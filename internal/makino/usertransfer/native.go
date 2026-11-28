@@ -18,8 +18,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
+	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
@@ -188,6 +190,7 @@ func ExportLocal(ctx context.Context, publicID, serverID, filename string, force
 
 type preparedNative struct {
 	rebuildRankings bool
+	migrateSelect   bool
 	header          *archiveHeader
 	auth            umodel.UserAuth
 	stage           string
@@ -212,7 +215,7 @@ func ImportLocal(ctx context.Context, filename string, dryRun bool) (*ImportResu
 		return nil, err
 	}
 	if profile.MasterVersion != prepared.header.MasterVersion {
-		prepared.result.Warnings = append(prepared.result.Warnings, "Archive master version differs from the local version; records are restored unchanged.")
+		prepared.result.Warnings = append(prepared.result.Warnings, "Archive master version differs from the local version.")
 	}
 	if dryRun {
 		return prepared.result, nil
@@ -254,6 +257,15 @@ func ImportLocal(ctx context.Context, filename string, dryRun bool) (*ImportResu
 				return nil, err
 			}
 			if err := opuser.InsertUserDocument(ctx, collection, prepared.header.ServerUserID, raw); err != nil {
+				return nil, err
+			}
+		}
+		if prepared.migrateSelect {
+			pools, err := opmaster.FindPermanentSelectPools(ctx)
+			if err != nil {
+				return nil, err
+			}
+			if err := opuser.MigrateSelectGachaAccount(ctx, prepared.header.ServerUserID, pools); err != nil {
 				return nil, err
 			}
 		}
@@ -345,6 +357,12 @@ func prepareNative(ctx context.Context, filename string) (prepared *preparedNati
 			// Current native backups preserve every BSON value, including derived
 			// ranking keys. Older servers and offline pre-migration exports need a backfill.
 			switch record.Collection {
+			case uname.UserGachaInfo:
+				id, _ := raw.Lookup("id").StringValueOK()
+				migrated, _ := raw.Lookup("selectSplitMigrated").BooleanOK()
+				if id == smodel.PermanentSelectGachaID && !migrated {
+					prepared.migrateSelect = true
+				}
 			case uname.UserHierarchy, uname.UserCompany, uname.UserCharacter:
 				if raw.Lookup("rankDivision").Type == 0 || raw.Lookup("rankScore").Type == 0 {
 					prepared.rebuildRankings = true

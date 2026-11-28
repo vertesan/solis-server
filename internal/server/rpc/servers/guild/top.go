@@ -30,7 +30,8 @@ func (s *GuildServer) Top(ctx context.Context, _ *papi.Empty) (*papi.GuildTopRes
 		var updated *papi.UpdatedData
 		var rewardAmount int32
 		now := time.Now().UnixMilli()
-		if user.GetGuildId() != "" && !viber.SameJSTDay(user.GetLastGuildCheckTime(), now) {
+		firstVisit := user.GetGuildId() != "" && !viber.SameJSTDay(user.GetLastGuildCheckTime(), now)
+		if firstVisit {
 			updated = &papi.UpdatedData{}
 			rewardAmount, err = guildDailyCheckInReward(ctx, suid)
 			if err != nil {
@@ -87,7 +88,7 @@ func (s *GuildServer) Top(ctx context.Context, _ *papi.Empty) (*papi.GuildTopRes
 			updated.Missions = appendUniqueGuildMissions(checkInMissions, totalMissions)
 		}
 
-		season, err := seasonPanel(ctx, suid, user, now)
+		season, err := seasonPanel(ctx, suid, user, now, firstVisit)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +157,7 @@ func appendUniqueGuildMissions(groups ...[]*ptransaction.UserMission) []*ptransa
 	return result
 }
 
-func seasonPanel(ctx context.Context, suid string, u *ptransaction.User, now int64) (*papi.GuildGvgSeasonInfo, error) {
+func seasonPanel(ctx context.Context, suid string, u *ptransaction.User, now int64, firstVisit bool) (*papi.GuildGvgSeasonInfo, error) {
 	s := union.At(now)
 	if u.GuildId == "" || now >= s.AggregateEnd() {
 		return nil, nil
@@ -185,6 +186,9 @@ func seasonPanel(ctx context.Context, suid string, u *ptransaction.User, now int
 		if row.Ranking != nil {
 			info.Ranks = append(info.Ranks, &papi.GuildGvgRankInfo{Name: row.Ranking.Name, Point: row.TotalPoint, Rank: int32(i + 1)})
 		}
+	}
+	if !firstVisit {
+		return info, nil
 	}
 	if previous, ok := union.MatchFor(b.Matches, u.GuildId, s.Match-1); ok {
 		m := b.Info(s, previous, u.GuildId)

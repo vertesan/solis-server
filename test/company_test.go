@@ -13,6 +13,38 @@ import (
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 )
 
+func TestCompanyEnjoyMissionTabs(t *testing.T) {
+	setupTestUser(t)
+	request := &papi.CompanyEnjoyCharacterTopRequest{CharacterId: "char-mei"}
+	client := papi.NewCompanyClient(testConfig.GrpcConn)
+	categories := []penum.CompanyEnjoyCharacterMissionCategoryType{
+		penum.CompanyEnjoyCharacterMissionCategoryType_CompanyEnjoyCharacterMissionCategoryType_Enjoy,
+		penum.CompanyEnjoyCharacterMissionCategoryType_CompanyEnjoyCharacterMissionCategoryType_Training,
+		penum.CompanyEnjoyCharacterMissionCategoryType_CompanyEnjoyCharacterMissionCategoryType_Action,
+	}
+	check := func(unlocked bool) {
+		t.Helper()
+		tabs := profileCall(t, client.EnjoyCharacterTop, request).GetMissionInfos()
+		if len(tabs) != len(categories) {
+			t.Fatalf("got %d mission tabs, want %d", len(tabs), len(categories))
+		}
+		for i, tab := range tabs {
+			if tab.GetCategoryType() != categories[i] || (len(tab.GetUserMissions()) > 0) != unlocked {
+				t.Fatalf("tab %d has category %v and %d missions (unlocked=%t)", i, tab.GetCategoryType(), len(tab.GetUserMissions()), unlocked)
+			}
+		}
+	}
+	check(false)
+	area, err := opmaster.FindArea(t.Context(), "area-main-013")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := opuser.UpsertUserArea(t.Context(), testConfig.TestUserSuid, &ptransaction.UserArea{AreaId: area.Id, ClearQuestCount: int32(len(area.QuestIds))}); err != nil {
+		t.Fatal(err)
+	}
+	check(true)
+}
+
 func TestCompanyScenario(t *testing.T) {
 	setupTestUser(t)
 	isolateRankingTest(t)

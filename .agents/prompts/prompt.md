@@ -2626,9 +2626,9 @@ Please continue your previous work, but be careful this time.
 
 ---
 
+Please fix the following issues.
 
-
-- The client may stop response after touching "mission" button in Character Company page. I checked 2 cases, one is a newbie account another is a god account. There was no problem for the the god account when touching mission button but the newbie account stopped response, both account didn't send any requests on touching "mission" button, the closest requests they sent is `Company/EnjoyCharacterTop`. I captured the responses of both cases in ``
+- The client may stop response after touching "mission" button in Character Company page. I checked 2 cases, one is a newbie account another is a god account. There was no problem for the the god account when touching mission button but the newbie account stopped response, both account didn't send any requests on touching "mission" button, the closest requests they sent is `Company/EnjoyCharacterTop`. I captured the responses of both cases in `traffic/mixed/issue261128`
 - Looks like there is no venus battle ongoing in live database, so I can't test it. Since the live database already has level 1 migration flag, the migration won't run. Can you directly do the venus battle migration to the live database?
 - When entering venus union page `/api.Guild/Top`, previous day's result should only show once for the first time the user enters the page
 - In High Score Live, when a player updates their high score, the updated ranking shown on the screen always appears to be 1st instead of their actual updated ranking
@@ -2639,7 +2639,6 @@ Please continue your previous work, but be careful this time.
 ```
 - Try if you can remove "Roulette" button from home screen (maybe related to `Home/Enter`?)
 
----
 
 Our previously added permanent select gacha worked well, but it turned out put all cards into a single gacha select list is a bad idea. Because too many cards rendered at the same time will cause the UI to become very laggy.
 Let's separate the selectable cards into 3 gachas, they are:
@@ -2650,6 +2649,22 @@ Let's separate the selectable cards into 3 gachas, they are:
 
 Remove our previously added permanent select gacha in level 1 migration, add these 3 new permanent select gachas. Reflect these changes to the live database.
 Don't forget to pick proper existing assets for each gacha.
+
+---
+
+You mean you only changed the live database to disable the Roulette? If so please enforce this disappearance into our code. The Roulette is a notorious feature contains ad, we don't need it.
+Please integrate all migrations into level 1 and reset the live database's migration flag to 1. Our project is not publicly released yet, please keep the migration flag at 1 until it's publicly released.
+
+Fix the gacha related issues:
+
+- Remove trailing text "セレクトガチャ" in the gacha banner's name, current names are too long that overflowed the UI.
+- I don't see exchange buttons anymore after you split the previous select gacha into 3 gachas, all 3 banners now can't exchange a desired card with 200 pts. Please check the cause and fix.
+
+Implement the following PvP related changes:
+- Change the end date to 2099. There's a "remaining days" displays on the UI, current end date is too far and the remaining day's number of digits overflowed the UI
+- PvP rating change rules is described in `docs/IDOLY PRIDE VENUSバトル - 計算の仕方.csv`
+- Make users who have more or equal to 1 pt can be displayed in the opponent list; 0 pt users won't be displayed
+- Add NPCs into `/api.Pvp/Top` if there's no user can be selected as a opponent. In the initial state there's no one has more than 1 pt, which means no one can be selected; but to earn pts one must fight with someone. That cause a dead end, so we need NPCs as a dead lock breaker.
 
 ---
 

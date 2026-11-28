@@ -2,9 +2,41 @@ package smodel
 
 import "fmt"
 
-// PermanentSelectGachaID is owned by Solis, outside the official gacha-* namespace.
-const PermanentSelectGachaID = "solis-gacha-select"
-const PermanentSelectPointID = "solis-item-gacha-point-select"
+const (
+	// PermanentSelectGachaID identifies the original all-idol banner on existing installations.
+	PermanentSelectGachaID        = "solis-gacha-select"
+	PermanentSelectSunnyTrinityID = "solis-gacha-select-sunny-trinity"
+	PermanentSelectTsukiLizNoirID = "solis-gacha-select-tsuki-liznoir"
+	PermanentSelectOthersID       = "solis-gacha-select-others"
+	PermanentSelectPointID        = "solis-item-gacha-point-select"
+)
+
+func PermanentSelectGachaIDs() []string {
+	return []string{PermanentSelectSunnyTrinityID, PermanentSelectTsukiLizNoirID, PermanentSelectOthersID}
+}
+
+func PermanentSelectGachaForGroup(characterGroupID string) string {
+	switch characterGroupID {
+	case "character_group_2", "character_group_3": // サニーピース, TRINITYAiLE
+		return PermanentSelectSunnyTrinityID
+	case "character_group_1", "character_group_4": // 月のテンペスト, LizNoir
+		return PermanentSelectTsukiLizNoirID
+	default:
+		return PermanentSelectOthersID
+	}
+}
+
+func PermanentSelectButtonID(gachaID string, drawCount int32) string {
+	return fmt.Sprintf("btn-%02d-%s", drawCount, gachaID)
+}
+
+func IsPermanentSelectGacha(id string) bool {
+	switch id {
+	case PermanentSelectGachaID, PermanentSelectSunnyTrinityID, PermanentSelectTsukiLizNoirID, PermanentSelectOthersID:
+		return true
+	}
+	return false
+}
 
 func PermanentSelectExchangeID(cardID string) string {
 	return "solis-exchange-select-" + cardID

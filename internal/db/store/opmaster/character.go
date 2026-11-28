@@ -23,6 +23,10 @@ func FindAllCharacters(ctx context.Context) ([]*pmaster.Character, error) {
 	)
 }
 
+func FindCharactersByIds(ctx context.Context, ids []string) ([]*pmaster.Character, error) {
+	return mcommon.FindMany[mmodel.Character, pmaster.Character](ctx, mname.Character, bson.M{"Id": bson.M{"$in": ids}})
+}
+
 func YieldAllCharacters(ctx context.Context) iter.Seq[*pmaster.Character] {
 	return func(yield func(*pmaster.Character) bool) {
 		for c := range mcommon.YieldMany[mmodel.Character, pmaster.Character](ctx, mname.Character, bson.M{}) {

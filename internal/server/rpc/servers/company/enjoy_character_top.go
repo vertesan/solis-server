@@ -2,11 +2,11 @@ package company
 
 import (
 	"context"
-	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"sort"
 
 	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
+	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/proto/penum"
@@ -85,12 +85,11 @@ func companyEnjoyMissionInfos(
 		category := master.GetCompanyEnjoyCharacterMissionCategoryType()
 		groups[category] = append(groups[category], userMission)
 	}
-	infos := make([]*papi.CompanyEnjoyCharacterMissionInfo, 0, len(groups))
+	// The client looks up all three tabs locally, including before the
+	// player has unlocked their first Company missions.
+	infos := make([]*papi.CompanyEnjoyCharacterMissionInfo, 0, 3)
 	for category := penum.CompanyEnjoyCharacterMissionCategoryType_CompanyEnjoyCharacterMissionCategoryType_Enjoy; category <= penum.CompanyEnjoyCharacterMissionCategoryType_CompanyEnjoyCharacterMissionCategoryType_Action; category++ {
 		missions := groups[category]
-		if len(missions) == 0 {
-			continue
-		}
 		sortUserCompanyMissions(missions)
 		infos = append(infos, &papi.CompanyEnjoyCharacterMissionInfo{CategoryType: category, UserMissions: missions})
 	}

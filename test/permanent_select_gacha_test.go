@@ -3,7 +3,6 @@ package test
 import (
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"io"
 	"net/http"
 	"net/url"
@@ -13,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
+	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
@@ -21,86 +21,135 @@ import (
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"github.com/vertesan/solis-server/internal/utils/crypto"
-	"go.mongodb.org/mongo-driver/v2/mongo"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 )
 
 func TestPermanentSelectGachaScenario(t *testing.T) {
 	setupTestUser(t)
-	const id = smodel.PermanentSelectGachaID
 	ctx := t.Context()
+	client := papi.NewGachaClient(testConfig.GrpcConn)
+	homeClient := papi.NewHomeClient(testConfig.GrpcConn)
+	home := profileCall(t, homeClient.Enter, &papi.HomeEnterRequest{})
+	list := profileCall(t, client.List, &papi.Empty{})
 	rotation, err := opsolis.FindGachaCatalog(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	master, err := opmaster.FindGacha(ctx, id)
-	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+	masters, err := opmaster.FindAllGachas(ctx)
+	if err != nil {
 		t.Fatal(err)
 	}
-	client := papi.NewGachaClient(testConfig.GrpcConn)
-	home := profileCall(t, papi.NewHomeClient(testConfig.GrpcConn).Enter, &papi.HomeEnterRequest{})
-	if master == nil || !slices.Contains(rotation.GachaIds, id) {
-		list := profileCall(t, client.List, &papi.Empty{})
-		if slices.Contains(testGachaInfoIDs(home.GachaInfos), id) || slices.Contains(testGachaInfoIDs(list.Gachas), id) {
-			t.Fatal("removed select banner is still visible")
+	byID := make(map[string]*pmaster.Gacha, len(masters))
+	for _, master := range masters {
+		byID[master.Id] = master
+	}
+	// Installations may remove individual banners and may disable all three.
+	var active []string
+	for _, id := range smodel.PermanentSelectGachaIDs() {
+		visible := byID[id] != nil && slices.Contains(rotation.GachaIds, id)
+		if slices.Contains(testGachaInfoIDs(home.GachaInfos), id) != visible ||
+			slices.Contains(testGachaInfoIDs(list.Gachas), id) != visible {
+			t.Fatalf("unexpected visibility for %s", id)
 		}
+		if visible {
+			active = append(active, id)
+		}
+	}
+	if len(active) == 0 {
 		return
+	}
+	if byID[smodel.PermanentSelectGachaID] != nil || slices.Contains(rotation.GachaIds, smodel.PermanentSelectGachaID) {
+		t.Fatal("retired combined banner is still installed with its replacement")
+	}
+
+	// Build expected membership independently from the migration code.
+	characters, err := opmaster.FindAllCharacters(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	groupByCharacter := map[string]string{}
+	for _, c := range characters {
+		groupByCharacter[c.Id] = c.CharacterGroupId
 	}
 	cards, err := opmaster.FindAllCards(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	var eligible []string
+	eligible := map[string][]string{}
+	historySamples := map[string]string{}
 	for _, card := range cards {
+		id := smodel.PermanentSelectOthersID
+		switch groupByCharacter[card.CharacterId] {
+		case "character_group_2", "character_group_3":
+			id = smodel.PermanentSelectSunnyTrinityID
+		case "character_group_1", "character_group_4":
+			id = smodel.PermanentSelectTsukiLizNoirID
+		}
 		if card.InitialRarity == 5 {
-			eligible = append(eligible, card.Id)
+			eligible[id] = append(eligible[id], card.Id)
+		}
+		if card.InitialRarity == 3 || historySamples[id] == "" && card.InitialRarity == 5 {
+			historySamples[id] = card.Id
 		}
 	}
-	slices.Sort(eligible)
-	if master.Name != "セレクトガチャ" || master.SelectPickupAmount != 5 || !slices.Equal(master.SelectCardIds, eligible) ||
-		master.ViewConditionId != "" || master.UnlockConditionId != "" || master.IsPeriodDisplay {
-		t.Fatal("permanent select banner has an incorrect pool or availability")
-	}
-	if len(eligible) < 6 {
-		t.Fatal("reselection scenario needs six eligible cards")
-	}
-	if len(master.ButtonIds) != 2 {
-		t.Fatalf("unexpected buttons: %v", master.ButtonIds)
-	}
-	rows := map[string]map[string]proto.Message{"Gacha": {id: master}, "GachaButton": {}}
-	if master.ExchangeResourceType != penum.ResourceType_ResourceType_Item || master.ExchangeResourceId != smodel.PermanentSelectPointID || len(master.ExchangeIds) != len(eligible) {
-		t.Fatal("permanent banner lacks its point item or exchange offers")
-	}
-	point, err := opmaster.FindItem(ctx, master.ExchangeResourceId)
+	checkSelectGachaHistory(t, client, active, historySamples)
+	point, err := opmaster.FindItem(ctx, smodel.PermanentSelectPointID)
 	if err != nil || point.GetType() != penum.ItemType_ItemType_GachaPoint {
-		t.Fatalf("missing permanent gacha point item: %v", err)
+		t.Fatalf("missing shared permanent gacha point item: %v", err)
 	}
-	rows["Item"] = map[string]proto.Message{point.Id: point}
-	rows["GachaExchange"] = map[string]proto.Message{}
+	rows := map[string]map[string]proto.Message{
+		"Gacha": {}, "GachaButton": {}, "GachaExchange": {}, "Item": {point.Id: point},
+	}
 	offers, err := opmaster.FindAllGachaExchanges(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, offer := range offers {
-		if offer.GachaId == id {
+		if slices.Contains(active, offer.GachaId) {
 			rows["GachaExchange"][offer.Id] = offer
 		}
 	}
-	for i, cardID := range eligible {
-		exchangeID := smodel.PermanentSelectExchangeID(cardID)
-		offer, ok := rows["GachaExchange"][exchangeID].(*pmaster.GachaExchange)
-		if !ok || master.ExchangeIds[i] != exchangeID || offer.RequiredResourceAmount != 200 || offer.RewardId != "rd_auto;card;"+cardID+";1" {
-			t.Fatalf("missing or incorrect 200-point offer for %s", cardID)
-		}
+	sources := map[string]string{
+		smodel.PermanentSelectSunnyTrinityID: "gacha-fs-select-25-0927",
+		smodel.PermanentSelectTsukiLizNoirID: "gacha-rev-select-01-23-0330",
+		smodel.PermanentSelectOthersID:       "gacha-rev-select-01-25-1129",
 	}
-	for _, buttonID := range master.ButtonIds {
-		button, err := opmaster.FindGachaButton(ctx, buttonID)
-		if err != nil || button.GetGachaId() != id {
-			t.Fatalf("button %s: %v", buttonID, err)
+	for _, id := range active {
+		master := byID[id]
+		pool := eligible[id]
+		slices.Sort(pool)
+		if master.SelectPickupAmount != 5 || !slices.Equal(master.SelectCardIds, pool) || len(pool) < 6 ||
+			master.ViewConditionId != "" || master.UnlockConditionId != "" || master.IsPeriodDisplay {
+			t.Fatalf("incorrect pickup pool or availability for %s", id)
 		}
-		rows["GachaButton"][buttonID] = button
+		source := byID[sources[id]]
+		if source == nil || master.AssetId == "" || master.BannerAssetId == "" ||
+			master.AssetId != source.AssetId || master.BannerAssetId != source.BannerAssetId || master.ScreenAssetId != source.ScreenAssetId {
+			t.Fatalf("incorrect artwork for %s", id)
+		}
+		if master.ExchangeResourceId != point.Id || master.ExchangeResourceType != penum.ResourceType_ResourceType_Item || len(master.ExchangeIds) != len(pool) {
+			t.Fatalf("incorrect exchanges or currency for %s", id)
+		}
+		rows["Gacha"][id] = master
+		for i, cardID := range pool {
+			exchangeID := smodel.PermanentSelectExchangeID(cardID)
+			offer, ok := rows["GachaExchange"][exchangeID].(*pmaster.GachaExchange)
+			if !ok || offer.GachaId != id || master.ExchangeIds[i] != exchangeID || offer.RequiredResourceAmount != 200 || offer.RewardId != "rd_auto;card;"+cardID+";1" {
+				t.Fatalf("incorrect 200-point offer for %s / %s", id, cardID)
+			}
+		}
+		if len(master.ButtonIds) != 2 {
+			t.Fatalf("wrong draw button count for %s", id)
+		}
+		for i, count := range []int32{1, 10} {
+			buttonID := smodel.PermanentSelectButtonID(id, count)
+			button, err := opmaster.FindGachaButton(ctx, buttonID)
+			if err != nil || master.ButtonIds[i] != buttonID || button.GetGachaId() != id || button.GetDrawCount() != count {
+				t.Fatalf("incorrect %s draw button %s: %v", id, buttonID, err)
+			}
+			rows["GachaButton"][buttonID] = button
+		}
 	}
 	tag := profileCall(t, papi.NewMasterClient(testConfig.GrpcConn).Get, &papi.Empty{}).GetMasterTag()
 	for _, pack := range tag.GetMasterTagPacks() {
@@ -110,112 +159,151 @@ func TestPermanentSelectGachaScenario(t *testing.T) {
 		}
 	}
 	if len(rows) != 0 {
-		t.Fatal("client manifest is missing a select gacha pack")
+		t.Fatal("client manifest missing grouped select banner masters")
 	}
 
-	if !slices.Contains(testGachaInfoIDs(home.GachaInfos), id) {
-		t.Fatal("new account cannot see the select gacha on Home")
-	}
-	grpcCtx, cancel, err := getFullGrpcCtx()
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer cancel()
-	for _, bad := range [][]string{eligible[:4], {eligible[0], eligible[0], eligible[1], eligible[2], eligible[3]}, {eligible[0], eligible[1], eligible[2], eligible[3], "missing-card"}} {
-		if _, err := client.SelectCard(grpcCtx, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: bad}); status.Code(err) != codes.InvalidArgument {
-			t.Fatalf("invalid pickup list accepted: %v", err)
-		}
-	}
-	if err := opuser.UpsertUserBalance(ctx, testConfig.TestUserSuid, &ptransaction.UserBalance{FreeBalance: 3000}); err != nil {
-		t.Fatal(err)
-	}
-	// The single and ten draws below take this account from 189 to 200.
-	setCardTrainingItem(t, point.Id, 189)
-	target := &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(eligible[1]), Count: 1}
-	profileReject(t, codes.FailedPrecondition, client.Exchange, target)
-	for i, selection := range [][]string{eligible[:5], eligible[1:6]} {
-		profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: selection})
-		list := profileCall(t, client.List, &papi.Empty{})
-		index := slices.IndexFunc(list.Gachas, func(info *papi.GachaInfo) bool { return info.Id == id })
-		if index < 0 || !list.Gachas[index].Unlocked || !slices.Equal(list.Gachas[index].SelectedCardIds, selection) {
-			t.Fatal("gacha list lost the user's current pickups")
-		}
-		var offerIDs []string
-		for _, offer := range list.Gachas[index].Exchanges {
-			offerIDs = append(offerIDs, offer.Id)
-		}
-		if len(offerIDs) != len(selection) {
-			t.Fatalf("got %d offers for %d pickups", len(offerIDs), len(selection))
-		}
-		for _, picked := range selection {
-			if !slices.Contains(offerIDs, smodel.PermanentSelectExchangeID(picked)) {
-				t.Fatalf("missing selected pickup offer for %s", picked)
+	picks := map[string][]string{}
+	for _, id := range active {
+		pool := eligible[id]
+		bad := [][]string{pool[:4], {pool[0], pool[0], pool[1], pool[2], pool[3]}, {pool[0], pool[1], pool[2], pool[3], "missing-card"}}
+		for _, other := range smodel.PermanentSelectGachaIDs() {
+			if other != id && len(eligible[other]) != 0 {
+				bad = append(bad, []string{pool[0], pool[1], pool[2], pool[3], eligible[other][0]})
+				break
 			}
 		}
-		profileReject(t, codes.ResourceExhausted, client.Exchange, target)
-		chances := profileCall(t, client.Probability, &papi.GachaProbabilityRequest{GachaId: id})
+		for _, selection := range bad {
+			profileReject(t, codes.InvalidArgument, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: selection})
+		}
+		picks[id] = pool[:5]
+		profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: picks[id]})
+	}
+	list = profileCall(t, client.List, &papi.Empty{})
+	for id, selection := range picks {
+		info := testSelectBanner(t, list.Gachas, id)
+		if !slices.Equal(info.SelectedCardIds, selection) || len(info.Exchanges) != len(selection) {
+			t.Fatalf("%s lost its five selections or exchanges", id)
+		}
+		for _, cardID := range selection {
+			exchangeID := smodel.PermanentSelectExchangeID(cardID)
+			if !slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == exchangeID }) {
+				t.Fatalf("missing exchange for %s / %s", id, cardID)
+			}
+		}
+		prob := profileCall(t, client.Probability, &papi.GachaProbabilityRequest{GachaId: id})
 		var pickups []string
-		for _, entry := range chances.ProbabilityInfos {
+		for _, entry := range prob.ProbabilityInfos {
 			if entry.IsRatioUp && entry.Probability > 0 {
 				pickups = append(pickups, entry.ResourceId)
 			}
 		}
 		slices.Sort(pickups)
 		if !slices.Equal(pickups, selection) {
-			t.Fatal("advertised pickups differ from selection")
-		}
-		draw := profileCall(t, client.Draw, &papi.GachaDrawRequest{GachaButtonId: master.ButtonIds[i], ExecCount: 1})
-		if len(draw.Rewards) != []int{1, 10}[i] {
-			t.Fatalf("unexpected number of rewards: %d", len(draw.Rewards))
-		}
-		earned := findTestGachaRewardResult(draw.DrawRewardResults, penum.ResourceType_ResourceType_Item, point.Id)
-		stack := findTestUpdatedGachaItem(draw.CommonResponse.UpdatedData, point.Id, 0)
-		if earned.GetAmountI64() != int64(len(draw.Rewards)) || stack.GetAmount() != []int64{190, 200}[i] || earned.GetAfterAmount() != stack.GetAmount() {
-			t.Fatal("permanent banner did not credit one point per drawn card")
+			t.Fatalf("%s advertised the wrong rate-up cards", id)
 		}
 	}
-	profileReject(t, codes.FailedPrecondition, client.Exchange, &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(eligible[0]), Count: 1})
+
+	// Earn the final 11 points on two different banners and spend them together.
+	// If the operator has just one enabled, its two buttons still share that balance.
+	setCardTrainingItem(t, point.Id, 189)
+	setDiamondTestBalance(t, 3000, 0)
+	first, last := active[0], active[len(active)-1]
+	target := &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(picks[first][0]), Count: 1}
+	for i, button := range []string{byID[first].ButtonIds[0], byID[last].ButtonIds[1]} {
+		profileReject(t, codes.ResourceExhausted, client.Exchange, target)
+		draw := profileCall(t, client.Draw, &papi.GachaDrawRequest{GachaButtonId: button, ExecCount: 1})
+		stack := findTestUpdatedGachaItem(draw.CommonResponse.UpdatedData, point.Id, 0)
+		wantCount := []int64{1, 10}[i]
+		gain := findTestGachaRewardResult(draw.DrawRewardResults, penum.ResourceType_ResourceType_Item, point.Id)
+		if int64(len(draw.Rewards)) != wantCount || gain.GetAmountI64() != wantCount || stack.GetAmount() != []int64{190, 200}[i] {
+			t.Fatalf("incorrect draw or permanent point balance for %s", button)
+		}
+	}
+	if balance, err := opuser.FindUserBalance(ctx, testConfig.TestUserSuid); err != nil || balance.FreeBalance != 0 {
+		t.Fatalf("single and ten draws did not cost 3000 diamonds: %v", err)
+	}
 	got := profileCall(t, client.Exchange, target)
 	if got.Exchange.GetExchangedCount() != 1 || len(got.ConsumptionResults) != 1 || got.ConsumptionResults[0].AfterAmount != 0 ||
-		findTestGachaRewardResult(got.RewardResults, penum.ResourceType_ResourceType_Card, eligible[1]) == nil {
-		t.Fatal("exchange did not deliver the selected card for 200 permanent points")
+		findTestGachaRewardResult(got.RewardResults, penum.ResourceType_ResourceType_Card, picks[first][0]) == nil {
+		t.Fatal("exchange failed to grant the chosen card for 200 shared points")
 	}
-	withoutTarget := append([]string{eligible[0]}, eligible[2:6]...)
-	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: withoutTarget})
+	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: first, SelectedCardIds: eligible[first][1:6]})
 	profileReject(t, codes.FailedPrecondition, client.Exchange, target)
-	home = profileCall(t, papi.NewHomeClient(testConfig.GrpcConn).Enter, &papi.HomeEnterRequest{})
-	for _, info := range home.GachaInfos {
-		if info.Id == id && (len(info.Exchanges) != 5 || slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == target.GachaExchangeId })) {
-			t.Fatal("Home/Enter exposed a previously exchanged, deselected pickup")
-		}
+	home = profileCall(t, homeClient.Enter, &papi.HomeEnterRequest{})
+	if info := testSelectBanner(t, home.GachaInfos, first); len(info.Exchanges) != 5 || slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == target.GachaExchangeId }) {
+		t.Fatal("Home exposed a previously redeemed, deselected offer")
 	}
-	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: eligible[:5]})
-	restored := profileCall(t, client.List, &papi.Empty{})
-	for _, info := range restored.Gachas {
-		if info.Id == id && !slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return proto.Equal(e, got.Exchange) }) {
-			t.Fatal("reselection lost the card's exchange history")
-		}
+	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: first, SelectedCardIds: picks[first]})
+	info := testSelectBanner(t, profileCall(t, client.List, &papi.Empty{}).Gachas, first)
+	if !slices.ContainsFunc(info.Exchanges, func(e *papi.GachaExchangeInfo) bool { return proto.Equal(e, got.Exchange) }) {
+		t.Fatal("reselection lost the redeemed offer's purchase count")
 	}
+
 	const kizuna = "card-suz-05-link-00"
-	selection := []string{kizuna}
-	for _, candidate := range eligible {
-		if candidate != kizuna {
-			selection = append(selection, candidate)
+	if id := smodel.PermanentSelectTsukiLizNoirID; slices.Contains(active, id) && slices.Contains(eligible[id], kizuna) {
+		selection := []string{kizuna}
+		for _, cardID := range eligible[id] {
+			if cardID != kizuna {
+				selection = append(selection, cardID)
+			}
+			if len(selection) == 5 {
+				break
+			}
 		}
-		if len(selection) == 5 {
-			break
+		profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: selection})
+		setCardTrainingItem(t, point.Id, 400)
+		pair := profileCall(t, client.Exchange, &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(kizuna), Count: 2})
+		awakened := pair.CommonResponse.UpdatedData.Cards
+		if len(awakened) != 1 || awakened[0].CardId != kizuna || awakened[0].EvolutionLevel != 1 || awakened[0].SkillId4 != "sk-suz-05-link-00-4" {
+			t.Fatal("exchanging two grouped Kizuna copies did not awaken the card")
 		}
 	}
-	profileCall(t, client.SelectCard, &papi.GachaSelectCardRequest{GachaId: id, SelectedCardIds: selection})
-	setCardTrainingItem(t, point.Id, 400)
-	pair := profileCall(t, client.Exchange, &papi.GachaExchangeRequest{GachaExchangeId: smodel.PermanentSelectExchangeID(kizuna), Count: 2})
-	awakened := pair.CommonResponse.UpdatedData.Cards
-	if len(awakened) != 1 || awakened[0].CardId != kizuna || awakened[0].EvolutionLevel != 1 || awakened[0].SkillId4 != "sk-suz-05-link-00-4" {
-		t.Fatal("exchanging two selected Kizuna copies did not awaken the card")
+}
+
+func testSelectBanner(t *testing.T, infos []*papi.GachaInfo, id string) *papi.GachaInfo {
+	t.Helper()
+	for _, info := range infos {
+		if info.Id == id {
+			return info
+		}
 	}
-	balance, err := opuser.FindUserBalance(ctx, testConfig.TestUserSuid)
-	if err != nil || balance.GetFreeBalance() != 0 {
-		t.Fatalf("single and ten draws did not consume 3000 diamonds: %v", err)
+	t.Fatalf("missing select banner %s", id)
+	return nil
+}
+
+func checkSelectGachaHistory(t *testing.T, client papi.GachaClient, active []string, cardByBanner map[string]string) {
+	t.Helper()
+	gachaType := penum.GachaType_GachaType_Normal
+	cardType := penum.ResourceType_ResourceType_Card
+	saved := &umodel.UserGachaHistory{SUID: testConfig.TestUserSuid, GachaType: gachaType}
+	for i, id := range active {
+		saved.Histories = append(saved.Histories, &papi.GachaHistory{
+			GachaId: smodel.PermanentSelectGachaID, GachaType: gachaType, ResourceType: cardType,
+			ResourceId: cardByBanner[id], Amount: 1, DrawTime: 100 - int64(i),
+		})
+	}
+	// A missing historical card or a different original banner should not
+	// inherit the ID from another row.
+	saved.Histories = append(saved.Histories,
+		&papi.GachaHistory{GachaId: smodel.PermanentSelectGachaID, GachaType: gachaType, ResourceType: cardType, ResourceId: "unavailable-card", Amount: 1},
+		&papi.GachaHistory{GachaId: active[0], GachaType: gachaType, ResourceType: cardType, ResourceId: cardByBanner[active[0]], Amount: 1},
+	)
+	if err := opuser.UpsertUserGachaHistory(t.Context(), saved); err != nil {
+		t.Fatal(err)
+	}
+	result := profileCall(t, client.History, &papi.GachaHistoryRequest{GachaType: gachaType})
+	persisted, err := opuser.FindUserGachaHistory(t.Context(), saved.SUID, gachaType)
+	if err != nil || len(result.Histories) != len(saved.Histories) || len(persisted.Histories) != len(saved.Histories) {
+		t.Fatalf("history row count changed: %v", err)
+	}
+	for i, row := range saved.Histories {
+		want := proto.Clone(row).(*papi.GachaHistory)
+		if i < len(active) {
+			want.GachaId = active[i]
+		}
+		if !proto.Equal(result.Histories[i], want) || !proto.Equal(persisted.Histories[i], row) {
+			t.Fatalf("incorrect history projection or stored banner for row %d", i)
+		}
 	}
 }
 

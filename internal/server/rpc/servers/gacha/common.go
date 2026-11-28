@@ -184,13 +184,13 @@ func buildGachaPool(
 	if err != nil {
 		return nil, err
 	}
-	if isNormalCardGacha(masterGacha) || masterGacha.GetId() == smodel.PermanentSelectGachaID {
+	if isNormalCardGacha(masterGacha) || smodel.IsPermanentSelectGacha(masterGacha.GetId()) {
 		cards, err := opmaster.FindAllCards(ctx)
 		if err != nil {
 			return nil, err
 		}
-		// Both permanent pools include limited and unreleased cards. For the
-		// select banner, gachaRewardWeights applies the user's five pickups.
+		// The permanent banners share the all-card draw pool. Each select banner
+		// restricts its five rate-up choices through its own master SelectCardIds.
 		pool = make([]*pmaster.RewardResource, 0, len(cards))
 		for _, card := range cards {
 			if rules.StandardCardRarityProbabilities[card.GetInitialRarity()] <= 0 {

@@ -80,6 +80,9 @@ func TestGuildScenario(t *testing.T) {
 		return client.Top(ctx, &papi.Empty{})
 	})
 	assertNoGuildCheckInMutation(t, afterJoinTop)
+	if afterJoinTop.GetGvgSeasonInfo().GetPreMatchResult() != nil {
+		t.Fatal("joining the guild today showed yesterday's match")
+	}
 
 	otherMaster := masters[0]
 	if otherMaster.GetId() == joinMaster.GetId() {
@@ -120,6 +123,15 @@ func TestGuildScenario(t *testing.T) {
 	if checkInReward <= 0 {
 		t.Fatalf("first Guild.Top of the JST day rewarded %d medals, want a positive current reward", checkInReward)
 	}
+	if panel := checkIn.GetGvgSeasonInfo(); panel != nil && (panel.MatchNumber > 1 || panel.IsAggregate) {
+		wantMatch := panel.MatchNumber - 1
+		if panel.IsAggregate {
+			wantMatch = panel.MatchNumber
+		}
+		if panel.GetPreMatchResult().GetMatchNumber() != wantMatch {
+			t.Fatalf("first guild visit returned previous match %d, want %d", panel.GetPreMatchResult().GetMatchNumber(), wantMatch)
+		}
+	}
 	assertGuildMembership(
 		t,
 		checkIn.GetCommonResponse().GetUpdatedData().GetUser(),
@@ -140,6 +152,9 @@ func TestGuildScenario(t *testing.T) {
 	requireHierarchyGuildCommonResponse(t, secondTop.GetCommonResponse())
 	if secondTop.GetRewardGuildMedalAmount() != 0 {
 		t.Fatalf("repeated Guild.Top on the same JST day rewarded %d medals, want 0", secondTop.GetRewardGuildMedalAmount())
+	}
+	if secondTop.GetGvgSeasonInfo().GetPreMatchResult() != nil {
+		t.Fatal("repeated guild visit showed yesterday's match again")
 	}
 	assertNoGuildCheckInMutation(t, secondTop)
 	if got := guildMedalAmount(t, dbCtx); got != medalsBefore+checkInReward {

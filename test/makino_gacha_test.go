@@ -49,8 +49,10 @@ func TestMakinoGachaRotationScenario(t *testing.T) {
 	for _, entry := range baseline.GetGachas() {
 		baselineIDs[entry.GetId()] = true
 	}
-	if baselineIDs[smodel.PermanentSelectGachaID] {
-		t.Fatal("automatic rotation restored the removed select gacha")
+	for id := range baselineIDs {
+		if smodel.IsPermanentSelectGacha(id) {
+			t.Fatalf("automatic rotation restored the removed select gacha %s", id)
+		}
 	}
 	oldGacha, button := testExpiredDiamondGacha(t)
 	rotation := &smodel.GachaCatalog{GachaIds: []string{oldGacha.GetId()}}

@@ -77,6 +77,23 @@ func TestForumMultiplayerScenario(t *testing.T) {
 	if err != nil || count.ForumLikeCount != 1 {
 		t.Fatalf("re-liking duplicated mission progress: %v", err)
 	}
+	selfLike := &papi.ForumLikeReplyRequest{ThreadId: thread, ReplyId: 2}
+	profileCall(t, forum.LikeReply, selfLike)
+	profileCall(t, forum.LikeReply, selfLike)
+	own := page(penum.ForumListReplyRequestType_ForumListReplyRequestType_Newer, 1).GetThreadReplies()
+	if len(own) != 1 || !own[0].IsLiked || own[0].LikeCount != 1 {
+		t.Fatal("own reply did not retain exactly one like")
+	}
+	profileCall(t, forum.DislikeReply, &papi.ForumDislikeReplyRequest{ThreadId: thread, ReplyId: 2})
+	own = page(penum.ForumListReplyRequestType_ForumListReplyRequestType_Newer, 1).GetThreadReplies()
+	if len(own) != 1 || own[0].IsLiked || own[0].LikeCount != 0 {
+		t.Fatal("own reply remained liked after removing the like")
+	}
+	profileCall(t, forum.LikeReply, selfLike)
+	count, err = opuser.FindUserTotalCount(t.Context(), testConfig.TestUserSuid)
+	if err != nil || count.GetForumLikeCount() != 2 {
+		t.Fatalf("own reply did not count exactly once toward forum likes: %v", err)
+	}
 	profileCall(t, forum.UnbookmarkThread, &papi.ForumUnbookmarkThreadRequest{ThreadId: thread})
 	profileCall(t, forum.BlockUser, &papi.ForumBlockUserRequest{UserId: pid})
 	masked := page(penum.ForumListReplyRequestType_ForumListReplyRequestType_Oldest, 0)

@@ -19,23 +19,32 @@ type IdentifiedMasterRow interface {
 	GetId() string
 }
 
-// UpsertMasterRows publishes startup migrations for master tables keyed by Id.
-// Stream unrelated encrypted rows unchanged, including local customizations.
-func (owner *Ownership) UpsertMasterRows(ctx context.Context, changes map[string][]IdentifiedMasterRow) error {
+// PrepareMasterRows stages targeted changes for online or offline publication.
+// Each encrypted table is streamed; unrelated rows and customizations survive.
+func PrepareMasterRows(ctx context.Context, changes map[string][]IdentifiedMasterRow, removals map[string][]string) (*ImportRequest, error) {
 	version, packs, err := activeManifest(ctx)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	request := ImportRequest{ID: uuid.NewString(), ExpectedVersion: version}
 	directory, err := newStagingDirectory(request.ID)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	// Once submitted, the publication job owns staging and its recovery.
-	for _, name := range slices.Sorted(maps.Keys(changes)) {
+	tables := make(map[string]bool, len(changes)+len(removals))
+	for name := range changes {
+		tables[name] = true
+	}
+	for name, ids := range removals {
+		if len(ids) > 0 {
+			tables[name] = true
+		}
+	}
+	for _, name := range slices.Sorted(maps.Keys(tables)) {
 		pack := packs[name]
 		if pack == nil {
-			return errors.Join(fmt.Errorf("no active %s master pack", name), RemoveStaging(request.ID))
+			return nil, errors.Join(fmt.Errorf("no active %s master pack", name), RemoveStaging(request.ID))
 		}
 		source := filepath.Join(config.GetDBDir(), pack.FileName)
 		target := filepath.Join(directory, name+".building")
@@ -61,6 +70,12 @@ func (owner *Ownership) UpsertMasterRows(ctx context.Context, changes map[string
 					return err
 				}
 			}
+			for _, id := range removals[name] {
+				if id == "" {
+					return fmt.Errorf("empty %s removal ID", name)
+				}
+				ids[id] = true
+			}
 			return crypto.IterateMasterDb(ctx, source, pack.CryptoKey, name, func(row map[string]any) error {
 				if id, ok := row["Id"].(string); ok && ids[id] {
 					return nil
@@ -69,14 +84,13 @@ func (owner *Ownership) UpsertMasterRows(ctx context.Context, changes map[string
 			})
 		})
 		if err != nil {
-			return errors.Join(err, RemoveStaging(request.ID))
+			return nil, errors.Join(err, RemoveStaging(request.ID))
 		}
 		staged, err := finishStagedPack(ctx, directory, target, pack)
 		if err != nil {
-			return errors.Join(err, RemoveStaging(request.ID))
+			return nil, errors.Join(err, RemoveStaging(request.ID))
 		}
 		request.Packs = append(request.Packs, *staged)
 	}
-	_, err = owner.Publish(ctx, request)
-	return err
+	return &request, nil
 }

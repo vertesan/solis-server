@@ -21,6 +21,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"math"
 	"math/rand/v2"
@@ -488,6 +489,38 @@ func questReplayRankPatterns(ctx context.Context, id string, patterns []*papi.Qu
 	return questStartRankPatterns(q, area.GetType()), nil
 }
 
+type contestPlacements struct {
+	before, after, season int32
+}
+
+// Both scores are ranked on the same transaction snapshot and with the same
+// tie breaker as Quest/ListContestRanking. An unplayed song has place zero.
+func placeContestResult(ctx context.Context, division, suid string, previous *ptransaction.UserQuest, score int64, cleared bool) (contestPlacements, error) {
+	var ranks contestPlacements
+	var err error
+	if previous.HighestScore > 0 {
+		ranks.before, err = opuser.ContestBoard.Position(ctx, division, previous.QuestId, suid, previous.HighestScore, nil)
+		if err != nil {
+			return ranks, err
+		}
+	}
+	ranks.after = ranks.before
+	seasonScore := previous.CurrentRankingHighestScore
+	if cleared {
+		if score > previous.HighestScore {
+			ranks.after, err = opuser.ContestBoard.Position(ctx, division, previous.QuestId, suid, score, nil)
+			if err != nil {
+				return ranks, err
+			}
+		}
+		seasonScore = max(seasonScore, score)
+	}
+	if seasonScore > 0 {
+		ranks.season, err = opuser.SeasonContestBoard.Position(ctx, division, previous.QuestId, suid, seasonScore, bson.M{"currentRankingSeasonID": previous.CurrentRankingSeasonID})
+	}
+	return ranks, err
+}
+
 func reconcileQuestContestSeason(ctx context.Context, suid string, quest *ptransaction.UserQuest, now int64) error {
 	seasons, err := opmaster.FindAllQuestContestRankingSeasons(ctx)
 	if err != nil {
@@ -614,12 +647,8 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 		if err != nil {
 			return nil, err
 		}
-		// The top-level response carries the pre-attempt lifetime placement;
-		// updatedData carries the post-attempt record for the client's comparison.
-		// Placement ranks do not apply to daily, main or tower score grades.
-		previousHighestRank := int32(0)
-		if area.GetType() == penum.AreaType_AreaType_Contest {
-			previousHighestRank = int32(min(int64(math.MaxInt32), max(int64(0), old.GetHighestRank())))
+		contest := area.GetType() == penum.AreaType_AreaType_Contest
+		if contest {
 			if err := reconcileQuestContestSeason(ctx, suid, old, now); err != nil {
 				return nil, err
 			}
@@ -679,6 +708,13 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 		reward := &papi.QuestReward{}
 		wasCleared, previousHigh := old.GetLastClearedTime() > 0, old.GetHighestScore()
 		isBest := result.GetCleared() && score > previousHigh
+		var ranks contestPlacements
+		if contest {
+			ranks, err = placeContestResult(ctx, user.DivisionId, suid, old, score, result.GetCleared())
+			if err != nil {
+				return nil, err
+			}
+		}
 		if result.GetCleared() {
 			var managerBonus, goldBonus int64
 			for _, card := range result.GetUserInfos()[0].GetUserDeck().GetCards() {
@@ -732,11 +768,8 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 			if isBest {
 				old.HighestScore, old.HighestScoreTime, old.HighestScoreRank = score, now, rank
 			}
-			if area.GetType() == penum.AreaType_AreaType_Contest {
-				placing, err := opuser.ContestBoard.Position(ctx, user.DivisionId, q.Id, suid, old.HighestScore, nil)
-				if err != nil {
-					return nil, err
-				}
+			if contest {
+				placing := ranks.after
 				if old.HighestRank == 0 || int64(placing) < old.HighestRank {
 					oldBracket := old.HighestRank
 					for _, r := range q.GetAchievedRankRewards() {
@@ -759,12 +792,8 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 				if score > old.GetCurrentRankingHighestScore() {
 					old.CurrentRankingHighestScore, old.CurrentRankingHighestScoreTime = score, now
 				}
-				seasonRank, err := opuser.SeasonContestBoard.Position(ctx, user.DivisionId, q.Id, suid, old.CurrentRankingHighestScore, bson.M{"currentRankingSeasonID": old.CurrentRankingSeasonID})
-				if err != nil {
-					return nil, err
-				}
-				if old.CurrentRankingHighestRank == 0 || int64(seasonRank) < old.CurrentRankingHighestRank {
-					old.CurrentRankingHighestRank = int64(seasonRank)
+				if old.CurrentRankingHighestRank == 0 || int64(ranks.season) < old.CurrentRankingHighestRank {
+					old.CurrentRankingHighestRank = int64(ranks.season)
 				}
 			}
 			if area.Type == penum.AreaType_AreaType_Tower || area.Type == penum.AreaType_AreaType_SubTower {
@@ -820,7 +849,15 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 				return nil, err
 			}
 		}
-		updated.Quests = append(updated.Quests, old)
+		responseQuest := old
+		if contest {
+			// The stored best ranks are achievement watermarks. The result screen
+			// compares the old score's current place with the new score's place.
+			responseQuest = proto.Clone(old).(*ptransaction.UserQuest)
+			responseQuest.HighestRank = int64(ranks.after)
+			responseQuest.CurrentRankingHighestRank = int64(ranks.season)
+		}
+		updated.Quests = append(updated.Quests, responseQuest)
 		compactQuestUpdates(updated)
 		version, err := masterversion.GetMasterVersion(ctx)
 		if err != nil {
@@ -844,7 +881,7 @@ func startQuest(ctx context.Context, req *papi.QuestStartRequest, formation *vib
 		}
 		response = &papi.QuestStartResponse{FriendApplyToBuddyInfo: buddyInfo, QuestId: q.GetId(), Result: result, Reward: reward,
 			RankType: rank, RankPlus: plus, RankPatterns: patterns, HighestScore: old.GetHighestScore(),
-			HighestRank: previousHighestRank, CommonResponse: viber.NewCommonResponse(updated)}
+			HighestRank: ranks.before, CommonResponse: viber.NewCommonResponse(updated)}
 		return nil, nil
 	})
 	if err != nil {

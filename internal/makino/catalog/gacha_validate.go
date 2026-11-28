@@ -92,7 +92,7 @@ func validateExplicitGachaRoster(ctx context.Context, rotation *smodel.GachaCata
 		master, err := opmaster.FindGacha(ctx, id)
 		// A master reset may leave the optional seed ID in an existing roster.
 		// Allow unrelated edits, but still validate an explicitly requested ID.
-		if id == smodel.PermanentSelectGachaID && errors.Is(err, mongo.ErrNoDocuments) && !slices.Contains(requestedIDs, id) {
+		if smodel.IsPermanentSelectGacha(id) && errors.Is(err, mongo.ErrNoDocuments) && !slices.Contains(requestedIDs, id) {
 			continue
 		}
 		if err != nil {

@@ -5,145 +5,161 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/vertesan/solis-server/internal/db/internal/depot"
 	"github.com/vertesan/solis-server/internal/db/model/master/mname"
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/model/solis/sname"
+	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
+	"github.com/vertesan/solis-server/internal/db/store/opsolis"
+	"github.com/vertesan/solis-server/internal/db/store/opuser"
+	"github.com/vertesan/solis-server/internal/db/transaction"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
-	"github.com/vertesan/solis-server/internal/proto/penum"
-	"github.com/vertesan/solis-server/internal/proto/pmaster"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
-func seedSelectGacha(ctx context.Context, owner *masterdata.Ownership) error {
-	const id = smodel.PermanentSelectGachaID
-	// Partial master installations can omit the gacha feature altogether.
-	err := depot.Solis.Collection(sname.MasterTagPack).FindOne(ctx, bson.M{"type": mname.Gacha}).Err()
-	if errors.Is(err, mongo.ErrNoDocuments) {
-		return nil
+// New installs get all three banners. An upgrade splits the combined banner only
+// if it still exists. A restart after a published job can finish the rotation
+// and player-state migration without generating new files.
+func prepareCatalogSplit(ctx context.Context, fresh bool) (*masterdata.ImportRequest, error) {
+	rows := map[string][]masterdata.IdentifiedMasterRow{}
+	removals := map[string][]string{}
+	legacy, err := opmaster.FindGacha(ctx, smodel.PermanentSelectGachaID)
+	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+		return nil, err
 	}
-	if err != nil {
-		return err
-	}
-	var seed struct {
-		Name, Description string
-		AssetSource       string `yaml:"assetSource"`
-		Buttons           []struct{ ID, Source string }
-	}
-	if err := unmarshalMigrationYAML("initdata/select_gacha.yaml", &seed); err != nil {
-		return err
-	}
-	rows := make(map[string][]masterdata.IdentifiedMasterRow)
-	gacha, err := opmaster.FindGacha(ctx, id)
-	if errors.Is(err, mongo.ErrNoDocuments) {
-		source, err := opmaster.FindGacha(ctx, seed.AssetSource)
-		if err != nil {
-			return fmt.Errorf("read select banner %s: %w", seed.AssetSource, err)
+	if fresh || legacy != nil {
+		// Partial master installations may not include the gacha feature.
+		err = depot.Solis.Collection(sname.MasterTagPack).FindOne(ctx, bson.M{"type": mname.Gacha}, options.FindOne().SetProjection(bson.M{"_id": 1})).Err()
+		if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+			return nil, err
 		}
-		cards, err := opmaster.FindAllCards(ctx)
-		if err != nil {
-			return err
-		}
-		gacha = &pmaster.Gacha{
-			Id: id, Name: seed.Name, Description: seed.Description,
-			GachaType: penum.GachaType_GachaType_Normal, SelectPickupAmount: 5,
-			AssetId: source.AssetId, BannerAssetId: source.BannerAssetId, AppealAssetId: source.AppealAssetId,
-			MovieAssetId: source.MovieAssetId, ScreenAssetId: source.ScreenAssetId, BgmAssetId: source.BgmAssetId,
-			Order: source.Order,
-		}
-		for _, card := range cards {
-			if card.InitialRarity == 5 {
-				gacha.SelectCardIds = append(gacha.SelectCardIds, card.Id)
-			}
-		}
-		if len(gacha.SelectCardIds) < int(gacha.SelectPickupAmount) {
-			return errors.New("master needs at least five initial-rarity-5 cards")
-		}
-		slices.Sort(gacha.SelectCardIds)
-		for _, button := range seed.Buttons {
-			gacha.ButtonIds = append(gacha.ButtonIds, button.ID)
-		}
-		addSelectExchangeRows(rows, gacha)
-	} else if err != nil {
-		return err
-	}
-	// Reuse any button records already present when level 1 runs.
-	for _, button := range seed.Buttons {
-		if !slices.Contains(gacha.ButtonIds, button.ID) {
-			continue
-		}
-		existing, err := opmaster.FindGachaButton(ctx, button.ID)
 		if err == nil {
-			if existing.GachaId != id {
-				return fmt.Errorf("reserved button %s already belongs to %s", button.ID, existing.GachaId)
+			already, err := opmaster.FindPermanentSelectPools(ctx)
+			if err != nil {
+				return nil, err
 			}
-			continue
-		}
-		if !errors.Is(err, mongo.ErrNoDocuments) {
-			return err
-		}
-		source, err := opmaster.FindGachaButton(ctx, button.Source)
-		if err != nil {
-			return fmt.Errorf("read diamond button %s: %w", button.Source, err)
-		}
-		if _, err := opmaster.FindConsumption(ctx, source.ConsumptionId); err != nil {
-			return fmt.Errorf("read draw cost %s: %w", source.ConsumptionId, err)
-		}
-		rows[mname.GachaButton] = append(rows[mname.GachaButton], &pmaster.GachaButton{
-			Id: button.ID, GachaId: id, Name: source.Name, Description: source.Description,
-			ConsumptionId: source.ConsumptionId, DrawCount: source.DrawCount, IsAnimation: source.IsAnimation, Order: source.Order,
-		})
-	}
-	if len(rows) != 0 {
-		if err := owner.UpsertMasterRows(ctx, rows); err != nil {
-			return err
+			if legacy != nil || len(already) != len(smodel.PermanentSelectGachaIDs()) {
+				rows, err = buildSelectGachaRows(ctx)
+				if err != nil {
+					return nil, err
+				}
+				// The balance and its client item definition belong to all three
+				// banners. Keep the installed item, including local presentation edits.
+				_, err = opmaster.FindItem(ctx, smodel.PermanentSelectPointID)
+				if err == nil {
+					delete(rows, mname.Item)
+				} else if !errors.Is(err, mongo.ErrNoDocuments) {
+					return nil, err
+				}
+			}
 		}
 	}
-	// A retry after publication only repairs the rotation. Preserve other IDs
-	// and both administrator-configured rotation flags.
-	result, err := depot.Solis.Collection(sname.GachaCatalog).UpdateOne(ctx, bson.M{}, bson.M{"$addToSet": bson.M{"gachaIds": id}})
-	if err == nil && result.MatchedCount == 0 {
-		return errors.New("ongoing gacha catalog is missing")
+	if legacy != nil {
+		removals[mname.Gacha] = []string{legacy.Id}
+		for _, n := range []int32{1, 10} {
+			removals[mname.GachaButton] = append(removals[mname.GachaButton], smodel.PermanentSelectButtonID(legacy.Id, n))
+		}
+		// Existing per-card exchange IDs are reused. Remove retired reserved
+		// offers, e.g. if a customized master no longer lists a card as eligible.
+		for _, id := range legacy.ExchangeIds {
+			if strings.HasPrefix(id, "solis-exchange-select-") {
+				removals[mname.GachaExchange] = append(removals[mname.GachaExchange], id)
+			}
+		}
 	}
-	return err
+	condition, err := disabledRouletteCondition(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if condition != nil {
+		rows[mname.Condition] = []masterdata.IdentifiedMasterRow{condition}
+	}
+	if len(rows) == 0 && len(removals) == 0 {
+		return nil, nil
+	}
+	return masterdata.PrepareMasterRows(ctx, rows, removals)
 }
 
-// Upgrade only the old point-free banner. A deleted banner stays deleted,
-// and the administrator's rotation and existing exchange configuration survive.
-func upgradeSelectGachaExchange(ctx context.Context, owner *masterdata.Ownership) error {
-	gacha, err := opmaster.FindGacha(ctx, smodel.PermanentSelectGachaID)
-	if errors.Is(err, mongo.ErrNoDocuments) {
-		return nil
-	}
+func finishCatalogSplit(ctx context.Context, fresh bool) error {
+	pools, err := opmaster.FindPermanentSelectPools(ctx)
 	if err != nil {
 		return err
 	}
-	if len(gacha.SelectCardIds) == 0 || len(gacha.ExchangeIds) != 0 || gacha.ExchangeResourceId != "" ||
-		gacha.ExchangeResourceType != penum.ResourceType_ResourceType_Unknown || gacha.ExchangeBoothId != "" {
-		return nil
+	if len(pools) > 0 {
+		if err := migrateSelectAccounts(ctx, pools); err != nil {
+			return err
+		}
 	}
-	rows := make(map[string][]masterdata.IdentifiedMasterRow)
-	addSelectExchangeRows(rows, gacha)
-	return owner.UpsertMasterRows(ctx, rows)
+	return transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
+		catalog, err := opsolis.FindGachaCatalog(ctx)
+		if err != nil {
+			return nil, err
+		}
+		next := make([]string, 0, len(catalog.GachaIds)+len(pools))
+		add := func() {
+			for _, id := range smodel.PermanentSelectGachaIDs() {
+				if _, ok := pools[id]; ok && !slices.Contains(next, id) {
+					next = append(next, id)
+				}
+			}
+		}
+		for _, id := range catalog.GachaIds {
+			if id == smodel.PermanentSelectGachaID {
+				add()
+				continue
+			}
+			if !slices.Contains(next, id) {
+				next = append(next, id)
+			}
+		}
+		if fresh {
+			add()
+		}
+		if slices.Equal(next, catalog.GachaIds) {
+			return nil, nil
+		}
+		catalog.GachaIds = next
+		return nil, opsolis.UpsertGachaCatalog(ctx, catalog)
+	})
 }
 
-func addSelectExchangeRows(rows map[string][]masterdata.IdentifiedMasterRow, gacha *pmaster.Gacha) {
-	gacha.ExchangeResourceType = penum.ResourceType_ResourceType_Item
-	gacha.ExchangeResourceId = smodel.PermanentSelectPointID
-	rows[mname.Item] = []masterdata.IdentifiedMasterRow{&pmaster.Item{
-		Id: smodel.PermanentSelectPointID, Name: "セレクトガチャPt", AssetId: "gacha-point",
-		Description: "200Ptで選択中のピックアップアイドル1人と交換できます。",
-		Type:        penum.ItemType_ItemType_GachaPoint, Value: 1, Order: 140,
-	}}
-	for i, cardID := range gacha.SelectCardIds {
-		id := smodel.PermanentSelectExchangeID(cardID)
-		gacha.ExchangeIds = append(gacha.ExchangeIds, id)
-		rows[mname.GachaExchange] = append(rows[mname.GachaExchange], &pmaster.GachaExchange{
-			Id: id, GachaId: gacha.Id, RewardId: "rd_auto;card;" + cardID + ";1", RequiredResourceAmount: 200, Order: int32(i + 1),
-		})
+func migrateCatalogSplit(ctx context.Context, owner *masterdata.Ownership, fresh bool) error {
+	request, err := prepareCatalogSplit(ctx, fresh)
+	if err != nil {
+		return err
 	}
-	rows[mname.Gacha] = []masterdata.IdentifiedMasterRow{gacha}
+	if request != nil {
+		if _, err := owner.Publish(ctx, *request); err != nil {
+			return fmt.Errorf("publish grouped select gachas and home visibility: %w", err)
+		}
+	}
+	return finishCatalogSplit(ctx, fresh)
+}
+
+func migrateSelectAccounts(ctx context.Context, pools map[string][]string) error {
+	states := depot.User.Collection(uname.UserGachaInfo)
+	filter := bson.M{"id": smodel.PermanentSelectGachaID, "selectSplitMigrated": bson.M{"$ne": true}}
+	cur, err := states.Find(ctx, filter, options.Find().SetProjection(bson.M{"SUID": 1}).SetBatchSize(64))
+	if err != nil {
+		return err
+	}
+	defer cur.Close(ctx)
+	for cur.Next(ctx) {
+		var owner struct {
+			SUID string `bson:"SUID"`
+		}
+		if err := cur.Decode(&owner); err != nil {
+			return err
+		}
+		err := opuser.MigrateSelectGachaAccount(ctx, owner.SUID, pools)
+		if err != nil {
+			return err
+		}
+	}
+	return cur.Err()
 }

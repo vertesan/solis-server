@@ -124,16 +124,22 @@ not individual items. Keep `originalProductIds` unchanged for existing bundles.
 
 ## Select ongoing gachas
 
-On first startup, level-1 migration publishes the `solis-gacha-select` banner
-and its draw buttons, then adds it to `gachaIds`. Players can choose five pickups
-from the initial-rarity ★5 cards in the installed master. Remove the ID from
-`gachaIds` to hide it, even with `useMasterCatalog: true`. Once migration 1 is
-complete, restarts preserve that choice and any removal of the master entry.
+Level-1 migration publishes three permanent select banners and adds them to
+`gachaIds`. Each banner lets players choose five initial-rarity ★5 pickups from
+its own group. The ordinary draw pool and the 300/2,700 diamond prices are
+shared across the banners.
 
-Each draw earns one permanent セレクトガチャPt. A player can exchange 200 points
-for any one of their five current pickups. Changing pickups preserves points
-and per-card exchange counts. Migration 2 adds the point item and offers to
-an existing point-free banner. Points accrue on draws made after the upgrade.
+| Banner ID | Eligible pickups |
+| --- | --- |
+| `solis-gacha-select-sunny-trinity` | サニーピース and TRINITYAiLE |
+| `solis-gacha-select-tsuki-liznoir` | 月のテンペスト and LizNoir |
+| `solis-gacha-select-others` | All other idols, including ⅢX, 長瀬麻奈, and collaborations |
+
+Each drawn card earns one permanent セレクトガチャPt. Players can spend 200 points
+on any current pickup on an enabled banner. All three use the original point
+item and each card's original exchange ID. Removing an ID from `gachaIds` hides
+that banner, including when `useMasterCatalog` is true. Draw history from the
+retired combined banner displays the new banner for the drawn card's group.
 
 ```yaml
 useMasterCatalog: false

@@ -123,8 +123,8 @@ func setReplyLike(ctx context.Context, suid, thread string, number int32, enable
 	if err != nil {
 		return nil, err
 	}
-	if reply.Deleted || reply.Author == suid {
-		return nil, viber.FailedPreconditionf("cannot react to own or deleted reply")
+	if reply.Deleted {
+		return nil, viber.FailedPreconditionf("cannot react to a deleted reply")
 	}
 	if enabled {
 		key := opsolis.EdgeKey(suid, "block", reply.Author)
