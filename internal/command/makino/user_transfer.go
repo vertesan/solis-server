@@ -1,6 +1,7 @@
 package makino
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -14,9 +15,10 @@ import (
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"github.com/vertesan/solis-server/internal/makino/usertransfer"
+	"github.com/vertesan/solis-server/internal/server/http/admin"
 )
 
-func runUserTransfer(ctx context.Context, command string, args []string, stdout, stderr io.Writer) (retErr error) {
+func runUserTransfer(ctx context.Context, serverURL, command string, args []string, stdout, stderr io.Writer) (retErr error) {
 	flags := flag.NewFlagSet("makino user "+command, flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	file := flags.String("file", "", "input/output user YAML archive (required)")
@@ -40,7 +42,7 @@ func runUserTransfer(ctx context.Context, command string, args []string, stdout,
 	flags.Usage = func() {
 		fmt.Fprintf(stderr, "Usage: makino user %s --file PATH [options]\n", command)
 		flags.PrintDefaults()
-		fmt.Fprintln(stderr, "Solis import/export and official import require the server stopped and the same resources directory.\nOfficial export makes only authentication, Home/Enter and User/Get requests; it may trigger automatic login/home effects.\nArchives must match --official. Existing accounts are never replaced. Official credentials are not exported.")
+		fmt.Fprintln(stderr, "Use the server's resource directory. When Solis is running, transfers use its authenticated admin API.\nOfficial export makes only authentication, Home/Enter and User/Get requests; it may trigger automatic login/home effects.\nArchives must match --official. Existing accounts are never replaced. Official credentials are not exported.")
 	}
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -107,28 +109,21 @@ func runUserTransfer(ctx context.Context, command string, args []string, stdout,
 	} else if !*official && (*id != "" || *suid != "" || password != "") {
 		return errors.New("Solis archives restore their original identities and credentials; overrides require --official")
 	}
-	// The OS lock fences server startup and all cooperating offline operations.
-	// A network failure is never used as evidence that the server is stopped.
+	operation := usertransfer.Operation{
+		Command: command, Official: *official, PublicUserID: *id, ServerUserID: *suid, Password: password, DryRun: dryRun,
+	}
 	owner, err := masterdata.AcquireOwnership()
-	if err != nil {
-		return fmt.Errorf("user import/export requires Solis stopped and exclusive resource access: %w", err)
-	}
-	defer func() { retErr = errors.Join(retErr, owner.Close()) }()
-	if err := db.Connect(); err != nil {
-		return err
-	}
-	defer func() { retErr = errors.Join(retErr, db.Disconnect()) }()
 	var result *usertransfer.ImportResult
-	if command == "export" {
-		result, err = usertransfer.ExportLocal(ctx, *id, *suid, *file, force)
-	} else if *official {
-		snapshot, readErr := usertransfer.ReadOfficialArchive(*file)
-		if readErr != nil {
-			return readErr
+	switch {
+	case errors.Is(err, masterdata.ErrOwnershipBusy):
+		result, err = onlineUserTransfer(ctx, serverURL, operation, *file, force)
+	case err == nil:
+		defer func() { retErr = errors.Join(retErr, owner.Close()) }()
+		if err := db.Connect(); err != nil {
+			return err
 		}
-		result, err = usertransfer.ImportOfficial(ctx, snapshot, usertransfer.OfficialImportOptions{PublicUserID: *id, ServerUserID: *suid, Password: password, DryRun: dryRun})
-	} else {
-		result, err = usertransfer.ImportLocal(ctx, *file, dryRun)
+		defer func() { retErr = errors.Join(retErr, db.Disconnect()) }()
+		result, err = operation.Run(ctx, *file, force)
 	}
 	if err != nil {
 		return err
@@ -137,6 +132,38 @@ func runUserTransfer(ctx context.Context, command string, args []string, stdout,
 		fmt.Fprintln(stderr, "Validation complete; no user records imported.")
 	}
 	return json.NewEncoder(stdout).Encode(result)
+}
+
+func onlineUserTransfer(ctx context.Context, serverURL string, operation usertransfer.Operation, filename string, force bool) (*usertransfer.ImportResult, error) {
+	id, staged, err := usertransfer.NewArchiveStage()
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(filepath.Dir(staged))
+	if operation.Command == "import" {
+		if err := usertransfer.CopyArchive(ctx, filename, staged, false); err != nil {
+			return nil, err
+		}
+	}
+	var reply bytes.Buffer
+	deadline, _ := ctx.Deadline()
+	req := admin.UserTransferRequest{StageID: id, Deadline: deadline, Operation: operation}
+	if err := postAdmin(ctx, serverURL, "/admin/user/transfer", req, operation.Password, &reply); err != nil {
+		return nil, fmt.Errorf("online user %s (transfer %s): %w", operation.Command, id, err)
+	}
+	var result usertransfer.ImportResult
+	if err := json.Unmarshal(reply.Bytes(), &result); err != nil || result.PublicUserID == "" || result.ServerUserID == "" {
+		return nil, errors.New("admin server returned an invalid transfer result")
+	}
+	if operation.Command == "export" {
+		if err := usertransfer.CheckExportPhotoPath(result.PublicUserID, filename); err != nil {
+			return nil, err
+		}
+		if err := usertransfer.CopyArchive(ctx, staged, filename, force); err != nil {
+			return nil, err
+		}
+	}
+	return &result, nil
 }
 
 func officialExportDefaults(ctx context.Context, options *usertransfer.OfficialExportOptions) (retErr error) {

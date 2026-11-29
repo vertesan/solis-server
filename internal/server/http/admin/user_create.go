@@ -57,7 +57,12 @@ var CreateUser fiber.Handler = func(c fiber.Ctx) error {
 		password = request.Password
 	}
 
-	err := user.CreateUser(c, publicUserId, serverUserId, password)
+	release, err := user.LockAccountFiles(c, publicUserId)
+	if err != nil {
+		return err
+	}
+	defer release()
+	err = user.CreateUser(c, publicUserId, serverUserId, password)
 	if err != nil {
 		return fiber.NewError(500, fmt.Sprintf("create user: %v", err))
 	}

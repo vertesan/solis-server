@@ -104,9 +104,7 @@ var officialRecordKeys = map[string][]string{
 	uname.UserExtraStoryPartInfo: {"id"}, uname.UserPhotoExpression: {"photoExpressionId"},
 }
 
-// ImportOfficial requires an initialized local database and exclusive resource
-// ownership (the CLI enforces that the server is stopped). It only creates a new
-// account; existing identities or orphaned records are never overwritten.
+// ImportOfficial creates a new account from a snapshot in the local database.
 func ImportOfficial(ctx context.Context, snapshot *OfficialSnapshot, opts OfficialImportOptions) (*ImportResult, error) {
 	if snapshot == nil || snapshot.UserPublic == nil || snapshot.UserGet == nil || snapshot.HomeEnter == nil {
 		return nil, errors.New("official archive requires identity, User/Get and Home/Enter responses")
@@ -134,6 +132,11 @@ func ImportOfficial(ctx context.Context, snapshot *OfficialSnapshot, opts Offici
 	if opts.Password != "" && !regexp.MustCompile(`^[a-zA-Z0-9]{8,16}$`).MatchString(opts.Password) {
 		return nil, errors.New("local password must contain 8 to 16 alphanumeric characters")
 	}
+	release, err := userlogic.LockAccountFiles(ctx, publicID)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	count, err := opuser.CountUserAuthByPublicOrServerUserId(ctx, publicID, serverID)
 	if err != nil {
 		return nil, err

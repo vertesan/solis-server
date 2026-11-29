@@ -4,8 +4,6 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
-	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/makino/user"
 	"github.com/vertesan/solis-server/internal/server/http/internal/diver"
 
@@ -28,21 +26,10 @@ var DeleteUser fiber.Handler = func(c fiber.Ctx) error {
 	if (request.PublicUserId == "") == (request.ServerUserId == "") {
 		return fiber.NewError(fiber.StatusBadRequest, "exactly one of publicUserId or serverUserId is required")
 	}
-	var userAuth *umodel.UserAuth
-	var err error
-	if request.PublicUserId != "" {
-		userAuth, err = opuser.GetUserAuthByPublicId(c, request.PublicUserId)
-	} else {
-		userAuth, err = opuser.GetUserAuthByServerId(c, request.ServerUserId)
-	}
-	if err != nil {
+	if err := user.DeleteUserByIdentity(c, request.PublicUserId, request.ServerUserId); err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
 			return fiber.NewError(400, "user not found")
 		}
-		return fiber.NewError(500, fmt.Sprintf("look up user for deletion: %v", err))
-	}
-
-	if err := user.DeleteUser(c, userAuth.ServerUserId); err != nil {
 		return fiber.NewError(500, fmt.Sprintf("delete user: %v", err))
 	}
 

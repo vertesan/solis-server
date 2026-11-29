@@ -87,24 +87,7 @@ func TestNativeUserArchiveScenario(t *testing.T) {
 	}
 	photos := map[string][]byte{"archive-photo": archiveTestJPEG(t, 3), "archive-photo_t": archiveTestJPEG(t, 1)}
 	for name, data := range photos {
-		if err := os.WriteFile(filepath.Join(photoDir, name+".jpg"), data, 0600); err != nil {
-			t.Fatal(err)
-		}
-		digest := md5.Sum(data)
-		metadata := umodel.UserPhotoImageMetadata{
-			ID:   "Photo/" + testConfig.TestUserPublicId + "/" + name,
-			SUID: testConfig.TestUserSuid, PublicUserId: testConfig.TestUserPublicId,
-			Name:        "Photo/" + testConfig.TestUserPublicId + "/" + name,
-			UploadState: umodel.UserPhotoImageUploadFinalized, Generation: "1234567890000000",
-			ContentType: "image/jpeg", MD5Hash: base64.StdEncoding.EncodeToString(digest[:]),
-		}
-		raw, err := bson.Marshal(metadata)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if err := opuser.InsertUserDocument(ctx, uname.UserPhotoImageMetadata, testConfig.TestUserSuid, bson.Raw(raw)); err != nil {
-			t.Fatal(err)
-		}
+		writeArchiveTestPhoto(t, photoDir, name, data)
 	}
 	fixture := backupTestBSON(t, bson.D{
 		{Key: "_id", Value: bson.D{{Key: "owner", Value: testConfig.TestUserSuid}, {Key: "fixture", Value: "native-archive"}}},
@@ -120,6 +103,28 @@ func TestNativeUserArchiveScenario(t *testing.T) {
 	}
 	wantDigest := backupStorageDigest(t, ctx, testConfig.TestUserSuid)
 	archive := filepath.Join(t.TempDir(), "user.yaml")
+	t.Run("in-flight photo operation", func(t *testing.T) {
+		release, err := userlogic.LockAccountFiles(ctx, testConfig.TestUserPublicId)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer release()
+		otherCtx, stop := context.WithTimeout(ctx, time.Second)
+		defer stop()
+		other, err := userlogic.LockAccountFiles(otherCtx, "OTHER001")
+		if err != nil {
+			t.Fatalf("unrelated account was blocked: %v", err)
+		}
+		other()
+		waitCtx, stop := context.WithTimeout(ctx, 50*time.Millisecond)
+		defer stop()
+		if _, err := usertransfer.ExportLocal(waitCtx, testConfig.TestUserPublicId, "", archive, false); !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("export did not wait for the photo operation: %v", err)
+		}
+		if _, err := os.Stat(archive); !os.IsNotExist(err) {
+			t.Fatal("canceled export published an archive")
+		}
+	})
 	if _, err := usertransfer.ExportLocal(ctx, testConfig.TestUserPublicId, "", filepath.Join(photoDir, "backup.yaml"), false); err == nil {
 		t.Fatal("export attempted to include its own output in the photo directory")
 	}
@@ -272,6 +277,27 @@ func TestNativeUserArchiveScenario(t *testing.T) {
 		if err != nil || !bytes.Equal(data, expected) {
 			t.Fatalf("roundtrip changed photo %q: %v", name, err)
 		}
+	}
+}
+
+func writeArchiveTestPhoto(t *testing.T, dir, name string, data []byte) {
+	t.Helper()
+	if err := os.WriteFile(filepath.Join(dir, name+".jpg"), data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	digest := md5.Sum(data)
+	path := "Photo/" + testConfig.TestUserPublicId + "/" + name
+	metadata := umodel.UserPhotoImageMetadata{
+		ID: path, Name: path, SUID: testConfig.TestUserSuid, PublicUserId: testConfig.TestUserPublicId,
+		UploadState: umodel.UserPhotoImageUploadFinalized, Generation: "1234567890000000",
+		ContentType: "image/jpeg", MD5Hash: base64.StdEncoding.EncodeToString(digest[:]),
+	}
+	raw, err := bson.Marshal(metadata)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := opuser.InsertUserDocument(t.Context(), uname.UserPhotoImageMetadata, testConfig.TestUserSuid, bson.Raw(raw)); err != nil {
+		t.Fatal(err)
 	}
 }
 

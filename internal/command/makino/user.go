@@ -23,7 +23,7 @@ func runUser(ctx context.Context, serverURL string, args []string, stdout, stder
 	}
 	command := args[0]
 	if command == "import" || command == "export" {
-		return runUserTransfer(ctx, command, args[1:], stdout, stderr)
+		return runUserTransfer(ctx, serverURL, command, args[1:], stdout, stderr)
 	}
 	if command != "create" && command != "god" && command != "delete" {
 		return errors.New("unknown user command; expected create, god, delete, import, or export")

@@ -25,6 +25,7 @@ import (
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	userlogic "github.com/vertesan/solis-server/internal/makino/user"
 	"github.com/vertesan/solis-server/internal/utils/config"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -36,7 +37,39 @@ import (
 const maxPhotoArchiveFile = 16 << 20
 const maxBSONDocument = 16 << 20
 
-// ExportLocal requires exclusive resource ownership and an initialized DB client.
+// CheckExportPhotoPath keeps an output archive out of the account's own photos.
+func CheckExportPhotoPath(publicID, filename string) error {
+	photoPath, err := photoDirectory(publicID, false)
+	if err != nil {
+		return err
+	}
+	if source, err := filepath.EvalSymlinks(photoPath); err == nil {
+		parent, err := filepath.EvalSymlinks(filepath.Dir(filename))
+		if err != nil {
+			return err
+		}
+		source, err = filepath.Abs(source)
+		if err != nil {
+			return err
+		}
+		parent, err = filepath.Abs(parent)
+		if err != nil {
+			return err
+		}
+		relative, err := filepath.Rel(source, parent)
+		if err != nil {
+			return err
+		}
+		if relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+			return errors.New("export file must be outside the user's photo directory")
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+	return nil
+}
+
+// ExportLocal snapshots account documents and photos while their owner is locked.
 func ExportLocal(ctx context.Context, publicID, serverID, filename string, force bool) (*ImportResult, error) {
 	if (publicID == "") == (serverID == "") {
 		return nil, errors.New("export requires exactly one of --id or --suid")
@@ -44,44 +77,15 @@ func ExportLocal(ctx context.Context, publicID, serverID, filename string, force
 	if err := CheckExportPath(filename, force); err != nil {
 		return nil, err
 	}
-	var auth *umodel.UserAuth
-	var err error
-	if publicID != "" {
-		auth, err = opuser.GetUserAuthByPublicId(ctx, publicID)
-	} else {
-		auth, err = opuser.GetUserAuthByServerId(ctx, serverID)
-	}
+	auth, release, err := userlogic.LockExistingAccount(ctx, publicID, serverID)
 	if err != nil {
 		return nil, fmt.Errorf("find export account: %w", err)
 	}
+	defer release()
 	if err = validIdentity(auth.PublicUserId, auth.ServerUserId); err != nil {
 		return nil, err
 	}
-	photoPath, err := photoDirectory(auth.PublicUserId, false)
-	if err != nil {
-		return nil, err
-	}
-	if source, err := filepath.EvalSymlinks(photoPath); err == nil {
-		parent, err := filepath.EvalSymlinks(filepath.Dir(filename))
-		if err != nil {
-			return nil, err
-		}
-		source, err = filepath.Abs(source)
-		if err != nil {
-			return nil, err
-		}
-		parent, err = filepath.Abs(parent)
-		if err != nil {
-			return nil, err
-		}
-		relative, err := filepath.Rel(source, parent)
-		if err != nil {
-			return nil, err
-		}
-		if relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
-			return nil, errors.New("export file must be outside the user's photo directory")
-		}
-	} else if !os.IsNotExist(err) {
+	if err := CheckExportPhotoPath(auth.PublicUserId, filename); err != nil {
 		return nil, err
 	}
 	if err = opuser.CheckUnregisteredUserCollections(ctx, auth.ServerUserId); err != nil {
@@ -200,13 +204,17 @@ type preparedNative struct {
 }
 
 // ImportLocal validates the complete archive before publishing files or data.
-// The caller holds the same ownership lock as Solis until this function exits.
 func ImportLocal(ctx context.Context, filename string, dryRun bool) (*ImportResult, error) {
 	prepared, err := prepareNative(ctx, filename)
 	if err != nil {
 		return nil, err
 	}
 	defer os.RemoveAll(prepared.stage)
+	release, err := userlogic.LockAccountFiles(ctx, prepared.header.PublicUserID)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	if err = checkNativeDestination(ctx, prepared); err != nil {
 		return nil, err
 	}
@@ -224,21 +232,11 @@ func ImportLocal(ctx context.Context, filename string, dryRun bool) (*ImportResu
 	if err != nil {
 		return nil, err
 	}
-	// New accounts only: publish photos before committing their DB references.
-	// Never replace an existing directory, even if it looks empty.
-	if _, err := os.Lstat(target); err == nil {
-		return nil, errors.New("destination photo directory already exists; refusing to overwrite")
-	} else if !os.IsNotExist(err) {
-		return nil, err
-	}
 	published := false
-	if prepared.result.Files > 0 {
-		if err := os.Rename(prepared.photos, target); err != nil {
-			return nil, err
-		}
-		published = true
-	}
+	readyToCommit := false
 	err = transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
+		// A retried callback means the previous attempt did not commit.
+		readyToCommit = false
 		if err := checkNativeIdentity(ctx, prepared); err != nil {
 			return nil, err
 		}
@@ -270,11 +268,28 @@ func ImportLocal(ctx context.Context, filename string, dryRun bool) (*ImportResu
 			}
 		}
 		if prepared.rebuildRankings {
-			return nil, opuser.RestoreUserRankings(ctx, prepared.header.ServerUserID)
+			if err := opuser.RestoreUserRankings(ctx, prepared.header.ServerUserID); err != nil {
+				return nil, err
+			}
 		}
+		// Publish once, after the inserts and uniqueness checks have succeeded,
+		// immediately before the account becomes visible to other sessions.
+		if prepared.result.Files > 0 && !published {
+			if err := os.Rename(prepared.photos, target); err != nil {
+				return nil, err
+			}
+			published = true
+		}
+		readyToCommit = true
 		return nil, nil
 	})
 	if err != nil && published {
+		var serverErr mongo.ServerError
+		aborted := errors.As(err, &serverErr) && !serverErr.HasErrorLabel("UnknownTransactionCommitResult") &&
+			(serverErr.HasErrorLabel("TransientTransactionError") || mongo.IsDuplicateKeyError(err))
+		if !readyToCommit || aborted {
+			return nil, errors.Join(err, os.Rename(target, prepared.photos))
+		}
 		// An uncertain MongoDB commit must never cause deletion of potentially
 		// committed image files. Leave exact recovery instructions instead.
 		return nil, fmt.Errorf("user import failed or commit is uncertain; photos retained at %q; inspect account state before retrying: %w", target, err)
@@ -511,7 +526,7 @@ func photoDirectory(publicID string, create bool) (string, error) {
 	info, err = os.Lstat(parent)
 	if os.IsNotExist(err) && create {
 		err = os.Mkdir(parent, 0755)
-		if err == nil {
+		if err == nil || os.IsExist(err) {
 			info, err = os.Lstat(parent)
 		}
 	}

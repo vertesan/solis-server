@@ -12,16 +12,21 @@ import (
 )
 
 func DeleteUser(ctx context.Context, suid string) error {
-	auth, err := opuser.GetUserAuthByServerId(ctx, suid)
+	return DeleteUserByIdentity(ctx, "", suid)
+}
+
+func DeleteUserByIdentity(ctx context.Context, publicID, serverID string) error {
+	auth, release, err := LockExistingAccount(ctx, publicID, serverID)
 	if err != nil {
 		return err
 	}
+	defer release()
 	if !validPhotoDirectoryPublicUserId(auth.PublicUserId) {
 		return fmt.Errorf("invalid public user ID %q while deleting user photos", auth.PublicUserId)
 	}
 
 	if err := transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
-		return nil, opuser.DeleteAllUserData(ctx, suid)
+		return nil, opuser.DeleteAllUserData(ctx, auth.ServerUserId)
 	}); err != nil {
 		return err
 	}

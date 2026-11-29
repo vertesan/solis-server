@@ -139,7 +139,7 @@ func CheckUserStorageEmpty(ctx context.Context, suid string) error {
 // CheckUnregisteredUserCollections prevents a supposedly complete backup from
 // silently omitting a collection added without updating the ownership registry.
 // Run this outside a transaction: MongoDB does not allow listCollections inside
-// a transaction. The application must already hold its offline ownership lock.
+// a transaction.
 func CheckUnregisteredUserCollections(ctx context.Context, suid string) error {
 	if suid == "" {
 		return errors.New("user ID is required")

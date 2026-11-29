@@ -21,6 +21,7 @@ import (
 
 	"github.com/vertesan/solis-server/internal/db/model/user/umodel"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
+	"github.com/vertesan/solis-server/internal/makino/user"
 	"github.com/vertesan/solis-server/internal/server/http/internal/diver"
 	"github.com/vertesan/solis-server/internal/utils/config"
 	"github.com/vertesan/solis-server/internal/utils/jwto"
@@ -64,6 +65,11 @@ var PostPhoto fiber.Handler = func(c fiber.Ctx) error {
 		return fiber.NewError(fiber.StatusBadRequest, "invalid upload protocol")
 	}
 
+	release, err := user.LockAccountFiles(c, name.PublicUserId)
+	if err != nil {
+		return err
+	}
+	defer release()
 	userAuth, err := authenticatePhotoOwner(c, name.PublicUserId)
 	if err != nil {
 		return err

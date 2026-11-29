@@ -68,7 +68,7 @@ func printUsage(out io.Writer) {
 
 Global flags must precede user/server/master/custom. The timeout defaults to 30s,
 or 10m for master/custom and user import/export commands. The .env file in the working directory
-is loaded by the binary. User create/god/delete require SOLIS_ADMIN_AUTH and use
+is loaded by the binary. Online user administration requires SOLIS_ADMIN_AUTH and uses
 MAKINO_SERVER_URL (default http://localhost:50052) unless --server is supplied.
 Use HTTPS when connecting to a remote admin server.
 
@@ -80,11 +80,12 @@ User commands:
   user delete <--id PUBLIC_ID|--suid UUID>
   user export <--id PUBLIC_ID|--suid UUID> --file backup.yaml [--force]
   user import --file backup.yaml [--dry-run]
-    Lossless Solis archive, including photo files. Stop Solis; keep MongoDB running.
+    Lossless Solis archive, including photo files. Use the server's resource directory.
+    Online transfers use the admin API; offline transfers connect to MongoDB.
   user export --official --file official.yaml [--credentials secrets/user.json]
     Minimal official snapshot; use user export --help for version/credential options.
   user import --official --file official.yaml [--id PUBLIC_ID] [--suid UUID]
-    [--password PASSWORD] [--dry-run]. Stop Solis; preserves source IDs by default.
+    [--password PASSWORD] [--dry-run]. Preserves source IDs by default.
     Imports never overwrite an existing account. Backups contain sensitive data.
 
 Server catalogs:

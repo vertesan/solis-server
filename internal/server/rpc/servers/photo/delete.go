@@ -11,6 +11,7 @@ import (
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	"github.com/vertesan/solis-server/internal/makino/user"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/proto/penum"
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
@@ -36,6 +37,11 @@ func (s *PhotoServer) Delete(ctx context.Context, req *papi.PhotoDeleteRequest) 
 		return nil, viber.InvalidArgumentf("at most %d photos can be deleted", setting.GetPhotoDeleteAmountLimit())
 	}
 	suid := viber.GetSuid(ctx).String()
+	owner, release, err := user.LockExistingAccount(ctx, "", suid)
+	if err != nil {
+		return nil, viber.GameplayError(err)
+	}
+	defer release()
 	assetIDs := make([]string, 0, len(ids))
 	var response *papi.PhotoDeleteResponse
 	err = transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
@@ -92,22 +98,17 @@ func (s *PhotoServer) Delete(ctx context.Context, req *papi.PhotoDeleteRequest) 
 	if err != nil {
 		return nil, viber.GameplayError(err)
 	}
-	removeUserPhotoImageObjects(ctx, suid, assetIDs)
+	removeUserPhotoImageObjects(ctx, suid, owner.PublicUserId, assetIDs)
 	return response, nil
 }
 
-func removeUserPhotoImageObjects(ctx context.Context, suid string, assetIDs []string) {
+func removeUserPhotoImageObjects(ctx context.Context, suid, publicID string, assetIDs []string) {
 	if len(assetIDs) == 0 {
-		return
-	}
-	auth, err := opuser.GetUserAuthByServerId(ctx, suid)
-	if err != nil {
-		mcontext.GetLogger(ctx).Warnw("failed to find photo owner while cleaning image objects", "error", err)
 		return
 	}
 	names := make([]string, 0, len(assetIDs))
 	for _, assetID := range assetIDs {
-		names = append(names, filepath.ToSlash(filepath.Join("Photo", auth.PublicUserId, assetID)))
+		names = append(names, filepath.ToSlash(filepath.Join("Photo", publicID, assetID)))
 	}
 	metadata, err := opuser.FindUserPhotoImageMetadataByNames(ctx, suid, names)
 	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {

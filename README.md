@@ -201,9 +201,15 @@ customizations.
 
 #### User backups and official imports
 
-Keep MongoDB running, but **stop Solis** for local user import/export. Use the
-same resource directory as the server. A local archive includes every registered
-user collection, credentials, and photo files in one private YAML file:
+Run `makino` with the same resource directory as Solis. While the server is
+running, native exports and imports (including official snapshot imports) use
+its admin API. Set `SOLIS_ADMIN_AUTH` to the server's token and use `--server`
+or `MAKINO_SERVER_URL` if the HTTP address differs from the default. When
+Solis is stopped, the same commands connect directly to MongoDB.
+
+A native archive includes every registered user collection, credentials, and
+photo files in one private YAML file. Gameplay continues during export. Photo
+uploads and deletions for the account wait until its backup completes.
 
 ```sh
 ./makino user export --id ABCD1234 --file config/user-backup.yaml
@@ -214,7 +220,8 @@ user collection, credentials, and photo files in one private YAML file:
 Imports never replace an existing account or photo directory. Local restores
 retain their IDs and credentials. `--force` only permits replacing an **export
 file**. Backups contain secrets: store them securely and never commit them.
-In Docker, stop `solis`, then replace `./makino` above with
+In Docker, replace `./makino` with `docker compose exec solis /app/makino`
+while Solis is running. For an offline transfer with MongoDB running, use
 `docker compose run --rm --no-deps --entrypoint /app/makino solis`.
 
 For a minimal official snapshot, supply your own official Firebase credential:

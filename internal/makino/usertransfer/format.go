@@ -1,8 +1,9 @@
-// Package usertransfer implements offline user backups and minimal official snapshots.
+// Package usertransfer implements Solis user backups and minimal official snapshots.
 package usertransfer
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -86,7 +87,45 @@ func CheckExportPath(name string, force bool) error {
 	return nil
 }
 
-func writeArchive(name string, force bool, write func(*yaml.Encoder) error) (retErr error) {
+func writeArchive(name string, force bool, write func(*yaml.Encoder) error) error {
+	return writeArchiveFile(name, force, func(file *os.File) error {
+		encoder := yaml.NewEncoder(file)
+		encoder.SetIndent(2)
+		if err := write(encoder); err != nil {
+			return err
+		}
+		return encoder.Close()
+	})
+}
+
+// CopyArchive publishes a staged input or completed export atomically, with
+// the same private permissions and overwrite policy as writing a new archive.
+func CopyArchive(ctx context.Context, source, destination string, force bool) error {
+	info, err := os.Lstat(source)
+	if err != nil {
+		return err
+	}
+	if !info.Mode().IsRegular() {
+		return errors.New("archive must be a regular file")
+	}
+	input, err := os.Open(source)
+	if err != nil {
+		return err
+	}
+	defer input.Close()
+	opened, err := input.Stat()
+	if err != nil || !os.SameFile(info, opened) {
+		return errors.New("archive changed while opening")
+	}
+	return writeArchiveFile(destination, force, func(file *os.File) error {
+		if _, err := io.Copy(file, input); err != nil {
+			return err
+		}
+		return ctx.Err()
+	})
+}
+
+func writeArchiveFile(name string, force bool, write func(*os.File) error) error {
 	if err := CheckExportPath(name, force); err != nil {
 		return err
 	}
@@ -95,12 +134,7 @@ func writeArchive(name string, force bool, write func(*yaml.Encoder) error) (ret
 		return err
 	}
 	defer func() { file.Close(); os.Remove(file.Name()) }()
-	encoder := yaml.NewEncoder(file)
-	encoder.SetIndent(2)
-	if err := write(encoder); err != nil {
-		return err
-	}
-	if err := encoder.Close(); err != nil {
+	if err := write(file); err != nil {
 		return err
 	}
 	if err := file.Sync(); err != nil {
