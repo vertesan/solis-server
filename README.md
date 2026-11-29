@@ -29,8 +29,8 @@ With Docker and Docker Compose installed:
 3. Build, start, and create your first account:
 
 ```sh
-docker compose up --build -d
-docker compose logs -f solis          # Wait for initialization; Ctrl+C leaves it running
+docker compose up -d          # or `docker compose up --build -d` if you prefer using local image
+docker compose logs -f solis  # Wait for initialization; Ctrl+C leaves it running
 docker compose exec solis /app/makino user create
 ```
 

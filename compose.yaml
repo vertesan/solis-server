@@ -144,7 +144,7 @@ services:
     restart: "no"
 
   solis:
-    image: solis-server:local
+    image: ghcr.io/vertesan/solis-server:latest
     build:
       context: .
       target: server

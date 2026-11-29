@@ -32,3 +32,8 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME//+/_}"
           docker build --target server --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --tag "$image" .
           docker push "$image"
+          if [[ "$GITHUB_REF_NAME" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(\+[-0-9A-Za-z.]+)?$ ]]; then
+            latest="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+            docker tag "$image" "$latest"
+            docker push "$latest"
+          fi
