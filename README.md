@@ -105,10 +105,11 @@ For Compose, set `SOLIS_DB_DATA_DIR=./data/` or another host directory.
 Resources, administrator YAMLs, and secrets use `./resources`, `./config`, and
 `./secrets` by default; see `compose.yaml` to override these host paths.
 
-On Linux, set `SOLIS_UID` and `SOLIS_GID` in `.env` to the numbers from `id -u`
-and `id -g`. The container user must be able to read secrets and write resources
-and config (its default identity is `10001:10001`). Create the directories with
-`mkdir -p resources config/master`.
+Set `SOLIS_RESOURCE_DIR` in the Docker deployment's `.env` to its host resource
+directory. Create the directory before starting Compose. Give the container
+user (default `10001:10001`) ownership of the deployment's writable `db/` and
+`Photo/` directories, read access to manifests, assets and secrets, and write
+access to any config directories used for exports.
 
 ### Secrets
 

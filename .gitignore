@@ -33,6 +33,7 @@ scripts/node_modules/
 scripts/
 docker/
 traffic/
+deployment/
 
 # binaries
 __debug_bin*
