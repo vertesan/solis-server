@@ -226,6 +226,25 @@ func compileTarget(in *Input, id string) (targetSpec, error) {
 	return t, nil
 }
 
+func statusDuration(id string, m *pmaster.SkillEfficacy) (int64, error) {
+	if _, params, ok := strings.Cut(id, "-"+m.SkillTargetId+"-"); ok {
+		beats, variant, qualified := strings.Cut(params, "-")
+		if !qualified {
+			return nonnegativeInt(id, beats)
+		}
+		if _, err := strconv.ParseUint(variant, 10, 32); err == nil {
+			return nonnegativeInt(id, beats)
+		}
+	}
+	// When the ID uses an older target or qualifier, the master can still
+	// supply the duration explicitly as [Nビート].
+	text, ok := strings.CutSuffix(m.Description, "ビート]")
+	if i := strings.LastIndexByte(text, '['); ok && i >= 0 {
+		return nonnegativeInt(id, text[i+1:])
+	}
+	return 0, unsupported(id, "missing status duration")
+}
+
 func compileEffect(in *Input, id, triggerID string) (effectSpec, error) {
 	e := effectSpec{id: id}
 	m := in.Efficacies[id]
@@ -253,12 +272,7 @@ func compileEffect(in *Input, id, triggerID string) (effectSpec, error) {
 		if m.SkillTargetId == "" {
 			return e, unsupported(id, "status effect without target")
 		}
-		targetParts := strings.SplitN(body, m.SkillTargetId, 2)
-		if len(targetParts) != 2 {
-			return e, unsupported(id, "target ID absent from efficacy encoding")
-		}
-		duration := strings.TrimPrefix(targetParts[1], "-")
-		v, err := nonnegativeInt(id, duration)
+		v, err := statusDuration(id, m)
 		if err != nil {
 			return e, err
 		}
@@ -427,7 +441,8 @@ func compileSkill(in *Input, ref *papi.LiveDeckCardSkill) (*skillState, error) {
 	if level == nil {
 		return nil, unsupported(ref.SkillId, "missing learned level")
 	}
-	if level.Stamina < 0 || level.StaminaPermil < 0 || level.CoolTime < 0 || level.LimitCount < 0 || level.ProbabilityPermil < 0 || level.ProbabilityPermil > 1000 {
+	// A probability at or above 1000 always passes the passive's [0, 1000) roll.
+	if level.Stamina < 0 || level.StaminaPermil < 0 || level.CoolTime < 0 || level.LimitCount < 0 || level.ProbabilityPermil < 0 {
 		return nil, unsupported(ref.SkillId, "invalid skill costs or probability")
 	}
 	trigger, err := compileTrigger(in, level.TriggerId)
