@@ -9,14 +9,16 @@ import (
 	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
-	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.uber.org/zap"
 )
 
-// Check if this is the first startup, and potential future database migration
+// Keep all pre-release initialization in level1Migration until public release.
+const preReleaseMigrationLevel int32 = 1
+
+// MigrationCheck initializes the single pre-release schema level and maintains runtime indexes.
 func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 	var migrationFlag int32
 	migration, err := opsolis.FindMigration(ctx)
@@ -28,59 +30,43 @@ func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 		migrationFlag = migration.Migration
 	}
 
-	if migrationFlag < 1 {
-		zap.L().Info("looks like this is the first startup, initializing database...")
+	if migrationFlag < preReleaseMigrationLevel {
+		zap.L().Info("initializing database at migration level 1")
 		if err := level1Migration(ctx, owner); err != nil {
-			return fmt.Errorf("failed database migration level 1: %w", err)
+			return fmt.Errorf("initialize database: %w", err)
 		}
 		zap.L().Info("database initialization completed")
-	} else if err := update.DataUpdateCheck(); err != nil {
+		return nil
+	}
+
+	if err := update.DataUpdateCheck(); err != nil {
 		return err
 	}
-
-	// Existing level-1 installations receive only missing managed catalogs,
-	// never a replay of the initial shop/notice data or an additional level.
-	seedCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	err = ensureManagedCatalogs(seedCtx)
-	cancel()
-	if err != nil {
-		return fmt.Errorf("failed initializing managed catalogs: %w", err)
+	if err := enforceRouletteHidden(ctx, owner); err != nil {
+		return fmt.Errorf("disable Roulette in active master: %w", err)
 	}
+	seedCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	if err := ensureManagedCatalogs(seedCtx); err != nil {
+		return fmt.Errorf("initialize managed catalogs: %w", err)
+	}
+	if err := ensureRuntimeIndexes(ctx); err != nil {
+		return err
+	}
+	// The project is pre-release. Consolidate previously initialized databases
+	// under the same marker without replaying seeds or replacing admin catalogs.
+	if migrationFlag != preReleaseMigrationLevel {
+		return opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: preReleaseMigrationLevel})
+	}
+	return nil
+}
 
-	// Index definitions evolve independently from one-time seed data. Ensure
-	// them on every startup so existing installations receive new user-state
-	// identity constraints without replaying destructive initialization.
+func ensureRuntimeIndexes(ctx context.Context) error {
 	if err := ensureUserAuthIndexes(ctx); err != nil {
 		return err
 	}
 	if err := ensureUserIndexes(ctx); err != nil {
-		return fmt.Errorf("failed to ensure user indexes: %w", err)
+		return fmt.Errorf("ensure user indexes: %w", err)
 	}
-
-	if err := ensureMultiplayerIndexes(ctx); err != nil {
-		return err
-	}
-	if migrationFlag < 3 {
-		if err := opuser.BackfillLeaderboards(ctx); err != nil {
-			return fmt.Errorf("backfill division leaderboards: %w", err)
-		}
-		if err := backfillHierarchyFirsts(ctx); err != nil {
-			return fmt.Errorf("initialize division achievements: %w", err)
-		}
-		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 3}); err != nil {
-			return err
-		}
-	}
-	if migrationFlag < 4 {
-		if migrationFlag >= 1 {
-			if err := migrateCatalogSplit(ctx, owner, false); err != nil {
-				return fmt.Errorf("migrate split select gachas: %w", err)
-			}
-		}
-		if err := opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 4}); err != nil {
-			return err
-		}
-	}
-
-	return nil
+	return ensureMultiplayerIndexes(ctx)
 }

@@ -3,7 +3,7 @@ package pvp
 import (
 	"context"
 	"errors"
-	"slices"
+	"github.com/vertesan/solis-server/internal/makino/live"
 	"time"
 
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
@@ -81,6 +81,9 @@ func participant(ctx context.Context, suid, requested string, now int64) (*umode
 	} else if err != nil {
 		return nil, nil, err
 	}
+	if row.Point < 0 {
+		return nil, nil, viber.FailedPreconditionf("negative PvP rating")
+	}
 	if row.Day != competition.Day(now) {
 		row.Day = competition.Day(now)
 		row.Used = 0
@@ -89,83 +92,143 @@ func participant(ctx context.Context, suid, requested string, now int64) (*umode
 	return row, battle, nil
 }
 
+// Training opponents are ephemeral entries. Their reserved IDs cannot collide
+// with eight-character public account IDs or enter competitive standings.
+type opponent struct {
+	info   *papi.PvpOpponentInfo
+	player *umodel.PvpSeason
+}
+
+func trainingOpponents() ([]opponent, error) {
+	teams := []struct {
+		id, quest, name string
+		point           int64
+	}{
+		{"solis-pvp-npc-01", "qt-main-1-007-04", "練習ユニット A", 25},
+		{"solis-pvp-npc-02", "qt-main-1-015-06", "練習ユニット B", 50},
+		{"solis-pvp-npc-03", "qt-main-1-025-07", "練習ユニット C", 75},
+	}
+	result := make([]opponent, 0, len(teams))
+	for _, team := range teams {
+		roster, err := live.NPCRoster(team.quest)
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, opponent{info: &papi.PvpOpponentInfo{OpponentId: team.id, Name: team.name, ManagerLevel: roster.ManagerLevel, Point: team.point, CardInfos: roster.CardInfos}})
+	}
+	return result, nil
+}
 func opponents(ctx context.Context, self *umodel.PvpSeason) ([]*papi.PvpOpponentInfo, error) {
+	offered, err := opponentChoices(ctx, self)
+	if err != nil {
+		return nil, err
+	}
+	infos := make([]*papi.PvpOpponentInfo, 0, len(offered))
+	for _, o := range offered {
+		infos = append(infos, o.info)
+	}
+	return infos, nil
+}
+func opponentChoices(ctx context.Context, self *umodel.PvpSeason) ([]opponent, error) {
 	rows, err := opuser.ListPvpOpponents(ctx, self)
 	if err != nil {
 		return nil, err
 	}
+	if len(rows) == 0 {
+		return trainingOpponents()
+	}
 	ids := make([]string, 0, len(rows))
-	for _, row := range rows {
-		ids = append(ids, row.SUID)
+	for _, r := range rows {
+		ids = append(ids, r.SUID)
 	}
 	identities, err := opuser.BattleIdentities(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
-	rank, err := opuser.PvpRank(ctx, self)
+	// A zero-rated caller may follow thousands of other zero rows. Anchor
+	// the positive window in the actual standings instead of the caller's rank.
+	first, err := opuser.PvpRank(ctx, rows[0])
 	if err != nil {
 		return nil, err
 	}
-	higher := int32(0)
-	for _, r := range rows {
-		if r.Point > self.Point || (r.Point == self.Point && r.SUID < self.SUID) {
-			higher++
-		}
+	last, err := opuser.PvpRank(ctx, rows[len(rows)-1])
+	if err != nil {
+		return nil, err
 	}
-	result := make([]*papi.PvpOpponentInfo, 0, len(rows))
+	above := func(r *umodel.PvpSeason) bool {
+		return r.Point > self.Point || (r.Point == self.Point && r.SUID < self.SUID)
+	}
+	spansSelf := above(rows[0]) && !above(rows[len(rows)-1])
+	span := int32(len(rows))
+	if spansSelf {
+		span++
+	}
+	result := make([]opponent, 0, len(rows))
 	for i, r := range rows {
-		pos := rank - higher + int32(i)
-		if int32(i) >= higher {
-			pos++
-		}
-		current, exists := identities[r.SUID]
-		if !exists || len(r.Cards) != 5 {
+		who, ok := identities[r.SUID]
+		if !ok || len(r.Cards) != 5 {
 			continue
 		}
-		result = append(result, &papi.PvpOpponentInfo{OpponentId: r.PublicID, Name: current.Name, ManagerLevel: current.ManagerLevel, Point: r.Point, Rank: pos, CardInfos: r.Cards})
+		rank := first + int32(i)
+		if spansSelf && !above(r) {
+			rank++
+		}
+		// Incomplete historical defenses can leave gaps in an otherwise contiguous page.
+		if last-first+1 != span {
+			rank, err = opuser.PvpRank(ctx, r)
+			if err != nil {
+				return nil, err
+			}
+		}
+		result = append(result, opponent{player: r, info: &papi.PvpOpponentInfo{OpponentId: r.PublicID, Name: who.Name, ManagerLevel: who.ManagerLevel, Point: r.Point, Rank: rank, CardInfos: r.Cards}})
+	}
+	if len(result) == 0 {
+		return trainingOpponents()
 	}
 	return result, nil
 }
 
-func match(ctx context.Context, seasonID, publicID string, number int32, now int64) (*umodel.PvpSeason, *umodel.PvpSeason, *viber.LiveFormation, *viber.LiveFormation, *smodel.PvpBattle, error) {
-	if seasonID == "" || publicID == "" || number <= 0 {
-		return nil, nil, nil, nil, nil, viber.InvalidArgumentf("season, opponent and deck number are required")
+type battleMatch struct {
+	self       *umodel.PvpSeason
+	battle     *smodel.PvpBattle
+	rival      opponent
+	own, other *viber.LiveFormation
+}
+
+func match(ctx context.Context, seasonID, opponentID string, number int32, now int64) (*battleMatch, error) {
+	if seasonID == "" || opponentID == "" || number <= 0 {
+		return nil, viber.InvalidArgumentf("season, opponent and deck number are required")
 	}
 	self, battle, err := participant(ctx, viber.GetSuid(ctx).String(), seasonID, now)
 	if err != nil {
-		return nil, nil, nil, nil, nil, err
+		return nil, err
 	}
 	if now > battle.Season.EndTime {
-		return nil, nil, nil, nil, nil, viber.FailedPreconditionf("season has ended")
+		return nil, viber.FailedPreconditionf("season has ended")
 	}
-	auth, err := opuser.GetUserAuthByPublicId(ctx, publicID)
+	if self.PublicID == opponentID {
+		return nil, viber.InvalidArgumentf("cannot challenge yourself")
+	}
+	choices, err := opponentChoices(ctx, self)
 	if err != nil {
-		return nil, nil, nil, nil, nil, err
+		return nil, err
 	}
-	if self.SUID == auth.ServerUserId {
-		return nil, nil, nil, nil, nil, viber.InvalidArgumentf("cannot challenge yourself")
+	for _, choice := range choices {
+		if choice.info.OpponentId != opponentID {
+			continue
+		}
+		m := &battleMatch{self: self, battle: battle, rival: choice}
+		m.own, err = viber.LoadLiveFormation(ctx, self.SUID, number)
+		if err != nil {
+			return nil, err
+		}
+		if r := choice.player; r != nil {
+			m.other = &viber.LiveFormation{Name: r.DeckName, Positions: r.Positions}
+			if len(m.other.Positions) != 5 {
+				m.other, err = viber.LoadLiveFormation(ctx, r.SUID, r.DeckNumber)
+			}
+		}
+		return m, err
 	}
-	rival, err := opuser.FindPvpSeason(ctx, seasonID, auth.ServerUserId)
-	if err != nil {
-		return nil, nil, nil, nil, nil, err
-	}
-	if rival.Division != self.Division {
-		return nil, nil, nil, nil, nil, status.Error(codes.NotFound, "opponent not in division")
-	}
-	offered, err := opuser.ListPvpOpponents(ctx, self)
-	if err != nil {
-		return nil, nil, nil, nil, nil, err
-	}
-	if !slices.ContainsFunc(offered, func(row *umodel.PvpSeason) bool { return row.SUID == rival.SUID && len(row.Cards) == 5 }) {
-		return nil, nil, nil, nil, nil, viber.FailedPreconditionf("opponent list changed; refresh opponents")
-	}
-	own, err := viber.LoadLiveFormation(ctx, self.SUID, number)
-	if err != nil {
-		return nil, nil, nil, nil, nil, err
-	}
-	other := &viber.LiveFormation{Name: rival.DeckName, Positions: rival.Positions}
-	if len(other.Positions) != 5 {
-		other, err = viber.LoadLiveFormation(ctx, rival.SUID, rival.DeckNumber)
-	}
-	return self, rival, own, other, battle, err
+	return nil, viber.FailedPreconditionf("opponent list changed; refresh opponents")
 }

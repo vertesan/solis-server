@@ -86,7 +86,7 @@ func CreateUser(ctx context.Context, publicUserId string, suid string, password 
 			LastGuildCheckTime:                 0,
 			DivisionId:                         divisions[0].Id,
 			FirstDivisionId:                    divisions[0].Id,
-			EmblemId:                           "emb-001",
+			EmblemId:                           consts.InitialEmblemID,
 			DeckMaxOverallValue:                0,
 			LastCreatedForumThreadDatetime:     0,
 			GameStartTime:                      milliNow,
@@ -321,7 +321,7 @@ func CreateUser(ctx context.Context, publicUserId string, suid string, password 
 
 		// UserEmblem
 		if err := opuser.UpsertUserEmblem(ctx, suid, &ptransaction.UserEmblem{
-			EmblemId: "emb-001",
+			EmblemId: consts.InitialEmblemID,
 		}); err != nil {
 			return nil, err
 		}

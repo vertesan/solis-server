@@ -22,40 +22,37 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
-// New installs get all three banners. An upgrade splits the combined banner only
-// if it still exists. A restart after a published job can finish the rotation
-// and player-state migration without generating new files.
-func prepareCatalogSplit(ctx context.Context, fresh bool) (*masterdata.ImportRequest, error) {
+// Level 1 publishes the three banners once. A retry after publication can
+// finish the rotation and carry over legacy player state without rebuilding packs.
+func prepareCatalogSplit(ctx context.Context) (*masterdata.ImportRequest, error) {
 	rows := map[string][]masterdata.IdentifiedMasterRow{}
 	removals := map[string][]string{}
 	legacy, err := opmaster.FindGacha(ctx, smodel.PermanentSelectGachaID)
 	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
 		return nil, err
 	}
-	if fresh || legacy != nil {
-		// Partial master installations may not include the gacha feature.
-		err = depot.Solis.Collection(sname.MasterTagPack).FindOne(ctx, bson.M{"type": mname.Gacha}, options.FindOne().SetProjection(bson.M{"_id": 1})).Err()
-		if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+	// Partial master installations may not include the gacha feature.
+	err = depot.Solis.Collection(sname.MasterTagPack).FindOne(ctx, bson.M{"type": mname.Gacha}, options.FindOne().SetProjection(bson.M{"_id": 1})).Err()
+	if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+		return nil, err
+	}
+	if err == nil {
+		already, err := opmaster.FindPermanentSelectPools(ctx)
+		if err != nil {
 			return nil, err
 		}
-		if err == nil {
-			already, err := opmaster.FindPermanentSelectPools(ctx)
+		if legacy != nil || len(already) != len(smodel.PermanentSelectGachaIDs()) {
+			rows, err = buildSelectGachaRows(ctx)
 			if err != nil {
 				return nil, err
 			}
-			if legacy != nil || len(already) != len(smodel.PermanentSelectGachaIDs()) {
-				rows, err = buildSelectGachaRows(ctx)
-				if err != nil {
-					return nil, err
-				}
-				// The balance and its client item definition belong to all three
-				// banners. Keep the installed item, including local presentation edits.
-				_, err = opmaster.FindItem(ctx, smodel.PermanentSelectPointID)
-				if err == nil {
-					delete(rows, mname.Item)
-				} else if !errors.Is(err, mongo.ErrNoDocuments) {
-					return nil, err
-				}
+			// The balance and its client item definition belong to all three
+			// banners. Keep the installed item, including local presentation edits.
+			_, err = opmaster.FindItem(ctx, smodel.PermanentSelectPointID)
+			if err == nil {
+				delete(rows, mname.Item)
+			} else if !errors.Is(err, mongo.ErrNoDocuments) {
+				return nil, err
 			}
 		}
 	}
@@ -72,20 +69,13 @@ func prepareCatalogSplit(ctx context.Context, fresh bool) (*masterdata.ImportReq
 			}
 		}
 	}
-	condition, err := disabledRouletteCondition(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if condition != nil {
-		rows[mname.Condition] = []masterdata.IdentifiedMasterRow{condition}
-	}
 	if len(rows) == 0 && len(removals) == 0 {
 		return nil, nil
 	}
 	return masterdata.PrepareMasterRows(ctx, rows, removals)
 }
 
-func finishCatalogSplit(ctx context.Context, fresh bool) error {
+func finishCatalogSplit(ctx context.Context) error {
 	pools, err := opmaster.FindPermanentSelectPools(ctx)
 	if err != nil {
 		return err
@@ -117,9 +107,7 @@ func finishCatalogSplit(ctx context.Context, fresh bool) error {
 				next = append(next, id)
 			}
 		}
-		if fresh {
-			add()
-		}
+		add()
 		if slices.Equal(next, catalog.GachaIds) {
 			return nil, nil
 		}
@@ -128,17 +116,17 @@ func finishCatalogSplit(ctx context.Context, fresh bool) error {
 	})
 }
 
-func migrateCatalogSplit(ctx context.Context, owner *masterdata.Ownership, fresh bool) error {
-	request, err := prepareCatalogSplit(ctx, fresh)
+func seedSelectGachas(ctx context.Context, owner *masterdata.Ownership) error {
+	request, err := prepareCatalogSplit(ctx)
 	if err != nil {
 		return err
 	}
 	if request != nil {
 		if _, err := owner.Publish(ctx, *request); err != nil {
-			return fmt.Errorf("publish grouped select gachas and home visibility: %w", err)
+			return fmt.Errorf("publish grouped select gachas: %w", err)
 		}
 	}
-	return finishCatalogSplit(ctx, fresh)
+	return finishCatalogSplit(ctx)
 }
 
 func migrateSelectAccounts(ctx context.Context, pools map[string][]string) error {

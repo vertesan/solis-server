@@ -136,8 +136,9 @@ shared across the banners.
 | `solis-gacha-select-others` | All other idols, including ⅢX, 長瀬麻奈, and collaborations |
 
 Each drawn card earns one permanent セレクトガチャPt. Players can spend 200 points
-on any current pickup on an enabled banner. All three use the original point
-item and each card's original exchange ID. Removing an ID from `gachaIds` hides
+on any ★5 card in that banner's selection pool, even before choosing their
+five rate-up cards. All three banners use the original point item and each
+card's original exchange ID. Removing an ID from `gachaIds` hides
 that banner, including when `useMasterCatalog` is true. Draw history from the
 retired combined banner displays the new banner for the drawn card's group.
 
@@ -177,8 +178,10 @@ page. Already-running draws finish using their transaction's configuration.
 
 A fresh level-1 installation inserts `solis-pvp-permanent` into
 `solis.pvpBattleCatalog`. PvP serves the stage and reward definitions directly
-in its RPC responses. The permanent battle uses the captured Venus Battle stage
-and three daily free challenges. Removing its document closes the slot when no
+in its RPC responses. The permanent battle runs through December 31, 2099 JST
+with three daily free challenges. Opponents need at least one rating point.
+When no eligible manager is available, three NPC teams let players earn their first points.
+Removing the battle document closes the slot when no
 scheduled event is active. Restarts preserve removals, and existing installations
 that have completed level 1 keep their own catalog.
 

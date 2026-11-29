@@ -62,7 +62,7 @@ func ListPvpRanking(ctx context.Context, row *umodel.PvpSeason) ([]*umodel.PvpSe
 // Index range scans on either side of the caller avoid random collection sorts
 // and return a bounded list even when many users start the season tied.
 func ListPvpOpponents(ctx context.Context, row *umodel.PvpSeason) ([]*umodel.PvpSeason, error) {
-	filter := bson.M{"season": row.Season, "division": row.Division, "$or": bson.A{bson.M{"point": bson.M{"$gt": row.Point}}, bson.M{"point": row.Point, "SUID": bson.M{"$lt": row.SUID}}}}
+	filter := bson.M{"season": row.Season, "division": row.Division, "point": bson.M{"$gte": int64(1)}, "cards.4": bson.M{"$exists": true}, "$or": bson.A{bson.M{"point": bson.M{"$gt": row.Point}}, bson.M{"point": row.Point, "SUID": bson.M{"$lt": row.SUID}}}}
 	higher, err := battleList[umodel.PvpSeason](ctx, uname.UserPvpSeason, filter, bson.D{{Key: "point", Value: 1}, {Key: "SUID", Value: -1}}, 15)
 	if err != nil {
 		return nil, err

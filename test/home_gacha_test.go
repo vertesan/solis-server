@@ -2,11 +2,11 @@ package test
 
 import (
 	"context"
-	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"slices"
 	"testing"
 	"time"
 
+	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"google.golang.org/protobuf/proto"
@@ -40,16 +40,10 @@ func TestHomeGachaDailyResetScenario(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !slices.Equal(seed.SelectedCardIds, selected) {
-			t.Fatal("selection was not persisted")
-		}
 		if smodel.IsPermanentSelectGacha(master.Id) {
-			for _, card := range selected {
-				id := smodel.PermanentSelectExchangeID(card)
-				if !slices.ContainsFunc(seed.Exchanges, func(e *papi.GachaExchangeInfo) bool { return e.Id == id }) {
-					t.Fatalf("selection omitted exchange %s", id)
-				}
-			}
+			checkSelectBannerOffers(t, seed, selected, master.ExchangeIds)
+		} else if !slices.Equal(seed.SelectedCardIds, selected) {
+			t.Fatal("selection was not persisted")
 		}
 	}
 	seed.StampInfo = &papi.GachaStampInfo{CurrentSheetNumber: 1, CurrentStampNumber: 3}

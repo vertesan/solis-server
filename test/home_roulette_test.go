@@ -1,9 +1,13 @@
 package test
 
 import (
+	"context"
+	"math"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
+	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/proto/penum"
 )
@@ -14,13 +18,19 @@ func TestHomeRouletteHiddenScenario(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	condition, err := opmaster.FindCondition(t.Context(), lock.UnlockConditionId)
-	if err != nil {
+	if lock.RequiredManagerLevel != math.MaxInt32 {
+		t.Fatalf("client can show Roulette at manager level %d", lock.RequiredManagerLevel)
+	}
+	// A custom or restored menu catalog can include a second path to Roulette.
+	bannerID := "test-roulette-" + uuid.NewString()
+	if err := opsolis.UpsertMenuBanner(t.Context(), &papi.Banner{Id: bannerID, LinkType: penum.LinkType_LinkType_Roulette}); err != nil {
 		t.Fatal(err)
 	}
-	if len(condition.Settings) != 1 || condition.Settings[0].GetTerm().GetNowBefore() != 1 {
-		t.Fatal("downloadable Roulette function lock still has an active unlock path")
-	}
+	t.Cleanup(func() {
+		if err := opsolis.DeleteMenuBanner(context.Background(), bannerID); err != nil {
+			t.Error(err)
+		}
+	})
 	area, err := opmaster.FindArea(t.Context(), "area-main-004")
 	if err != nil {
 		t.Fatal(err)

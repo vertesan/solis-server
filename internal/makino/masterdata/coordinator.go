@@ -301,6 +301,9 @@ func preparePublication(ctx context.Context, job *ImportJob) ([]*ptransaction.Ma
 		if err := crypto.ValidateMasterDb(ctx, oldPath, newPath, old.CryptoKey, p.Type); err != nil {
 			return nil, fmt.Errorf("%s encrypted schema: %w", p.Type, err)
 		}
+		if err := checkRoulettePack(ctx, newPath, old); err != nil {
+			return nil, err
+		}
 		count, err := ValidatePack(ctx, newPath, old.CryptoKey, p.Type)
 		if err != nil {
 			return nil, err

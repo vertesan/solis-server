@@ -5,14 +5,14 @@ buttonSources:
 order: 4684965
 banners:
   solis-gacha-select-sunny-trinity:
-    name: "サニーピース＆TRINITYAiLE\nセレクトガチャ"
+    name: "サニーピース＆TRINITYAiLE"
     description: サニーピース・TRINITYAiLEの★5アイドルから5人を選んでピックアップ！選択はいつでも変更できます。
-    assetSource: gacha-fs-select-25-0927
+    assetSource: gacha-rev-select-01-24-0609
   solis-gacha-select-tsuki-liznoir:
-    name: "月のテンペスト＆LizNoir\nセレクトガチャ"
+    name: "月のテンペスト＆LizNoir"
     description: 月のテンペスト・LizNoirの★5アイドルから5人を選んでピックアップ！選択はいつでも変更できます。
-    assetSource: gacha-rev-select-01-23-0330
+    assetSource: gacha-rev-select-01-24-0616
   solis-gacha-select-others:
-    name: "その他のアイドル\nセレクトガチャ"
+    name: "その他のアイドル"
     description: ⅢX・長瀬麻奈・コラボなど、その他の★5アイドルから5人を選んでピックアップ！選択はいつでも変更できます。
-    assetSource: gacha-rev-select-01-25-1129
+    assetSource: gacha-rev-select-01-25-0831

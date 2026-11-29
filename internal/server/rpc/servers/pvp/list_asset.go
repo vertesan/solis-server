@@ -12,15 +12,20 @@ import (
 func (s *PvpServer) ListAsset(ctx context.Context, req *papi.PvpListAssetRequest) (*papi.PvpListAssetResponse, error) {
 	var resp *papi.PvpListAssetResponse
 	err := transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
-		self, rival, own, other, _, err := match(ctx, req.GetPvpSeasonId(), req.GetOpponentId(), req.GetDeckNumber(), time.Now().UnixMilli())
+		m, err := match(ctx, req.GetPvpSeasonId(), req.GetOpponentId(), req.GetDeckNumber(), time.Now().UnixMilli())
 		if err != nil {
 			return nil, err
 		}
-		a, err := viber.BattleFormationAssets(ctx, self.SUID, own)
+		a, err := viber.BattleFormationAssets(ctx, m.self.SUID, m.own)
 		if err != nil {
 			return nil, err
 		}
-		b, err := viber.BattleFormationAssets(ctx, rival.SUID, other)
+		var b []*papi.LiveCharacterAssetInfo
+		if m.rival.player == nil {
+			b, err = viber.TrainingBattleAssets(ctx, m.rival.info)
+		} else {
+			b, err = viber.BattleFormationAssets(ctx, m.rival.player.SUID, m.other)
+		}
 		if err != nil {
 			return nil, err
 		}

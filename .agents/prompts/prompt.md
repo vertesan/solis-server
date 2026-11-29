@@ -2668,10 +2668,43 @@ Implement the following PvP related changes:
 
 ---
 
+No, the missing exchange button didn't come from the client caching an empty offer list. The official select gacha never ask users to take extra actions to make the selection take effect, and so does our first permanent select gacha.
 
+The venus battle top page now has 3 NPCs by default. However, regardless of which NPC I choose as an opponent, the client sends a `Pvp/Start` request and receives a response, after which it enters the battle scene—but then it just gets stuck there, becoming completely unresponsive to any further input. I've captured the traffic in `traffic/mixed/venus-battle-issue`, perhaps you can compare it with the official traffic to locate the cause.
 
+---
 
+Now both venus battle and gacha exchange work, but there's still one thing needs fix:
 
-- rankup card not rankuped
-- home page showcase gallary max notification, invite code entering notification, event notification, 
+> The exchange sheet can list the banner’s full pool, but only the player’s five current pickups can be redeemed for 200 points each.
+
+The exchange sheet should only list the player's pickups, not the full list. But remember players can change the pickups at will, so each time player changes the pickups, the exchange sheet should be updated.
+
+---
+
+No, focus on server part only. 
+
+> but Gacha/SelectCard has no response field for replacing the displayed offers
+
+Since the request is sent by the client, it definately know which 5 cards should be the next offers, perhaps the client can do this without the need of the response field.
+But that's just my speculation, please do the change first, and I'll try it on the real device.
+
+---
+
+You are right, it doesn't work.
+Please restore the changes, and remove the pickup card only restriction for exchange: all cards can be exchanged.
+
+---
+
+Change our permanent select gacha's asset to:
+
+`gacha-rev-select-01-24-0609` for サニーピース&TRINITYAiLE
+`gacha-rev-select-01-24-0616` for 月のテンペスト&LizNoir
+`gacha-rev-select-01-25-0831` for the others
+
+---
+
+Make `makino`'s user import/export can be done without stopping the server.
+
+---
 

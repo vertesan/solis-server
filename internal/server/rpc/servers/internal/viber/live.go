@@ -376,10 +376,18 @@ func NewLiveInput(ctx context.Context, q *pmaster.Quest, seed uint64) (*live.Inp
 // PrepareLiveInput resolves all user/master references within the caller's
 // snapshot transaction. It performs no writes and no simulator-time DB lookups.
 func PrepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequest, q *pmaster.Quest, seed uint64, formation *LiveFormation) (*live.Input, error) {
-	return prepareLiveInput(ctx, suid, req, q, seed, formation, true)
+	var npc *papi.QuestOpponentInfo
+	if q != nil && q.GetClearScore() == 0 {
+		var err error
+		npc, err = live.NPCRoster(q.Id)
+		if err != nil {
+			return nil, status.Error(codes.Unimplemented, err.Error())
+		}
+	}
+	return prepareLiveInput(ctx, suid, req, q, seed, formation, npc)
 }
 
-func prepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequest, q *pmaster.Quest, seed uint64, formation *LiveFormation, includeNPC bool) (*live.Input, error) {
+func prepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequest, q *pmaster.Quest, seed uint64, formation *LiveFormation, npc *papi.QuestOpponentInfo) (*live.Input, error) {
 	if q == nil || req == nil || req.GetDeckNumber() <= 0 {
 		return nil, InvalidArgumentf("a quest and saved deck are required")
 	}
@@ -410,12 +418,7 @@ func prepareLiveInput(ctx context.Context, suid string, req *papi.QuestStartRequ
 	for _, p := range positions {
 		cardIDs[p.GetCardId()] = true
 	}
-	var npc *papi.QuestOpponentInfo
-	if includeNPC && q.GetClearScore() == 0 {
-		npc, err = live.NPCRoster(q.GetId())
-		if err != nil {
-			return nil, status.Error(codes.Unimplemented, err.Error())
-		}
+	if npc != nil {
 		for _, c := range npc.GetCardInfos() {
 			cardIDs[c.GetCardId()] = true
 		}
@@ -1112,25 +1115,24 @@ func prepareNativeSkills(ctx context.Context, c *papi.LiveDeckCard, m *pmaster.C
 }
 
 // NPC visual defaults are independent of the requesting user's preferences.
-func prepareNPCAppearance(ctx context.Context, c *papi.LiveDeckCard, m *pmaster.Character) error {
+func npcCharacterAsset(ctx context.Context, m *pmaster.Character) (*papi.LiveCharacterAssetInfo, error) {
 	costumeID := m.GetDefaultCostumeId()
 	costume, err := opmaster.FindCostume(ctx, costumeID)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if costume.GetCharacterId() != m.GetId() || strings.HasPrefix(costume.GetCostumeTypeId(), "sd-") {
-		return FailedPreconditionf("invalid live costume")
+		return nil, FailedPreconditionf("invalid live costume")
 	}
 	hairID := costume.GetDefaultHairId()
 	hair, err := opmaster.FindHair(ctx, hairID)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if hair.GetCharacterId() != m.GetId() || slices.Contains(hair.GetNotWearableCostumeIds(), costumeID) || len(hair.GetWearableCostumeIds()) > 0 && !slices.Contains(hair.GetWearableCostumeIds(), costumeID) {
-		return FailedPreconditionf("invalid live hair")
+		return nil, FailedPreconditionf("invalid live hair")
 	}
-	c.DisplayCharacterId, c.DisplayCostumeId, c.DisplayHairId = m.GetId(), costumeID, hairID
-	return nil
+	return &papi.LiveCharacterAssetInfo{CharacterId: m.Id, CostumeId: costumeID, HairId: hairID}, nil
 }
 
 func prepareNPC(ctx context.Context, input *live.Input, roster *papi.QuestOpponentInfo, masters map[string]*pmaster.Card, characters map[string]*pmaster.Character) error {
@@ -1169,9 +1171,11 @@ func prepareNPC(ctx context.Context, input *live.Input, roster *papi.QuestOppone
 		if character == nil {
 			return FailedPreconditionf("NPC character missing")
 		}
-		if err := prepareNPCAppearance(ctx, c, character); err != nil {
+		asset, err := npcCharacterAsset(ctx, character)
+		if err != nil {
 			return err
 		}
+		c.DisplayCharacterId, c.DisplayCostumeId, c.DisplayHairId = asset.CharacterId, asset.CostumeId, asset.HairId
 		input.Cards[c.Index] = live.CardData{CharacterID: m.GetCharacterId(), GroupID: character.GetCharacterGroupId(), Type: m.GetType(), Attribute: LiveCardAttribute(m), LightFans: int64(r.GetLightFanAmount()), MiddleFans: int64(r.GetMiddleFanAmount()), HeavyFans: int64(r.GetHeavyFanAmount()), Bonuses: map[penum.PhotoAbilityType]int64{}}
 		side.UserDeck.Cards = append(side.UserDeck.Cards, c)
 	}

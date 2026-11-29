@@ -44,9 +44,6 @@ func (s *GachaServer) Exchange(ctx context.Context, req *papi.GachaExchangeReque
 		if !state.Unlocked {
 			return nil, status.Error(codes.PermissionDenied, "gacha is locked")
 		}
-		if !viber.GachaExchangeAvailable(banner, offer, state.SelectedCardIds) {
-			return nil, viber.FailedPreconditionf("select this card as a pickup before exchanging")
-		}
 		index := slices.IndexFunc(state.Exchanges, func(info *papi.GachaExchangeInfo) bool { return info.Id == offer.Id })
 		if index < 0 {
 			return nil, viber.FailedPreconditionf("exchange is not offered by this gacha")

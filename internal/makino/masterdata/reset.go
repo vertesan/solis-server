@@ -5,9 +5,11 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"sort"
 
 	"github.com/google/uuid"
+	"github.com/vertesan/solis-server/internal/db/model/master/mname"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"github.com/vertesan/solis-server/internal/utils/config"
@@ -89,7 +91,15 @@ func PrepareReset(ctx context.Context, options ResetOptions) (*ImportRequest, er
 		request.Packs = append(request.Packs, StagedPack{Type: name, BaseFileName: current.FileName,
 			FileName: original.FileName, FileSize: int64(original.FileSize), RowCount: count})
 	}
+	if slices.Contains(names, mname.FunctionLock) {
+		if err := prepareRouletteReset(ctx, request, active, originals); err != nil {
+			return nil, err
+		}
+	}
 	if err := unchangedVersion(ctx, version); err != nil {
+		if !request.Reset {
+			return nil, errors.Join(err, RemoveStaging(request.ID))
+		}
 		return nil, err
 	}
 	return request, nil
@@ -138,6 +148,9 @@ func prepareResetPublication(ctx context.Context, job *ImportJob, active map[str
 		}
 		count, err := originalRowCount(ctx, original)
 		if err != nil {
+			return nil, err
+		}
+		if err := checkRoulettePack(ctx, filepath.Join(config.GetDBDir(), original.FileName), original); err != nil {
 			return nil, err
 		}
 		if count != pack.RowCount {

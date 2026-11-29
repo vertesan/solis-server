@@ -1,5 +1,7 @@
 package consts
 
+const InitialEmblemID = "emb-001"
+
 func GetUserInitialCardIds() []string {
 	return []string{
 		"card-ai-03-schl-00",

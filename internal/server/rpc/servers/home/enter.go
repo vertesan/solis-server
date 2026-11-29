@@ -184,6 +184,9 @@ func (s *HomeServer) Enter(ctx context.Context, req *papi.HomeEnterRequest) (*pa
 		if err != nil {
 			return nil, err
 		}
+		menuBanners = slices.DeleteFunc(menuBanners, func(b *papi.Banner) bool {
+			return b.GetLinkType() == penum.LinkType_LinkType_Roulette
+		})
 		userCurrentQuestArea, err := opuser.FindUserCurrentQuestArea(ctx, suid)
 		if err != nil {
 			return nil, err

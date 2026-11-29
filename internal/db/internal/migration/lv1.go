@@ -10,6 +10,7 @@ import (
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
+	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -26,13 +27,25 @@ func level1Migration(ctx context.Context, owner *masterdata.Ownership) error {
 	if err := update.DataUpdateCheck(); err != nil {
 		return err
 	}
-	if err := migrateCatalogSplit(ctx, owner, true); err != nil {
+	if err := enforceRouletteHidden(ctx, owner); err != nil {
+		return fmt.Errorf("disable Roulette in active master: %w", err)
+	}
+	if err := seedSelectGachas(ctx, owner); err != nil {
 		return fmt.Errorf("seed select gacha: %w", err)
 	}
 	if err := seedPermanentPvp(ctx); err != nil {
 		return fmt.Errorf("seed permanent Venus battle: %w", err)
 	}
-	return opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: 1})
+	if err := ensureRuntimeIndexes(ctx); err != nil {
+		return err
+	}
+	if err := opuser.BackfillLeaderboards(ctx); err != nil {
+		return fmt.Errorf("backfill division leaderboards: %w", err)
+	}
+	if err := backfillHierarchyFirsts(ctx); err != nil {
+		return fmt.Errorf("initialize division achievements: %w", err)
+	}
+	return opsolis.UpsertMigration(ctx, &smodel.Migration{Migration: preReleaseMigrationLevel})
 }
 
 func seedLevel1Catalogs(ctx context.Context) error {

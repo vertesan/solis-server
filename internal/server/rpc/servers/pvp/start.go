@@ -4,9 +4,11 @@ import (
 	"context"
 	"math"
 
+	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
 	"github.com/vertesan/solis-server/internal/makino/competition"
+	"github.com/vertesan/solis-server/internal/makino/consts"
 	"github.com/vertesan/solis-server/internal/makino/live"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/proto/penum"
@@ -24,10 +26,11 @@ func (s *PvpServer) Start(ctx context.Context, req *papi.PvpStartRequest) (*papi
 	seed, now, _ := mcontext.GetLiveRequest(ctx)
 	var resp *papi.PvpStartResponse
 	err = transaction.WithTransaction(ctx, func(ctx context.Context) (any, error) {
-		self, rival, own, other, battle, err := match(ctx, req.GetPvpSeasonId(), req.GetOpponentId(), req.GetDeckNumber(), now.UnixMilli())
+		m, err := match(ctx, req.GetPvpSeasonId(), req.GetOpponentId(), req.GetDeckNumber(), now.UnixMilli())
 		if err != nil {
 			return nil, err
 		}
+		self, battle, own := m.self, m.battle, m.own
 		updated := &papi.UpdatedData{}
 		if req.UsePvpTicket {
 			if self.Used < battle.Season.ChallengeCount || self.Tickets >= 3 {
@@ -44,7 +47,12 @@ func (s *PvpServer) Start(ctx context.Context, req *papi.PvpStartRequest) (*papi
 			self.Used++
 		}
 		q := viber.BattleQuest(battle.Quest)
-		input, err := viber.PreparePlayerBattle(ctx, q, seed, self.SUID, own, rival.SUID, other)
+		var input *live.Input
+		if m.rival.player == nil {
+			input, err = viber.PrepareTrainingBattle(ctx, q, seed, self.SUID, own, m.rival.info)
+		} else {
+			input, err = viber.PreparePlayerBattle(ctx, q, seed, self.SUID, own, m.rival.player.SUID, m.other)
+		}
 		if err != nil {
 			return nil, err
 		}
@@ -52,11 +60,9 @@ func (s *PvpServer) Start(ctx context.Context, req *papi.PvpStartRequest) (*papi
 		if err != nil {
 			return nil, err
 		}
-		add := int64(30)
-		if result.Cleared {
-			add = 100 + min(int64(30), max(int64(-30), (rival.Point-self.Point)/10))
-		}
-		if self.Point > math.MaxInt64-add {
+		result.DetailLogId = battle.Quest.Id
+		add := competition.PvpRatingChange(self.Point, m.rival.info.Point, result.Cleared)
+		if add > 0 && self.Point > math.MaxInt64-add {
 			return nil, viber.FailedPreconditionf("rating overflow")
 		}
 		self.Point += add
@@ -114,12 +120,50 @@ func (s *PvpServer) Start(ctx context.Context, req *papi.PvpStartRequest) (*papi
 		for _, m := range scoreMissions {
 			viber.PutUpdatedMission(updated, m)
 		}
-		all, err := viber.LoadBattleProfiles(ctx, []string{self.SUID, rival.SUID})
+		ids := []string{self.SUID}
+		if m.rival.player != nil {
+			ids = append(ids, m.rival.player.SUID)
+		}
+		all, err := viber.LoadBattleProfiles(ctx, ids)
 		if err != nil {
 			return nil, err
 		}
-		resp.Profile, resp.OpponentProfile = all[self.SUID], all[rival.SUID]
+		resp.Profile = all[self.SUID]
+		if m.rival.player != nil {
+			resp.OpponentProfile = all[m.rival.player.SUID]
+		} else {
+			resp.OpponentProfile, err = trainingOpponentProfile(ctx, m.rival.info)
+			if err != nil {
+				return nil, err
+			}
+		}
 		return nil, nil
 	})
 	return resp, viber.GameplayError(err)
+}
+
+func trainingOpponentProfile(ctx context.Context, npc *papi.PvpOpponentInfo) (*papi.AllProfileInfo, error) {
+	// The versus screen resolves both players' hierarchy grades before it
+	// starts playback. An NPC is unranked, but still needs a real grade.
+	grades, err := opmaster.FindAllHierarchyDetailGrades(ctx)
+	if err != nil {
+		return nil, err
+	}
+	grade, err := viber.ResolveHierarchyDetailGrade(grades, 0, 0)
+	if err != nil {
+		return nil, err
+	}
+	return &papi.AllProfileInfo{
+		Profile: &papi.ProfileInfo{
+			UserId:          npc.OpponentId,
+			Name:            npc.Name,
+			ManagerLevel:    npc.ManagerLevel,
+			EmblemId:        consts.InitialEmblemID,
+			BackgroundType:  penum.ProfileBackgroundType_ProfileBackgroundType_Default,
+			LayoutType:      penum.ProfileLayoutType_ProfileLayoutType_A,
+			InformationType: penum.ProfileInformationType_ProfileInformationType_Many1,
+			ColorType:       penum.ProfileColorType_ProfileColorType_Black1,
+		},
+		Hierarchy: &papi.HierarchyProfileInfo{DetailGradeId: grade.Id},
+	}, nil
 }

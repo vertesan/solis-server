@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+	"github.com/vertesan/solis-server/internal/db/model/master/mname"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
@@ -286,6 +287,26 @@ func PrepareImport(ctx context.Context, options ImportOptions) (_ *ImportRequest
 }
 
 func stageTable(ctx context.Context, directory string, pack *ptransaction.MasterTagPack, reader *YAMLReader, allowEmpty bool) (*StagedPack, error) {
+	return stageRecords(ctx, directory, pack, allowEmpty, func(visit func(proto.Message) error) error {
+		for {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			message, err := reader.Next()
+			if errors.Is(err, io.EOF) {
+				return nil
+			}
+			if err != nil {
+				return err
+			}
+			if err := visit(message); err != nil {
+				return err
+			}
+		}
+	})
+}
+
+func stageRecords(ctx context.Context, directory string, pack *ptransaction.MasterTagPack, allowEmpty bool, records func(func(proto.Message) error) error) (*StagedPack, error) {
 	active := filepath.Join(config.GetDBDir(), pack.FileName)
 	if err := regularFile(active); err != nil {
 		return nil, err
@@ -294,7 +315,11 @@ func stageTable(ctx context.Context, directory string, pack *ptransaction.Master
 	if err != nil {
 		return nil, err
 	}
-	if _, err := schemaFields(schema, reader.descriptor); err != nil {
+	desc, err := masterDescriptor(pack.Type)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := schemaFields(schema, desc); err != nil {
 		return nil, err
 	}
 	var previous, next semanticDigest
@@ -314,17 +339,8 @@ func stageTable(ctx context.Context, directory string, pack *ptransaction.Master
 	// The incomplete filename cannot be submitted to the publication API.
 	temporary := filepath.Join(directory, pack.Type+".building")
 	if err := mastercrypto.BuildMasterDb(ctx, active, temporary, pack.CryptoKey, pack.Type, func(insert func(map[string]any) error) error {
-		for {
-			if err := ctx.Err(); err != nil {
-				return err
-			}
-			message, err := reader.Next()
-			if errors.Is(err, io.EOF) {
-				break
-			}
-			if err != nil {
-				return err
-			}
+		hasRouletteLock := false
+		write := func(message proto.Message) error {
 			row, err := ProjectRecord(schema, message)
 			if err != nil {
 				return err
@@ -332,12 +348,21 @@ func stageTable(ctx context.Context, directory string, pack *ptransaction.Master
 			if err := insert(row); err != nil {
 				return fmt.Errorf("invalid or duplicate master key: %w", err)
 			}
-			if err := next.add(message); err != nil {
-				return err
+			return next.add(message)
+		}
+		if err := records(func(message proto.Message) error {
+			if pack.Type == mname.FunctionLock && lockRoulette(message) {
+				hasRouletteLock = true
 			}
+			return write(message)
+		}); err != nil {
+			return err
 		}
 		if next.Count == 0 && previous.Count != 0 && !allowEmpty {
 			return errors.New("emptying a nonempty master collection requires --allow-empty")
+		}
+		if pack.Type == mname.FunctionLock && !hasRouletteLock {
+			return write(missingRouletteLock())
 		}
 		return nil
 	}); err != nil {

@@ -75,7 +75,7 @@ func buildSelectGachaRows(ctx context.Context) (map[string][]masterdata.Identifi
 	rows := make(map[string][]masterdata.IdentifiedMasterRow)
 	rows[mname.Item] = []masterdata.IdentifiedMasterRow{&pmaster.Item{
 		Id: smodel.PermanentSelectPointID, Name: "セレクトガチャPt", AssetId: "gacha-point",
-		Description: "200Ptで選択中のピックアップアイドル1人と交換できます。",
+		Description: "200Ptで各セレクトガチャの交換一覧から好きな★5アイドル1人と交換できます。",
 		Type:        penum.ItemType_ItemType_GachaPoint, Value: 1, Order: 140,
 	}}
 	for i, id := range ids {

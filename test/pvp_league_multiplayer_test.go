@@ -91,7 +91,7 @@ func TestPvpLeagueMultiplayerScenario(t *testing.T) {
 		leagueCards = append(leagueCards, &papi.LiveCardInfo{CardId: c.CardId, Position: p.Position, Level: c.Level, Rarity: c.Rarity})
 	}
 	expiry := time.Now().Add(28 * 24 * time.Hour)
-	rival := umodel.BattleMember{ID: s.Id + "/" + other, Season: s.Id, SUID: other, PublicID: pid, Name: "battle opponent", Division: group, ExpiresAt: expiry}
+	rival := umodel.BattleMember{ID: s.Id + "/" + other, Season: s.Id, SUID: other, PublicID: pid, Name: "battle opponent", Division: group, Point: 1, ExpiresAt: expiry}
 	if err := opuser.SavePvpSeason(ctx, &umodel.PvpSeason{BattleMember: rival, DeckNumber: 1, Cards: battleCards, Day: competition.Day(now)}); err != nil {
 		t.Fatal(err)
 	}
@@ -209,8 +209,14 @@ func TestPvpLeagueMultiplayerScenario(t *testing.T) {
 		t.Fatal(err)
 	}
 	deleted = true
-	if got := profileCall(t, pc.ListOpponent, &papi.PvpListOpponentRequest{PvpSeasonId: s.Id}); len(got.OpponentInfos) != 0 {
-		t.Fatal("deleted opponent remained challengeable")
+	fallback := profileCall(t, pc.ListOpponent, &papi.PvpListOpponentRequest{PvpSeasonId: s.Id})
+	if len(fallback.OpponentInfos) == 0 {
+		t.Fatal("missing training opponent after account deletion")
+	}
+	for _, r := range fallback.OpponentInfos {
+		if r.OpponentId == pid || !strings.HasPrefix(r.OpponentId, "solis-pvp-npc-") {
+			t.Fatalf("unexpected opponent after deletion: %v", r.OpponentId)
+		}
 	}
 	profileReject(t, codes.NotFound, lc.GetLiveResult, replay)
 	detail = profileCall(t, lc.GetDailyDetail, &papi.LeagueGetDailyDetailRequest{SeasonId: l.Id, Date: date})
@@ -235,9 +241,11 @@ func TestPermanentVenusBattleScenario(t *testing.T) {
 	}
 	client := papi.NewPvpClient(testConfig.GrpcConn)
 	var peerID string
+	var challenger context.Context
 	if active != nil && active.ID == smodel.PermanentPvpID {
 		peer, publicID, peerCtx := socialTestAccount(t)
 		peerID = publicID
+		challenger = peerCtx
 		group := "permanent-pvp-test-" + peer
 		putRankingTestUser(t, testConfig.TestUserSuid, group)
 		putRankingTestUser(t, peer, group)
@@ -246,7 +254,7 @@ func TestPermanentVenusBattleScenario(t *testing.T) {
 		}
 		// Both accounts enter through the real RPC; there are no seeded opponent or score rows.
 		peerTop, err := client.Top(peerCtx, &papi.Empty{})
-		if err != nil || peerTop.GetTopResult().GetPvpSeason().GetId() != active.ID {
+		if err != nil || peerTop.GetTopResult().GetPvpSeason().GetId() != active.ID || peerTop.GetTopResult().GetUserPvpSeason().GetPoint() != 0 {
 			t.Fatalf("peer failed to enter permanent battle: %v", err)
 		}
 	}
@@ -265,16 +273,39 @@ func TestPermanentVenusBattleScenario(t *testing.T) {
 		if !active.Permanent || got.PvpSeason.Name != "常設VENUSバトル" || got.PvpSeason.ChallengeCount != 3 || len(got.PvpRewards) == 0 || got.PvpQuest.Id != "pvp-quest-180" {
 			t.Fatal("permanent battle seed has invalid metadata")
 		}
+		end := time.Date(2099, 12, 31, 23, 59, 59, 0, time.FixedZone("JST", 9*60*60)).UnixMilli()
+		if got.PvpSeason.EndTime != end || got.PvpSeason.AggregateEndTime != end || got.PvpSeason.NextStartTime != 0 || got.GetUserPvpSeason().GetPoint() != 0 {
+			t.Fatalf("unexpected permanent battle dates or opening rating: %v", got.PvpSeason)
+		}
+		// New participants at 0 cannot be challenged, even by sending a known
+		// public ID directly. Top and ListOpponent offer the same playable NPCs.
+		refreshedList := profileCall(t, client.ListOpponent, &papi.PvpListOpponentRequest{PvpSeasonId: active.ID})
+		if len(top.OpponentInfos) != 3 || len(refreshedList.OpponentInfos) != len(top.OpponentInfos) {
+			t.Fatal("missing bootstrap opponents")
+		}
+		for i, r := range top.OpponentInfos {
+			if !strings.HasPrefix(r.OpponentId, "solis-pvp-npc-") || r.OpponentId != refreshedList.OpponentInfos[i].OpponentId || len(r.CardInfos) != 5 {
+				t.Fatalf("invalid bootstrap preview: %v", r)
+			}
+		}
+		profileReject(t, codes.FailedPrecondition, client.Start, &papi.PvpStartRequest{PvpSeasonId: active.ID, OpponentId: peerID, DeckNumber: 1})
+		trainingID := top.OpponentInfos[0].OpponentId
+		var peerPoints int64
+		for _, npc := range top.OpponentInfos {
+			peerPoints = playTrainingOpponent(t, challenger, client, active, npc, peerID, peerPoints)
+		}
+		top = profileCall(t, client.Top, &papi.Empty{})
+		if len(top.OpponentInfos) != 1 || top.OpponentInfos[0].OpponentId != peerID || top.OpponentInfos[0].Point != peerPoints {
+			t.Fatal("rated player did not replace the NPC list")
+		}
+		profileReject(t, codes.FailedPrecondition, client.Start, &papi.PvpStartRequest{PvpSeasonId: active.ID, OpponentId: trainingID, DeckNumber: 1})
 		projection := profileCall(t, papi.NewQuestClient(testConfig.GrpcConn).Top, &papi.Empty{}).GetPvpInfo()
 		if projection.GetLatestPvpSeason().GetId() != smodel.PermanentPvpID {
 			t.Fatal("quest menu does not advertise the permanent battle")
 		}
-		if len(top.OpponentInfos) != 1 || top.OpponentInfos[0].OpponentId != peerID || got.PvpSeason.NextStartTime != 0 || got.PvpSeason.EndTime < time.Now().AddDate(100, 0, 0).UnixMilli() {
-			t.Fatal("permanent season did not expose its real peer or advertised a temporary rollover")
-		}
 		result := profileCall(t, client.Start, &papi.PvpStartRequest{PvpSeasonId: active.ID, OpponentId: peerID, DeckNumber: 1, IsSkip: true})
 		sides := result.GetResult().GetUserInfos()
-		if len(sides) != 2 || sides[0].UserId != testConfig.TestUserPublicId || sides[1].UserId != peerID || sides[1].IsNpc || result.AddPoint <= 0 || len(result.ChallengeRewards) == 0 {
+		if result.GetResult().GetDetailLogId() != active.Quest.Id || len(sides) != 2 || sides[0].UserId != testConfig.TestUserPublicId || sides[1].UserId != peerID || sides[1].IsNpc || result.AddPoint <= 0 || len(result.ChallengeRewards) == 0 {
 			t.Fatal("permanent match did not simulate and reward a two-player battle")
 		}
 		after := profileCall(t, client.Top, &papi.Empty{}).GetTopResult()
@@ -293,6 +324,52 @@ func TestPermanentVenusBattleScenario(t *testing.T) {
 		}
 
 	}
+}
+
+// Exercise the non-skipped path used by the battle scene, including the
+// hierarchy and emblem master lookups performed by its opening animation.
+func playTrainingOpponent(t *testing.T, ctx context.Context, client papi.PvpClient, battle *smodel.PvpBattle, npc *papi.PvpOpponentInfo, challengerID string, points int64) int64 {
+	t.Helper()
+	assets, err := client.ListAsset(ctx, &papi.PvpListAssetRequest{PvpSeasonId: battle.ID, OpponentId: npc.OpponentId, DeckNumber: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	training, err := client.Start(ctx, &papi.PvpStartRequest{PvpSeasonId: battle.ID, OpponentId: npc.OpponentId, DeckNumber: 1, IsSkip: false})
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := training.GetResult()
+	sides := result.GetUserInfos()
+	intro := training.GetOpponentProfile()
+	profile := intro.GetProfile()
+	if len(sides) != 2 || sides[0].UserId != challengerID || !sides[1].IsNpc || sides[1].UserId != npc.OpponentId || profile.GetUserId() != npc.OpponentId || len(training.ChallengeRewards) == 0 {
+		t.Fatal("missing NPC live or identity/rewards")
+	}
+	if result.DetailLogId != battle.Quest.Id || len(result.Charts) == 0 || result.PreChart == nil {
+		t.Fatal("incomplete PvP playback result")
+	}
+	grade, err := opmaster.FindHierarchyDetailGrade(ctx, intro.GetHierarchy().GetDetailGradeId())
+	if err != nil || grade.GetId() == "" || grade.GetHierarchyGradeId() == "" || grade.GetRequiredHierarchyPoint() != 0 || intro.Hierarchy.Rank != 0 {
+		t.Fatalf("NPC %s cannot render its unranked Venus grade: %v", npc.OpponentId, err)
+	}
+	if _, err := opmaster.FindEmblem(ctx, profile.EmblemId); err != nil || sides[1].EmblemId != profile.EmblemId {
+		t.Fatalf("NPC emblem cannot be rendered: %v", err)
+	}
+	npcCards := sides[1].GetUserDeck().GetCards()
+	if len(assets.OpponentCharacterAssets) != 5 || len(npcCards) != 5 {
+		t.Fatal("NPC deck must have five appearances")
+	}
+	for i, c := range npcCards {
+		a := assets.OpponentCharacterAssets[i]
+		if c.CardId != npc.CardInfos[i].CardId || c.DisplayCharacterId != a.CharacterId || c.DisplayCostumeId != a.CostumeId || c.DisplayHairId != a.HairId {
+			t.Fatalf("NPC appearance mismatch at position %d", i+1)
+		}
+	}
+	want := competition.PvpRatingChange(points, npc.Point, result.Cleared)
+	if training.AddPoint != want || training.Point != points+want {
+		t.Fatalf("NPC rating %d + %d should equal %d, got %d", points, want, points+want, training.Point)
+	}
+	return training.Point
 }
 
 func TestLeagueCohortSettlementScenario(t *testing.T) {

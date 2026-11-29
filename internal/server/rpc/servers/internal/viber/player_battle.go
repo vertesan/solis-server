@@ -9,6 +9,7 @@ import (
 
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
+	"github.com/vertesan/solis-server/internal/makino/consts"
 	"github.com/vertesan/solis-server/internal/makino/live"
 	"github.com/vertesan/solis-server/internal/proto/papi"
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
@@ -84,7 +85,7 @@ func PreparePlayerBattle(ctx context.Context, quest *pmaster.Quest, seed uint64,
 // PrepareBattleSide resolves the owned equipment and skills once per song.
 // League can reuse the manager's two prepared units across all daily opponents.
 func PrepareBattleSide(ctx context.Context, quest *pmaster.Quest, suid string, formation *LiveFormation) (*live.Input, error) {
-	return prepareLiveInput(ctx, suid, &papi.QuestStartRequest{DeckNumber: 1}, quest, 0, formation, false)
+	return prepareLiveInput(ctx, suid, &papi.QuestStartRequest{DeckNumber: 1}, quest, 0, formation, nil)
 }
 
 // JoinBattleSides retains immutable master data. Only deck appearance, card
@@ -126,4 +127,54 @@ func JoinBattleSides(first, second *live.Input, seed uint64) (*live.Input, error
 		c.AudienceAmount = audience[i]
 	}
 	return &in, nil
+}
+
+// PrepareTrainingBattle uses the offered NPC roster on the current Venus Battle song.
+func PrepareTrainingBattle(ctx context.Context, quest *pmaster.Quest, seed uint64, suid string, formation *LiveFormation, npc *papi.PvpOpponentInfo) (*live.Input, error) {
+	roster := &papi.QuestOpponentInfo{Name: npc.Name, ManagerLevel: npc.ManagerLevel, CardInfos: npc.CardInfos}
+	in, err := prepareLiveInput(ctx, suid, &papi.QuestStartRequest{DeckNumber: 1}, quest, seed, formation, roster)
+	if err != nil {
+		return nil, err
+	}
+	in.Users[1].UserId = npc.OpponentId
+	in.Users[1].EmblemId = consts.InitialEmblemID
+	in.Users[1].UserDeck.DeckName = npc.Name
+	return in, nil
+}
+func TrainingBattleAssets(ctx context.Context, npc *papi.PvpOpponentInfo) ([]*papi.LiveCharacterAssetInfo, error) {
+	ids := make([]string, 0, len(npc.CardInfos))
+	for _, c := range npc.CardInfos {
+		ids = append(ids, c.CardId)
+	}
+	cards, err := opmaster.FindLiveCards(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	byCard := make(map[string]string, len(cards))
+	var charIDs []string
+	for _, c := range cards {
+		byCard[c.Id] = c.CharacterId
+		charIDs = append(charIDs, c.CharacterId)
+	}
+	characters, err := opmaster.FindCharactersByIds(ctx, charIDs)
+	if err != nil {
+		return nil, err
+	}
+	byChar := make(map[string]*pmaster.Character, len(characters))
+	for _, c := range characters {
+		byChar[c.Id] = c
+	}
+	assets := make([]*papi.LiveCharacterAssetInfo, 0, len(ids))
+	for _, id := range ids {
+		ch := byChar[byCard[id]]
+		if ch == nil {
+			return nil, FailedPreconditionf("missing NPC card or character %q", id)
+		}
+		a, err := npcCharacterAsset(ctx, ch)
+		if err != nil {
+			return nil, err
+		}
+		assets = append(assets, a)
+	}
+	return assets, nil
 }
