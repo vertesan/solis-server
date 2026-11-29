@@ -1,4 +1,4 @@
-# NPC roster facts from veteran and round3 Quest.Top captures. No final stat overrides.
+# NPC roster facts from Quest.Top and Quest.TowerTop captures. No final stat overrides.
 rosters:
   qt-main-1-007-04:
     name: "対戦アイドル"
@@ -2067,4 +2067,2204 @@ rosters:
         lightFanAmount: 253397
         middleFanAmount: 43302
         heavyFanAmount: 24056
+        evolutionLevel: 0
+  qt-ex-tower-001-050:
+    name: "対戦アイドル"
+    managerLevel: 171
+    cards:
+      - cardId: card-ktn-05-idol-00
+        position: 1
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-skr-05-idol-00
+        position: 2
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-ski-03-schl-00
+        position: 3
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-smr-05-mizg-01
+        position: 4
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-hrk-05-idol-00
+        position: 5
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+  qt-ex-tower-001-100:
+    name: "対戦アイドル"
+    managerLevel: 220
+    cards:
+      - cardId: card-suz-05-idol-00
+        position: 1
+        level: 200
+        rarity: 8
+        lightFanAmount: 150622
+        middleFanAmount: 25739
+        heavyFanAmount: 14299
+        evolutionLevel: 0
+      - cardId: card-mei-03-schl-00
+        position: 2
+        level: 200
+        rarity: 8
+        lightFanAmount: 150622
+        middleFanAmount: 25739
+        heavyFanAmount: 14299
+        evolutionLevel: 0
+      - cardId: card-ski-04-casl-00
+        position: 3
+        level: 200
+        rarity: 8
+        lightFanAmount: 150622
+        middleFanAmount: 25739
+        heavyFanAmount: 14299
+        evolutionLevel: 0
+      - cardId: card-chs-05-idol-00
+        position: 4
+        level: 200
+        rarity: 8
+        lightFanAmount: 150622
+        middleFanAmount: 25739
+        heavyFanAmount: 14299
+        evolutionLevel: 0
+      - cardId: card-ngs-05-idol-00
+        position: 5
+        level: 200
+        rarity: 8
+        lightFanAmount: 150622
+        middleFanAmount: 25739
+        heavyFanAmount: 14299
+        evolutionLevel: 0
+  qt-ex-tower-001-150:
+    name: "対戦アイドル"
+    managerLevel: 265
+    cards:
+      - cardId: card-rio-05-halw-00
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 208680
+        middleFanAmount: 35660
+        heavyFanAmount: 19811
+        evolutionLevel: 0
+      - cardId: card-ngs-05-mizg-01
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 208680
+        middleFanAmount: 35660
+        heavyFanAmount: 19811
+        evolutionLevel: 0
+      - cardId: card-mei-05-idol-00
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 208680
+        middleFanAmount: 35660
+        heavyFanAmount: 19811
+        evolutionLevel: 0
+      - cardId: card-ski-05-kifj-00
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 208680
+        middleFanAmount: 35660
+        heavyFanAmount: 19811
+        evolutionLevel: 0
+      - cardId: card-ktn-05-fest-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 208680
+        middleFanAmount: 35660
+        heavyFanAmount: 19811
+        evolutionLevel: 0
+  qt-ex-tower-001-200:
+    name: "対戦アイドル"
+    managerLevel: 285
+    cards:
+      - cardId: card-ngs-05-flow-00
+        position: 1
+        level: 202
+        rarity: 10
+        lightFanAmount: 223586
+        middleFanAmount: 38207
+        heavyFanAmount: 21226
+        evolutionLevel: 0
+      - cardId: card-ktn-05-idol-00
+        position: 2
+        level: 202
+        rarity: 10
+        lightFanAmount: 223586
+        middleFanAmount: 38207
+        heavyFanAmount: 21226
+        evolutionLevel: 0
+      - cardId: card-ski-05-waso-00
+        position: 3
+        level: 202
+        rarity: 10
+        lightFanAmount: 223586
+        middleFanAmount: 38207
+        heavyFanAmount: 21226
+        evolutionLevel: 0
+      - cardId: card-mei-05-fest-00
+        position: 4
+        level: 202
+        rarity: 10
+        lightFanAmount: 223586
+        middleFanAmount: 38207
+        heavyFanAmount: 21226
+        evolutionLevel: 0
+      - cardId: card-rui-05-date-00
+        position: 5
+        level: 202
+        rarity: 10
+        lightFanAmount: 223586
+        middleFanAmount: 38207
+        heavyFanAmount: 21226
+        evolutionLevel: 0
+  qt-ex-tower-001-250:
+    name: "対戦アイドル"
+    managerLevel: 303
+    cards:
+      - cardId: card-ktn-05-add-00
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-suz-05-idol-00
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-mei-05-fest-00
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-ski-05-poli-00
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-ngs-05-idol-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+  qt-ex-tower-001-300:
+    name: "対戦アイドル"
+    managerLevel: 313
+    cards:
+      - cardId: card-mei-05-idol-00
+        position: 1
+        level: 216
+        rarity: 10
+        lightFanAmount: 244453
+        middleFanAmount: 41774
+        heavyFanAmount: 23207
+        evolutionLevel: 0
+      - cardId: card-ktn-05-fest-01
+        position: 2
+        level: 216
+        rarity: 10
+        lightFanAmount: 244453
+        middleFanAmount: 41774
+        heavyFanAmount: 23207
+        evolutionLevel: 0
+      - cardId: card-ngs-05-casl-02
+        position: 3
+        level: 216
+        rarity: 10
+        lightFanAmount: 244453
+        middleFanAmount: 41774
+        heavyFanAmount: 23207
+        evolutionLevel: 0
+      - cardId: card-ski-05-poli-00
+        position: 4
+        level: 216
+        rarity: 10
+        lightFanAmount: 244453
+        middleFanAmount: 41774
+        heavyFanAmount: 23207
+        evolutionLevel: 0
+      - cardId: card-suz-05-seik-00
+        position: 5
+        level: 216
+        rarity: 10
+        lightFanAmount: 244453
+        middleFanAmount: 41774
+        heavyFanAmount: 23207
+        evolutionLevel: 0
+  qt-ex-tower-001-350:
+    name: "対戦アイドル"
+    managerLevel: 323
+    cards:
+      - cardId: card-mei-05-idol-00
+        position: 1
+        level: 220
+        rarity: 10
+        lightFanAmount: 251906
+        middleFanAmount: 43047
+        heavyFanAmount: 23915
+        evolutionLevel: 0
+      - cardId: card-suz-05-angl-00
+        position: 2
+        level: 220
+        rarity: 10
+        lightFanAmount: 251906
+        middleFanAmount: 43047
+        heavyFanAmount: 23915
+        evolutionLevel: 0
+      - cardId: card-ngs-05-casl-02
+        position: 3
+        level: 220
+        rarity: 10
+        lightFanAmount: 251906
+        middleFanAmount: 43047
+        heavyFanAmount: 23915
+        evolutionLevel: 0
+      - cardId: card-ski-05-mizg-02
+        position: 4
+        level: 220
+        rarity: 10
+        lightFanAmount: 251906
+        middleFanAmount: 43047
+        heavyFanAmount: 23915
+        evolutionLevel: 0
+      - cardId: card-ktn-05-add-00
+        position: 5
+        level: 220
+        rarity: 10
+        lightFanAmount: 251906
+        middleFanAmount: 43047
+        heavyFanAmount: 23915
+        evolutionLevel: 0
+  qt-ex-tower-001-400:
+    name: "対戦アイドル"
+    managerLevel: 340
+    cards:
+      - cardId: card-ngs-05-fest-02
+        position: 1
+        level: 225
+        rarity: 10
+        lightFanAmount: 264576
+        middleFanAmount: 45213
+        heavyFanAmount: 25117
+        evolutionLevel: 0
+      - cardId: card-ski-05-poli-00
+        position: 2
+        level: 225
+        rarity: 10
+        lightFanAmount: 264576
+        middleFanAmount: 45213
+        heavyFanAmount: 25117
+        evolutionLevel: 0
+      - cardId: card-ktn-05-add-00
+        position: 3
+        level: 225
+        rarity: 10
+        lightFanAmount: 264576
+        middleFanAmount: 45213
+        heavyFanAmount: 25117
+        evolutionLevel: 0
+      - cardId: card-mei-05-casl-02
+        position: 4
+        level: 225
+        rarity: 10
+        lightFanAmount: 264576
+        middleFanAmount: 45213
+        heavyFanAmount: 25117
+        evolutionLevel: 0
+      - cardId: card-suz-05-angl-00
+        position: 5
+        level: 225
+        rarity: 10
+        lightFanAmount: 264576
+        middleFanAmount: 45213
+        heavyFanAmount: 25117
+        evolutionLevel: 0
+  qt-ex-tower-001-450:
+    name: "対戦アイドル"
+    managerLevel: 357
+    cards:
+      - cardId: card-ktn-05-poli-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 277245
+        middleFanAmount: 47378
+        heavyFanAmount: 26320
+        evolutionLevel: 0
+      - cardId: card-ski-05-poli-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 277245
+        middleFanAmount: 47378
+        heavyFanAmount: 26320
+        evolutionLevel: 0
+      - cardId: card-ngs-05-fest-02
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 277245
+        middleFanAmount: 47378
+        heavyFanAmount: 26320
+        evolutionLevel: 0
+      - cardId: card-suz-05-angl-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 277245
+        middleFanAmount: 47378
+        heavyFanAmount: 26320
+        evolutionLevel: 0
+      - cardId: card-mei-05-casl-02
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 277245
+        middleFanAmount: 47378
+        heavyFanAmount: 26320
+        evolutionLevel: 0
+  qt-ex-tower-001-500:
+    name: "対戦アイドル"
+    managerLevel: 374
+    cards:
+      - cardId: card-ngs-05-fest-02
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 289915
+        middleFanAmount: 49543
+        heavyFanAmount: 27523
+        evolutionLevel: 0
+      - cardId: card-ski-05-mizg-02
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 289915
+        middleFanAmount: 49543
+        heavyFanAmount: 27523
+        evolutionLevel: 0
+      - cardId: card-mei-05-casl-02
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 289915
+        middleFanAmount: 49543
+        heavyFanAmount: 27523
+        evolutionLevel: 0
+      - cardId: card-ktn-05-poli-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 289915
+        middleFanAmount: 49543
+        heavyFanAmount: 27523
+        evolutionLevel: 0
+      - cardId: card-suz-05-idol-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 289915
+        middleFanAmount: 49543
+        heavyFanAmount: 27523
+        evolutionLevel: 0
+  qt-ex-tower-001-550:
+    name: "対戦アイドル"
+    managerLevel: 391
+    cards:
+      - cardId: card-suz-05-seik-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 302586
+        middleFanAmount: 51707
+        heavyFanAmount: 28726
+        evolutionLevel: 0
+      - cardId: card-mei-05-casl-02
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 302586
+        middleFanAmount: 51707
+        heavyFanAmount: 28726
+        evolutionLevel: 0
+      - cardId: card-ski-05-mizg-02
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 302586
+        middleFanAmount: 51707
+        heavyFanAmount: 28726
+        evolutionLevel: 0
+      - cardId: card-ktn-05-fest-01
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 302586
+        middleFanAmount: 51707
+        heavyFanAmount: 28726
+        evolutionLevel: 0
+      - cardId: card-ngs-05-fest-02
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 302586
+        middleFanAmount: 51707
+        heavyFanAmount: 28726
+        evolutionLevel: 0
+  qt-ex-tower-001-600:
+    name: "対戦アイドル"
+    managerLevel: 408
+    cards:
+      - cardId: card-suz-05-angl-00
+        position: 1
+        level: 232
+        rarity: 10
+        lightFanAmount: 315256
+        middleFanAmount: 53872
+        heavyFanAmount: 29929
+        evolutionLevel: 0
+      - cardId: card-ktn-05-poli-00
+        position: 2
+        level: 232
+        rarity: 10
+        lightFanAmount: 315256
+        middleFanAmount: 53872
+        heavyFanAmount: 29929
+        evolutionLevel: 0
+      - cardId: card-ngs-05-fest-02
+        position: 3
+        level: 232
+        rarity: 10
+        lightFanAmount: 315256
+        middleFanAmount: 53872
+        heavyFanAmount: 29929
+        evolutionLevel: 0
+      - cardId: card-ski-05-ster-00
+        position: 4
+        level: 232
+        rarity: 10
+        lightFanAmount: 315256
+        middleFanAmount: 53872
+        heavyFanAmount: 29929
+        evolutionLevel: 0
+      - cardId: card-ngs-05-maid-01
+        position: 5
+        level: 232
+        rarity: 10
+        lightFanAmount: 315256
+        middleFanAmount: 53872
+        heavyFanAmount: 29929
+        evolutionLevel: 0
+  qt-ex-tower-002-050:
+    name: "対戦アイドル"
+    managerLevel: 171
+    cards:
+      - cardId: card-rei-05-rock-00
+        position: 1
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-skr-03-schl-00
+        position: 2
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-szk-04-casl-00
+        position: 3
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-hrk-04-casl-00
+        position: 4
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+      - cardId: card-chs-05-idol-00
+        position: 5
+        level: 171
+        rarity: 8
+        lightFanAmount: 97170
+        middleFanAmount: 16605
+        heavyFanAmount: 9225
+        evolutionLevel: 0
+  qt-ex-tower-002-100:
+    name: "対戦アイドル"
+    managerLevel: 230
+    cards:
+      - cardId: card-skr-05-idol-00
+        position: 1
+        level: 200
+        rarity: 8
+        lightFanAmount: 166161
+        middleFanAmount: 28395
+        heavyFanAmount: 15774
+        evolutionLevel: 0
+      - cardId: card-szk-03-schl-00
+        position: 2
+        level: 200
+        rarity: 8
+        lightFanAmount: 166161
+        middleFanAmount: 28395
+        heavyFanAmount: 15774
+        evolutionLevel: 0
+      - cardId: card-rei-04-casl-00
+        position: 3
+        level: 200
+        rarity: 8
+        lightFanAmount: 166161
+        middleFanAmount: 28395
+        heavyFanAmount: 15774
+        evolutionLevel: 0
+      - cardId: card-hrk-03-schl-00
+        position: 4
+        level: 200
+        rarity: 8
+        lightFanAmount: 166161
+        middleFanAmount: 28395
+        heavyFanAmount: 15774
+        evolutionLevel: 0
+      - cardId: card-chs-04-casl-00
+        position: 5
+        level: 200
+        rarity: 8
+        lightFanAmount: 166161
+        middleFanAmount: 28395
+        heavyFanAmount: 15774
+        evolutionLevel: 0
+  qt-ex-tower-002-150:
+    name: "対戦アイドル"
+    managerLevel: 270
+    cards:
+      - cardId: card-chs-05-rock-00
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 212406
+        middleFanAmount: 36297
+        heavyFanAmount: 20165
+        evolutionLevel: 0
+      - cardId: card-szk-05-rock-00
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 212406
+        middleFanAmount: 36297
+        heavyFanAmount: 20165
+        evolutionLevel: 0
+      - cardId: card-ngs-05-mizg-01
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 212406
+        middleFanAmount: 36297
+        heavyFanAmount: 20165
+        evolutionLevel: 0
+      - cardId: card-hrk-05-chna-00
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 212406
+        middleFanAmount: 36297
+        heavyFanAmount: 20165
+        evolutionLevel: 0
+      - cardId: card-rei-03-schl-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 212406
+        middleFanAmount: 36297
+        heavyFanAmount: 20165
+        evolutionLevel: 0
+  qt-ex-tower-002-200:
+    name: "対戦アイドル"
+    managerLevel: 290
+    cards:
+      - cardId: card-skr-05-idol-00
+        position: 1
+        level: 202
+        rarity: 10
+        lightFanAmount: 227312
+        middleFanAmount: 38844
+        heavyFanAmount: 21580
+        evolutionLevel: 0
+      - cardId: card-rei-05-fest-00
+        position: 2
+        level: 202
+        rarity: 10
+        lightFanAmount: 227312
+        middleFanAmount: 38844
+        heavyFanAmount: 21580
+        evolutionLevel: 0
+      - cardId: card-szk-02-eve-01
+        position: 3
+        level: 202
+        rarity: 10
+        lightFanAmount: 227312
+        middleFanAmount: 38844
+        heavyFanAmount: 21580
+        evolutionLevel: 0
+      - cardId: card-hrk-05-chna-00
+        position: 4
+        level: 202
+        rarity: 10
+        lightFanAmount: 227312
+        middleFanAmount: 38844
+        heavyFanAmount: 21580
+        evolutionLevel: 0
+      - cardId: card-chs-05-flow-00
+        position: 5
+        level: 202
+        rarity: 10
+        lightFanAmount: 227312
+        middleFanAmount: 38844
+        heavyFanAmount: 21580
+        evolutionLevel: 0
+  qt-ex-tower-002-250:
+    name: "対戦アイドル"
+    managerLevel: 305
+    cards:
+      - cardId: card-hrk-05-onep-00
+        position: 1
+        level: 212
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-rei-05-casl-02
+        position: 2
+        level: 212
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-szk-05-chna-00
+        position: 3
+        level: 212
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-skr-05-fest-01
+        position: 4
+        level: 212
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+      - cardId: card-chs-05-yukt-00
+        position: 5
+        level: 212
+        rarity: 10
+        lightFanAmount: 238491
+        middleFanAmount: 40755
+        heavyFanAmount: 22641
+        evolutionLevel: 0
+  qt-ex-tower-002-300:
+    name: "対戦アイドル"
+    managerLevel: 315
+    cards:
+      - cardId: card-chs-05-rock-00
+        position: 1
+        level: 217
+        rarity: 10
+        lightFanAmount: 245944
+        middleFanAmount: 42028
+        heavyFanAmount: 23349
+        evolutionLevel: 0
+      - cardId: card-skr-05-fest-01
+        position: 2
+        level: 217
+        rarity: 10
+        lightFanAmount: 245944
+        middleFanAmount: 42028
+        heavyFanAmount: 23349
+        evolutionLevel: 0
+      - cardId: card-szk-05-yukt-00
+        position: 3
+        level: 217
+        rarity: 10
+        lightFanAmount: 245944
+        middleFanAmount: 42028
+        heavyFanAmount: 23349
+        evolutionLevel: 0
+      - cardId: card-rei-05-idol-00
+        position: 4
+        level: 217
+        rarity: 10
+        lightFanAmount: 245944
+        middleFanAmount: 42028
+        heavyFanAmount: 23349
+        evolutionLevel: 0
+      - cardId: card-hrk-05-chna-00
+        position: 5
+        level: 217
+        rarity: 10
+        lightFanAmount: 245944
+        middleFanAmount: 42028
+        heavyFanAmount: 23349
+        evolutionLevel: 0
+  qt-ex-tower-002-350:
+    name: "対戦アイドル"
+    managerLevel: 325
+    cards:
+      - cardId: card-hrk-05-chna-00
+        position: 1
+        level: 220
+        rarity: 10
+        lightFanAmount: 253397
+        middleFanAmount: 43302
+        heavyFanAmount: 24056
+        evolutionLevel: 0
+      - cardId: card-rei-05-casl-02
+        position: 2
+        level: 220
+        rarity: 10
+        lightFanAmount: 253397
+        middleFanAmount: 43302
+        heavyFanAmount: 24056
+        evolutionLevel: 0
+      - cardId: card-skr-05-sail-00
+        position: 3
+        level: 220
+        rarity: 10
+        lightFanAmount: 253397
+        middleFanAmount: 43302
+        heavyFanAmount: 24056
+        evolutionLevel: 0
+      - cardId: card-chs-05-yukt-00
+        position: 4
+        level: 220
+        rarity: 10
+        lightFanAmount: 253397
+        middleFanAmount: 43302
+        heavyFanAmount: 24056
+        evolutionLevel: 0
+      - cardId: card-szk-05-sail-00
+        position: 5
+        level: 220
+        rarity: 10
+        lightFanAmount: 253397
+        middleFanAmount: 43302
+        heavyFanAmount: 24056
+        evolutionLevel: 0
+  qt-ex-tower-002-400:
+    name: "対戦アイドル"
+    managerLevel: 342
+    cards:
+      - cardId: card-skr-05-sail-00
+        position: 1
+        level: 226
+        rarity: 10
+        lightFanAmount: 266066
+        middleFanAmount: 45467
+        heavyFanAmount: 25259
+        evolutionLevel: 0
+      - cardId: card-rei-05-casl-02
+        position: 2
+        level: 226
+        rarity: 10
+        lightFanAmount: 266066
+        middleFanAmount: 45467
+        heavyFanAmount: 25259
+        evolutionLevel: 0
+      - cardId: card-chs-05-yukt-00
+        position: 3
+        level: 226
+        rarity: 10
+        lightFanAmount: 266066
+        middleFanAmount: 45467
+        heavyFanAmount: 25259
+        evolutionLevel: 0
+      - cardId: card-hrk-05-idol-00
+        position: 4
+        level: 226
+        rarity: 10
+        lightFanAmount: 266066
+        middleFanAmount: 45467
+        heavyFanAmount: 25259
+        evolutionLevel: 0
+      - cardId: card-szk-05-chna-00
+        position: 5
+        level: 226
+        rarity: 10
+        lightFanAmount: 266066
+        middleFanAmount: 45467
+        heavyFanAmount: 25259
+        evolutionLevel: 0
+  qt-ex-tower-002-450:
+    name: "対戦アイドル"
+    managerLevel: 359
+    cards:
+      - cardId: card-chs-05-rock-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 278736
+        middleFanAmount: 47632
+        heavyFanAmount: 26462
+        evolutionLevel: 0
+      - cardId: card-szk-05-chna-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 278736
+        middleFanAmount: 47632
+        heavyFanAmount: 26462
+        evolutionLevel: 0
+      - cardId: card-rei-05-fest-01
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 278736
+        middleFanAmount: 47632
+        heavyFanAmount: 26462
+        evolutionLevel: 0
+      - cardId: card-skr-05-anml-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 278736
+        middleFanAmount: 47632
+        heavyFanAmount: 26462
+        evolutionLevel: 0
+      - cardId: card-hrk-05-sail-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 278736
+        middleFanAmount: 47632
+        heavyFanAmount: 26462
+        evolutionLevel: 0
+  qt-ex-tower-002-500:
+    name: "対戦アイドル"
+    managerLevel: 376
+    cards:
+      - cardId: card-chs-05-fest-03
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 291406
+        middleFanAmount: 49797
+        heavyFanAmount: 27665
+        evolutionLevel: 0
+      - cardId: card-rei-05-sail-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 291406
+        middleFanAmount: 49797
+        heavyFanAmount: 27665
+        evolutionLevel: 0
+      - cardId: card-skr-05-sail-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 291406
+        middleFanAmount: 49797
+        heavyFanAmount: 27665
+        evolutionLevel: 0
+      - cardId: card-szk-05-sail-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 291406
+        middleFanAmount: 49797
+        heavyFanAmount: 27665
+        evolutionLevel: 0
+      - cardId: card-hrk-05-sail-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 291406
+        middleFanAmount: 49797
+        heavyFanAmount: 27665
+        evolutionLevel: 0
+  qt-ex-tower-002-550:
+    name: "対戦アイドル"
+    managerLevel: 393
+    cards:
+      - cardId: card-rei-05-fest-01
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 304076
+        middleFanAmount: 51963
+        heavyFanAmount: 28867
+        evolutionLevel: 0
+      - cardId: card-hrk-05-sail-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 304076
+        middleFanAmount: 51963
+        heavyFanAmount: 28867
+        evolutionLevel: 0
+      - cardId: card-szk-05-alic-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 304076
+        middleFanAmount: 51963
+        heavyFanAmount: 28867
+        evolutionLevel: 0
+      - cardId: card-chs-05-maid-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 304076
+        middleFanAmount: 51963
+        heavyFanAmount: 28867
+        evolutionLevel: 0
+      - cardId: card-skr-05-anml-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 304076
+        middleFanAmount: 51963
+        heavyFanAmount: 28867
+        evolutionLevel: 0
+  qt-ex-tower-003-050:
+    name: "対戦アイドル"
+    managerLevel: 186
+    cards:
+      - cardId: card-rui-01-casl-00
+        position: 1
+        level: 186
+        rarity: 8
+        lightFanAmount: 109020
+        middleFanAmount: 18630
+        heavyFanAmount: 10350
+        evolutionLevel: 0
+      - cardId: card-rei-05-idol-00
+        position: 2
+        level: 186
+        rarity: 8
+        lightFanAmount: 109020
+        middleFanAmount: 18630
+        heavyFanAmount: 10350
+        evolutionLevel: 0
+      - cardId: card-smr-03-schl-00
+        position: 3
+        level: 186
+        rarity: 8
+        lightFanAmount: 109020
+        middleFanAmount: 18630
+        heavyFanAmount: 10350
+        evolutionLevel: 0
+      - cardId: card-yu-03-schl-00
+        position: 4
+        level: 186
+        rarity: 8
+        lightFanAmount: 109020
+        middleFanAmount: 18630
+        heavyFanAmount: 10350
+        evolutionLevel: 0
+      - cardId: card-ski-05-kifj-00
+        position: 5
+        level: 186
+        rarity: 8
+        lightFanAmount: 109020
+        middleFanAmount: 18630
+        heavyFanAmount: 10350
+        evolutionLevel: 0
+  qt-ex-tower-003-100:
+    name: "対戦アイドル"
+    managerLevel: 240
+    cards:
+      - cardId: card-rui-01-casl-00
+        position: 1
+        level: 200
+        rarity: 8
+        lightFanAmount: 182445
+        middleFanAmount: 31178
+        heavyFanAmount: 17320
+        evolutionLevel: 0
+      - cardId: card-smr-05-idol-00
+        position: 2
+        level: 200
+        rarity: 8
+        lightFanAmount: 182445
+        middleFanAmount: 31178
+        heavyFanAmount: 17320
+        evolutionLevel: 0
+      - cardId: card-yu-04-casl-00
+        position: 3
+        level: 200
+        rarity: 8
+        lightFanAmount: 182445
+        middleFanAmount: 31178
+        heavyFanAmount: 17320
+        evolutionLevel: 0
+      - cardId: card-szk-03-schl-00
+        position: 4
+        level: 200
+        rarity: 8
+        lightFanAmount: 182445
+        middleFanAmount: 31178
+        heavyFanAmount: 17320
+        evolutionLevel: 0
+      - cardId: card-mei-04-casl-00
+        position: 5
+        level: 200
+        rarity: 8
+        lightFanAmount: 182445
+        middleFanAmount: 31178
+        heavyFanAmount: 17320
+        evolutionLevel: 0
+  qt-ex-tower-003-150:
+    name: "対戦アイドル"
+    managerLevel: 275
+    cards:
+      - cardId: card-smr-05-fest-00
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 216133
+        middleFanAmount: 36934
+        heavyFanAmount: 20518
+        evolutionLevel: 0
+      - cardId: card-yu-05-wedd-01
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 216133
+        middleFanAmount: 36934
+        heavyFanAmount: 20518
+        evolutionLevel: 0
+      - cardId: card-rui-01-casl-00
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 216133
+        middleFanAmount: 36934
+        heavyFanAmount: 20518
+        evolutionLevel: 0
+      - cardId: card-suz-05-seik-00
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 216133
+        middleFanAmount: 36934
+        heavyFanAmount: 20518
+        evolutionLevel: 0
+      - cardId: card-rei-05-idol-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 216133
+        middleFanAmount: 36934
+        heavyFanAmount: 20518
+        evolutionLevel: 0
+  qt-ex-tower-003-200:
+    name: "対戦アイドル"
+    managerLevel: 295
+    cards:
+      - cardId: card-yu-05-vlnt-00
+        position: 1
+        level: 207
+        rarity: 10
+        lightFanAmount: 231038
+        middleFanAmount: 39482
+        heavyFanAmount: 21933
+        evolutionLevel: 0
+      - cardId: card-ktn-02-eve-01
+        position: 2
+        level: 207
+        rarity: 10
+        lightFanAmount: 231038
+        middleFanAmount: 39482
+        heavyFanAmount: 21933
+        evolutionLevel: 0
+      - cardId: card-rui-01-casl-00
+        position: 3
+        level: 207
+        rarity: 10
+        lightFanAmount: 231038
+        middleFanAmount: 39482
+        heavyFanAmount: 21933
+        evolutionLevel: 0
+      - cardId: card-smr-05-frut-00
+        position: 4
+        level: 207
+        rarity: 10
+        lightFanAmount: 231038
+        middleFanAmount: 39482
+        heavyFanAmount: 21933
+        evolutionLevel: 0
+      - cardId: card-mei-05-fest-00
+        position: 5
+        level: 207
+        rarity: 10
+        lightFanAmount: 231038
+        middleFanAmount: 39482
+        heavyFanAmount: 21933
+        evolutionLevel: 0
+  qt-ex-tower-003-250:
+    name: "対戦アイドル"
+    managerLevel: 308
+    cards:
+      - cardId: card-yu-05-fest-00
+        position: 1
+        level: 213
+        rarity: 10
+        lightFanAmount: 240727
+        middleFanAmount: 41137
+        heavyFanAmount: 22853
+        evolutionLevel: 0
+      - cardId: card-rui-02-eve-01
+        position: 2
+        level: 213
+        rarity: 10
+        lightFanAmount: 240727
+        middleFanAmount: 41137
+        heavyFanAmount: 22853
+        evolutionLevel: 0
+      - cardId: card-smr-05-fest-00
+        position: 3
+        level: 213
+        rarity: 10
+        lightFanAmount: 240727
+        middleFanAmount: 41137
+        heavyFanAmount: 22853
+        evolutionLevel: 0
+      - cardId: card-chs-05-flow-00
+        position: 4
+        level: 213
+        rarity: 10
+        lightFanAmount: 240727
+        middleFanAmount: 41137
+        heavyFanAmount: 22853
+        evolutionLevel: 0
+      - cardId: card-rio-05-wedd-00
+        position: 5
+        level: 213
+        rarity: 10
+        lightFanAmount: 240727
+        middleFanAmount: 41137
+        heavyFanAmount: 22853
+        evolutionLevel: 0
+  qt-ex-tower-003-300:
+    name: "対戦アイドル"
+    managerLevel: 318
+    cards:
+      - cardId: card-rui-01-casl-00
+        position: 1
+        level: 218
+        rarity: 10
+        lightFanAmount: 248180
+        middleFanAmount: 42410
+        heavyFanAmount: 23561
+        evolutionLevel: 0
+      - cardId: card-ngs-05-yukt-00
+        position: 2
+        level: 218
+        rarity: 10
+        lightFanAmount: 248180
+        middleFanAmount: 42410
+        heavyFanAmount: 23561
+        evolutionLevel: 0
+      - cardId: card-yu-05-wedd-01
+        position: 3
+        level: 218
+        rarity: 10
+        lightFanAmount: 248180
+        middleFanAmount: 42410
+        heavyFanAmount: 23561
+        evolutionLevel: 0
+      - cardId: card-rei-02-eve-01
+        position: 4
+        level: 218
+        rarity: 10
+        lightFanAmount: 248180
+        middleFanAmount: 42410
+        heavyFanAmount: 23561
+        evolutionLevel: 0
+      - cardId: card-smr-05-idol-04
+        position: 5
+        level: 218
+        rarity: 10
+        lightFanAmount: 248180
+        middleFanAmount: 42410
+        heavyFanAmount: 23561
+        evolutionLevel: 0
+  qt-ex-tower-003-350:
+    name: "対戦アイドル"
+    managerLevel: 328
+    cards:
+      - cardId: card-kor-05-idol-03
+        position: 1
+        level: 220
+        rarity: 10
+        lightFanAmount: 255633
+        middleFanAmount: 43684
+        heavyFanAmount: 24268
+        evolutionLevel: 0
+      - cardId: card-smr-05-maid-00
+        position: 2
+        level: 220
+        rarity: 10
+        lightFanAmount: 255633
+        middleFanAmount: 43684
+        heavyFanAmount: 24268
+        evolutionLevel: 0
+      - cardId: card-rui-05-vlnt-00
+        position: 3
+        level: 220
+        rarity: 10
+        lightFanAmount: 255633
+        middleFanAmount: 43684
+        heavyFanAmount: 24268
+        evolutionLevel: 0
+      - cardId: card-suz-05-angl-00
+        position: 4
+        level: 220
+        rarity: 10
+        lightFanAmount: 255633
+        middleFanAmount: 43684
+        heavyFanAmount: 24268
+        evolutionLevel: 0
+      - cardId: card-yu-05-idol-04
+        position: 5
+        level: 220
+        rarity: 10
+        lightFanAmount: 255633
+        middleFanAmount: 43684
+        heavyFanAmount: 24268
+        evolutionLevel: 0
+  qt-ex-tower-003-400:
+    name: "対戦アイドル"
+    managerLevel: 345
+    cards:
+      - cardId: card-rui-05-fest-01
+        position: 1
+        level: 228
+        rarity: 10
+        lightFanAmount: 268303
+        middleFanAmount: 45849
+        heavyFanAmount: 25471
+        evolutionLevel: 0
+      - cardId: card-yu-04-casl-00
+        position: 2
+        level: 228
+        rarity: 10
+        lightFanAmount: 268303
+        middleFanAmount: 45849
+        heavyFanAmount: 25471
+        evolutionLevel: 0
+      - cardId: card-rio-05-pajm-00
+        position: 3
+        level: 228
+        rarity: 10
+        lightFanAmount: 268303
+        middleFanAmount: 45849
+        heavyFanAmount: 25471
+        evolutionLevel: 0
+      - cardId: card-aoi-05-circ-00
+        position: 4
+        level: 228
+        rarity: 10
+        lightFanAmount: 268303
+        middleFanAmount: 45849
+        heavyFanAmount: 25471
+        evolutionLevel: 0
+      - cardId: card-smr-05-frut-00
+        position: 5
+        level: 228
+        rarity: 10
+        lightFanAmount: 268303
+        middleFanAmount: 45849
+        heavyFanAmount: 25471
+        evolutionLevel: 0
+  qt-ex-tower-003-450:
+    name: "対戦アイドル"
+    managerLevel: 362
+    cards:
+      - cardId: card-ktn-05-poli-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 280972
+        middleFanAmount: 48014
+        heavyFanAmount: 26674
+        evolutionLevel: 0
+      - cardId: card-yu-05-chna-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 280972
+        middleFanAmount: 48014
+        heavyFanAmount: 26674
+        evolutionLevel: 0
+      - cardId: card-smr-05-fest-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 280972
+        middleFanAmount: 48014
+        heavyFanAmount: 26674
+        evolutionLevel: 0
+      - cardId: card-rui-05-yukt-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 280972
+        middleFanAmount: 48014
+        heavyFanAmount: 26674
+        evolutionLevel: 0
+      - cardId: card-mhk-05-wedd-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 280972
+        middleFanAmount: 48014
+        heavyFanAmount: 26674
+        evolutionLevel: 0
+  qt-ex-tower-003-500:
+    name: "対戦アイドル"
+    managerLevel: 379
+    cards:
+      - cardId: card-smr-05-fest-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 293642
+        middleFanAmount: 50179
+        heavyFanAmount: 27877
+        evolutionLevel: 0
+      - cardId: card-rui-05-fest-03
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 293642
+        middleFanAmount: 50179
+        heavyFanAmount: 27877
+        evolutionLevel: 0
+      - cardId: card-ktn-05-poli-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 293642
+        middleFanAmount: 50179
+        heavyFanAmount: 27877
+        evolutionLevel: 0
+      - cardId: card-yu-05-chna-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 293642
+        middleFanAmount: 50179
+        heavyFanAmount: 27877
+        evolutionLevel: 0
+      - cardId: card-szk-05-angl-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 293642
+        middleFanAmount: 50179
+        heavyFanAmount: 27877
+        evolutionLevel: 0
+  qt-ex-tower-003-550:
+    name: "対戦アイドル"
+    managerLevel: 396
+    cards:
+      - cardId: card-yu-05-vlnt-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 306312
+        middleFanAmount: 52344
+        heavyFanAmount: 29080
+        evolutionLevel: 0
+      - cardId: card-smr-05-seik-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 306312
+        middleFanAmount: 52344
+        heavyFanAmount: 29080
+        evolutionLevel: 0
+      - cardId: card-chs-05-fest-03
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 306312
+        middleFanAmount: 52344
+        heavyFanAmount: 29080
+        evolutionLevel: 0
+      - cardId: card-rui-05-fest-03
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 306312
+        middleFanAmount: 52344
+        heavyFanAmount: 29080
+        evolutionLevel: 0
+      - cardId: card-ngs-05-maid-01
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 306312
+        middleFanAmount: 52344
+        heavyFanAmount: 29080
+        evolutionLevel: 0
+  qt-ex-tower-004-050:
+    name: "対戦アイドル"
+    managerLevel: 194
+    cards:
+      - cardId: card-rio-05-idol-00
+        position: 1
+        level: 194
+        rarity: 9
+        lightFanAmount: 115340
+        middleFanAmount: 19710
+        heavyFanAmount: 10950
+        evolutionLevel: 0
+      - cardId: card-aoi-04-casl-00
+        position: 2
+        level: 194
+        rarity: 9
+        lightFanAmount: 115340
+        middleFanAmount: 19710
+        heavyFanAmount: 10950
+        evolutionLevel: 0
+      - cardId: card-ai-03-schl-00
+        position: 3
+        level: 194
+        rarity: 9
+        lightFanAmount: 115340
+        middleFanAmount: 19710
+        heavyFanAmount: 10950
+        evolutionLevel: 0
+      - cardId: card-kkr-05-idol-00
+        position: 4
+        level: 194
+        rarity: 9
+        lightFanAmount: 115340
+        middleFanAmount: 19710
+        heavyFanAmount: 10950
+        evolutionLevel: 0
+      - cardId: card-hrk-05-idol-00
+        position: 5
+        level: 194
+        rarity: 9
+        lightFanAmount: 115340
+        middleFanAmount: 19710
+        heavyFanAmount: 10950
+        evolutionLevel: 0
+  qt-ex-tower-004-100:
+    name: "対戦アイドル"
+    managerLevel: 250
+    cards:
+      - cardId: card-ai-05-idol-00
+        position: 1
+        level: 200
+        rarity: 9
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-aoi-05-idol-00
+        position: 2
+        level: 200
+        rarity: 9
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-rio-05-halw-00
+        position: 3
+        level: 200
+        rarity: 9
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-kkr-05-idol-00
+        position: 4
+        level: 200
+        rarity: 9
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-ski-05-kifj-00
+        position: 5
+        level: 200
+        rarity: 9
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+  qt-ex-tower-004-150:
+    name: "対戦アイドル"
+    managerLevel: 280
+    cards:
+      - cardId: card-aoi-05-vlnt-00
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-rio-05-fest-00
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-szk-05-chna-00
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-ski-05-mizg-02
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-ai-05-tact-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+  qt-ex-tower-004-200:
+    name: "対戦アイドル"
+    managerLevel: 300
+    cards:
+      - cardId: card-kkr-05-mizg-01
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-ai-02-eve-00
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-aoi-05-idol-00
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-hrk-05-chna-00
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-rio-05-idol-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+  qt-ex-tower-004-250:
+    name: "対戦アイドル"
+    managerLevel: 310
+    cards:
+      - cardId: card-rio-05-fest-00
+        position: 1
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-kkr-02-eve-00
+        position: 2
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-ski-05-poli-00
+        position: 3
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-aoi-05-circ-00
+        position: 4
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-ai-02-eve-01
+        position: 5
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+  qt-ex-tower-004-300:
+    name: "対戦アイドル"
+    managerLevel: 320
+    cards:
+      - cardId: card-aoi-05-vlnt-00
+        position: 1
+        level: 219
+        rarity: 10
+        lightFanAmount: 249671
+        middleFanAmount: 42665
+        heavyFanAmount: 23702
+        evolutionLevel: 0
+      - cardId: card-rio-05-wedd-00
+        position: 2
+        level: 219
+        rarity: 10
+        lightFanAmount: 249671
+        middleFanAmount: 42665
+        heavyFanAmount: 23702
+        evolutionLevel: 0
+      - cardId: card-smr-04-casl-00
+        position: 3
+        level: 219
+        rarity: 10
+        lightFanAmount: 249671
+        middleFanAmount: 42665
+        heavyFanAmount: 23702
+        evolutionLevel: 0
+      - cardId: card-kkr-05-fest-00
+        position: 4
+        level: 219
+        rarity: 10
+        lightFanAmount: 249671
+        middleFanAmount: 42665
+        heavyFanAmount: 23702
+        evolutionLevel: 0
+      - cardId: card-kkr-05-mizg-01
+        position: 5
+        level: 219
+        rarity: 10
+        lightFanAmount: 249671
+        middleFanAmount: 42665
+        heavyFanAmount: 23702
+        evolutionLevel: 0
+  qt-ex-tower-004-350:
+    name: "対戦アイドル"
+    managerLevel: 330
+    cards:
+      - cardId: card-kor-05-idol-03
+        position: 1
+        level: 220
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-kkr-05-mizg-01
+        position: 2
+        level: 220
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-aoi-05-fest-00
+        position: 3
+        level: 220
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-rio-05-wedd-00
+        position: 4
+        level: 220
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-ai-05-tact-00
+        position: 5
+        level: 220
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+  qt-ex-tower-004-400:
+    name: "対戦アイドル"
+    managerLevel: 347
+    cards:
+      - cardId: card-rio-05-fest-00
+        position: 1
+        level: 229
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-ai-05-yukt-00
+        position: 2
+        level: 229
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-kkr-05-mizg-01
+        position: 3
+        level: 229
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-rui-05-birt-01
+        position: 4
+        level: 229
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+      - cardId: card-aoi-05-circ-00
+        position: 5
+        level: 229
+        rarity: 10
+        lightFanAmount: 257123
+        middleFanAmount: 43939
+        heavyFanAmount: 24410
+        evolutionLevel: 0
+  qt-ex-tower-004-450:
+    name: "対戦アイドル"
+    managerLevel: 364
+    cards:
+      - cardId: card-kkr-05-flow-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 282463
+        middleFanAmount: 48268
+        heavyFanAmount: 26816
+        evolutionLevel: 0
+      - cardId: card-aoi-05-fest-03
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 282463
+        middleFanAmount: 48268
+        heavyFanAmount: 26816
+        evolutionLevel: 0
+      - cardId: card-rio-05-wedd-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 282463
+        middleFanAmount: 48268
+        heavyFanAmount: 26816
+        evolutionLevel: 0
+      - cardId: card-skr-05-anml-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 282463
+        middleFanAmount: 48268
+        heavyFanAmount: 26816
+        evolutionLevel: 0
+      - cardId: card-ai-05-rock-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 282463
+        middleFanAmount: 48268
+        heavyFanAmount: 26816
+        evolutionLevel: 0
+  qt-ex-tower-004-500:
+    name: "対戦アイドル"
+    managerLevel: 381
+    cards:
+      - cardId: card-kkr-05-mizg-01
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 295133
+        middleFanAmount: 50434
+        heavyFanAmount: 28018
+        evolutionLevel: 0
+      - cardId: card-rio-05-fest-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 295133
+        middleFanAmount: 50434
+        heavyFanAmount: 28018
+        evolutionLevel: 0
+      - cardId: card-ngs-05-yukt-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 295133
+        middleFanAmount: 50434
+        heavyFanAmount: 28018
+        evolutionLevel: 0
+      - cardId: card-aoi-05-circ-00
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 295133
+        middleFanAmount: 50434
+        heavyFanAmount: 28018
+        evolutionLevel: 0
+      - cardId: card-ai-05-yukt-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 295133
+        middleFanAmount: 50434
+        heavyFanAmount: 28018
+        evolutionLevel: 0
+  qt-ex-tower-004-550:
+    name: "対戦アイドル"
+    managerLevel: 398
+    cards:
+      - cardId: card-aoi-05-yukt-00
+        position: 1
+        level: 230
+        rarity: 10
+        lightFanAmount: 307803
+        middleFanAmount: 52599
+        heavyFanAmount: 29221
+        evolutionLevel: 0
+      - cardId: card-kkr-05-flow-00
+        position: 2
+        level: 230
+        rarity: 10
+        lightFanAmount: 307803
+        middleFanAmount: 52599
+        heavyFanAmount: 29221
+        evolutionLevel: 0
+      - cardId: card-rio-05-wedd-00
+        position: 3
+        level: 230
+        rarity: 10
+        lightFanAmount: 307803
+        middleFanAmount: 52599
+        heavyFanAmount: 29221
+        evolutionLevel: 0
+      - cardId: card-ai-05-fest-03
+        position: 4
+        level: 230
+        rarity: 10
+        lightFanAmount: 307803
+        middleFanAmount: 52599
+        heavyFanAmount: 29221
+        evolutionLevel: 0
+      - cardId: card-suz-05-wedd-00
+        position: 5
+        level: 230
+        rarity: 10
+        lightFanAmount: 307803
+        middleFanAmount: 52599
+        heavyFanAmount: 29221
+        evolutionLevel: 0
+  qt-ex-tower-005-050:
+    name: "対戦アイドル"
+    managerLevel: 196
+    cards:
+      - cardId: card-kan-05-poli-00
+        position: 1
+        level: 160
+        rarity: 10
+        lightFanAmount: 116920
+        middleFanAmount: 19980
+        heavyFanAmount: 11100
+        evolutionLevel: 0
+      - cardId: card-kor-05-idol-03
+        position: 2
+        level: 160
+        rarity: 10
+        lightFanAmount: 116920
+        middleFanAmount: 19980
+        heavyFanAmount: 11100
+        evolutionLevel: 0
+      - cardId: card-mhk-05-mizg-01
+        position: 3
+        level: 160
+        rarity: 10
+        lightFanAmount: 116920
+        middleFanAmount: 19980
+        heavyFanAmount: 11100
+        evolutionLevel: 0
+      - cardId: card-kkr-05-mizg-02
+        position: 4
+        level: 160
+        rarity: 10
+        lightFanAmount: 116920
+        middleFanAmount: 19980
+        heavyFanAmount: 11100
+        evolutionLevel: 0
+      - cardId: card-ktn-05-circ-00
+        position: 5
+        level: 160
+        rarity: 10
+        lightFanAmount: 116920
+        middleFanAmount: 19980
+        heavyFanAmount: 11100
+        evolutionLevel: 0
+  qt-ex-tower-005-100:
+    name: "対戦アイドル"
+    managerLevel: 250
+    cards:
+      - cardId: card-ski-04-casl-00
+        position: 1
+        level: 180
+        rarity: 10
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-kan-05-chna-00
+        position: 2
+        level: 180
+        rarity: 10
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-kor-05-idol-03
+        position: 3
+        level: 180
+        rarity: 10
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-mhk-05-poli-00
+        position: 4
+        level: 180
+        rarity: 10
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+      - cardId: card-rui-05-date-00
+        position: 5
+        level: 180
+        rarity: 10
+        lightFanAmount: 197501
+        middleFanAmount: 33750
+        heavyFanAmount: 18749
+        evolutionLevel: 0
+  qt-ex-tower-005-150:
+    name: "対戦アイドル"
+    managerLevel: 280
+    cards:
+      - cardId: card-kan-05-chna-00
+        position: 1
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-mhk-05-pajm-00
+        position: 2
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-kor-05-idol-00
+        position: 3
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-rio-05-pajm-00
+        position: 4
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+      - cardId: card-aoi-05-circ-00
+        position: 5
+        level: 200
+        rarity: 10
+        lightFanAmount: 219859
+        middleFanAmount: 37571
+        heavyFanAmount: 20872
+        evolutionLevel: 0
+  qt-ex-tower-005-200:
+    name: "対戦アイドル"
+    managerLevel: 300
+    cards:
+      - cardId: card-kor-05-nurs-00
+        position: 1
+        level: 209
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-kan-05-chna-00
+        position: 2
+        level: 209
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-kkr-05-flow-00
+        position: 3
+        level: 209
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-mhk-05-wedd-00
+        position: 4
+        level: 209
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+      - cardId: card-ai-05-chna-01
+        position: 5
+        level: 209
+        rarity: 10
+        lightFanAmount: 234765
+        middleFanAmount: 40118
+        heavyFanAmount: 22287
+        evolutionLevel: 0
+  qt-ex-tower-005-250:
+    name: "対戦アイドル"
+    managerLevel: 310
+    cards:
+      - cardId: card-ai-05-fest-00
+        position: 1
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-mhk-05-chna-00
+        position: 2
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-suz-05-wedd-00
+        position: 3
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-kan-05-chna-00
+        position: 4
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
+        evolutionLevel: 0
+      - cardId: card-kor-05-fest-02
+        position: 5
+        level: 214
+        rarity: 10
+        lightFanAmount: 242218
+        middleFanAmount: 41391
+        heavyFanAmount: 22995
         evolutionLevel: 0

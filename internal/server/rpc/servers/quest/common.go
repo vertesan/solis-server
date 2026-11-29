@@ -276,7 +276,7 @@ func loadQuestCatalog(ctx context.Context, suid string, now int64, updated *papi
 				return nil, err
 			}
 			row := &papi.QuestInfo{QuestId: id, Cleared: cleared(id), IsPlayable: info.GetUnlocked() && canPlay}
-			if q.GetClearScore() == 0 && (area.GetType() == penum.AreaType_AreaType_Main || area.GetType() == penum.AreaType_AreaType_Tower) {
+			if q.GetClearScore() == 0 && (area.GetType() == penum.AreaType_AreaType_Main || isTower) {
 				// Known single-player boss rosters are safe to preview. A missing
 				// future roster must not make the entire live catalog unavailable;
 				// Start performs its own unsupported-opponent preflight.
