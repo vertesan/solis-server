@@ -6,32 +6,20 @@ import (
 	"fmt"
 
 	"github.com/vertesan/solis-server/internal/db/internal/depot"
-	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/model/user/uname"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/store/opuser"
 	"github.com/vertesan/solis-server/internal/db/transaction"
-	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // server first startup database initialization
-func level1Migration(ctx context.Context, owner *masterdata.Ownership) error {
-	if err := seedLevel1Catalogs(ctx); err != nil {
-		return err
-	}
-	// Master publication needs the committed server profile and official packs.
-	if err := update.DataUpdateCheck(); err != nil {
-		return err
-	}
-	if err := enforceRouletteHidden(ctx, owner); err != nil {
-		return fmt.Errorf("disable Roulette in active master: %w", err)
-	}
-	if err := seedSelectGachas(ctx, owner); err != nil {
-		return fmt.Errorf("seed select gacha: %w", err)
+func level1Migration(ctx context.Context) error {
+	if err := finishCatalogSplit(ctx); err != nil {
+		return fmt.Errorf("initialize select gacha rotation and accounts: %w", err)
 	}
 	if err := seedPermanentPvp(ctx); err != nil {
 		return fmt.Errorf("seed permanent Venus battle: %w", err)

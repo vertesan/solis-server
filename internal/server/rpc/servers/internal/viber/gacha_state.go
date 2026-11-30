@@ -82,7 +82,7 @@ func LoadGachaMasterCatalog(ctx context.Context) (*GachaMasterCatalog, error) {
 	for _, id := range rotation.GachaIds {
 		gacha := catalog.Gachas[id]
 		if gacha == nil {
-			// A master reset or official update may remove the one-time seed.
+			// An administrator can reset the banner master while its rotation ID remains.
 			if smodel.IsPermanentSelectGacha(id) {
 				continue
 			}

@@ -1,7 +1,8 @@
-package migration
+package update
 
 import (
 	"context"
+	_ "embed"
 	"fmt"
 	"slices"
 
@@ -11,23 +12,26 @@ import (
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"github.com/vertesan/solis-server/internal/proto/penum"
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
+	"go.yaml.in/yaml/v3"
 )
+
+//go:embed select_gacha.yaml
+var selectGachaYAML []byte
 
 type selectGachaTemplate struct {
 	Name, Description string
 	AssetSource       string `yaml:"assetSource"`
 }
 
-// Generate the same client master rows for a fresh installation and a replacement
-// of the old combined banner. The three banners share one point item and every
-// eligible card retains its original exchange ID.
+// Generate the three banners from the newly installed official card and artwork
+// tables. Their shared currency and per-card exchange IDs are stable across releases.
 func buildSelectGachaRows(ctx context.Context) (map[string][]masterdata.IdentifiedMasterRow, error) {
 	var config struct {
 		Order         int32
 		ButtonSources []string `yaml:"buttonSources"`
 		Banners       map[string]selectGachaTemplate
 	}
-	if err := unmarshalMigrationYAML("initdata/select_gacha.yaml", &config); err != nil {
+	if err := yaml.Unmarshal(selectGachaYAML, &config); err != nil {
 		return nil, err
 	}
 	ids := smodel.PermanentSelectGachaIDs()

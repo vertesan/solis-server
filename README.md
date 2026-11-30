@@ -197,8 +197,9 @@ and gachas, or `./makino --help` for more commands. Bulk master exports require
 User create/god/delete require the running server and `SOLIS_ADMIN_AUTH`. Catalog/master
 commands require MongoDB; master operations must share Solis's resource directory.
 Imports coordinate with a running server, briefly pausing gameplay, or run offline
-when it is stopped. Keep your edited YAMLs: newer official master releases replace
-customizations.
+when it is stopped. An official master replacement rebuilds the permanent
+select gachas and reapplies the Roulette lock. Keep your edited YAMLs to
+reapply any additional administrator customizations after a replacement.
 
 #### User backups and official imports
 

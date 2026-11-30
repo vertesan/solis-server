@@ -137,10 +137,13 @@ func customMasterFixture(t *testing.T, name string, rows []proto.Message) *ptran
 	}
 	defer database.Close()
 	column := "Id"
+	columnType := "TEXT"
 	if name == "HomeAction" {
 		column = "HomeActionId"
+	} else if name == "FunctionLock" {
+		column, columnType = "Type", "INTEGER"
 	}
-	if _, err := database.Exec(fmt.Sprintf(`CREATE TABLE "%s" ("%s" TEXT PRIMARY KEY NOT NULL, "data" BLOB NOT NULL)`, name, column)); err != nil {
+	if _, err := database.Exec(fmt.Sprintf(`CREATE TABLE "%s" ("%s" %s PRIMARY KEY NOT NULL, "data" BLOB NOT NULL)`, name, column, columnType)); err != nil {
 		t.Fatal(err)
 	}
 	for _, row := range rows {
@@ -149,7 +152,7 @@ func customMasterFixture(t *testing.T, name string, rows []proto.Message) *ptran
 			t.Fatal(err)
 		}
 		message := row.ProtoReflect()
-		id := message.Get(message.Descriptor().Fields().ByNumber(1)).String()
+		id := message.Get(message.Descriptor().Fields().ByNumber(1)).Interface()
 		if _, err := database.Exec(fmt.Sprintf(`INSERT INTO "%s" VALUES (?, ?)`, name), id, data); err != nil {
 			t.Fatal(err)
 		}

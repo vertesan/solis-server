@@ -7,19 +7,24 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/vertesan/solis-server/internal/db"
+	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/model/solis/sname"
 	"github.com/vertesan/solis-server/internal/db/store/opmaster"
 	mversion "github.com/vertesan/solis-server/internal/db/store/opmaster/version"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	"github.com/vertesan/solis-server/internal/makino/masterdata"
+	"github.com/vertesan/solis-server/internal/proto/penum"
 	"github.com/vertesan/solis-server/internal/proto/pmaster"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"github.com/vertesan/solis-server/internal/utils/config"
@@ -28,7 +33,7 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// This startup scenario deliberately replaces one real master collection, so
+// This startup scenario deliberately replaces real master collections, so
 // it is opt-in and refuses to run alongside a game server. All raw BSON is
 // restored; encrypted fixture files and manifests exist only in t.TempDir().
 func TestMasterOfficialUpdateScenario(t *testing.T) {
@@ -42,6 +47,11 @@ func TestMasterOfficialUpdateScenario(t *testing.T) {
 		connection.Close()
 		t.Fatal("stop the existing game server before running this startup scenario")
 	}
+	t.Cleanup(func() {
+		if err := masterdata.RefreshSnapshot(context.Background()); err != nil {
+			t.Error(err)
+		}
+	})
 	backupMakinoCatalogCollections(t, sname.ServerProfile, sname.MasterTagPack, sname.MasterTagPackOrig)
 	backupMasterOfficialCollections(t, "Card", "_version")
 	resourceDir := t.TempDir()
@@ -143,6 +153,114 @@ func TestMasterOfficialUpdateScenario(t *testing.T) {
 		t.Fatal("invalid official database was accepted")
 	}
 	assertMasterOfficialState(t, next, next, "New official")
+
+	t.Run("BuiltInsAfterReplacement", testOfficialMasterCustomizations)
+}
+
+func testOfficialMasterCustomizations(t *testing.T) {
+	ctx := t.Context()
+	backupMakinoCatalogCollections(t, sname.MasterImportJob)
+	backupMasterOfficialCollections(t, "Character", "Gacha", "GachaButton", "Consumption", "Item", "GachaExchange", "FunctionLock")
+
+	rows := map[string][]proto.Message{
+		"Consumption": {&pmaster.Consumption{Id: "diamond-draw"}},
+		"GachaButton": {
+			&pmaster.GachaButton{Id: "btn-01-gacha-normal-26-0718", DrawCount: 1, ConsumptionId: "diamond-draw"},
+			&pmaster.GachaButton{Id: "btn-10-gacha-normal-26-0718", DrawCount: 10, ConsumptionId: "diamond-draw"},
+		},
+	}
+	for i, group := range []string{"character_group_2", "character_group_1", "other"} {
+		id := fmt.Sprintf("idol-%d", i)
+		rows["Character"] = append(rows["Character"], &pmaster.Character{Id: id, CharacterGroupId: group})
+		for j := range 5 {
+			rows["Card"] = append(rows["Card"], &pmaster.Card{Id: fmt.Sprintf("%s-%d", id, j), CharacterId: id, InitialRarity: 5})
+		}
+	}
+	for _, id := range []string{"gacha-rev-select-01-24-0609", "gacha-rev-select-01-24-0616", "gacha-rev-select-01-25-0831"} {
+		rows["Gacha"] = append(rows["Gacha"], &pmaster.Gacha{Id: id, AssetId: id, BannerAssetId: id})
+	}
+	official := &ptransaction.MasterTag{Version: "official-with-gachas"}
+	for _, name := range []string{"Card", "Character", "Gacha", "GachaButton", "Consumption", "Item", "GachaExchange", "FunctionLock"} {
+		official.MasterTagPacks = append(official.MasterTagPacks, customMasterFixture(t, name, rows[name]))
+	}
+	writeMasterOfficialManifest(t, official)
+
+	// Simulate interrupted customization after the official transaction commits.
+	blocker := filepath.Join(config.GetDBDir(), ".master-staging")
+	if err := os.WriteFile(blocker, nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.CheckMasterDataUpdate(ctx); err == nil {
+		t.Fatal("official replacement ignored a failed customization")
+	}
+	profile, err := opsolis.FindServerProfile(ctx)
+	if err != nil || profile.MasterVersionOrig != official.Version || !profile.MasterCustomizationsPending {
+		t.Fatalf("failed customization was not pending on the new baseline: %v", err)
+	}
+	if err := os.Remove(blocker); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.CheckMasterDataUpdate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	profile, err = opsolis.FindServerProfile(ctx)
+	if err != nil || profile.MasterVersion == official.Version || profile.MasterVersionOrig != official.Version || profile.MasterCustomizationsPending {
+		t.Fatalf("resumed customization did not finish on the new baseline: %v", err)
+	}
+	originals, err := opsolis.GetAllOriginalMasterTagPack(ctx)
+	if err != nil || len(originals) != len(official.MasterTagPacks) {
+		t.Fatalf("incomplete original manifest: %v", err)
+	}
+	for _, original := range official.MasterTagPacks {
+		if !slices.ContainsFunc(originals, func(p *ptransaction.MasterTagPack) bool { return proto.Equal(original, p) }) {
+			t.Fatalf("official %s pack was modified", original.Type)
+		}
+	}
+	lock, err := opmaster.FindFunctionLock(ctx, penum.FunctionLockType_FunctionLockType_Roulette)
+	if err != nil || lock.GetRequiredManagerLevel() != math.MaxInt32 {
+		t.Fatalf("missing Roulette lock after official update: %v", err)
+	}
+	pools, err := opmaster.FindPermanentSelectPools(ctx)
+	if err != nil || len(pools) != 3 {
+		t.Fatalf("missing select gachas after official update: %v", err)
+	}
+
+	// An administrator can reset Gacha until the next actual official replacement.
+	owner, err := masterdata.AcquireOwnership()
+	if err != nil {
+		t.Fatal(err)
+	}
+	func() {
+		defer owner.Close()
+		req, err := masterdata.PrepareReset(ctx, masterdata.ResetOptions{Type: "Gacha"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := owner.Publish(ctx, *req); err != nil {
+			t.Fatal(err)
+		}
+	}()
+	if err := db.CheckMasterDataUpdate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if pools, err := opmaster.FindPermanentSelectPools(ctx); err != nil || len(pools) != 0 {
+		t.Fatalf("unchanged official version replayed customizations: %v", err)
+	}
+	official.Version = "official-with-new-card"
+	rows["Card"] = append(rows["Card"], &pmaster.Card{Id: "new-card", CharacterId: "idol-0", InitialRarity: 5})
+	official.MasterTagPacks[0] = customMasterFixture(t, "Card", rows["Card"])
+	writeMasterOfficialManifest(t, official)
+	if err := db.CheckMasterDataUpdate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	pools, err = opmaster.FindPermanentSelectPools(ctx)
+	if err != nil || len(pools) != 3 || !slices.Contains(pools[smodel.PermanentSelectSunnyTrinityID], "new-card") {
+		t.Fatalf("select gachas were not rebuilt from updated card data: %v", err)
+	}
+	offer, err := opmaster.FindGachaExchange(ctx, smodel.PermanentSelectExchangeID("new-card"))
+	if err != nil || offer.GetRequiredResourceAmount() != 200 {
+		t.Fatalf("new card is missing its exchange: %v", err)
+	}
 }
 
 func masterOfficialFixture(t *testing.T, version, name string) *ptransaction.MasterTag {

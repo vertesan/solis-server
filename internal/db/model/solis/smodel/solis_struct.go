@@ -22,6 +22,9 @@ type ServerProfile struct {
 	PackageName        string `bson:"packageName"`
 	OctoApiKey         string `bson:"octoApiKey"`
 	OctoManifestKey    string `bson:"octoManifestKey"`
+
+	// Set in the official replacement transaction and cleared after publication.
+	MasterCustomizationsPending bool `bson:"masterCustomizationsPending,omitempty"`
 }
 
 type Migration struct {

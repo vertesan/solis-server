@@ -124,8 +124,10 @@ not individual items. Keep `originalProductIds` unchanged for existing bundles.
 
 ## Select ongoing gachas
 
-Level-1 migration publishes three permanent select banners and adds them to
-`gachaIds`. Each banner lets players choose five initial-rarity ★5 pickups from
+Each official master installation or replacement publishes the three permanent
+select banners using that release's eligible cards. Level-1 migration initially
+adds them to `gachaIds`; later master updates preserve the configured rotation.
+Each banner lets players choose five initial-rarity ★5 pickups from
 its own group. The ordinary draw pool and the 300/2,700 diamond prices are
 shared across the banners.
 

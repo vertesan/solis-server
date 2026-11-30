@@ -36,11 +36,13 @@ func UpdateServerProfileOfficialMasterVersion(ctx context.Context, version strin
 		ctx,
 		sname.ServerProfile,
 		bson.M{},
-		&struct {
-			MasterVersion     string `bson:"masterVersion"`
-			MasterVersionOrig string `bson:"masterVersionOrig"`
-		}{MasterVersion: version, MasterVersionOrig: version},
+		&bson.M{"masterVersion": version, "masterVersionOrig": version, "masterCustomizationsPending": true},
 	)
+}
+
+func CompleteMasterCustomizations(ctx context.Context, officialVersion string) error {
+	return scommon.UpdateOne(ctx, sname.ServerProfile,
+		bson.M{"masterVersionOrig": officialVersion}, &bson.M{"masterCustomizationsPending": false})
 }
 
 func DeleteServerProfile(ctx context.Context) error {

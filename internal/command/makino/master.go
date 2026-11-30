@@ -297,6 +297,7 @@ Superseded original files are retained for resets; obsolete customized files are
 removed after publication when no active or original manifest references them.
 Do not delete staging files after an ambiguous HTTP failure; check the job ID.
 This workflow supports one running server instance. It does not migrate user
-inventories or progression. A different supplied official release replaces
-customizations and refreshes the original manifest backup.`)
+inventories or progression. An official release refreshes the original manifest
+backup, replaces administrator customizations, and reapplies the built-in
+permanent select gachas and Roulette lock.`)
 }

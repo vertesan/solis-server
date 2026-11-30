@@ -6,10 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/db/model/solis/smodel"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
-	"github.com/vertesan/solis-server/internal/makino/masterdata"
 
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.uber.org/zap"
@@ -18,13 +16,14 @@ import (
 // Keep all pre-release initialization in level1Migration until public release.
 const preReleaseMigrationLevel int32 = 1
 
-// MigrationCheck initializes the single pre-release schema level and maintains runtime indexes.
-func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
+// Prepare supplies the server profile and initial catalogs needed before the
+// first official master installation. The migration marker is committed in Finish.
+func Prepare(ctx context.Context) (int32, error) {
 	var migrationFlag int32
 	migration, err := opsolis.FindMigration(ctx)
 	if err != nil {
 		if !errors.Is(err, mongo.ErrNoDocuments) {
-			return err
+			return 0, err
 		}
 	} else {
 		migrationFlag = migration.Migration
@@ -32,18 +31,21 @@ func MigrationCheck(ctx context.Context, owner *masterdata.Ownership) error {
 
 	if migrationFlag < preReleaseMigrationLevel {
 		zap.L().Info("initializing database at migration level 1")
-		if err := level1Migration(ctx, owner); err != nil {
+		if err := seedLevel1Catalogs(ctx); err != nil {
+			return 0, fmt.Errorf("initialize database: %w", err)
+		}
+	}
+
+	return migrationFlag, nil
+}
+
+func Finish(ctx context.Context, migrationFlag int32) error {
+	if migrationFlag < preReleaseMigrationLevel {
+		if err := level1Migration(ctx); err != nil {
 			return fmt.Errorf("initialize database: %w", err)
 		}
 		zap.L().Info("database initialization completed")
 		return nil
-	}
-
-	if err := update.DataUpdateCheck(); err != nil {
-		return err
-	}
-	if err := enforceRouletteHidden(ctx, owner); err != nil {
-		return fmt.Errorf("disable Roulette in active master: %w", err)
 	}
 	seedCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()

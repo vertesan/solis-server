@@ -13,6 +13,7 @@ import (
 	mversion "github.com/vertesan/solis-server/internal/db/store/opmaster/version"
 	"github.com/vertesan/solis-server/internal/db/store/opsolis"
 	"github.com/vertesan/solis-server/internal/db/transaction"
+	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"github.com/vertesan/solis-server/internal/proto/octo"
 	"github.com/vertesan/solis-server/internal/proto/ptransaction"
 	"github.com/vertesan/solis-server/internal/utils"
@@ -28,9 +29,8 @@ import (
 )
 
 // check and update both master data and octo manifest data
-func DataUpdateCheck() error {
-	ctx := context.Background()
-	if err := MasterDataUpdateCheck(ctx); err != nil {
+func DataUpdateCheck(ctx context.Context, owner *masterdata.Ownership) error {
+	if err := MasterDataUpdateCheck(ctx, owner); err != nil {
 		return err
 	}
 
@@ -72,12 +72,13 @@ func DataUpdateCheck() error {
 // MasterDataUpdateCheck runs before the server accepts requests. The official
 // manifest has an opaque version hash, so a different source version denotes
 // an official release; custom active versions do not affect that comparison.
-func MasterDataUpdateCheck(ctx context.Context) error {
+func MasterDataUpdateCheck(ctx context.Context, owner *masterdata.Ownership) error {
 	serverProfile, err := opsolis.FindServerProfile(ctx)
 	if err != nil {
 		return err
 	}
 	zap.L().Sugar().Infof("server profile master version: %s", serverProfile.MasterVersion)
+	zap.L().Sugar().Infof("server profile original master version: %s", serverProfile.MasterVersionOrig)
 
 	masterTag, err := utils.ReadJsonFile[ptransaction.MasterTag](path.Join(config.GetManifestDir(), "mastertag.json"))
 	if err != nil {
@@ -120,11 +121,14 @@ func MasterDataUpdateCheck(ctx context.Context) error {
 		}); err != nil {
 			return fmt.Errorf("failed to publish official master data: %w", err)
 		}
-		return nil
+		return applyOfficialCustomizations(ctx, owner, masterTag)
 	}
 
 	if err := checkAndUpdateAllMaster(ctx, serverProfile.MasterVersion); err != nil {
 		return fmt.Errorf("failed to update master database: %w", err)
+	}
+	if serverProfile.MasterCustomizationsPending {
+		return applyOfficialCustomizations(ctx, owner, masterTag)
 	}
 	return nil
 }

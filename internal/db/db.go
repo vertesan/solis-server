@@ -9,6 +9,7 @@ import (
 
 	"github.com/vertesan/solis-server/internal/db/internal/depot"
 	"github.com/vertesan/solis-server/internal/db/internal/migration"
+	"github.com/vertesan/solis-server/internal/db/internal/update"
 	"github.com/vertesan/solis-server/internal/makino/masterdata"
 	"github.com/vertesan/solis-server/internal/utils/config"
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -36,7 +37,14 @@ func Initialize(owner *masterdata.Ownership) (retErr error) {
 	if retErr = owner.Recover(ctx); retErr != nil {
 		return fmt.Errorf("failed recovering master publication: %w", retErr)
 	}
-	if retErr = migration.MigrationCheck(ctx, owner); retErr != nil {
+	level, err := migration.Prepare(ctx)
+	if err != nil {
+		return fmt.Errorf("prepare game data: %w", err)
+	}
+	if err := update.DataUpdateCheck(ctx, owner); err != nil {
+		return fmt.Errorf("synchronize game data: %w", err)
+	}
+	if retErr = migration.Finish(ctx, level); retErr != nil {
 		return fmt.Errorf("failed to initialize game data: %w", retErr)
 	}
 
