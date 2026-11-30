@@ -265,6 +265,10 @@ func compileEffect(in *Input, id, triggerID string) (effectSpec, error) {
 		return e, err
 	}
 	body := strings.TrimPrefix(id, "ef-")
+	// Rui's official conditional-score IDs also spell the status parameter "vocal-up".
+	if rest, ok := strings.CutPrefix(body, "score_get_by_status_effect_type_grade-vocal-up-"); ok {
+		body = "score_get_by_status_effect_type_grade-vocal_up-" + rest
+	}
 	parts := strings.Split(body, "-")
 	e.operation = parts[0]
 	if s, ok := statusNames[e.operation]; ok && s != penum.StatusEffectType_StatusEffectType_Unknown {

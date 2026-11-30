@@ -39,10 +39,12 @@ func TestLiveNPCSkillCoverage(t *testing.T) {
 	skillIDs := map[string]bool{}
 	bonusCache := map[string][]*papi.LiveDeckCardSkill{}
 	for _, q := range quests {
-		if q.GetClearScore() != 0 || !strings.HasPrefix(q.GetId(), "qt-main-") && !strings.HasPrefix(q.GetId(), "qt-tower-") {
+		id := q.GetId()
+		npcArea := strings.HasPrefix(id, "qt-main-") || strings.HasPrefix(id, "qt-tower-") || strings.HasPrefix(id, "qt-ex-tower-")
+		if q.GetClearScore() != 0 || !npcArea {
 			continue
 		}
-		roster, err := live.NPCRoster(q.GetId())
+		roster, err := live.NPCRoster(id)
 		if err != nil {
 			t.Logf("unconfigured roster: %s", q.GetId())
 			continue
