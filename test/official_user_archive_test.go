@@ -19,7 +19,7 @@ import (
 func officialArchiveFixture() *usertransfer.OfficialSnapshot {
 	identity := &ptransaction.UserPublic{PublicUserId: testConfig.TestUserPublicId, ServerUserId: testConfig.TestUserSuid}
 	return &usertransfer.OfficialSnapshot{
-		AppVersion: "6.1.0", MasterVersion: "official-test-version", Platform: "Android", CapturedAt: time.Unix(1790000000, 0).UTC(),
+		AppVersion: "6.1.1", MasterVersion: "official-test-version", Platform: "Android", CapturedAt: time.Unix(1790000000, 0).UTC(),
 		UserPublic: identity,
 		UserGet: &papi.UserGetResponse{
 			UserPublic: identity, User: &ptransaction.User{Name: "test", GameStartTime: 9007199254740993},

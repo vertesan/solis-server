@@ -104,7 +104,7 @@ func TestOfficialUserExportMinimalScenario(t *testing.T) {
 			connection := &officialTestConnection{invoke: func(ctx context.Context, method string, request, response any, options ...grpc.CallOption) error {
 				methods = append(methods, method)
 				md, _ := metadata.FromOutgoingContext(ctx)
-				if md.Get("x-app-version")[0] != "6.1.0" || md.Get("x-platform")[0] != "Android" || md.Get("x-master-version")[0] != "official-version" || len(md.Get("x-app-request-id")) != 0 {
+				if md.Get("x-app-version")[0] != "6.1.1" || md.Get("x-platform")[0] != "Android" || md.Get("x-master-version")[0] != "official-version" || len(md.Get("x-app-request-id")) != 0 {
 					t.Fatal("incorrect metadata or unexpected mutating-request identifier")
 				}
 				if method == tc.actionMethod {
@@ -144,7 +144,7 @@ func TestOfficialUserExportMinimalScenario(t *testing.T) {
 				return nil
 			}}
 			snapshot, err := usertransfer.ExportOfficial(t.Context(), usertransfer.OfficialExportOptions{
-				CredentialFile: filename, AppVersion: "6.1.0", MasterVersion: "official-version", Platform: "Android", FirebaseAPIKey: apiKey,
+				CredentialFile: filename, AppVersion: "6.1.1", MasterVersion: "official-version", Platform: "Android", FirebaseAPIKey: apiKey,
 				GRPCConn: connection, HTTPTransport: transport,
 			})
 			if tc.wantError != "" {

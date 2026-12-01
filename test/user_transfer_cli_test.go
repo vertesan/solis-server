@@ -78,7 +78,7 @@ func TestMakinoUserTransferCLISafetyScenario(t *testing.T) {
 	if err := os.WriteFile(credentialFile, credential, 0600); err != nil {
 		t.Fatal(err)
 	}
-	args := []string{"user", "export", "--official", "--file", output, "--credentials", credentialFile, "--app-version", "6.1.0", "--master-version", "test-version", "--platform", "Android"}
+	args := []string{"user", "export", "--official", "--file", output, "--credentials", credentialFile, "--app-version", "6.1.1", "--master-version", "test-version", "--platform", "Android"}
 	stdout, stderr, err := run(args...)
 	if err == nil || !strings.Contains(err.Error(), "issued by Solis") {
 		t.Fatalf("local credential did not stop official export before network: %v", err)
