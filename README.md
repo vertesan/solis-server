@@ -34,8 +34,9 @@ docker compose logs -f solis  # Wait for initialization; Ctrl+C leaves it runnin
 docker compose exec solis /app/makino user create
 ```
 
-Keep the returned credentials private. Client routing and certificate trust
-must be configured separately.
+Client routing and certificate trust must be configured separately, you can
+use [solis-patch](https://github.com/vertesan/solis-patch)
+to help you with this matter.
 
 ## Resources
 
